@@ -6,3 +6,8 @@ node_modules/
 .impeccable/
 docs/audit-prompt.md
 docs/superpowers/
+
+# Landing page check state and screenshots
+site/.taste-skill/
+site/shots/
+site/.vercel/

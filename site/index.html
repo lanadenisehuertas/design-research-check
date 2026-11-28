@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>design-research-check: a design research skill for coding agents</title>
+<meta name="description" content="Free plugin for Claude Code, Codex and Cursor. Your agent studies real references, renders directions, builds the one you pick and checks every render.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="design-research-check: design research for coding agents">
+<meta property="og:description" content="Your agent studies real references, renders directions and checks every render in a browser. Free, MIT.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#18191b">
+<!-- <link rel="canonical" href="https://[the final domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/layout/window.css">
+<style>
+:root {
+  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
+<style>
+  /* page CSS: inside visuals only */
+  #run .panel { --p-h: 300px; }
+  #run .panel .frame__img { object-fit: cover; object-position: top center; }
+  #outputs .panel { --p-h: 300px; }
+  #how .panel { --p-h: 520px; }
+  .cmd { font-family: var(--font-mono); font-size: 15px; line-height: 1.6; background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); margin: 0; overflow-x: auto; white-space: pre; }
+  .cmd { white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: 0; border-radius: 0; padding: 0; }
+  .install__hosts { margin-top: var(--s-6); }
+  #sources [data-moment] { margin-top: var(--s-7); }
+  .nav__logo { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer__col a, .footer__legal a { display: inline-block; min-height: 24px; line-height: 24px; }
+  #install .panel, #cost .panel { --p-h: 520px; }
+  .depths { position: absolute; inset: 0; display: grid; align-content: center; gap: var(--s-5); padding: var(--s-7); font-size: 15px; background: var(--p-surface); }
+  .depths__row { display: grid; grid-template-columns: 88px 1fr 132px; gap: var(--s-4); align-items: center; }
+  .depths__track { position: relative; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--p-ink) 8%, transparent); }
+  .depths__track i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 30 * 100%); width: max(6px, calc((var(--b) - var(--a)) / 30 * 100%)); border: 1.5px solid var(--p-accent); border-radius: 2px; }
+  .depths i.is-measured { background: var(--p-accent); }
+  .depths__val { font-family: var(--font-mono); font-size: 13px; text-align: right; }
+  .depths__axis { display: flex; justify-content: space-between; margin-left: calc(88px + var(--s-4)); margin-right: calc(132px + var(--s-4)); font-family: var(--font-mono); font-size: 13px; color: var(--p-muted); }
+  .depths__key { display: flex; gap: var(--s-5); font-size: 13px; color: var(--p-muted); }
+  .depths__key i { display: inline-block; width: 16px; height: 10px; margin-right: var(--s-2); border: 1.5px solid var(--p-accent); border-radius: 2px; vertical-align: -1px; }
+  .cmd .muted { color: var(--p-muted); }
+  @media (max-width: 1023px) {
+    .ui-term__cwd { display: none; }
+    #how .panel { --p-h: 420px; }
+  }
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .hero .d-row .num, .hero .d-tabs span:nth-child(3) { display: none; }
+    .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px; }
+    .hero .d-row:nth-child(n+3) { display: none; }
+    #run .panel { --p-h: 340px; }
+    .hero .d-row:nth-child(6) small { color: #4d5257; }
+  }
+  @media (max-width: 639px) {
+    #run .panel { --p-h: 184px; }
+    #outputs .panel { --p-h: 220px; }
+    #how .panel, #install .panel { --p-h: 236px; }
+    #cost .panel { --p-h: 300px; }
+    .cmd { font-size: 13px; padding: var(--s-4) 0; }
+    .depths { padding: var(--s-5); font-size: 14px; }
+    .depths__row { grid-template-columns: 64px 1fr 104px; gap: var(--s-3); }
+    .depths__axis { margin-left: calc(64px + var(--s-3)); margin-right: calc(104px + var(--s-3)); }
+    .ui-term__cwd { display: none; }
+    #how .rows > li, #install .rows > li { display: block; padding-block: var(--s-3); }
+    #how .rows__name, #install .rows__name { display: inline; margin-right: var(--s-2); }
+    #how .rows > li > p, #install .rows > li > p { display: inline; }
+    #how .section-head, #install .section-head { margin-bottom: var(--s-5); }
+    #install .install__hosts { margin-top: var(--s-4); }
+    #sources .rows > li { padding-block: var(--s-3); }
+    #sources .rows > li > p { display: none; }
+    #sources [data-moment] { margin-top: var(--s-5); }
+    .hero .d-row .num { display: none; }
+    .hero .d-row:nth-child(n+2) { display: none; }
+  }
+  @media (max-width: 359px) {
+    #how .panel, #install .panel, #cost .panel { --p-h: 168px; }
+    #install .install__hosts li:nth-child(3) { display: none; }
+    #how .section-head .muted, #install .section-head .muted, #cost .section-head p { display: none; }
+    .cmd { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark wordmark,
+           palette graphite-safety-orange (a terminal-dark ground; the orange is the colour of a failing check), type host, radius sharp
+     moments: marquee-row (the sources row, last row of #sources): the names of the places references come from, read in passing -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">design-research-check</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#run">Run <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">A real run</p>
+              <a href="#run">Before and after<span>One shop page, three directions</span></a>
+              <a href="#how">Steps<span>Brief, research, proposals, build</span></a>
+              <a href="#outputs">Outputs<span>The files each run writes</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Using it</p>
+              <a href="#cost">Time and usage<span>Measured and estimated by depth</span></a>
+              <a href="#install">Install<span>Claude Code, Codex, Cursor</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#outputs">Outputs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sources">Sources</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cost">Usage</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a>
+      <a class="btn btn--primary" href="#install">Install the plugin</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">A design research skill for coding agents</h1>
+        <p class="hero__lead">Your agent studies real work on Pinterest, Behance, Dribbble and Cosmos, renders two or three directions, builds the one you pick and checks every render in a browser.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#run">See a real run</a></div>
+        <p class="hero__proof">Free and MIT. An audit took 88 seconds and $0.29.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="The reference ledger of a run: six references with their platform and whether they were inspected or blocked, and a render check that fixed a contrast failure">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>references.json · halden-redesign</span></div>
+          <div class="d-win__body">
+            <div class="d-side">
+              <span><i></i>Brief</span><span class="is-on"><i></i>References</span><span><i></i>Proposals</span><span><i></i>Spec</span><span><i></i>Verify</span>
+                          </div>
+            <div class="d-main">
+              <div class="d-main__head"><span class="d-h4">References</span><span class="d-btn">Board</span></div>
+              <div class="d-tabs"><span class="is-on">All 62</span><span>Inspected 41</span><span>Blocked 3</span></div>
+              <div class="d-rows">
+                <div class="d-row"><span class="d-thumb" style="background:#c9b89a"></span><div><b>B01 Bag spec grid</b><small>Behance · italic serif field labels</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#2f3b2c"></span><div><b>P03 Price list</b><small>Pinterest · hairline rows, mono figures</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#e8d7b5"></span><div><b>D02 Lot cards</b><small>Dribbble · one colour per coffee</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#5c2b22"></span><div><b>C04 Masthead</b><small>Cosmos · wordmark across the page</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#d6d2c8"></span><div><b>P07 Saved board</b><small>Pinterest · asked for a login</small></div><span class="num">–</span><span class="d-chip d-chip--out">Blocked</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#a5b0a0"></span><div><b>W01 Roaster site</b><small>Live page · order form layout</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><span class="d-h5">Render check, proposal B</span><span class="d-chip" data-step data-step-at="4">Passed</span></div>
+          <div class="d-note__line" data-step><i class="warn">!</i><span>Label contrast <b>4.21:1</b>, needs 4.5</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Colour changed to <b>#56634a</b></span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>0 critical</b> at 1440, 768 and 390</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2 ground-inverse" id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="run-h">A real run on a generic shop page. <span class="muted">Same coffees and prices, three directions from 41 inspected references.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Before: the default design</h3>
+            <p>Purple gradient, emoji icons, three equal cards. The AI-tell scan scored it 14.</p>
+            <div class="panel"><img class="frame__img" src="img/before-720.webp" srcset="img/before-720.webp 720w, img/before-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="The Halden test page before the run: a purple gradient hero reading Elevate Your Coffee Experience over three centred cards" loading="lazy" width="1440" height="1000"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Direction A: the roast day first</h3>
+            <p>A spec grid per coffee, taken from a bag label on Behance. Scan score 5.</p>
+            <div class="panel"><img class="frame__img" src="img/dir-a-720.webp" srcset="img/dir-a-720.webp 720w, img/dir-a-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction A: a headline about roasting on Tuesdays and shipping on Wednesdays, coffees listed with origin and process rows" loading="lazy" width="1440" height="1000"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Direction B: the bag first</h3>
+          <p>A serif masthead and product shots in warm paper tones. Scan score 5.</p>
+          <div class="panel"><img class="frame__img" src="img/dir-b-720.webp" srcset="img/dir-b-720.webp 720w, img/dir-b-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction B: a serif headline, three coffees roasted every Tuesday, on a dark brown hero over paper-coloured product tiles" loading="lazy" width="1440" height="1000"></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Direction C: a colour per coffee</h3>
+          <p>The name set across the page and a numbered tile per lot. Scan score 7.</p>
+          <div class="panel"><img class="frame__img" src="img/dir-c-720.webp" srcset="img/dir-c-720.webp 720w, img/dir-c-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction C: the word Halden in huge black capitals over three coloured tiles numbered 01, 02 and 03" loading="lazy" width="1440" height="1000"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4">
+          <div class="section-head">
+            <h2 id="how-h">How a research run works. <span class="muted">Each step writes a file you can open.</span></h2>
+          </div>
+          <ol class="rows">
+            <li><span class="rows__name">1. Brief</span><p>Writes a fact sheet, a voice card and what must stay.</p></li>
+            <li><span class="rows__name">2. Research</span><p>Opens each reference and logs what it saw, with its link.</p></li>
+            <li><span class="rows__name">3. Proposals</span><p>Renders two or three directions at three widths.</p></li>
+            <li><span class="rows__name">4. Build and check</span><p>Builds your pick and audits every render.</p></li>
+          </ol>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"References from Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards go into one reference ledger, which feeds the proposals.","sources":[{"label":"Pinterest","icon":"pinterest","sub":"Boards"},{"label":"Behance","icon":"behance","sub":"Case studies"},{"label":"Dribbble","icon":"dribbble","sub":"Shots"},{"label":"Cosmos","icon":"ui:image","sub":"Clusters"},{"label":"Live sites","icon":"ui:globe","sub":"Screenshots"},{"label":"Your boards","icon":"ui:folder","sub":"Saved images"}],"target":{"label":"Reference ledger","icon":"ui:database"},"then":{"label":"Proposals","icon":"ui:layers","meta":"A, B, C"}}</script></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 bg-ruled" id="outputs" aria-labelledby="outputs-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="outputs-h">What a research run writes. <span class="muted">Real output from the Halden run.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Audit report at 1440, 768 and 390</h3>
+            <p>Contrast, labels, overflow and tap size, checked in headless Chrome.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">audit</span><span class="ui-spacer"></span></div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>audit-ui --url base/index.html</span></div>
+                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 of 3 widths</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">critical input-label</span><span class="ui-term__n">input#email</span><span class="ui-term__t">all</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">critical contrast 4.47:1</span><span class="ui-term__n">a.btn</span><span class="ui-term__t">all</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">minor heading-skip h1 to h3</span><span class="ui-term__n">h3</span><span class="ui-term__t">all</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">minor target 120x43</span><span class="ui-term__n">button</span><span class="ui-term__t">390</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Findings</span><span class="ui-term__val">9 critical, 4 minor</span></div>
+                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Wrote</b><span class="ui-term__dim">base.audit.json</span></div>
+                      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>AI-tell scan: 14 before, 5 after</h3>
+            <p>Each tell with its file and line, weighted into one score you can compare.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
+                <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                  <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">scan</span><span class="ui-spacer"></span></div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>detect-slop base</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">emoji-icon</span><span class="ui-term__n">4</span><span class="ui-term__t">high</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">filler-copy “Elevate Your…”</span><span class="ui-term__n">3</span><span class="ui-term__t">medium</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">pill-everything</span><span class="ui-term__n">3</span><span class="ui-term__t">low</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">purple-gradient</span><span class="ui-term__n">1</span><span class="ui-term__t">high</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">three-equal-cards</span><span class="ui-term__n">1</span><span class="ui-term__t">medium</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Weighted</span><span class="ui-term__val">14</span><span class="ui-term__dim">after: 5, 5, 7</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Reference ledger: 41 inspected</h3>
+          <p>What it saw, what to take and what to leave, with the source link.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:32px;--ay-sm:16px">
+              <div class="ui ui-panel ui-code" data-ui="code">
+                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">{}</i>references.json</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip">41 inspected</span></div>
+                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1">{ <span class="k">"id"</span>: <span class="s">"B01"</span>,</span>
+<span class="ui-code__ln" data-n="2">  <span class="k">"platform"</span>: <span class="s">"behance"</span>,</span>
+<span class="ui-code__ln" data-n="3">  <span class="k">"evidence"</span>: <span class="s">"inspected"</span>,</span>
+<span class="ui-code__ln is-mark" data-n="4">  <span class="k">"note"</span>: <span class="s">"serif labels"</span>,</span>
+<span class="ui-code__ln" data-n="5">  <span class="k">"use"</span>: <span class="s">"A, spec block"</span>,</span>
+<span class="ui-code__ln" data-n="6">  <span class="k">"avoid"</span>: <span class="s">"wax stamp"</span> }</span></code></pre>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Design system kept between sessions</h3>
+          <p>Tokens live in design-system.md; a drift check flags colours and fonts outside them.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">drift</span><span class="ui-spacer"></span></div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>check-system design-system.md .</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">tokens</span><span class="ui-term__n">4 colours, 2 fonts</span><span class="ui-term__t">2 files</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 colour</span><span class="ui-term__n">#6366f1</span><span class="ui-term__t">drift</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 colour</span><span class="ui-term__n">#a855f7</span><span class="ui-term__t">drift</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 font</span><span class="ui-term__n">poppins</span><span class="ui-term__t">drift</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Status</span><span class="ui-term__val">drift</span><span class="ui-term__dim">exit 1</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources" aria-labelledby="sources-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="sources-h">Design galleries for the look, libraries for the code.</h2>
+            <p>Pinterest, Behance, Dribbble and Cosmos decide what a page should look like. Six component libraries supply how a part is built and moves, restyled to your tokens.</p>
+          </div>
+        </div>
+        <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Aceternity UI</span><p>Hero and feature sections, bento grids, backgrounds.</p><span class="rows__value">Free components</span></li>
+          <li><span class="rows__name">ObsidianUI</span><p>Animated buttons, menus, galleries, text reveals.</p><span class="rows__value">MIT</span></li>
+          <li><span class="rows__name">BoardUI</span><p>Dashboards, data tables, charts and agent UI.</p><span class="rows__value">See its licence</span></li>
+          <li><span class="rows__name">transitions.dev</span><p>Modal, tab, toast and card transitions.</p><span class="rows__value">See its licence</span></li>
+          <li><span class="rows__name">HorizonX</span><p>Textures, shaders and mockups.</p><span class="rows__value">Paid, used only with your licence</span></li>
+          <li><span class="rows__name">Bencho</span><p>Small interactions: docks, toast stacks, loaders.</p><span class="rows__value">See its pricing</span></li>
+        </ul>
+      </div>
+      <div data-moment="marquee-row" data-moment-opts='{"speed": 36}' data-moment-still="reduced">
+        <ul class="mo-mq__track"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cost" aria-labelledby="cost-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="cost-h">Time and usage per research run.</h2>
+            <p>Say “quick” or “deep” in the request; research and redesign default to deep. Usage is billed by your agent at its normal rate.</p>
+          </div>
+          <p class="measure">It never logs in, passes a bot check or uses a paid asset you have no licence for. A blocked page is logged as blocked.</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="depths" role="img" aria-label="Minutes per run by depth: audit 88 seconds measured at 29 cents, quick 8 to 12 minutes estimated, standard 10 to 20 minutes estimated, deep 15 to 30 minutes measured at 4 to 8 dollars">
+              <div class="depths__row"><span class="depths__name">Audit</span><span class="depths__track"><i class="is-measured" style="--a:0;--b:1.5"></i></span><span class="depths__val">88 s · $0.29</span></div>
+              <div class="depths__row"><span class="depths__name">Quick</span><span class="depths__track"><i style="--a:8;--b:12"></i></span><span class="depths__val">8–12 min</span></div>
+              <div class="depths__row"><span class="depths__name">Standard</span><span class="depths__track"><i style="--a:10;--b:20"></i></span><span class="depths__val">10–20 min</span></div>
+              <div class="depths__row"><span class="depths__name">Deep</span><span class="depths__track"><i class="is-measured" style="--a:15;--b:30"></i></span><span class="depths__val">15–30 min · $4–8</span></div>
+              <div class="depths__axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
+              <div class="depths__key" aria-hidden="true"><span><i class="is-measured"></i>Measured</span><span><i></i>Estimate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="install-h">Install in Claude Code. <span class="muted">Two commands.</span></h2>
+          </div>
+          <pre class="cmd" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
+claude plugin install design-research-check@design-research-check-marketplace</pre>
+          <ul class="rows install__hosts">
+            <li><span class="rows__name">Codex</span><p>codex plugin marketplace add, then codex plugin add, with the same names.</p></li>
+            <li><span class="rows__name">Cursor</span><p>Customize, then “From GitHub Repository”.</p></li>
+            <li><span class="rows__name">Other agents</span><p>Paste the standalone prompt from the repo. Needs Node 20 and Chrome or Edge.</p></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:32px;--ay-sm:16px">
+              <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">your-site</span><span class="ui-meta">claude</span><span class="ui-spacer"></span></div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">&gt;</span><span class="ui-term__typed" data-term-cmd>make this look premium</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Mode</span><span class="ui-term__n">redesign</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Depth</span><span class="ui-term__n">deep, 15–30 min</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Wrote</span><span class="ui-term__n">brief.md</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Captured</span><span class="ui-term__n">24 references</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Rendered</span><span class="ui-term__n">proposals a, b, c</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Pick one</b><span class="ui-term__dim">board.html</span></div>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Install design-research-check</h2>
+        <p>Free public beta, MIT licence, version 0.1.0-beta.2.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">design-research-check</a>
+          <p class="footer__lede">An open-source skill that makes coding agents research design before they change it.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outputs</h3><ul><li><a href="#outputs">Run folder</a></li><li><a href="#sources">Sources</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Use</h3><ul><li><a href="#cost">Time and usage</a></li><li><a href="#install">Install</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/lanadenisehuertas/design-research-check">Source code</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 design-research-check &nbsp; <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/LICENSE">MIT licence</a> &nbsp; Product names and logos are trademarks of their owners</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#install">Install the plugin</a>
+</nav>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

@@ -1,6 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.2 (2026-11-29)
+
+Taste rules, from a study of a design-taste skill:
+- The brief now has a **Fact sheet** (what it is, who buys it, the alternative, the real difference, sourced numbers, odd true details, one honest limit, the main action) and a **Voice card** (register, person, house words, never-words). Generic copy comes from missing facts, so headlines must use one. The **rival-name test**: a line that still reads true with a competitor's name in it says nothing. The gate fails research and redesign runs whose brief leaves these empty.
+- **Waivers replace free-text excuses.** A critical audit finding is fixed, or waived in `RUN/waivers.json` with the check, the target and a reason of 12 characters or more. At most five per run.
+- New render checks: content hidden until a script reveals it, no main action in the first screen, more than three button looks, more than four corner radii, heading levels closer than 1.25x, and text starting on more than three left edges in one section.
+- New AI-tell checks: decorative effect components (spotlights, beams, meteors, shimmer buttons), stock sentence frames ("where X meets Y"), placeholders (lorem ipsum, `href="#"`, bracketed copy), unsourced proof figures, stock names, fade-in on scroll, and overused fonts. "Explore", "Discover", "Read more" and "Click here" count as generic calls to action.
+- Spec rules: one button pair, one radius family, one card recipe; motion in three layers only (entrance, feedback, at most two signature moments), each with a reason and a still state; the main action visible in the first screen. The gate warns when every proposal uses the same primary font.
+
+Component sources:
+- `references/component-sources.md`: Aceternity UI, ObsidianUI, BoardUI, transitions.dev, HorizonX and Bencho, with what each is for, how code is offered and its licence. Used as references for components and motion, and checked before building a missing component. Paid assets only with a licence the user owns. The decision map has a "Code source and licence" column.
+
+Fixes found by running the plugin on its own landing page:
+- The audit no longer counts a visually hidden skip link as a 1x1 tap target.
+- The AI-tell scan resolves `var(--font-…)` before deciding a page uses only default fonts.
+
+Landing page:
+- `site/`: a static page with a real before and after run, real tool output and install steps. Deployed to GitHub Pages and Vercel.
 
 Faster:
 - Depth tiers. "quick", "fast" or "cheaper" in the request runs a smaller round: 5 to 8 references studied, two proposals, one correction cycle. A minimal prompt still gets the deep run. The agent states the expected time and cost before it starts.
@@ -9,7 +26,7 @@ Faster:
 
 Checked by the tools, not by eye:
 - `screenshot.mjs` audits every local render automatically and prints the critical findings. The audit logic moved to `lib/audit.mjs`, shared with `audit-ui.mjs`.
-- Gate: every proposal needs its audit file. A critical finding fails the run unless `synthesis.md` explains it by id. The bundled example's proposal B had label text at 4.21:1; it is fixed.
+- Gate: every proposal needs its audit file. A critical finding fails the run unless it is fixed or waived. The bundled example's proposal B had label text at 4.21:1; it is fixed.
 
 Remembered across sessions:
 - `design-system.md` now carries a `json` tokens block (colors, fonts, scale).
@@ -23,7 +40,7 @@ Other:
 Earlier in this release:
 - New `audit` mode: a two-minute path with no web research and no edits. It renders the page, runs the scans and writes a ranked `report.md`.
 - New `audit-ui.mjs`: renders a page at 1440, 768 and 390 and checks WCAG 2.2 AA basics and layout. It reports contrast, horizontal overflow, missing alt text and labels, unnamed controls, zoom blocking, lang, heading order, touch targets, removed focus outlines and missing reduced-motion. Run on earlier live-run proposals it found 1.07:1 text and 463px of mobile overflow that eyeballing had missed.
-- Gate: a redesign needs `final/audit.json` with every critical finding fixed or explained, and a `design-system.md` in the project root.
+- Gate: a redesign needs `final/audit.json` with every critical finding fixed or waived, and a `design-system.md` in the project root.
 - Proposals are audited before the user sees them.
 - New `templates/design-system.md` and `references/product-patterns.md` (what each kind of page must do, with query seeds).
 

@@ -1,8 +1,23 @@
 # design-research-check
 
-Your AI-built site looks generic. This skill makes the agent stop guessing and look at real design work first.
+**A skill for coding agents (Claude Code, Codex, Cursor) that makes them research real design work before they redesign your site, and then checks the result in a browser.**
 
-It researches Pinterest, Behance, Dribbble and Cosmos, opens and studies the images, and pulls out concrete elements: type pairings, grids, spacing, image treatment, component details. Then it shows you rendered proposals built from your own content, builds the one you pick, and checks the result in a browser.
+Free and MIT-licensed. Public beta. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
+
+| Before: what the agent made on its own | After: one of three directions from the research |
+|---|---|
+| ![A generic coffee shop page: purple gradient hero, emoji icons, three equal cards](site/img/before-720.webp) | ![The same shop after a run: roast days set large, each coffee in a spec grid](site/img/dir-a-720.webp) |
+
+## The problem
+
+Asked to "make it look better", coding agents guess, and they guess the same things: purple gradients, emoji icons, three equal cards, "Elevate your experience". Nothing checks the result, and the next session forgets what was decided.
+
+## What this skill does instead
+
+1. **Brief.** Reads your project and writes down the facts, the voice and what must stay. Specific copy comes from facts, so every headline has to use one.
+2. **Research.** Looks at real work on Pinterest, Behance, Dribbble and Cosmos (and your own boards), plus six component libraries for how parts are built. Every reference it opened is logged with what it saw and its link.
+3. **Proposals.** Renders two or three directions with your own content, at desktop and phone widths.
+4. **Build and check.** Builds the one you pick, audits every render for contrast, overflow, labels and layout, scores the AI-default tells before and after, and saves the design system so later sessions keep it.
 
 A short prompt is enough: "make this look premium". It works out the brief from your project and lists its assumptions so you can correct them.
 
@@ -55,8 +70,14 @@ After a redesign it also leaves two things in your project root:
 
 - **Every render is audited automatically.** When the agent screenshots your page or a proposal, the same step checks contrast, horizontal scrolling, missing labels and alt text, zoom, focus styles and tap-target size at 1440, 768 and 390 px. A proposal with a critical problem cannot pass the final check. This exists because eyeballing failed: two earlier proposals shipped with 1.07:1 text and 463 px of sideways scroll that the agent had looked at and missed.
 - **Drift is measured.** `check-system` lists every color or font in your code that `design-system.md` does not declare, with file and line.
-- **AI-default tells are counted.** Purple gradients, gradient text, emoji icons, stock copy, three equal cards and similar defaults are scored before and after.
-- **A completion gate** refuses to call a run done until every deliverable exists and the evidence rules hold.
+- **AI-default tells are counted.** Purple gradients, gradient text, emoji icons, stock copy, three equal cards, decorative effect components, placeholders and similar defaults are scored before and after.
+- **Taste rules are checked on the render.** One button style pair, a small radius family, a clear heading scale, the main action in the first screen, and no content hidden until a script reveals it.
+- **A completion gate** refuses to call a run done until every deliverable exists and the evidence rules hold. A critical finding is fixed, or waived in `waivers.json` with a written reason (five at most).
+
+## Where references come from
+
+- **For the look:** Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards.
+- **For how parts are built and move:** [Aceternity UI](https://ui.aceternity.com/), [ObsidianUI](https://www.obsidianui.dev/), [BoardUI](https://www.boardui.com/), [transitions.dev](https://transitions.dev/), [HorizonX](https://horizonx.so/) and [Bencho](https://bencho.dev/). Components are restyled to your design system. Paid assets are used only with a licence you own. Details in [`references/component-sources.md`](skills/design-research-check/references/component-sources.md).
 
 ## What the agent can see
 
@@ -133,6 +154,8 @@ node skills/design-research-check/scripts/build-standalone.mjs
 ```
 
 `examples/skincare-fixture/` is a complete example run built from fixture data, not real research.
+
+`site/` is the landing page: static HTML, no build step. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
 
 ## License
 
