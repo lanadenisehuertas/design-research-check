@@ -174,6 +174,7 @@ function drcAudit(doc, win) {
     const s = cs(el);
     if (el.tagName === "A" && s.display === "inline" && el.parentElement && (el.parentElement.textContent || "").trim().length > (el.textContent || "").trim().length + 10) return; // inline link in running text
     const r = el.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) return; // visually hidden until focused (a skip link): not a target yet
     if (r.width < 24 || r.height < 24) add("target-size-min", "major", "interactive target " + Math.round(r.width) + "x" + Math.round(r.height) + "px is under the 24x24 WCAG 2.2 minimum", el);
     else if (narrow && (r.width < 44 || r.height < 44)) add("target-size-touch", "minor", "touch target " + Math.round(r.width) + "x" + Math.round(r.height) + "px is under the recommended 44x44", el);
   });
@@ -221,6 +222,72 @@ function drcAudit(doc, win) {
     const cpl = p.getBoundingClientRect().width / (fs * 0.5);
     if (cpl > 95) add("line-length", "minor", "about " + Math.round(cpl) + " characters per line; 45-75 reads best", p);
   });
+
+  // 6. One system, and content that is actually there. These are the tells of a templated page that a contrast
+  // checker misses: content hidden until a scroll script fires, many button looks, a flat heading scale, ragged edges.
+  const vh = win.innerHeight || 900;
+  const effectiveOpacity = (el) => {
+    let o = 1;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= Number(cs(e).opacity);
+    return o;
+  };
+  const textEls = Array.from(doc.querySelectorAll("h1, h2, h3, p, li, blockquote, figcaption"))
+    .filter((el) => (el.textContent || "").trim().length > 2 && !el.closest("nav, header, dialog, [hidden], [aria-hidden='true'], details:not([open]), template"));
+  const hidden = textEls.filter((el) => {
+    const s = cs(el);
+    if (s.display === "none") return false;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return false;
+    return s.visibility === "hidden" || effectiveOpacity(el) < 0.05;
+  });
+  if (hidden.length >= 2 || hidden.some((el) => el.tagName === "H1")) {
+    add("hidden-content", "major", hidden.length + " block(s) of text are invisible after load (opacity 0 or hidden), probably waiting for a scroll or script reveal; with scripts off, reduced motion or a missed observer they never appear", hidden[0], { count: hidden.length });
+  }
+
+  const actions = Array.from(doc.querySelectorAll("a[href], button, input[type=submit]")).filter((el) => visible(el) && !el.closest("nav, header, footer") && (el.textContent || el.value || "").trim());
+  if (actions.length && !actions.some((el) => el.getBoundingClientRect().top < vh)) {
+    add("fold-action", "minor", "no call to action outside the navigation in the first screen; the main action sits below the fold", actions[0]);
+  }
+
+  const looks = new Map();
+  for (const el of doc.querySelectorAll("button, a[href], input[type=submit]")) {
+    if (!visible(el)) continue;
+    const s = cs(el);
+    const bg = parseColor(s.backgroundColor);
+    const boxed = (bg && bg.a > 0.1) || parseFloat(s.borderTopWidth) > 0;
+    if (!boxed || parseFloat(s.paddingLeft) < 8) continue;
+    const r = el.getBoundingClientRect();
+    const key = [s.backgroundColor, s.borderTopColor, s.borderTopLeftRadius, Math.round(r.height / 4) * 4, s.fontWeight].join("|");
+    if (!looks.has(key)) looks.set(key, el);
+  }
+  if (looks.size > 3) add("button-styles", "major", looks.size + " different button looks; one system uses a primary and a secondary (plus at most a quiet text button)", [...looks.values()][3], { count: looks.size });
+
+  const radii = new Set();
+  for (const el of doc.querySelectorAll("body *")) {
+    const s = cs(el);
+    const rad = parseFloat(s.borderTopLeftRadius);
+    if (!rad || rad >= 999 || s.display === "none") continue;
+    const bg = parseColor(s.backgroundColor);
+    if ((bg && bg.a > 0.1) || parseFloat(s.borderTopWidth) > 0 || el.tagName === "IMG") radii.add(Math.round(rad));
+  }
+  if (radii.size > 4) add("radius-family", "minor", radii.size + " different corner radii (" + [...radii].sort((a, b) => a - b).join(", ") + "px); pick one family of two or three", null);
+
+  const size = (tag) => { const el = Array.from(doc.querySelectorAll(tag)).find(visible); return el ? parseFloat(cs(el).fontSize) : 0; };
+  const [s1, s2, s3] = [size("h1"), size("h2"), size("h3")];
+  if (s1 && s2 && s1 / s2 < 1.25) add("heading-scale", "minor", "h1 is only " + (s1 / s2).toFixed(2) + "x the h2 (" + s1 + "px vs " + s2 + "px); a clear scale steps at least 1.25x", null);
+  else if (s2 && s3 && s2 / s3 < 1.15) add("heading-scale", "minor", "h2 is only " + (s2 / s3).toFixed(2) + "x the h3; headings read as one level", null);
+
+  for (const section of doc.querySelectorAll("main > section, body > section, main > div > section")) {
+    if (!visible(section)) continue;
+    const edges = new Set();
+    for (const el of section.querySelectorAll("h1, h2, h3, p")) {
+      if (!visible(el) || /center|right/.test(cs(el).textAlign) || !(el.textContent || "").trim()) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > vw * 0.9) continue;
+      edges.add(Math.round(r.left / 4) * 4);
+    }
+    if (edges.size > 3) { add("edge-lines", "minor", "text in this section starts on " + edges.size + " different left edges; align it to one or two lines", section, { count: edges.size }); break; }
+  }
 
   return { findings, skipped, stats: { viewport: vw, scrollWidth: sw } };
 }

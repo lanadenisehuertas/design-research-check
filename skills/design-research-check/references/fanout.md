@@ -12,6 +12,7 @@ one message. If it cannot, do the sources one after another with the same steps.
 | `D` | Dribbble | `site:dribbble.com/shots <terms>` |
 | `C` | Cosmos | `site:cosmos.so <terms>` |
 | `W` | Live sites, Collect UI, Wall of Portfolios, design press | field and product-type terms |
+| `K` | Component libraries in `references/component-sources.md` | component or motion terms, for example `data table`, `dock`, `tab transition` |
 
 At depth `quick`, use two subagents: one for the four galleries and one for live sites.
 

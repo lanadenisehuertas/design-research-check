@@ -19,6 +19,12 @@ export function platformOf(url) {
   if (/cosmos\.so$/.test(h)) return "cosmos";
   if (/collectui\.com$/.test(h)) return "collectui";
   if (/wallofportfolios\./.test(h)) return "wallofportfolios";
+  if (/(^|\.)aceternity\.com$/.test(h)) return "aceternity";
+  if (/(^|\.)obsidianui\.dev$/.test(h)) return "obsidianui";
+  if (/(^|\.)boardui\.com$/.test(h)) return "boardui";
+  if (/(^|\.)transitions\.dev$/.test(h)) return "transitions";
+  if (/(^|\.)horizonx\.so$/.test(h)) return "horizonx";
+  if (/(^|\.)bencho\.dev$/.test(h)) return "bencho";
   return "other";
 }
 

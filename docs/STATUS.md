@@ -1,4 +1,4 @@
-# Status (v0.1.0-beta.1)
+# Status (v0.1.0-beta.2)
 
 Date: 2026-11-24. This is a beta. Each host is tracked by three separate claims: **files exist**, **format validated**, **tested in the host**. A file existing does not mean it was tested.
 
@@ -62,7 +62,7 @@ Renders a page in headless Chrome or Edge (or Playwright) at 1440, 768 and 390 a
 - **Live-run proposal from the preview-first test:** white text on cream at 1.07:1 and 463px of horizontal overflow at 768 and 390. The agent had viewed the render and not noticed.
 - **Live-run proposal from the research test:** 19px of overflow at 768 and many link targets under 24px.
 
-`screenshot.mjs` now runs this audit on every local render, and the completion gate fails a proposal with an unexplained critical finding. Run against the bundled example, it caught label text at 4.21:1 in proposal B, which is now fixed.
+`screenshot.mjs` now runs this audit on every local render, and the completion gate fails a proposal with a critical finding that is neither fixed nor waived. Run against the bundled example, it caught label text at 4.21:1 in proposal B, which is now fixed.
 
 The audit is a floor, not a verdict: it cannot judge hierarchy, taste or whether the key task works. It skips contrast where an image or gradient sits behind the text. It is built to audit your own pages: with no Playwright it turns off web security in a throwaway browser profile, so it refuses non-local addresses unless `--allow-remote` is passed.
 
@@ -96,6 +96,6 @@ Not checked by `check-system`: named colors (`red`, `white`), the `font` shortha
 
 ## Checks
 
-- `npm test`: 129 tests pass (Node 24.21.0). CI runs them on Node 20 and 22.
+- `npm test`: 134 tests pass (Node 24.21.0). CI runs them on Node 20 and 22.
 - `claude plugin validate --strict .`: passes, with no findings.
 - The standalone prompt is regenerated, and a test fails if it drifts from the skill.

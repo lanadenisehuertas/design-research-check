@@ -10,7 +10,8 @@ Evidence ceiling: {{ceiling}}. Wording below must not exceed it (`check-claims.m
 | Hierarchy, type, spacing, imagery | | |
 | Overflow, clipping, wrapping, contrast, cropping (cite `final/<route>.audit.json`) | | |
 | Accessibility: labels, alt text, zoom, focus visible, touch targets 44px, reduced motion (cite `final/<route>.audit.json`) | | |
-| Critical audit findings fixed or explained by id | | |
+| Critical audit findings fixed, or waived in `waivers.json` with a reason | | |
+| Copy uses the fact sheet; rival-name test passed | | |
 | Design system: tokens match the code (cite `final/system.json`), pointer written to CLAUDE.md / AGENTS.md | | |
 | Navigation and key user tasks | | |
 | Keyboard access and focus | | |

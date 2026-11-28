@@ -25,7 +25,7 @@
       "required": ["id", "platform", "source_url", "title", "creator", "accessed_at", "access_status", "evidence_type", "origin", "relevance", "limitations", "proposed_use", "avoid"],
       "properties": {
         "id": { "type": "string" },
-        "platform": { "enum": ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "user", "other"] },
+        "platform": { "enum": ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "user", "other"] },
         "source_url": { "type": "string" },
         "original_url": { "type": ["string", "null"] },
         "title": { "type": "string" },

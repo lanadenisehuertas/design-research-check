@@ -85,3 +85,10 @@ test("gate: audit mode needs the report, both scans and a baseline render, and n
     rmSync(bad, { recursive: true, force: true });
   }
 });
+
+test("audit-ui flags templated-page tells: hidden reveal content, many button looks, flat headings, action below the fold", { skip: NO_BROWSER && "no browser available" }, () => {
+  const r = audit(join(FIX, "templated.html"), ["--widths", "1440"]);
+  const ids = r.json.summary.map((s) => s.id);
+  for (const id of ["hidden-content", "button-styles", "heading-scale", "fold-action"]) assert.ok(ids.includes(id), `expected ${id}, got ${ids.join(", ")}`);
+  assert.ok(!ids.includes("contrast"), "the fixture itself has readable contrast");
+});

@@ -15,11 +15,19 @@ export const TELLS = [
   { id: "gradient-text", severity: "high", what: "gradient-filled text", re: /background-clip:\s*text|-webkit-background-clip:\s*text|\bbg-clip-text\b/i },
   { id: "emoji-icon", severity: "high", what: "emoji used as icon or label", re: /[\u{1F300}-\u{1FAFF}\u{2728}\u{26A1}\u{2B50}\u{2615}\u{2705}\u{274C}]/u },
   { id: "filler-copy", severity: "medium", what: "stock marketing phrase", re: /\b(elevate your|unlock (the|your)|seamless(ly)?\b|supercharge|revolutioni[sz]e|next[- ]level|empower(s|ing)? (you|your)|effortless(ly)?\b|cutting[- ]edge|game[- ]chang|join our community|discover (premium|the power|the future)|transform your|all[- ]in[- ]one|unleash|look no further|in today's fast[- ]paced)/i },
-  { id: "generic-cta", severity: "low", what: "generic call to action", re: />\s*(get started|learn more|sign up now|start your journey)\s*</i },
+  { id: "generic-cta", severity: "low", what: "generic call to action", re: />\s*(get started|learn more|sign up now|start your journey|explore( more| now)?|discover( more)?|click here|read more)\s*</i },
+  // Copy devices that survive word lists ("second-generation" slop): the frame says nothing about this client.
+  { id: "copy-device", severity: "medium", what: "stock sentence frame (\"where X meets Y\", \"not just X, it's Y\", \"more than just\")", re: /\bwhere [\w\s-]{2,30} meets [\w\s-]{2,30}|\bnot just (a |an )?[\w\s-]{2,30}[,.;—–-]+\s*(it'?s|we'?re|this is)\b|\bmore than just (a |an )?\w+/i },
+  { id: "placeholder", severity: "high", what: "placeholder left in (lorem ipsum, dead href=\"#\" link, [bracketed] copy)", re: /lorem ipsum|\bhref=["']#["']|>\s*\[(your|insert|company|product|name)[^\]]*\]\s*</i },
+  { id: "unsourced-proof", severity: "medium", what: "round proof figure with no source (\"10,000+ teams\", \"99% satisfaction\")", re: /\b\d{1,3}(,\d{3})+\+?\s*(happy |satisfied )?(customers|users|teams|companies|clients|developers|creators)\b|\b\d+k\+\s*(customers|users|teams|companies|clients)\b|\b(9\d|100)%\s*(satisfaction|uptime guaranteed|of customers)/i },
+  { id: "stock-names", severity: "low", what: "default placeholder people or companies (Acme, Jane Doe, John Smith)", re: /\b(acme( corp| inc)?|jane doe|john doe|john smith|globex|initech|lorem corp)\b/i },
+  { id: "scroll-fade", severity: "low", what: "fade-in-on-scroll everywhere (AOS, whileInView, ScrollReveal)", re: /\bdata-aos=|\bAOS\.init\b|\bwhileInView\b|\bScrollReveal\(|\bfade-?in-?up\b/i },
+  { id: "overused-font", severity: "low", what: "an overused web font as the main face (Poppins, Montserrat, Open Sans, Lato, Space Grotesk, Plus Jakarta Sans)", re: /font-family:\s*["']?(poppins|montserrat|open sans|lato|space grotesk|plus jakarta sans)\b|fonts\.googleapis\.com\/css2?\?family=(Poppins|Montserrat|Open\+Sans|Lato|Space\+Grotesk|Plus\+Jakarta\+Sans)\b/i },
   { id: "glassmorphism", severity: "medium", what: "frosted-glass panel", re: /backdrop-filter:\s*blur|\bbackdrop-blur(-\w+)?\b/i },
   { id: "glow-shadow", severity: "medium", what: "colored glow shadow", re: new RegExp(`box-shadow:[^;\\n]*0\\s+0\\s+\\d{2,}px[^;\\n]*(${PURPLE}|rgba?\\(\\s*(99|124|139|168|147)\\s*,)|\\bshadow-(purple|indigo|violet)-\\d{3}`, "i") },
   { id: "three-equal-cards", severity: "low", what: "row of three identical cards", re: /grid-template-columns:\s*repeat\(\s*3\s*,\s*1fr\s*\)|\bgrid-cols-3\b/i },
   { id: "pill-everything", severity: "low", what: "pill-shaped buttons and inputs by default", re: /border-radius:\s*(999|9999)px|\brounded-full\b/i },
+  { id: "effect-component", severity: "medium", what: "decorative effect component (spotlight, beams, meteors, sparkles, aurora, 3D tilt card, shimmer text)", re: /<(Spotlight|BackgroundBeams\w*|Meteors|Sparkles\w*|AuroraBackground|BackgroundGradientAnimation|ShootingStars|StarsBackground|WavyBackground|LampContainer|GlowingEffect|BorderBeam|ShineBorder|Particles|CardContainer|TextGenerateEffect|ShimmerButton|AnimatedGradientText)\b/ },
   { id: "default-font-only", severity: "medium", what: "only a default sans (Inter, Roboto, Arial, system-ui)", re: null },
   { id: "centered-hero", severity: "low", what: "centered hero block", re: null },
 ];
@@ -45,6 +53,7 @@ export function scanSlop(paths, { root = process.cwd() } = {}) {
   const tells = [];
   const families = new Set();
   let heroCentered = null;
+  const vars = new Map(), fontDecls = [];
   for (const file of files) {
     const rel = relative(root, file).replace(/\\/g, "/");
     const lines = readFileSync(file, "utf8").split(/\r?\n/);
@@ -53,15 +62,17 @@ export function scanSlop(paths, { root = process.cwd() } = {}) {
       for (const t of TELLS) {
         if (t.re && t.re.test(text)) tells.push({ id: t.id, severity: t.severity, what: t.what, file: rel, line: i + 1, text: text.trim().slice(0, 160) });
       }
-      for (const m of text.matchAll(/font-family:\s*([^;}\n]+)/gi)) {
-        for (const f of m[1].split(",")) families.add(f.trim().replace(/^["']|["']$/g, ""));
-      }
+      for (const m of text.matchAll(/(--[\w-]+)\s*:\s*([^;}\n]+)/g)) vars.set(m[1], m[2]);
+      for (const m of text.matchAll(/font-family:\s*([^;}\n]+)/gi)) fontDecls.push(m[1]);
       if (/hero[^{]*\{/i.test(text)) inHeroRule = true;
       if (inHeroRule && /text-align:\s*center/i.test(text) && !heroCentered) heroCentered = { file: rel, line: i + 1, text: text.trim() };
       if (/class(Name)?=["'][^"']*\bhero\b[^"']*\btext-center\b|\btext-center\b[^"']*\bhero\b/.test(text) && !heroCentered) heroCentered = { file: rel, line: i + 1, text: text.trim().slice(0, 160) };
       if (text.includes("}")) inHeroRule = false;
     });
   }
+  // Resolve var(--x) to the value the styles give it, so a stack set through custom properties is read as written.
+  const resolve = (v, depth = 0) => depth > 4 ? v : v.replace(/var\((--[\w-]+)(?:\s*,\s*([^)]*))?\)/g, (all, name, fb) => vars.has(name) ? resolve(vars.get(name), depth + 1) : (fb ?? all));
+  for (const d of fontDecls) for (const f of resolve(d).split(",")) families.add(f.trim().replace(/^["']|["']$/g, ""));
   const real = [...families].filter((f) => f && !/^(inherit|initial|unset|monospace|serif)$/i.test(f));
   if (real.length > 0 && real.every((f) => DEFAULT_FONTS.test(f))) {
     tells.push({ id: "default-font-only", severity: "medium", what: "only a default sans (Inter, Roboto, Arial, system-ui)", file: "(all styles)", line: 0, text: real.join(", ") });

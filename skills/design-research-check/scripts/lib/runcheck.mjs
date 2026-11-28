@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { canonicalUrl, validateLedger } from "./ledger.mjs";
 import { checkSpecCitations, checkVerificationClaims } from "./claims.mjs";
-import { hasMemoryPointer, parseTokens } from "./system.mjs";
+import { findFonts, hasMemoryPointer, parseTokens } from "./system.mjs";
 
 export const MIN_INSPECTED = { quick: 5, standard: 10, deep: 15 };
 const SOURCES = ["pinterest", "behance", "dribbble", "cosmos"];
@@ -27,11 +27,38 @@ function audits(dir, sub) {
   return readdirSync(p).filter((f) => f === "audit.json" || f.endsWith(".audit.json")).map((f) => `${sub}/${f}`);
 }
 
-/** Critical findings in an audit file that `explained` does not mention by id. */
-function unexplainedCritical(dir, file, explained) {
+export const MAX_WAIVERS = 5;
+
+/**
+ * RUN/waivers.json: a finding that is right not to fix is waived on purpose, one entry per finding:
+ * [{ "check": "<finding id>", "target": "<proposal name, audit file or selector, 3+ chars>", "reason": "<12+ chars>" }].
+ * Capped at MAX_WAIVERS, so waiving cannot replace fixing.
+ */
+export function readWaivers(dir) {
+  const p = join(dir, "waivers.json");
+  if (!existsSync(p)) return { waivers: [], errors: [] };
+  let list;
+  try {
+    list = JSON.parse(readFileSync(p, "utf8"));
+  } catch (e) {
+    return { waivers: [], errors: [`waivers.json is not valid JSON: ${e.message}`] };
+  }
+  if (!Array.isArray(list)) return { waivers: [], errors: ["waivers.json must be an array of { check, target, reason }"] };
+  const errors = [];
+  const waivers = list.filter((w, i) => {
+    const bad = !w || typeof w.check !== "string" || String(w.target ?? "").trim().length < 3 || String(w.reason ?? "").trim().length < 12;
+    if (bad) errors.push(`waivers.json entry ${i + 1} needs check, a target of 3+ characters and a reason of 12+ characters`);
+    return !bad;
+  });
+  if (list.length > MAX_WAIVERS) errors.push(`waivers.json has ${list.length} waivers; at most ${MAX_WAIVERS}. Fix findings instead of waiving them`);
+  return { waivers, errors };
+}
+
+/** Critical findings in an audit file that no waiver covers. A waiver matches by check id and by a target in the file name or selector. */
+function unwaivedCritical(dir, file, waivers) {
   try {
     const a = JSON.parse(readFileSync(join(dir, file), "utf8"));
-    return (a.summary || []).filter((x) => x.severity === "critical" && !(explained ?? "").includes(x.id));
+    return (a.summary || []).filter((x) => x.severity === "critical" && !waivers.some((w) => w.check === x.id && (file.includes(w.target) || String(x.selector ?? "").includes(w.target))));
   } catch {
     return [{ id: "invalid-json", message: `${file} is not valid JSON` }];
   }
@@ -70,8 +97,17 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
   }
 
   // Brief with an assumptions block.
+  const { waivers, errors: waiverErrors } = readWaivers(dir);
+  errors.push(...waiverErrors);
   const brief = need("brief.md");
   if (brief && !/assum/i.test(brief)) errors.push("brief.md has no assumptions block");
+  // Specific copy comes from facts: research and redesign need a filled fact sheet and voice card.
+  if (brief && (mode === "research" || mode === "redesign")) {
+    const section = (name) => (brief.split(new RegExp(`^##\\s+${name}.*$`, "im"))[1] ?? "").split(/^##\s/m)[0];
+    const filled = (text) => (text.match(/^-\s[^:\n]+:\s*\S.*$/gm) ?? []).length;
+    if (filled(section("Fact sheet")) < 4) errors.push("brief.md needs a filled `## Fact sheet` (at least four lines with facts)");
+    if (filled(section("Voice card")) < 2) errors.push("brief.md needs a filled `## Voice card` (register, person, house words)");
+  }
 
   // Research: queries cover the four primary sources (tried or recorded as blocked).
   const queries = need("queries.md");
@@ -128,11 +164,13 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
 
     const props = existsSync(join(dir, "proposals")) ? readdirSync(join(dir, "proposals")).filter((f) => f.endsWith(".html")) : [];
     if (props.length < 2) errors.push(`proposals/ has ${props.length} HTML proposals; needs two or three`);
+    // Directions must differ in more than color: the same primary face in every proposal usually means one layout recolored.
+    const faces = props.map((p) => findFonts(readFileSync(join(dir, "proposals", p), "utf8"))[0]?.family).filter(Boolean);
+    if (faces.length >= 2 && new Set(faces).size === 1) warnings.push(`every proposal uses the same primary font (${faces[0]}); directions should differ in type and composition, not only color`);
     if (!noRender) {
       const shots = [...images(dir, "proposals"), ...images(dir, "final")].filter((f) => !/^final-|^after-/i.test(f));
       if (shots.length < props.length * 2) errors.push(`${shots.length} proposal renders found; need desktop and mobile for each proposal (or pass --no-render and disclose it)`);
       // Every proposal is audited before anyone sees it: eyeballing renders missed 1.07:1 text and 463px of overflow.
-      const synthesisText = read(dir, "synthesis.md");
       for (const p of props) {
         const base = p.replace(/\.html$/, "");
         const file = `proposals/${base}.audit.json`;
@@ -140,8 +178,8 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
           errors.push(`missing ${file} (screenshot.mjs --name ${base} writes it; or run audit-ui.mjs --url proposals/${p} --out "$RUN/${file}")`);
           continue;
         }
-        for (const f of unexplainedCritical(dir, file, synthesisText)) {
-          errors.push(`proposal ${base} has a critical "${f.id}" finding (${f.message}); fix the proposal, or explain it by id in synthesis.md`);
+        for (const f of unwaivedCritical(dir, file, waivers)) {
+          errors.push(`proposal ${base} has a critical "${f.id}" finding (${f.message}); fix the proposal, or waive it in waivers.json with a reason`);
         }
       }
     }
@@ -177,7 +215,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
       if (!noRender) errors.push("missing final/audit.json (screenshot.mjs writes final/<name>.audit.json for local pages, or run audit-ui.mjs)");
     } else {
       for (const file of finalAudits) {
-        for (const f of unexplainedCritical(dir, file, ver)) errors.push(`${file} has a critical "${f.id}" finding (${f.message}); fix it or explain it in verification.md`);
+        for (const f of unwaivedCritical(dir, file, waivers)) errors.push(`${file} has a critical "${f.id}" finding (${f.message}); fix it, or waive it in waivers.json with a reason`);
       }
     }
     // Memory: the persisted design system, its tokens, a pointer agents load, and no drift in the result.

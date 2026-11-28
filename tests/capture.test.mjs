@@ -46,6 +46,9 @@ test("platformOf maps gallery hosts and their CDNs", () => {
   assert.equal(platformOf("https://cdn.dribbble.com/x.png"), "dribbble");
   assert.equal(platformOf("https://mir-s3-cdn-cf.behance.net/x.jpg"), "behance");
   assert.equal(platformOf("https://i.pinimg.com/x.jpg"), "pinterest");
+  assert.equal(platformOf("https://ui.aceternity.com/components/3d-card-effect"), "aceternity");
+  assert.equal(platformOf("https://www.boardui.com/components/data-table"), "boardui");
+  assert.equal(platformOf("https://transitions.dev/detail.html?t=card-resize"), "transitions");
   assert.equal(platformOf("https://example.com/"), "other");
 });
 

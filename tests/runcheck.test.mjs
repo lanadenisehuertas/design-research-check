@@ -63,14 +63,22 @@ test("too few inspected references without documented gaps fails", () => {
   assert.ok(checkRun({ dir, mode: "research", depth: "deep" }).errors.some((e) => /target for deep is 15/.test(e)));
 });
 
-test("a proposal with an unexplained critical audit finding fails; explaining it by id in synthesis.md passes", () => {
+test("a proposal with an unwaived critical audit finding fails; a waiver with a reason passes; waivers are capped", () => {
   const dir = tmpDir();
   cpSync(example, dir, { recursive: true });
   const audit = { summary: [{ id: "overflow-x", severity: "critical", message: "page scrolls horizontally: content is 463px wider than the 390px viewport" }] };
   writeFileSync(join(dir, "proposals", "b.audit.json"), JSON.stringify(audit));
   assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /proposal b has a critical "overflow-x"/.test(e)));
   writeFileSync(join(dir, "synthesis.md"), readFileSync(join(dir, "synthesis.md"), "utf8") + "\nProposal b: overflow-x is the intentional horizontal gallery.\n");
-  assert.ok(!checkRun({ dir, mode: "research" }).errors.some((e) => /proposal b/.test(e)));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /proposal b/.test(e)), "free text no longer excuses a critical finding");
+  writeFileSync(join(dir, "waivers.json"), JSON.stringify([{ check: "overflow-x", target: "proposals/b", reason: "too short" }]));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /entry 1 needs/.test(e)));
+  writeFileSync(join(dir, "waivers.json"), JSON.stringify([{ check: "overflow-x", target: "proposals/b", reason: "intentional horizontal gallery, scrolls inside its own frame" }]));
+  assert.ok(!checkRun({ dir, mode: "research" }).errors.some((e) => /proposal b|waiver/.test(e)));
+  const many = Array.from({ length: 6 }, (_, i) => ({ check: "contrast", target: "sel-" + i, reason: "reason long enough here" }));
+  writeFileSync(join(dir, "waivers.json"), JSON.stringify(many));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /at most 5/.test(e)));
+  rmSync(join(dir, "waivers.json"));
   rmSync(join(dir, "proposals", "a.audit.json"));
   assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /missing proposals\/a\.audit\.json/.test(e)));
 });
@@ -106,4 +114,15 @@ test("audit mode accepts the audit file screenshot.mjs writes", () => {
   writeFileSync(join(dir, "baseline", "home.audit.json"), JSON.stringify({ summary: [] }));
   writeFileSync(join(dir, "baseline", "home-1440.png"), "png");
   assert.deepEqual(checkRun({ dir, mode: "audit" }).errors, []);
+});
+
+test("research and redesign need a filled fact sheet and voice card in brief.md", () => {
+  const dir = tmpDir();
+  cpSync(example, dir, { recursive: true });
+  const brief = readFileSync(join(dir, "brief.md"), "utf8");
+  const start = brief.indexOf("## Fact sheet");
+  const end = brief.indexOf("## Voice card");
+  writeFileSync(join(dir, "brief.md"), brief.slice(0, start) + "## Fact sheet\n- What it is:\n\n" + brief.slice(end));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /Fact sheet/.test(e)));
+  assert.ok(!checkRun({ dir, mode: "review" }).errors.some((e) => /Fact sheet/.test(e)), "review mode does not need it");
 });

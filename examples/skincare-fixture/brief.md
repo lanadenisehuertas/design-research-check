@@ -13,6 +13,22 @@ Mode: redesign + auto   Depth: deep
 - [assumed] Primary task: understand the range and buy from a product page.
 - [assumed] Scope: the landing page and the product-card pattern it uses.
 
+## Fact sheet
+- What it is: [stated] a small range of olive-oil skincare sold online (fixture brand).
+- Who buys it: [assumed] adults 28 to 55 buying skincare on their phone.
+- What they would do instead: [assumed] buy a pharmacy moisturiser or a large botanical brand.
+- The real difference: [stated] four products, each with one olive-derived base oil named on the label.
+- Numbers with a source: [stated] four products; prices from the product data file.
+- Odd true details: [assumed] oil pressed in one named grove (placeholder until the client confirms).
+- One honest limit: [stated] no fragrance-free option yet.
+- The one main action: [stated] open a product and buy.
+
+## Voice card
+- Register: calm, exact, botanical vocabulary used precisely.
+- Person: "we" for the maker, short sentences.
+- House words: grove, pressed, base oil. Never: "luxurious", "elevate", "self-care ritual".
+- Rival-name test: the headline names the oil and the grove, so it fails if a rival's name is swapped in.
+
 ## Aesthetic hypotheses
 1. H1 Herbarium editorial: large serif display type, offset asymmetric grid, one dominant photograph per section.
 2. H2 Apothecary specimen: small spaced labels, line-drawn botanical motif, catalog-plate layout.

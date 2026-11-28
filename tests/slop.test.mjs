@@ -113,3 +113,46 @@ test("build-compare pairs baseline and final screenshots by width", () => {
     rmSync(run, { recursive: true, force: true });
   }
 });
+
+test("decorative effect components from component libraries count as a tell", async () => {
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { scanSlop } = await import("../skills/design-research-check/scripts/lib/slop.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "drc-slop-"));
+  writeFileSync(join(dir, "Hero.jsx"), "export default () => (<section><Spotlight className=\"x\" /><BackgroundBeams /><h1>Coffee</h1></section>);\n");
+  const r = scanSlop([dir], { root: dir });
+  assert.ok(r.tells.some((t) => t.id === "effect-component"), JSON.stringify(r.tells));
+});
+
+test("copy-level tells: stock frames, placeholders, unsourced proof, stock names, scroll fades, overused fonts", async () => {
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { scanSlop } = await import("../skills/design-research-check/scripts/lib/slop.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "drc-slop-"));
+  writeFileSync(join(dir, "index.html"), [
+    "<h2>Where craft meets technology</h2>",
+    "<p>Trusted by 10,000+ teams worldwide.</p>",
+    "<a href=\"#\">Explore</a>",
+    "<p>Lorem ipsum dolor sit amet</p>",
+    "<blockquote>Jane Doe, Acme Corp</blockquote>",
+    "<section data-aos=\"fade-up\"></section>",
+    "<style>body{font-family:'Poppins',sans-serif}</style>",
+  ].join("\n"));
+  const ids = new Set(scanSlop([dir], { root: dir }).tells.map((t) => t.id));
+  for (const id of ["copy-device", "unsourced-proof", "placeholder", "generic-cta", "stock-names", "scroll-fade", "overused-font"]) assert.ok(ids.has(id), `missing ${id}: ${[...ids]}`);
+
+  const clean = mkdtempSync(join(tmpdir(), "drc-slop-"));
+  writeFileSync(join(clean, "index.html"), "<h2>Single-origin beans, roasted on Tuesdays in Leith</h2><p>We ship 400 bags a week (2026 orders).</p><a href=\"/shop\">Buy the 250 g bag</a>");
+  assert.deepEqual(scanSlop([clean], { root: clean }).tells.filter((t) => !["default-font-only"].includes(t.id)), []);
+});
+
+test("fonts set through CSS custom properties are resolved before the default-font check", () => {
+  const dir = mkdtempSync(join(tmpdir(), "drc-slop-vars-"));
+  writeFileSync(join(dir, "a.css"), ':root { --font-text: "Host Grotesk", system-ui, sans-serif; }\nbody { font-family: var(--font-text); }\n');
+  assert.ok(!scanSlop([dir], { root: dir }).tells.some((t) => t.id === "default-font-only"), "a real face behind a variable is not a default");
+  writeFileSync(join(dir, "a.css"), ":root { --font-text: Inter, sans-serif; }\nbody { font-family: var(--font-text); }\n");
+  assert.ok(scanSlop([dir], { root: dir }).tells.some((t) => t.id === "default-font-only"), "Inter behind a variable is still a default");
+  rmSync(dir, { recursive: true, force: true });
+});
