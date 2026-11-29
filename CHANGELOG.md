@@ -18,6 +18,10 @@ release adds the graphic designer's pass between the spec and the proposals:
 - The three proposals must differ in concept first: one built on the product, one on a fact, one on how people choose.
 
 Landing page:
+- A scroll-driven trailer between the hero and the run: six scenes on a pinned, letterboxed stage with a
+  timecode (the default page, its AI tells stamped on with the score counting to 14, 41 references flying into a
+  ledger, the art-direction card writing itself and stamped, the three proposals dealt out, the score falling to 0).
+  Under reduced motion only opacity changes. The hero drifts apart as it scrolls away, and section headings rise in.
 - The run section is now interactive: switch between the three proposals, drag to compare with the original, numbered
   pins tied to notes that cite the references, a whole-page view that scrolls both pages together, a phone view, and
   a measured comparison of type, colour, graphic device, AI-tell score and audit findings.

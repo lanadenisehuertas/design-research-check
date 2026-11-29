@@ -1,0 +1,129 @@
+/* The trailer: one sticky stage, six scenes scrubbed by scroll (assets/reel/reel.js). Every element's CSS is
+   its resting place; the script moves it in and away. Without the script the section is only its summary. */
+/* the kit sizes every main > section to one or two screens; the trailer is its one long, pinned exception */
+main > section#trailer { position: relative; height: 640vh; height: 640svh; min-height: 0; padding: 0; background: #0b0b0c; color: #eff0f1; }
+html:not(.reel-on) main > section#trailer { height: auto; }
+html:not(.reel-on) .reel__stage { display: none; }
+.reel__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 45%, #18191b 0%, #0b0b0c 60%, #050506 100%); }
+.reel__stage [data-k], .reel__stage [data-km] { will-change: translate, scale, opacity; }
+.rv-sc { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; padding: calc(var(--nav) + 9svh) 5vw 11svh; pointer-events: none; }
+
+/* letterbox and the HUD in it */
+.rv-bar { position: absolute; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 24px; padding: 0 clamp(16px, 4vw, 56px);
+  background: #000; color: #8e9096; font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.rv-bar--t { top: 0; height: calc(var(--nav) + 7svh); align-items: flex-end; padding-bottom: 14px; }
+.rv-bar--b { bottom: 0; height: 9svh; min-height: 56px; justify-content: space-between; }
+.rv-rec { display: inline-flex; align-items: center; gap: 8px; color: #eff0f1; }
+.rv-rec i { width: 8px; height: 8px; border-radius: 50%; background: #ff4a1f; }
+.rv-file { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-tc { color: #eff0f1; font-variant-numeric: tabular-nums; }
+.rv-scenes { position: relative; display: block; flex: 1; height: 14px; }
+.rv-scene { position: absolute; left: 0; top: 0; white-space: nowrap; color: #eff0f1; }
+.rv-scene b { color: #ff4a1f; font-weight: 500; margin-right: 10px; }
+.rv-progress { position: relative; width: min(32vw, 360px); height: 2px; background: #2a2b2e; overflow: hidden; }
+.rv-progress i { position: absolute; inset: 0; background: #ff4a1f; transform-origin: left; scale: 0 1; }
+
+/* 01 the default */
+.rv-big { margin: 0; font: var(--display-weight) clamp(40px, 7.4vw, 128px)/1 var(--font-display); letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
+.rv-big--accent { color: #ff4a1f; margin-top: .12em; }
+
+/* 02 the tells */
+.rv-before { position: relative; width: min(66vw, 1040px); aspect-ratio: 1440 / 760; border-radius: 10px;
+  box-shadow: 0 40px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
+.rv-before > img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.rv-tag { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px 9px 10px; border-radius: 4px;
+  background: #ff4a1f; color: #18191b; font: 600 clamp(12px, 1.05vw, 15px)/1 var(--font-mono); white-space: nowrap; rotate: var(--rot);
+  box-shadow: 0 0 0 2px #0b0b0c, 0 12px 28px -10px rgba(0,0,0,.8); }
+.rv-tag::before { content: "×"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #18191b; color: #ff4a1f; font-size: 13px; }
+.rv-score { position: absolute; right: -2vw; top: -6svh; z-index: 2; display: grid; justify-items: end; gap: 4px; padding: 14px 18px; background: #0b0b0c;
+  border: 1.5px solid #ff4a1f; border-radius: 6px; }
+.rv-score span { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: #8e9096; }
+.rv-score b { font: 500 clamp(44px, 5vw, 80px)/0.9 var(--font-display); letter-spacing: -0.04em; color: #ff4a1f; font-variant-numeric: tabular-nums; }
+
+/* shared scene title */
+.rv-title { margin: 0 0 4svh; font: var(--display-weight) clamp(30px, 3.9vw, 64px)/1.02 var(--font-display); letter-spacing: -0.04em; text-align: center; text-wrap: balance; max-width: 30ch; }
+.rv-title em { font-style: normal; color: #ff4a1f; }
+
+/* 03 the research */
+.rv-tiles { display: grid; grid-template-columns: repeat(6, clamp(88px, 8.6vw, 136px)); gap: clamp(8px, 1vw, 14px); }
+.rv-tile { position: relative; display: grid; grid-template-rows: auto auto auto; gap: 4px; padding: 6px 6px 9px; border-radius: 6px; background: #1c1d20;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
+.rv-tile__img { display: block; aspect-ratio: 16 / 10; border-radius: 3px; background-color: var(--sw); margin-bottom: 4px; }
+.rv-pat--lines { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9px); }
+.rv-pat--dots { background-image: radial-gradient(rgba(0,0,0,.25) 2px, transparent 2.5px); background-size: 12px 12px; }
+.rv-pat--block { background-image: linear-gradient(135deg, transparent 0 55%, rgba(0,0,0,.22) 55% 100%); }
+.rv-pat--arc { background-image: radial-gradient(circle at 70% 120%, rgba(255,255,255,.35) 0 40%, transparent 41%); }
+.rv-tile__id { font: 600 13px/1 var(--font-mono); color: #eff0f1; }
+.rv-tile__meta { font: 400 11px/1.2 var(--font-mono); color: #8e9096; }
+.rv-tile__chip { position: absolute; top: 10px; left: 10px; padding: 3px 6px; border-radius: 3px; background: #0b0b0c; color: #7fd18b; font: 500 11px/1 var(--font-mono); }
+.rv-tile.is-blocked .rv-tile__img { filter: grayscale(1) brightness(.5); }
+.rv-tile.is-blocked .rv-tile__chip { color: #ff4a1f; }
+.rv-tally { margin: 3svh 0 0; font: 500 15px/1.3 var(--font-mono); color: #8e9096; text-transform: uppercase; letter-spacing: .06em; }
+.rv-tally b { font: 500 32px/1 var(--font-display); color: #eff0f1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; vertical-align: -4px; }
+.rv-tally > span:not(.rv-tally__x) { color: #3a3b3f; margin: 0 8px; }
+
+/* 04 the idea */
+.rv-card { position: relative; width: min(600px, 88vw); padding: 22px 28px 30px; background: #e9dfcc; color: #17130e; border-radius: 4px; rotate: -1deg;
+  box-shadow: 0 50px 120px -30px rgba(0,0,0,.9); }
+.rv-card__head { display: flex; justify-content: space-between; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 2px solid #17130e;
+  font: 600 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.rv-row { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px dashed rgba(23,19,14,.35); }
+.rv-row__k { font: 500 12px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #4f463b; }
+.rv-row__v { font: 500 clamp(17px, 1.6vw, 22px)/1.25 var(--font-display); letter-spacing: -0.015em; }
+.rv-row:first-of-type .rv-row__v { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.03em; }
+.rv-stamp { position: absolute; right: -26px; bottom: -34px; width: 132px; height: 132px; display: grid; place-content: center; text-align: center;
+  border: 4px solid #b02a14; border-radius: 50%; color: #b02a14; rotate: -14deg; font: 800 54px/0.9 var(--font-display); background: rgba(233,223,204,.6);
+  box-shadow: inset 0 0 0 5px rgba(233,223,204,.6), inset 0 0 0 7px #b02a14; }
+.rv-stamp small { display: block; margin-top: 4px; font: 600 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* 05 the proposals */
+.rv-props { display: flex; gap: 3vw; align-items: center; }
+.rv-prop { position: relative; width: min(28vw, 440px); margin: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 40px 100px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.1); }
+.rv-prop:nth-child(1) { rotate: -3deg; }
+.rv-prop:nth-child(3) { rotate: 3deg; }
+.rv-prop img { display: block; width: 100%; height: auto; }
+.rv-prop figcaption { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px 7px 7px; border-radius: 4px;
+  background: #0b0b0c; color: #eff0f1; font: 500 13px/1 var(--font-mono); }
+.rv-prop figcaption b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 3px; background: #ff4a1f; color: #18191b; }
+
+/* 06 the check */
+.rv-sc--check { gap: 0; }
+.rv-kicker { margin: 0; font: 500 14px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #8e9096; }
+.rv-zero { display: block; font: 500 clamp(180px, 30svh, 400px)/0.86 var(--font-display); letter-spacing: -0.06em; color: #ff4a1f; font-variant-numeric: tabular-nums; }
+.rv-proof { margin: 2svh 0 0; font: 500 clamp(18px, 1.8vw, 26px)/1.35 var(--font-display); letter-spacing: -0.02em; text-align: center; }
+.rv-cue { margin: 4svh 0 0; font: 500 13px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #8e9096; }
+.rv-cue span { color: #ff4a1f; }
+
+@media (max-width: 1023px) {
+  .rv-tiles { grid-template-columns: repeat(6, 13.4vw); }
+  .rv-tile__meta { display: none; }
+  .rv-tile__chip { display: none; }
+}
+@media (max-width: 639px) {
+  main > section#trailer { height: 600svh; }
+  .rv-sc { padding: calc(var(--nav) + 6svh) 5vw 9svh; }
+  .rv-bar--t { height: calc(var(--nav) + 4svh); padding-bottom: 10px; }
+  .rv-bar--b { height: calc(7svh + var(--bar, 0px)); padding-bottom: var(--bar, 0px); }
+  .rv-sc { padding-bottom: calc(9svh + var(--bar, 0px)); }
+  .rv-before > .rv-tag:nth-child(3) { left: 24% !important; }
+  .rv-before > .rv-tag:nth-child(4) { left: auto !important; right: 2%; }
+  .rv-tally__x { display: none; }
+  .rv-file { display: none; }
+  .rv-bar--t { justify-content: space-between; }
+  .rv-progress { width: 22vw; }
+  .rv-before { width: 92vw; }
+  .rv-tag { font-size: 11px; padding: 5px 7px; }
+  .rv-tag::before { display: none; }
+  .rv-score { right: 0; top: auto; bottom: -86px; padding: 10px 14px; }
+  .rv-tiles { grid-template-columns: repeat(3, 26vw); gap: 8px; }
+  .rv-tile:nth-child(n+13) { display: none; }
+  .rv-tile__img { margin-bottom: 0; }
+  .rv-props { flex-direction: column; gap: 2.5vw; }
+  .rv-prop { width: 70vw; }
+  .rv-prop:nth-child(n) { rotate: 0deg; }
+  .rv-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+  .rv-card { padding: 18px 20px 26px; }
+  .rv-stamp { width: 96px; height: 96px; right: -8px; bottom: -30px; font-size: 38px; }
+  .rv-stamp small { font-size: 11px; max-width: 70px; }
+}

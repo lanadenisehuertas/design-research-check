@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="assets/ui/code/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="assets/run/run.css">
+<link rel="stylesheet" href="assets/reel/reel.css">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,800&family=Bricolage+Grotesque:opsz,wdth,wght@96,75,800&family=Fraunces:ital,wght@1,400&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -152,16 +153,16 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--collage" data-enter data-reel="exit" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
+      <div class="hero__text span-5" data-k="0 1 y:0px>-60px">
         <h1 id="hero-h">A design research skill for coding agents</h1>
         <p class="hero__lead">Your agent studies real work on Pinterest, Behance, Dribbble and Cosmos, renders two or three directions, builds the one you pick and checks every render in a browser.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#run">See the three proposals</a></div>
         <p class="hero__proof">Free and MIT. An audit took 88 seconds and $0.29.</p>
       </div>
       <div class="hero__art span-6 start-7" role="img" aria-label="The reference ledger of a run, a render check that fixed a contrast failure, and the three proposals it produced">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true" data-k="0 1 y:0px>-90px">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>references.json · halden-redesign</span></div>
           <div class="d-win__body">
             <div class="d-side">
@@ -181,13 +182,13 @@
             </div>
           </div>
         </div>
-        <div class="ly-piece ly-piece--fan" aria-hidden="true">
+        <div class="ly-piece ly-piece--fan" aria-hidden="true" data-k="0 1 y:0px>-200px r:0>7">
           <img src="img/run/fold-a-720.webp" width="720" height="450" alt="" loading="eager">
           <img src="img/run/fold-b-720.webp" width="720" height="450" alt="" loading="eager">
           <img src="img/run/fold-c-720.webp" width="720" height="450" alt="" loading="eager">
           <span class="fan__sticker">A&nbsp;B&nbsp;C</span>
         </div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700" data-k="0 1 y:0px>-150px x:0px>-30px">
           <div class="d-card__row"><span class="d-h5">Render check, proposal B</span><span class="d-chip" data-step data-step-at="4">Passed</span></div>
           <div class="d-note__line" data-step><i class="warn">!</i><span>Label contrast <b>4.21:1</b>, needs 4.5</span></div>
           <div class="d-note__line" data-step><i>✓</i><span>Colour changed to <b>#56634a</b></span></div>
@@ -195,6 +196,67 @@
         </div>
       </div>
     </div></div>
+  </section>
+
+  <section class="reel" id="trailer" data-reel="pin" aria-labelledby="reel-h">
+    <h2 class="sr-only" id="reel-h">One run, from the default page to three checked proposals</h2>
+    <ol class="sr-only">
+      <li>Asked for a coffee shop website, an agent on its own made a purple gradient hero with emoji icons and three equal cards.</li>
+      <li>The AI-tell scan scored it 14, and the audit found an unlabelled email field.</li>
+      <li>The plugin inspected 41 references and was blocked by 3.</li>
+      <li>Before any code, it wrote one art-direction card per proposal. Card A: every bag leaves on a docket.</li>
+      <li>It built three proposals on three different ideas: the roast docket, the label, and pick by taste.</li>
+      <li>Each proposal scores 0 on the AI-tell scan, with 0 critical findings at 1440, 768 and 390.</li>
+    </ol>
+    <div class="reel__stage" aria-hidden="true">
+      <div class="rv-bar rv-bar--t" data-k="0 0.03 y:-100%>0%; 0.965 1 y:0%>-100%">
+        <span class="rv-rec"><i></i>REC</span><span class="rv-file">halden-redesign / run 20261124-0312</span><span class="rv-tc" data-tc>00:00:00:00</span>
+      </div>
+      <div class="rv-bar rv-bar--b" data-k="0 0.03 y:100%>0%; 0.965 1 y:0%>100%">
+        <span class="rv-scenes"><span class="rv-scene" data-k="0.000 0.010 o:1>1; 0.140 0.150 o:1>0"><b>SC 01</b> The default</span><span class="rv-scene" data-k="0.140 0.160 o:0>1; 0.310 0.320 o:1>0"><b>SC 02</b> The tells</span><span class="rv-scene" data-k="0.310 0.330 o:0>1; 0.490 0.500 o:1>0"><b>SC 03</b> The research</span><span class="rv-scene" data-k="0.490 0.510 o:0>1; 0.650 0.660 o:1>0"><b>SC 04</b> The idea</span><span class="rv-scene" data-k="0.650 0.670 o:0>1; 0.830 0.840 o:1>0"><b>SC 05</b> The proposals</span><span class="rv-scene" data-k="0.830 0.850 o:0>1"><b>SC 06</b> The check</span></span>
+        <span class="rv-progress"><i data-k="0 1 sx:0>1"></i></span>
+      </div>
+
+      <div class="rv-sc rv-sc--open">
+        <p class="rv-big" data-k="0.012 0.05 out o:0>1 y:6vh>0vh; 0.092 0.122 y:0vh>-10vh o:1>0">Ask an agent for a website.</p>
+        <p class="rv-big rv-big--accent" data-k="0.045 0.08 out o:0>1 y:6vh>0vh; 0.092 0.122 y:0vh>-10vh o:1>0">You get this.</p>
+      </div>
+
+      <div class="rv-sc">
+        <div class="rv-before" data-k="0.112 0.165 out o:0>1 s:0.55>1 y:40vh>0vh r:-8>0; 0.295 0.33 s:1>0.5 x:0vw>-40vw o:1>0">
+          <img src="img/run/fold-before-1440.webp" width="1440" height="760" alt="" loading="lazy" decoding="async">
+          <span class="rv-tag" style="left:8%;top:14%;--rot:-4deg" data-k="0.175 0.193 out o:0>1 s:1.8>1">Purple gradient hero</span><span class="rv-tag" style="left:46%;top:30%;--rot:3deg" data-k="0.197 0.215 out o:0>1 s:1.8>1">“Elevate your experience”</span><span class="rv-tag" style="left:70%;top:52%;--rot:-2deg" data-k="0.219 0.237 out o:0>1 s:1.8>1">Unlabelled email field</span><span class="rv-tag" style="left:10%;top:64%;--rot:5deg" data-k="0.241 0.259 out o:0>1 s:1.8>1">Emoji icons</span><span class="rv-tag" style="left:52%;top:78%;--rot:-3deg" data-k="0.263 0.281 out o:0>1 s:1.8>1">Three equal cards</span>
+          <div class="rv-score" data-k="0.165 0.19 out o:0>1 y:20px>0px"><span>AI-tell score</span><b data-count="0.17 0.28 0 14">0</b></div>
+        </div>
+      </div>
+
+      <div class="rv-sc rv-sc--research">
+        <p class="rv-title" data-k="0.32 0.355 out o:0>1 y:5vh>0vh; 0.47 0.50 o:1>0 y:0vh>-5vh">So it goes and looks at <em>real work.</em></p>
+        <div class="rv-tiles"><div class="rv-tile" style="--sw:#c9b89a" data-k="0.4165 0.4765 out o:0>1 x:-47vw>0vw y:21vh>0vh r:11>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X07</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#2f3b2c" data-k="0.4110 0.4710 out o:0>1 x:-60vw>0vw y:-40vh>0vh r:15>0 s:0.6>1; 0.470 0.500 x:0vw>10.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X08</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e8d7b5" data-k="0.3505 0.4105 out o:0>1 x:-48vw>0vw y:21vh>0vh r:-11>0 s:0.6>1; 0.470 0.500 x:0vw>8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">A02</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#5c2b22" data-k="0.3835 0.4435 out o:0>1 x:-47vw>0vw y:-29vh>0vh r:1>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X17</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#a5b0a0" data-k="0.4330 0.4930 out o:0>1 x:-47vw>0vw y:-38vh>0vh r:-6>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">W01</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#d6c3a5" data-k="0.3945 0.4545 out o:0>1 x:-33vw>0vw y:-31vh>0vh r:-19>0 s:0.6>1; 0.470 0.500 x:0vw>5.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">W11</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#24402f" data-k="0.3725 0.4325 out o:0>1 x:-48vw>0vw y:-39vh>0vh r:-12>0 s:0.6>1; 0.470 0.500 x:0vw>8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X01</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e6a96b" data-k="0.3670 0.4270 out o:0>1 x:51vw>0vw y:44vh>0vh r:-5>0 s:0.6>1; 0.470 0.500 x:0vw>-8.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X03</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#7b4a33" data-k="0.4055 0.4655 out o:0>1 x:48vw>0vw y:31vh>0vh r:-6>0 s:0.6>1; 0.470 0.500 x:0vw>-8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X15</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#f1ece1" data-k="0.3560 0.4160 out o:0>1 x:-55vw>0vw y:-42vh>0vh r:24>0 s:0.6>1; 0.470 0.500 x:0vw>9.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">B01</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#b8492e" data-k="0.4385 0.4985 out o:0>1 x:-32vw>0vw y:36vh>0vh r:6>0 s:0.6>1; 0.470 0.500 x:0vw>5.3vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X14</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#3b2416" data-k="0.3780 0.4380 out o:0>1 x:53vw>0vw y:29vh>0vh r:13>0 s:0.6>1; 0.470 0.500 x:0vw>-8.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X09</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#ff8a3d" data-k="0.4275 0.4875 out o:0>1 x:-33vw>0vw y:25vh>0vh r:23>0 s:0.6>1; 0.470 0.500 x:0vw>5.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">W05</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#1f4bd8" data-k="0.3890 0.4490 out o:0>1 x:34vw>0vw y:33vh>0vh r:-23>0 s:0.6>1; 0.470 0.500 x:0vw>-5.7vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X04</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#c22f22" data-k="0.3450 0.4050 out o:0>1 x:-54vw>0vw y:30vh>0vh r:19>0 s:0.6>1; 0.470 0.500 x:0vw>9.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X10</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e9dfcc" data-k="0.4000 0.4600 out o:0>1 x:49vw>0vw y:38vh>0vh r:4>0 s:0.6>1; 0.470 0.500 x:0vw>-8.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X11</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#8a7a63" data-k="0.3615 0.4215 out o:0>1 x:-56vw>0vw y:-28vh>0vh r:5>0 s:0.6>1; 0.470 0.500 x:0vw>9.3vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">X12</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile is-blocked" style="--sw:#55585c" data-k="0.4220 0.4820 out o:0>1 x:-31vw>0vw y:40vh>0vh r:11>0 s:0.6>1; 0.470 0.500 x:0vw>5.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--none"></span><span class="rv-tile__id">P07</span><span class="rv-tile__meta">Asked for a login</span><span class="rv-tile__chip">Blocked</span></div></div>
+        <p class="rv-tally" data-k="0.345 0.37 out o:0>1; 0.47 0.50 o:1>0"><b data-count="0.35 0.46 0 41">0</b> inspected <span>·</span> <b data-count="0.40 0.46 0 3">0</b> blocked<span class="rv-tally__x">, and said so</span></p>
+      </div>
+
+      <div class="rv-sc rv-sc--idea">
+        <p class="rv-title" data-k="0.505 0.535 out o:0>1 y:5vh>0vh; 0.635 0.665 o:1>0 y:0vh>-5vh">First, one idea. <em>Not three adjectives.</em></p>
+        <div class="rv-card" data-k="0.50 0.54 out o:0>1 y:12vh>0vh r:-4>-1 s:0.9>1; 0.635 0.665 y:0vh>-10vh o:1>0">
+          <div class="rv-card__head"><span>art-direction.md</span><span>Card A</span></div>
+          <div class="rv-row"><span class="rv-row__k">Concept</span><span class="rv-row__v" data-k="0.535 0.555 clip:100>0">Every bag leaves on a docket.</span></div><div class="rv-row"><span class="rv-row__k">Graphic device</span><span class="rv-row__v" data-k="0.551 0.571 clip:100>0">A week strip and a rubber stamp</span></div><div class="rv-row"><span class="rv-row__k">Type</span><span class="rv-row__v" data-k="0.567 0.587 clip:100>0">Archivo, condensed, set at 190px</span></div><div class="rv-row"><span class="rv-row__k">Colour</span><span class="rv-row__v" data-k="0.583 0.603 clip:100>0">Kraft, ink, and stamp red for Tuesday</span></div><div class="rv-row"><span class="rv-row__k">Refs</span><span class="rv-row__v" data-k="0.599 0.619 clip:100>0">X07 · X08 · X17 · A02 · W01 · W11</span></div>
+          <span class="rv-stamp" data-k="0.615 0.635 out o:0>1 s:2.2>1 r:-30>-14">A<small>The roast docket</small></span>
+        </div>
+      </div>
+
+      <div class="rv-sc rv-sc--props">
+        <p class="rv-title" data-k="0.675 0.705 out o:0>1 y:5vh>0vh; 0.81 0.845 o:1>0 y:0vh>-5vh">Three directions. <em>Three different ideas.</em></p>
+        <div class="rv-props"><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:31vw>0vw r:0>-3; 0.810 0.845 x:0vw>-70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-a-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>A</b> The roast docket</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:0vw>0vw r:0>0; 0.810 0.845 x:0vw>0vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:0vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>B</b> The label</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:-31vw>0vw r:0>3; 0.810 0.845 x:0vw>70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:-39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>C</b> Pick by taste</figcaption></figure></div>
+      </div>
+
+      <div class="rv-sc rv-sc--check">
+        <p class="rv-kicker" data-k="0.845 0.87 out o:0>1 y:3vh>0vh; 0.965 0.995 o:1>0">AI-tell score, before and after</p>
+        <b class="rv-zero" data-k="0.845 0.875 out o:0>1 s:0.9>1; 0.965 0.995 o:1>0"><span data-count="0.87 0.925 14 0">14</span></b>
+        <p class="rv-proof" data-k="0.915 0.945 out o:0>1 y:3vh>0vh; 0.965 0.995 o:1>0">0 critical findings at 1440, 768 and 390.<br>Every render checked in a real browser.</p>
+        <p class="rv-cue" data-k="0.95 0.975 out o:0>1 y:2vh>0vh">Now compare them yourself <span>↓</span></p>
+      </div>
+    </div>
   </section>
 
   <section class="section g2 ground-inverse run" id="run" aria-labelledby="run-h">
@@ -290,12 +352,12 @@
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-h">
+  <section class="section" id="how" data-reel="view" aria-labelledby="how-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-5 stack-4">
           <div class="section-head">
-            <h2 id="how-h">How a research run works. <span class="muted">Each step writes a file you can open.</span></h2>
+            <h2 data-k="0 1 out y:72px>0px" id="how-h">How a research run works. <span class="muted">Each step writes a file you can open.</span></h2>
           </div>
           <ol class="rows">
             <li><span class="rows__name">1. Brief</span><p>Writes a fact sheet, a voice card and what must stay.</p></li>
@@ -311,11 +373,11 @@
     </div>
   </section>
 
-  <section class="section g2 bg-ruled" id="outputs" aria-labelledby="outputs-h">
+  <section class="section g2 bg-ruled" id="outputs" data-reel="view" aria-labelledby="outputs-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="outputs-h">What a research run writes. <span class="muted">Real output from the Halden run.</span></h2>
+          <h2 data-k="0 1 out y:72px>0px" id="outputs-h">What a research run writes. <span class="muted">Real output from the Halden run.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
@@ -412,12 +474,12 @@
     </div>
   </section>
 
-  <section class="section" id="sources" aria-labelledby="sources-h">
+  <section class="section" id="sources" data-reel="view" aria-labelledby="sources-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="sources-h">Design galleries for the look, libraries for the code.</h2>
+            <h2 data-k="0 1 out y:72px>0px" id="sources-h">Design galleries for the look, libraries for the code.</h2>
             <p>Pinterest, Behance, Dribbble and Cosmos decide what a page should look like. Six component libraries supply how a part is built and moves, restyled to your tokens.</p>
           </div>
         </div>
@@ -436,12 +498,12 @@
     </div>
   </section>
 
-  <section class="section" id="cost" aria-labelledby="cost-h">
+  <section class="section" id="cost" data-reel="view" aria-labelledby="cost-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="cost-h">Time and usage per research run.</h2>
+            <h2 data-k="0 1 out y:72px>0px" id="cost-h">Time and usage per research run.</h2>
             <p>Say “quick” or “deep” in the request; research and redesign default to deep. Usage is billed by your agent at its normal rate.</p>
           </div>
           <p class="measure">It never logs in, passes a bot check or uses a paid asset you have no licence for. A blocked page is logged as blocked.</p>
@@ -462,12 +524,12 @@
     </div>
   </section>
 
-  <section class="section" id="install" aria-labelledby="install-h">
+  <section class="section" id="install" data-reel="view" aria-labelledby="install-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-6">
           <div class="section-head">
-            <h2 id="install-h">Install in Claude Code. <span class="muted">Two commands.</span></h2>
+            <h2 data-k="0 1 out y:72px>0px" id="install-h">Install in Claude Code. <span class="muted">Two commands.</span></h2>
           </div>
           <pre class="cmd" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
 claude plugin install design-research-check@design-research-check-marketplace</pre>
@@ -537,5 +599,6 @@ claude plugin install design-research-check@design-research-check-marketplace</p
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/run/run.js"></script>
+<script type="module" src="assets/reel/reel.js"></script>
 </body>
 </html>
