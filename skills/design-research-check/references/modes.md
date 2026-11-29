@@ -7,6 +7,7 @@
 2. Existing project plus a fix, redesign or short aesthetic request ("make this look premium", "this feels AI-made", "the site looks cheap"): `redesign` + `auto`. The request is the authorization to edit.
 3. Inspiration, options, reference board only, or "don't change anything": `research`.
 4. Compare against a brief or saved direction: `review`.
+4a. A reference link or screenshot plus "match", "copy", "recreate", "exactly like this" or "look like this": `match`. Rebuilds what the reference shows (layout, type, spacing, components, motion), measured with `inspect-ref.mjs` and scored with `compare-ref.mjs`. Edits the app when there is one. Procedure: `match.md`.
 4b. Accessibility, contrast, "quick check" or "what is wrong with this page" with no redesign asked: `audit`. No web research, no edits, about two minutes. It renders the page, runs `detect-slop.mjs` and `audit-ui.mjs`, and writes `report.md`.
 5. No project to edit: `research`.
 
@@ -25,4 +26,5 @@ Say the expected cost before starting: audit about 2 minutes (measured 88 s, $0.
 - research: capability, brief, baseline (if a UI exists), research, inspect, synthesis, spec, proposals
 - review: capability, brief, baseline, research, inspect, synthesis (diagnosis and recommended fixes)
 - audit: capability, baseline (render with automatic audit, `detect-slop`, `check-system` if a design system exists), report
+- match: capability, brief, baseline, research (the references and their relatives), inspect, spec, implement, verify (compare-ref)
 - redesign: all phases, including select (preview-first waits here), implement, verify

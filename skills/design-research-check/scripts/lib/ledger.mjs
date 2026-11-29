@@ -16,7 +16,7 @@ function checkLocalImage(tag, localImage, baseDir) {
   return [];
 }
 
-export const PLATFORMS = ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "user", "other"];
+export const PLATFORMS = ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "mobbin", "user", "other"];
 export const ACCESS_STATUS = ["ok", "partial", "blocked", "inaccessible"];
 export const EVIDENCE_TYPES = [
   "visually_inspected_image",

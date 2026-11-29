@@ -154,3 +154,18 @@ test("art direction: a card citing fewer than three inspected references fails",
   const e = checkRun({ dir, mode: "research" }).errors.join("\n");
   assert.match(e, /card C cites [0-2] inspected references/);
 });
+
+test("art direction: each card names an anchor, and a measured anchor needs a passing compare", () => {
+  const dir = join(tmpDir(), "copy");
+  cpSync(example, dir, { recursive: true });
+  const card = readFileSync(join(dir, "art-direction.md"), "utf8");
+  writeFileSync(join(dir, "art-direction.md"), card.replace("- Anchor: R01, built to its editorial grid and type scale", "- Anchor: its own idea"));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /card A: the anchor names no reference ID/.test(e)));
+  writeFileSync(join(dir, "art-direction.md"), card);
+  writeFileSync(join(dir, "refs", "R01.inspect.json"), JSON.stringify({ url: "FIXTURE", widths: {} }));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /proposal a is anchored to R01 but has no proposals\/a\.compare\.json/.test(e)));
+  writeFileSync(join(dir, "proposals", "a.compare.json"), JSON.stringify({ score: 55 }));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /proposal a scores 55 against its anchor R01/.test(e)));
+  writeFileSync(join(dir, "proposals", "a.compare.json"), JSON.stringify({ score: 74 }));
+  assert.ok(!checkRun({ dir, mode: "research" }).errors.some((e) => /anchor/.test(e)));
+});

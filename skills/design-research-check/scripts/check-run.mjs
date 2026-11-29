@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node check-run.mjs <run-dir> --mode research|review|audit|redesign [--depth quick|standard|deep] [--no-render]
+// Usage: node check-run.mjs <run-dir> --mode research|review|audit|redesign|match [--depth quick|standard|deep] [--no-render]
 // The completion gate. Exit 0 = the run folder holds every deliverable its mode requires. Exit 1 = not done.
 import { resolve } from "node:path";
 import { checkRun } from "./lib/runcheck.mjs";
@@ -11,8 +11,8 @@ const opt = (n) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const mode = opt("mode");
-if (!dir || !["research", "review", "audit", "redesign"].includes(mode)) {
-  console.error("usage: check-run.mjs <run-dir> --mode research|review|audit|redesign [--depth quick|standard|deep] [--no-render]");
+if (!dir || !["research", "review", "audit", "redesign", "match"].includes(mode)) {
+  console.error("usage: check-run.mjs <run-dir> --mode research|review|audit|redesign|match [--depth quick|standard|deep] [--no-render]");
   process.exit(2);
 }
 const r = checkRun({ dir: resolve(dir), mode, depth: opt("depth") ?? "deep", noRender: args.includes("--no-render") });

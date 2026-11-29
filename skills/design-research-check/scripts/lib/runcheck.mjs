@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { canonicalUrl, validateLedger } from "./ledger.mjs";
 import { checkSpecCitations, checkVerificationClaims } from "./claims.mjs";
 import { findFonts, hasMemoryPointer, parseTokens } from "./system.mjs";
+import { MATCH_THRESHOLD } from "./fidelity.mjs";
 
 export const MIN_INSPECTED = { quick: 5, standard: 10, deep: 15 };
 const SOURCES = ["pinterest", "behance", "dribbble", "cosmos"];
@@ -66,18 +67,22 @@ function unwaivedCritical(dir, file, waivers) {
 
 /** Unfilled template markers left in a file mean the phase was skipped. */
 function stillTemplate(text) {
-  return /\[assumed\|stated\] \.\.\.|\| P1 \| \| \| \||\| 1 \| pinterest \| mood\/composition \| \| \| \||- \*\*D1\*\*\s+\[refs: \]|### Direction A:\s*\n### Direction B:|- Concept: <one sentence/.test(text);
+  return /\[assumed\|stated\] \.\.\.|\| P1 \| \| \| \||\| 1 \| pinterest \| mood\/composition \| \| \| \||- \*\*D1\*\*\s+\[refs: \]|### Direction A:\s*\n### Direction B:|- Concept: <one sentence|\| <reference element> \|/.test(text);
 }
 
-const AD_FIELDS = ["Concept", "Graphic device", "Type", "Colour", "Images", "Composition", "Signature", "Refs", "Critique"];
+const AD_FIELDS = ["Concept", "Anchor", "Graphic device", "Type", "Colour", "Images", "Composition", "Signature", "Refs", "Critique"];
+// A proposal carries the user's words, photographs and colours, so it is held to a lower fidelity bar than a match run.
+export const ANCHOR_THRESHOLD = 70;
 const ADJECTIVES = /^(?:(?:clean|modern|minimal|minimalist|premium|elegant|bold|simple|sleek|fresh|warm|luxurious|playful|professional|timeless|contemporary|sophisticated|vibrant|calm)[\s,.;]*(?:and\s+)?)+$/i;
 
 /**
  * Art direction: one card per proposal in art-direction.md (## A: name ... ## B: name), every field filled,
- * a concept that is more than adjectives, and at least three inspected references from the ledger.
+ * a concept that is more than adjectives, at least three inspected references from the ledger, and an anchor: the one
+ * real, shipped reference the proposal is built to. A measured anchor (refs/<id>.inspect.json) needs a
+ * proposals/<x>.compare.json at or above ANCHOR_THRESHOLD; proposals imagined from scratch read as AI-made.
  * @returns {{errors: string[], warnings: string[]}}
  */
-export function checkArtDirection({ text, proposals, ledger }) {
+export function checkArtDirection({ text, proposals, ledger, dir = null }) {
   const errors = [];
   const warnings = [];
   const cards = new Map();
@@ -107,12 +112,92 @@ export function checkArtDirection({ text, proposals, ledger }) {
     const ids = [...new Set(card.match(/\b[A-Z]{1,2}\d{1,3}[a-z]?\b/g) ?? [])].filter((id) => byId.has(id));
     const inspected = ids.filter((id) => byId.get(id).evidence_type?.startsWith("visually_inspected"));
     if (ledger && inspected.length < 3) errors.push(`art-direction card ${key.toUpperCase()} cites ${inspected.length} inspected references; needs at least 3`);
+    const anchor = (field("Anchor") ?? "").match(/\b[A-Z]{1,2}\d{1,3}[a-z]?\b/)?.[0];
+    if (field("Anchor") !== null && !anchor) errors.push(`art-direction card ${key.toUpperCase()}: the anchor names no reference ID; build each proposal to one real, shipped reference`);
+    else if (anchor && ledger && !byId.has(anchor)) errors.push(`art-direction card ${key.toUpperCase()}: anchor ${anchor} is not in references.json`);
+    else if (anchor && dir) {
+      const inspection = [anchor, anchor.toLowerCase()].map((id) => join(dir, "refs", `${id}.inspect.json`)).find((f) => existsSync(f));
+      const base = p.replace(/\.html$/, "");
+      const compareFile = join(dir, "proposals", `${base}.compare.json`);
+      if (!inspection) warnings.push(`art-direction card ${key.toUpperCase()}: anchor ${anchor} was not measured; if it is a live site, run inspect-ref.mjs on it and compare-ref.mjs against proposals/${p}`);
+      else if (!existsSync(compareFile)) errors.push(`proposal ${base} is anchored to ${anchor} but has no proposals/${base}.compare.json (compare-ref.mjs --ref refs/${anchor}.inspect.json --build proposals/${p} --out proposals --name ${base})`);
+      else {
+        let c = null;
+        try { c = JSON.parse(readFileSync(compareFile, "utf8")); } catch { errors.push(`proposals/${base}.compare.json is not valid JSON`); }
+        if (c && typeof c.score === "number" && c.score < ANCHOR_THRESHOLD) errors.push(`proposal ${base} scores ${c.score} against its anchor ${anchor} (needs ${ANCHOR_THRESHOLD}); rebuild the type scale, spacing, grid and motion to the measurements`);
+      }
+    }
   }
   return { errors, warnings };
 }
 
 /**
- * @param {{dir: string, mode: "research"|"review"|"audit"|"redesign", depth?: string, noRender?: boolean}} o
+ * match-spec.md, the element-by-element plan of a match run: an Elements table (one row per element of the
+ * reference, each marked matched, adapted or deviated), a Motion section with measured timings, the Related sources
+ * searched for missing states and licensed code, and Deviations (every compare-ref miss, with a reason).
+ */
+export function checkMatchSpec(text) {
+  const errors = [];
+  const section = (name) => { const parts = text.split(new RegExp(`^##\\s+${name}.*$`, "im")); return parts.length > 1 ? parts[1].split(/^##\s/m)[0] : null; };
+  const elements = section("Elements");
+  if (elements === null) errors.push("match-spec.md needs an `## Elements` table");
+  else {
+    const rows = elements.split("\n").map((l) => l.trim()).filter((l) => /^\|/.test(l) && !/^\|\s*:?-/.test(l) && !/reference element/i.test(l));
+    if (rows.length < 5) errors.push(`match-spec.md lists ${rows.length} elements; list every element of the reference (at least 5 rows)`);
+    const unmarked = rows.filter((r) => !/\b(matched|adapted|deviated)\b/i.test(r));
+    if (unmarked.length) errors.push(`${unmarked.length} element rows in match-spec.md are not marked matched, adapted or deviated`);
+  }
+  const motion = section("Motion");
+  if (motion === null || !/\d+\s*ms|\bnone\b|cubic-bezier|ease/i.test(motion)) errors.push("match-spec.md needs a `## Motion` section with the measured durations and easings (or `none`)");
+  const related = section("Related sources");
+  if (related === null || !/\S/.test(related.replace(/<[^>]+>/g, ""))) errors.push("match-spec.md needs `## Related sources`: the relatives searched for states the reference does not show, and any licensed code used");
+  const deviations = section("Deviations");
+  if (deviations === null) errors.push("match-spec.md needs a `## Deviations` section (write `none` if there are none)");
+  return { errors, deviations: deviations ?? "" };
+}
+
+function checkMatch({ dir, noRender, errors, warnings, need }) {
+  const { waivers, errors: waiverErrors } = readWaivers(dir);
+  errors.push(...waiverErrors);
+  const brief = need("brief.md");
+  if (brief && !/assum/i.test(brief)) errors.push("brief.md has no assumptions block");
+  const spec = need("match-spec.md");
+  const ms = spec ? checkMatchSpec(spec) : { errors: [], deviations: "" };
+  errors.push(...ms.errors);
+  const raw = read(dir, "references.json");
+  if (raw === null) errors.push("missing references.json (record each reference; the user's own with origin user_provided)");
+  else {
+    try { errors.push(...validateLedger(JSON.parse(raw), { baseDir: dir }).errors.map((e) => `ledger: ${e}`)); }
+    catch (e) { errors.push(`references.json is not valid JSON: ${e.message}`); }
+  }
+  const refsDir = join(dir, "refs");
+  const inspections = existsSync(refsDir) ? readdirSync(refsDir).filter((f) => f.endsWith(".inspect.json")).filter((f) => { try { return !JSON.parse(readFileSync(join(refsDir, f), "utf8")).blocked; } catch { return false; } }) : [];
+  const matchDir = join(dir, "match");
+  const compares = existsSync(matchDir) ? readdirSync(matchDir).filter((f) => f.endsWith(".compare.json")) : [];
+  if (inspections.length === 0) {
+    warnings.push("no refs/*.inspect.json: the references are images only, so nothing was measured; the match rests on the side-by-side renders");
+    if (spec && !/^##\s+Visual comparison/im.test(spec)) errors.push("image-only references need a `## Visual comparison` section in match-spec.md (each element, reference against build, from the renders)");
+  } else if (compares.length === 0) errors.push("no match/*.compare.json: run compare-ref.mjs for each measured reference against the build");
+  for (const f of compares) {
+    let c;
+    try { c = JSON.parse(readFileSync(join(matchDir, f), "utf8")); } catch { errors.push(`match/${f} is not valid JSON`); continue; }
+    const threshold = c.threshold ?? MATCH_THRESHOLD;
+    if (c.score >= threshold) continue;
+    const misses = Object.values(c.widths || {}).flatMap((w) => (w.checks || []).filter((x) => !x.ok).map((x) => x.what));
+    const unexplained = [...new Set(misses)].filter((w) => !ms.deviations.toLowerCase().includes(w.toLowerCase()));
+    if (unexplained.length) errors.push(`match/${f} scores ${c.score} (threshold ${threshold}); fix each miss or list it under Deviations with a reason: ${unexplained.slice(0, 4).join("; ")}`);
+  }
+  if (!noRender) {
+    if (images(dir, "final").length === 0) errors.push("final/ has no screenshots of the build");
+    const finalAudits = audits(dir, "final");
+    if (finalAudits.length === 0) errors.push("missing final/<name>.audit.json (screenshot.mjs writes it for local pages)");
+    for (const file of finalAudits) for (const f of unwaivedCritical(dir, file, waivers)) errors.push(`${file} has a critical "${f.id}" finding (${f.message}); fix it, or waive it in waivers.json with a reason`);
+  }
+  return { errors, warnings };
+}
+
+/**
+ * @param {{dir: string, mode: "research"|"review"|"audit"|"redesign"|"match", depth?: string, noRender?: boolean}} o
  * @returns {{errors: string[], warnings: string[]}}
  */
 export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
@@ -124,6 +209,8 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     else if (stillTemplate(t)) errors.push(`${f} is still the unfilled template`);
     return t;
   };
+
+  if (mode === "match") return checkMatch({ dir, noRender, errors, warnings, need });
 
   // audit: fast path with no web research. Needs the rendered baseline, both scans and a written report.
   if (mode === "audit") {
@@ -212,7 +299,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     // The graphic designer's pass: a concept, a made device and a critique per proposal, before and after rendering.
     const ad = props.length ? need("art-direction.md") : null;
     if (ad) {
-      const r = checkArtDirection({ text: ad, proposals: props, ledger });
+      const r = checkArtDirection({ text: ad, proposals: props, ledger, dir });
       errors.push(...r.errors);
       warnings.push(...r.warnings);
     }

@@ -14,6 +14,8 @@ const PHASES_BY_MODE = {
   // audit: fast, no web research. Render, scan, report. Never edits the app.
   audit: ["capability", "baseline", "done"],
   redesign: PHASES,
+  // match: rebuild what the user's references show, measured: inspect, find relatives, spec, build, compare.
+  match: ["capability", "brief", "baseline", "research", "inspect", "spec", "implement", "verify", "done"],
 };
 
 const TRUSTED_SOURCES = new Set(["orchestrator", "user"]);
@@ -22,6 +24,8 @@ const RE_AUDIT = /\b(accessib\w*|a11y|wcag|contrast|quick (check|audit)|ui audit
 const RE_REVIEW = /\b(review|critique|audit)\b/i;
 const RE_RESEARCH_ONLY = /\b(inspiration|inspire me|options only|just research|references only|show me (some )?(ideas|options)|reference board)\b/i;
 const RE_REDESIGN = /\b(redesign|re-design|rebuild|fix|too ai|ai[- ]generated|ai[- ]made|ai slop|not getting the design|use references|look better|looks? (generic|off|bland|cheap)|feels? (generic|ai|cheap|off)|make (it|this|the \w+|our \w+) (look|feel))\b/i;
+const RE_MATCH = /\b(match(es|ing)? (this|that|these|it|the reference)|copy|clone|replicate|recreate|imitate|reproduce|same as|exactly like|just like|pixel[- ]perfect|1:1|look(s)? like (this|that|these|it)|like (this|that) (site|page|one|design|reference|screenshot|image))\b/i;
+const RE_HAS_REF = /https?:\/\/|\b(screenshot|image|picture|reference|attached|this (site|page|design|one))\b/i;
 const RE_QUICK = /\b(quick(ly)?|fast|cheaper|light(weight)?|in a hurry|short on time|on a budget|low[- ]cost)\b/i;
 const RE_DEEP = /\b(deep|thorough(ly)?|in[- ]depth|exhaustive|full research)\b/i;
 
@@ -39,6 +43,7 @@ export function resolveDepth({ mode, request = "", flags = {} } = {}) {
   if (mode === "audit") return "quick";
   if (RE_DEEP.test(request)) return "deep";
   if (RE_QUICK.test(request)) return "quick";
+  if (mode === "match") return "standard";
   return mode === "review" ? "standard" : "deep";
 }
 
@@ -51,7 +56,8 @@ const RE_WAIT = /\b(wait for|let me (pick|choose|decide)|preview[- ]first|before
 export function resolveMode({ request = "", hasExistingProject = false, flags = {} } = {}) {
   let mode = flags.mode;
   if (!mode) {
-    if (RE_AUDIT.test(request) && !RE_REDESIGN.test(request) && hasExistingProject) mode = "audit";
+    if (RE_MATCH.test(request) && RE_HAS_REF.test(request)) mode = "match";
+    else if (RE_AUDIT.test(request) && !RE_REDESIGN.test(request) && hasExistingProject) mode = "audit";
     else if (RE_REVIEW.test(request) && !RE_REDESIGN.test(request)) mode = "review";
     else if (RE_RESEARCH_ONLY.test(request)) mode = "research";
     else if (RE_REDESIGN.test(request) && hasExistingProject) mode = "redesign";
@@ -59,18 +65,18 @@ export function resolveMode({ request = "", hasExistingProject = false, flags = 
   }
   if (!PHASES_BY_MODE[mode]) throw new Error(`unknown mode: ${mode}`);
   const wait = flags.wait ?? RE_WAIT.test(request);
-  const edits = mode === "redesign";
+  const edits = mode === "redesign" || (mode === "match" && hasExistingProject);
   // Asking for a redesign is the authorization to edit. research/review never authorize edits.
   const depth = resolveDepth({ mode, request, flags });
   return { mode, depth, estimate: ESTIMATES[mode === "audit" ? "audit" : depth], wait: edits ? wait : false, edits, authorized: edits };
 }
 
-export function initState({ mode, wait = false, authorized = mode === "redesign" }) {
+export function initState({ mode, wait = false, authorized = mode === "redesign" || mode === "match" }) {
   return { mode, wait, authorized, phase: "capability", chosen: false, blocked: null };
 }
 
 export function canEdit(state) {
-  return state.mode === "redesign" && state.authorized === true && state.phase === "implement";
+  return (state.mode === "redesign" || state.mode === "match") && state.authorized === true && state.phase === "implement";
 }
 
 function nextPhase(state) {

@@ -1,0 +1,107 @@
+// Scores how closely a build matches a reference, from two measurements taken by inspect-ref.mjs at the same width.
+// Every check names what was compared, both values and the tolerance, so a miss says exactly what to change.
+// Colours are compared only with { colors: true }: a match run usually keeps the user's own brand colours.
+
+const rel = (a, b) => Math.abs(a - b) / Math.max(Math.abs(a), 1e-9);
+const median = (xs) => { const s = xs.slice().sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+const norm = (f) => String(f || "").toLowerCase().replace(/\s+/g, " ").trim();
+const rgb = (h) => { const m = String(h || "").match(/^#([0-9a-f]{6})$/i); return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+const colorDist = (a, b) => { const x = rgb(a), y = rgb(b); return x && y ? Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) : Infinity; };
+
+/** "transform 600ms cubic-bezier(0.2, 0, 0, 1)" -> { prop, ms, ease } */
+export function parseTransition(s) {
+  const m = String(s).match(/^(\S+)\s+(\d+)ms\s+(.+)$/);
+  return m ? { prop: m[1], ms: Number(m[2]), ease: m[3].trim() } : null;
+}
+
+/** Same easing family: equal keywords, or cubic-beziers whose four numbers are each within 0.15. */
+export function sameEase(a, b) {
+  const nums = (s) => (String(s).match(/cubic-bezier\(([^)]+)\)/) || [])[1]?.split(",").map(Number);
+  const x = nums(a), y = nums(b);
+  if (x && y) return x.every((v, i) => Math.abs(v - y[i]) <= 0.15);
+  const kw = { ease: "0.25,0.1,0.25,1", "ease-in": "0.42,0,1,1", "ease-out": "0,0,0.58,1", "ease-in-out": "0.42,0,0.58,1", linear: "0,0,1,1" };
+  const ax = x || kw[String(a).trim()]?.split(",").map(Number), by = y || kw[String(b).trim()]?.split(",").map(Number);
+  return Boolean(ax && by && ax.every((v, i) => Math.abs(v - by[i]) <= 0.15));
+}
+
+const smooth = (m) => Boolean(m?.libraries && (m.libraries.lenis || m.libraries.locomotive || m.libraries.smoothScrollCss));
+
+/**
+ * Compare one width. `ref` and `build` are the per-width objects of two .inspect.json files:
+ * { spec, scrollAnimations } where spec is the page measurement.
+ */
+export function compareWidth(ref, build, { colors = false } = {}) {
+  const checks = [];
+  const add = (area, what, refV, buildV, ok, tolerance) => checks.push({ area, what, ref: refV, build: buildV, ok: Boolean(ok), tolerance });
+  const R = ref.spec, B = build.spec;
+
+  for (const role of ["h1", "h2", "h3", "p", "button", "body"]) {
+    const r = R.roles?.[role], b = B.roles?.[role];
+    if (!r) continue;
+    if (!b) { add("type", `${role} exists`, "yes", "missing", false, "present"); continue; }
+    add("type", `${role} size`, `${r.size}px`, `${b.size}px`, rel(r.size, b.size) <= 0.1, "within 10%");
+    add("type", `${role} weight`, r.weight, b.weight, Math.abs(r.weight - b.weight) <= 100, "within 100");
+    add("type", `${role} family`, r.family, b.family, norm(r.family) === norm(b.family), "same family");
+    if (r.lineHeight && b.lineHeight) add("type", `${role} line height`, r.lineHeight.toFixed(2), b.lineHeight.toFixed(2), Math.abs(r.lineHeight - b.lineHeight) <= 0.12, "within 0.12");
+    if (r.letterSpacing !== undefined && b.letterSpacing !== undefined && role !== "body") add("type", `${role} letter spacing`, `${r.letterSpacing.toFixed(3)}em`, `${b.letterSpacing.toFixed(3)}em`, Math.abs(r.letterSpacing - b.letterSpacing) <= 0.02, "within 0.02em");
+  }
+  if (R.roles?.h1 && R.roles?.body && B.roles?.h1 && B.roles?.body) {
+    const rs = R.roles.h1.size / R.roles.body.size, bs = B.roles.h1.size / B.roles.body.size;
+    add("type", "headline to body scale", `${rs.toFixed(2)}x`, `${bs.toFixed(2)}x`, rel(rs, bs) <= 0.12, "within 12%");
+  }
+
+  const bRadii = (B.shape?.radii || []).map((x) => x.value);
+  for (const { value, weight } of (R.shape?.radii || []).slice(0, 3)) {
+    if (weight < 2) continue;
+    const near = bRadii.find((v) => Math.abs(v - value) <= 2);
+    add("shape", `radius ${value}px`, `${value}px`, near !== undefined ? `${near}px` : bRadii.join(", ") || "none", near !== undefined, "within 2px");
+  }
+  add("shape", "shadows", (R.shape?.shadows || []).length ? "yes" : "no", (B.shape?.shadows || []).length ? "yes" : "no", Boolean((R.shape?.shadows || []).length) === Boolean((B.shape?.shadows || []).length), "same");
+
+  const rs = R.layout?.sections || [], bs = B.layout?.sections || [];
+  add("layout", "section count", rs.length, bs.length, Math.abs(rs.length - bs.length) <= 1, "within 1");
+  const pad = (xs) => median(xs.map((s) => s.paddingTop + s.paddingBottom));
+  if (rs.length && bs.length) add("layout", "section padding (median)", `${pad(rs)}px`, `${pad(bs)}px`, rel(pad(rs) || 1, pad(bs) || 1) <= 0.2, "within 20%");
+  const rGap = R.layout?.gaps?.[0]?.value, bGaps = (B.layout?.gaps || []).map((g) => g.value);
+  if (rGap) { const near = bGaps.find((v) => rel(rGap, v) <= 0.2); add("layout", "main gap", `${rGap}px`, near !== undefined ? `${near}px` : bGaps.join(", ") || "none", near !== undefined, "within 20%"); }
+  const rC = R.layout?.containers?.[0]?.value, bC = B.layout?.containers?.[0]?.value;
+  if (rC && bC) add("layout", "container width", `${rC}px`, `${bC}px`, rel(rC, bC) <= 0.06, "within 6%");
+  const rE = R.layout?.edges?.[0]?.value, bE = B.layout?.edges?.[0]?.value;
+  if (rE !== undefined && bE !== undefined) add("layout", "main content edge", `${rE}px`, `${bE}px`, Math.abs(rE - bE) <= 16, "within 16px");
+  const rG = R.layout?.grids?.[0]?.value, bG = (B.layout?.grids || []).map((g) => g.value);
+  if (rG) add("layout", "grid", rG, bG.includes(rG) ? rG : bG[0] || "none", bG.includes(rG), "same column count");
+  if (R.media && B.media) add("layout", "first-screen picture cover", R.media.firstScreenCover, B.media.firstScreenCover, Math.abs(R.media.firstScreenCover - B.media.firstScreenCover) <= 0.15, "within 0.15");
+
+  const rT = (R.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
+  const bT = (B.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
+  add("motion", "hover and state transitions", rT.length ? "yes" : "no", bT.length ? "yes" : "no", Boolean(rT.length) === Boolean(bT.length), "same");
+  if (rT.length && bT.length) {
+    add("motion", "transition duration (median)", `${median(rT.map((t) => t.ms))}ms`, `${median(bT.map((t) => t.ms))}ms`, rel(median(rT.map((t) => t.ms)), median(bT.map((t) => t.ms))) <= 0.3, "within 30%");
+    add("motion", "transition easing", rT[0].ease, bT[0].ease, bT.some((t) => sameEase(rT[0].ease, t.ease)), "same curve family");
+  }
+  const loadR = (R.motion?.running || []).length, loadB = (B.motion?.running || []).length;
+  add("motion", "entrance or running animation", loadR ? "yes" : "no", loadB ? "yes" : "no", Boolean(loadR) === Boolean(loadB), "same");
+  const scrR = (ref.scrollAnimations || []).length, scrB = (build.scrollAnimations || []).length;
+  add("motion", "scroll-triggered animation", scrR ? `${scrR}` : "none", scrB ? `${scrB}` : "none", Boolean(scrR) === Boolean(scrB), "both or neither");
+  add("motion", "smooth (inertia) scrolling", smooth(R.motion) ? "yes" : "no", smooth(B.motion) ? "yes" : "no", smooth(R.motion) === smooth(B.motion), "same");
+
+  if (colors) {
+    for (const [what, key] of [["main background", "background"], ["main text colour", "text"]]) {
+      const r = R.color?.[key]?.[0]?.value, b = B.color?.[key]?.[0]?.value;
+      if (r && b) add("color", what, r, b, colorDist(r, b) <= 40, "within 40 (RGB distance)");
+    }
+  }
+
+  const passed = checks.filter((c) => c.ok).length;
+  return { score: checks.length ? Math.round((passed / checks.length) * 100) : 0, passed, total: checks.length, checks };
+}
+
+/** Compare every width the reference was measured at. The overall score is the mean of the widths. */
+export function compareInspections(ref, build, opts = {}) {
+  const widths = {};
+  for (const w of Object.keys(ref.widths || {})) if (build.widths?.[w]) widths[w] = compareWidth(ref.widths[w], build.widths[w], opts);
+  const scores = Object.values(widths).map((x) => x.score);
+  return { score: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0, widths };
+}
+
+export const MATCH_THRESHOLD = 80;

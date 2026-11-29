@@ -19,11 +19,13 @@ export function createRun({ out, slug, id, ceiling = "C", mode = "redesign", dep
   const dir = join(out, "design-research-check", rid);
   if (existsSync(dir)) throw new Error(`run already exists, refusing to overwrite: ${dir}`);
   mkdirSync(dir, { recursive: true });
-  for (const sub of SUBDIRS) mkdirSync(join(dir, sub));
+  const subdirs = mode === "match" ? [...SUBDIRS, "match"] : SUBDIRS;
+  const files = mode === "match" ? [...RUN_FILES, "match-spec.md"] : RUN_FILES; // a match run also plans element by element
+  for (const sub of subdirs) mkdirSync(join(dir, sub));
   const vars = { run_id: rid, ceiling, mode, depth };
-  for (const f of RUN_FILES) {
+  for (const f of files) {
     const body = readFileSync(join(TEMPLATES, f), "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? `{{${k}}}`);
     writeFileSync(join(dir, f), body);
   }
-  return { dir, id: rid, files: [...RUN_FILES, ...readdirSync(dir).filter((x) => SUBDIRS.includes(x))] };
+  return { dir, id: rid, files: [...files, ...readdirSync(dir).filter((x) => subdirs.includes(x))] };
 }

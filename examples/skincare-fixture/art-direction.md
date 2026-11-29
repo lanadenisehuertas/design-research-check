@@ -10,6 +10,7 @@
 - Images: warm photographs of the products in daylight, placeholders marked until the client supplies them (R04)
 - Composition: a 7/5 split hero; the photograph bleeds off the right edge, the only break in the grid (R07)
 - Signature: the pressed-leaf plate beside each product, readable as a label
+- Anchor: R01, built to its editorial grid and type scale
 - Refs: R01, R03, R04, R06, R07
 - Critique: beside R01 and R04 the first render had a flat, small headline and a boxed photo; the headline went to 4x and the photo now bleeds off the edge.
 
@@ -21,6 +22,7 @@
 - Images: line drawings made for the proposal, and one product photograph per specimen (placeholder)
 - Composition: a strict four-column drawer grid; the first specimen is set twice as large and breaks the row
 - Signature: the numbered specimen labels, like a cabinet of drawers
+- Anchor: R02, built to its specimen-label layout
 - Refs: R02, R03, R04
 - Critique: beside R03 the labels were too faint and the drawer read as a plain card grid; line weight went up and the first specimen now breaks the row.
 
@@ -32,5 +34,6 @@
 - Images: one product photograph in the answer panel (placeholder), nothing decorative
 - Composition: a single column on phones, thumb-first; on desktop the chooser sits in the left third and the answer overlaps the photo
 - Signature: the answer panel that names one product and its oil
+- Anchor: R05, built to its product grid
 - Refs: R02, R05, R07
 - Critique: beside R05 the chooser took two screens on a phone; the steps now sit in one row of large tap targets.

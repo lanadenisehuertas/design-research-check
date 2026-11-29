@@ -17,6 +17,7 @@ export function platformOf(url) {
   if (/behance\.net$|mir-s3-cdn-cf\.behance\.net$/.test(h)) return "behance";
   if (/dribbble\.com$/.test(h)) return "dribbble";
   if (/cosmos\.so$/.test(h)) return "cosmos";
+  if (/(^|\.)mobbin\.com$/.test(h)) return "mobbin";
   if (/collectui\.com$/.test(h)) return "collectui";
   if (/wallofportfolios\./.test(h)) return "wallofportfolios";
   if (/(^|\.)aceternity\.com$/.test(h)) return "aceternity";

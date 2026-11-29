@@ -17,9 +17,16 @@ field is filled, and that the card cites inspected references from the ledger.
 - **Concept:** one sentence that says what the page is about, built from a fact on the fact sheet. Not adjectives.
   "Clean, modern and premium" is not a concept. "Every bag leaves on a docket: roast Tuesday, ship Wednesday" is.
   Test: could a competitor use the same sentence? Then it says nothing (the rival-name test, applied to the idea).
-- **Graphic device:** at least one thing *made* for this business, from its own world. A stamp, a label, a ticket,
-  a week strip, a map, a lot number, a spec table, a cut-paper picture of where something comes from, a ruler, a
-  receipt. It must carry information, not decorate. Name the references it comes from.
+- **Anchor:** the one real, shipped reference this proposal is built to: a live site, a Mobbin or Behance shot of a
+  real product. Measure it (`inspect-ref.mjs --url <its live site> --out "$RUN/refs" --name <ID>`), take its type
+  scale, spacing, grid, image placement and motion as the proposal's numbers, then score the render
+  (`compare-ref.mjs --ref "$RUN/refs/<ID>.inspect.json" --build "$RUN/proposals/a.html" --out "$RUN/proposals" --name a`).
+  The gate needs 70 or more. The concept, words, photographs, colours and product stay the client's; the anchor's
+  logo, artwork, photographs and copy are never taken. Three proposals take three different anchors. A proposal
+  imagined from a list of devices, with no anchor, is what reads as AI-made.
+- **Graphic device:** at least one thing *made* for this business, from its own world, drawn in the anchor's visual
+  language: the product itself shot or rendered like a studio packshot, an origin list, a spec table, a map, a
+  schedule. It must carry information, not decorate. Name the references it comes from.
 - **Type:** a display face with a character that fits the concept, and a working face. Say the role of each. The
   largest text on the first screen is at least three times the body size; real scale contrast is the cheapest way
   to look designed. Never one default sans for everything.
@@ -46,15 +53,18 @@ The proposals differ in concept first: one built on the product (the label, the 
 type, colour and composition because the concept demands it. Three recolours of one layout fail the point of the
 step, and the gate already warns when every proposal shares a primary font.
 
-## The craft layer (where templates stay empty)
+## The craft layer comes from the anchor
 
-Small things a designer adds without being asked. Use the ones the concept supports, not all of them:
-- Spec rows with dot leaders; numbered lots (Nº 01); a short fact strip above the nav.
-- Hairline rules and registration marks; a visible grid in a poster-like direction.
-- Outline type for the one quiet word in a stack; italics that carry the fact.
-- A turning badge or a stamp with real text on a path; perforated or torn edges on a ticket.
-- Photographs cropped with intent: a circle, an arch, a full bleed, a tall frame; never every picture the same box.
-- Buttons in the brand's voice (a hard offset shadow on a docket, a soft pill on a label) but still one system.
+The finish a designer adds without being asked (the hairline under the nav, the way a price sits beside a button, the
+hover on a product tile, the pace of a reveal) is copied from the anchor and its relatives, measured, not invented.
+Real sites are quieter than an agent's idea of "designed": small type, few devices, one strong picture per screen.
+
+These read as AI-made in a sample of agent proposals, and a page that uses any of them needs a reason in the card:
+- rubber stamps, badges with text on a circle path, perforated or torn ticket edges, rotated stickers;
+- giant numerals (01, 02, 03) as section decoration; outline type for "the quiet word" in a stack;
+- every picture in a circle or an arch; cartoon or cut-paper drawings standing in for the product;
+- tracked uppercase mono eyebrow labels over every section; a marquee of adjectives or tasting notes;
+- condensed capitals shouting the whole first screen when the anchor sets its headline quietly.
 
 ## What this step is not
 
@@ -62,4 +72,5 @@ Small things a designer adds without being asked. Use the ones the concept suppo
 - Not effects: no shader backgrounds, glows, beams or particles to make a plain page look busy. Those are tells.
 - Not invention of facts: a roast curve with made-up temperatures, a fake award or an invented number is still a lie
   when it is drawn beautifully.
-- Not copying: take a device's logic (a spec table on a bag label), never another brand's artwork, name or layout.
+- Not copying the anchor's identity: take its measurements, structure and motion; never its logo, artwork,
+  photographs, words or product design.

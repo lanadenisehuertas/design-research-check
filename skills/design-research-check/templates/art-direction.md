@@ -4,7 +4,8 @@ One card per proposal. Every line is required; see `references/art-direction.md`
 
 ## A: <name>
 - Concept: <one sentence built from a fact on the fact sheet, not adjectives>
-- Graphic device: <a thing made for this business that carries information> [refs: ]
+- Anchor: <the one real, shipped reference this proposal is built to (an ID), measured with inspect-ref and scored with compare-ref>
+- Graphic device: <a thing made for this business that carries information, in the anchor's visual language> [refs: ]
 - Type: <display face and its role>; <working face and its role>; largest first-screen text is <n>x the body
 - Colour: <dominant field>, <ink>, <accent>, and why each belongs to the subject
 - Images: <what is pictured, and whether it is the client's, a licensed stand-in or drawn for the proposal>
@@ -15,6 +16,7 @@ One card per proposal. Every line is required; see `references/art-direction.md`
 
 ## B: <name>
 - Concept: <...>
+- Anchor: <...>
 - Graphic device: <...>
 - Type: <...>
 - Colour: <...>
