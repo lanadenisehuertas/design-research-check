@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+Landing page:
+- Scroll-driven motion on every section, scrubbed by the scroll position rather than fired once on reveal: the
+  AI-tell sticker stamps on, the proposal tabs and comparison rise in, the measured table writes itself row by row,
+  the run steps, output cards and source rows deal in, the time-per-depth bars draw left to right, the install
+  commands wipe on, the right-hand panels drift for depth, and the closing call settles at the end of the page.
+  A line under the nav tracks progress through the page. Under reduced motion nothing moves; text is never hidden
+  before the script runs.
+- The share image is now a frame from the trailer, with absolute share tags and a canonical link.
+
 ## 0.1.0-beta.3 (2026-11-29)
 
 Art direction, the step that was missing. A page can pass every check and still read as a clean template. This

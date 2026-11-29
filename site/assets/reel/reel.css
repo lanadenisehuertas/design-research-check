@@ -127,3 +127,8 @@ html:not(.reel-on) .reel__stage { display: none; }
   .rv-stamp { width: 96px; height: 96px; right: -8px; bottom: -30px; font-size: 38px; }
   .rv-stamp small { font-size: 11px; max-width: 70px; }
 }
+
+/* A line under the nav fills as the page scrolls, echoing the trailer's progress line. */
+.page-progress { position: fixed; z-index: 60; left: 0; right: 0; top: var(--nav); height: 2px; pointer-events: none; display: none; }
+.reel-on .page-progress { display: block; }
+.page-progress i { display: block; height: 100%; background: var(--p-accent, #ff4a1f); transform-origin: 0 50%; scale: 0 1; }

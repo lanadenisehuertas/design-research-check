@@ -157,6 +157,7 @@
     </button>
   </div>
 </header>
+<div class="page-progress" data-reel="page" aria-hidden="true"><i data-k="0 1 lin sx:0>1"></i></div>
 <main id="top">
   <section class="hero hero--collage" data-enter data-reel="exit" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
@@ -264,20 +265,20 @@
     </div>
   </section>
 
-  <section class="section g2 ground-inverse run" id="run" aria-labelledby="run-h">
+  <section class="section g2 ground-inverse run" id="run" data-reel="view" aria-labelledby="run-h">
     <div class="wrap">
       <div class="group run__one">
         <div class="run__head">
-          <div><h2 id="run-h">One generic shop page, three art-directed proposals.</h2><p class="run__sub muted">Same coffees and prices, built from 41 inspected references. Drag across the page to compare, or open each proposal live.</p></div>
-          <div class="run__sticker" aria-label="AI-tell score: 14 before, 0 after in all three proposals"><span>AI-tell score</span><b>14<i aria-hidden="true">→</i>0</b></div>
+          <div data-k="0 0.6 out y:72px>0px"><h2 id="run-h">One generic shop page, three art-directed proposals.</h2><p class="run__sub muted">Same coffees and prices, built from 41 inspected references. Drag across the page to compare, or open each proposal live.</p></div>
+          <div class="run__sticker" data-k="0.3 0.62 out r:-24>0 s:1.6>1" aria-label="AI-tell score: 14 before, 0 after in all three proposals"><span>AI-tell score</span><b>14<i aria-hidden="true">→</i>0</b></div>
         </div>
-        <div class="run__tabs" role="group" aria-label="Proposals">
+        <div class="run__tabs" data-ks="0.07 | 0.18 0.62 out y:56px>0px" role="group" aria-label="Proposals">
           <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The roast docket<small>Archivo Condensed, IBM Plex Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#e9dfcc"></i><i style="background:#17130e"></i><i style="background:#c8321b"></i></span></button>
           <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The label<small>Fraunces, Instrument Sans</small></span><span class="run__chips" aria-hidden="true"><i style="background:#1d3a2d"></i><i style="background:#e98e48"></i><i style="background:#b8352b"></i><i style="background:#f5d77c"></i></span></button>
           <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">Pick by taste<small>Bricolage Grotesque, JetBrains Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#c22f22"></i><i style="background:#3b2416"></i><i style="background:#f1efe9"></i></span></button>
         </div>
-        <div class="run__stage" id="run-stage" data-dir="a" data-view="compare">
-          <div class="run__viewer">
+        <div class="run__stage" data-reel="view" id="run-stage" data-dir="a" data-view="compare">
+          <div class="run__viewer" data-k="0 0.75 out s:0.9>1 y:96px>0px">
             <div class="run__views" role="group" aria-label="View">
               <button type="button" class="run__view" aria-pressed="true" data-view="compare">Compare</button>
               <button type="button" class="run__view" aria-pressed="false" data-view="full">Whole page</button>
@@ -301,7 +302,7 @@
               <div class="run__phone"><span class="run__cap">After</span><div class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6468" alt="Proposal A at phone width" loading="lazy"></div></div>
             </div>
           </div>
-          <aside class="run__notes" aria-live="polite">
+          <aside class="run__notes" data-ks="0.08 | 0.25 0.8 out y:72px>0px" aria-live="polite">
             <p class="run__concept"><span class="t-label">Concept</span><b data-f="concept">Every bag leaves on a docket. The week is the brand: roast Tuesday, ship Wednesday.</b></p>
             <ol class="run__list" data-f="notes">
               <li data-n="1"><b>The headline is the fact.</b> Condensed capitals set like a printed form. <span class="run__ref">X08</span></li>
@@ -315,12 +316,12 @@
           </aside>
         </div>
       </div>
-      <div class="group run__two">
-        <div class="run__head run__head--two">
+      <div class="group run__two" data-reel="view">
+        <div class="run__head run__head--two" data-k="0 0.5 out y:56px>0px">
           <h3 class="run__h3">What changed, measured by the plugin's own checks</h3>
           <p class="muted">Scores from <code>detect-slop</code>, findings from <code>audit-ui</code> at 1440, 768 and 390. Each proposal started from an <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">art-direction card</a>.</p>
         </div>
-        <div class="spec-table" role="table" aria-label="Before and the three proposals compared">
+        <div class="spec-table" data-ks="0.06 | 0.12 0.55 out y:32px>0px clip:100>0" role="table" aria-label="Before and the three proposals compared">
           <div class="spec-row spec-row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The roast docket</span><span role="columnheader">B · The label</span><span role="columnheader">C · Pick by taste</span></div>
           <div class="spec-row" role="row"><span role="rowheader">Type</span>
             <span role="cell"><b class="spec-aa" style="font-family:Inter,system-ui,sans-serif;font-weight:700">Aa</b>Inter only</span>
@@ -364,15 +365,15 @@
           <div class="section-head">
             <h2 data-k="0 1 out y:72px>0px" id="how-h">How a research run works. <span class="muted">Each step writes a file you can open.</span></h2>
           </div>
-          <ol class="rows">
+          <ol class="rows" data-ks="0.08 | 0.12 0.6 out y:64px>0px">
             <li><span class="rows__name">1. Brief</span><p>Writes a fact sheet, a voice card and what must stay.</p></li>
             <li><span class="rows__name">2. Research</span><p>Opens each reference and logs what it saw, with its link.</p></li>
             <li><span class="rows__name">3. Proposals</span><p>Renders two or three directions at three widths.</p></li>
             <li><span class="rows__name">4. Build and check</span><p>Builds your pick and audits every render.</p></li>
           </ol>
         </div>
-        <div class="span-6 start-7">
-          <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"References from Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards go into one reference ledger, which feeds the proposals.","sources":[{"label":"Pinterest","icon":"pinterest","sub":"Boards"},{"label":"Behance","icon":"behance","sub":"Case studies"},{"label":"Dribbble","icon":"dribbble","sub":"Shots"},{"label":"Cosmos","icon":"ui:image","sub":"Clusters"},{"label":"Live sites","icon":"ui:globe","sub":"Screenshots"},{"label":"Your boards","icon":"ui:folder","sub":"Saved images"}],"target":{"label":"Reference ledger","icon":"ui:database"},"then":{"label":"Proposals","icon":"ui:layers","meta":"A, B, C"}}</script></div></div>
+        <div class="span-6 start-7" data-reel="through">
+          <div class="panel" data-k="0 1 y:72px>-72px; 0 0.42 out s:0.92>1"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"References from Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards go into one reference ledger, which feeds the proposals.","sources":[{"label":"Pinterest","icon":"pinterest","sub":"Boards"},{"label":"Behance","icon":"behance","sub":"Case studies"},{"label":"Dribbble","icon":"dribbble","sub":"Shots"},{"label":"Cosmos","icon":"ui:image","sub":"Clusters"},{"label":"Live sites","icon":"ui:globe","sub":"Screenshots"},{"label":"Your boards","icon":"ui:folder","sub":"Saved images"}],"target":{"label":"Reference ledger","icon":"ui:database"},"then":{"label":"Proposals","icon":"ui:layers","meta":"A, B, C"}}</script></div></div>
         </div>
       </div>
     </div>
@@ -384,7 +385,7 @@
         <div class="section-head">
           <h2 data-k="0 1 out y:72px>0px" id="outputs-h">What a research run writes. <span class="muted">Real output from the Halden run.</span></h2>
         </div>
-        <div class="grid">
+        <div class="grid" data-reel="view" data-ks="0.14 | 0 0.62 out y:120px>0px r:2>0">
           <article class="card card--row card--open span-6">
             <h3>Audit report at 1440, 768 and 390</h3>
             <p>Contrast, labels, overflow and tap size, checked in headless Chrome.</p>
@@ -435,7 +436,7 @@
           </article>
         </div>
       </div>
-      <div class="grid">
+      <div class="grid" data-reel="view" data-ks="0.14 | 0 0.62 out y:120px>0px r:2>0">
         <article class="card card--row card--open span-6">
           <h3>Reference ledger: 41 inspected</h3>
           <p>What it saw, what to take and what to leave, with the source link.</p>
@@ -488,7 +489,7 @@
             <p>Pinterest, Behance, Dribbble and Cosmos decide what a page should look like. Six component libraries supply how a part is built and moves, restyled to your tokens.</p>
           </div>
         </div>
-        <ul class="rows span-6 start-7">
+        <ul class="rows span-6 start-7" data-ks="0.06 | 0.08 0.55 out y:48px>0px clip:100>0">
           <li><span class="rows__name">Aceternity UI</span><p>Hero and feature sections, bento grids, backgrounds.</p><span class="rows__value">Free components</span></li>
           <li><span class="rows__name">ObsidianUI</span><p>Animated buttons, menus, galleries, text reveals.</p><span class="rows__value">MIT</span></li>
           <li><span class="rows__name">BoardUI</span><p>Dashboards, data tables, charts and agent UI.</p><span class="rows__value">See its licence</span></li>
@@ -513,13 +514,13 @@
           </div>
           <p class="measure">It never logs in, passes a bot check or uses a paid asset you have no licence for. A blocked page is logged as blocked.</p>
         </div>
-        <div class="span-6 start-7">
-          <div class="panel">
+        <div class="span-6 start-7" data-reel="through">
+          <div class="panel" data-k="0 1 y:72px>-72px; 0 0.42 out s:0.92>1">
             <div class="depths" role="img" aria-label="Minutes per run by depth: audit 88 seconds measured at 29 cents, quick 8 to 12 minutes estimated, standard 10 to 20 minutes estimated, deep 15 to 30 minutes measured at 4 to 8 dollars">
-              <div class="depths__row"><span class="depths__name">Audit</span><span class="depths__track"><i class="is-measured" style="--a:0;--b:1.5"></i></span><span class="depths__val">88 s · $0.29</span></div>
-              <div class="depths__row"><span class="depths__name">Quick</span><span class="depths__track"><i style="--a:8;--b:12"></i></span><span class="depths__val">8–12 min</span></div>
-              <div class="depths__row"><span class="depths__name">Standard</span><span class="depths__track"><i style="--a:10;--b:20"></i></span><span class="depths__val">10–20 min</span></div>
-              <div class="depths__row"><span class="depths__name">Deep</span><span class="depths__track"><i class="is-measured" style="--a:15;--b:30"></i></span><span class="depths__val">15–30 min · $4–8</span></div>
+              <div class="depths__row"><span class="depths__name">Audit</span><span class="depths__track"><i class="is-measured" style="--a:0;--b:1.5" data-k="0.10 0.27 out clip:100>0"></i></span><span class="depths__val">88 s · $0.29</span></div>
+              <div class="depths__row"><span class="depths__name">Quick</span><span class="depths__track"><i style="--a:8;--b:12" data-k="0.15 0.32 out clip:100>0"></i></span><span class="depths__val">8–12 min</span></div>
+              <div class="depths__row"><span class="depths__name">Standard</span><span class="depths__track"><i style="--a:10;--b:20" data-k="0.20 0.37 out clip:100>0"></i></span><span class="depths__val">10–20 min</span></div>
+              <div class="depths__row"><span class="depths__name">Deep</span><span class="depths__track"><i class="is-measured" style="--a:15;--b:30" data-k="0.25 0.42 out clip:100>0"></i></span><span class="depths__val">15–30 min · $4–8</span></div>
               <div class="depths__axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
               <div class="depths__key" aria-hidden="true"><span><i class="is-measured"></i>Measured</span><span><i></i>Estimate</span></div>
             </div>
@@ -536,16 +537,16 @@
           <div class="section-head">
             <h2 data-k="0 1 out y:72px>0px" id="install-h">Install in Claude Code. <span class="muted">Two commands.</span></h2>
           </div>
-          <pre class="cmd" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
+          <pre class="cmd" data-k="0.1 0.6 out clip:100>0" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
 claude plugin install design-research-check@design-research-check-marketplace</pre>
-          <ul class="rows install__hosts">
+          <ul class="rows install__hosts" data-ks="0.07 | 0.2 0.65 out y:48px>0px">
             <li><span class="rows__name">Codex</span><p>codex plugin marketplace add, then codex plugin add, with the same names.</p></li>
             <li><span class="rows__name">Cursor</span><p>Customize, then “From GitHub Repository”.</p></li>
             <li><span class="rows__name">Other agents</span><p>Paste the standalone prompt from the repo. Needs Node 20 and Chrome or Edge.</p></li>
           </ul>
         </div>
-        <div class="span-6 start-7">
-          <div class="panel">
+        <div class="span-6 start-7" data-reel="through">
+          <div class="panel" data-k="0 1 y:72px>-72px; 0 0.42 out s:0.92>1">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:32px;--ay-sm:16px">
               <div class="ui ui-panel ui-term" data-ui="terminal-run">
                 <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">your-site</span><span class="ui-meta">claude</span><span class="ui-spacer"></span></div>
@@ -569,17 +570,17 @@ claude plugin install design-research-check@design-research-check-marketplace</p
     </div>
   </section>
 </main>
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" data-reel="view" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head">
+      <div class="section-head" data-k="0 0.7 out y:96px>0px">
         <h2 id="close-h">Install design-research-check</h2>
         <p>Free public beta, MIT licence, version 0.1.0-beta.3.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" data-k="0.12 0.75 out y:72px>0px s:0.94>1" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
-      <div class="grid">
+      <div class="grid" data-ks="0.05 | 0.25 0.8 out y:40px>0px">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top">design-research-check</a>
           <p class="footer__lede">An open-source skill that makes coding agents research design before they change it.</p>
