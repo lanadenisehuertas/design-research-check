@@ -1,6 +1,6 @@
 {
   "name": "design-research-check",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "private": true,
   "type": "module",
   "description": "Evidence-led design research and redesign: research real references on Pinterest, Behance, Dribbble and Cosmos, show rendered proposals, implement the chosen direction, verify the render.",

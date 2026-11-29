@@ -249,9 +249,35 @@ function drcAudit(doc, win) {
     add("fold-action", "minor", "no call to action outside the navigation in the first screen; the main action sits below the fold", actions[0]);
   }
 
+  // A first screen with nothing made or pictured in it: no photograph, drawing, video or canvas of real size, no
+  // background image, and no type large enough to be the picture itself. It passes every other check and still
+  // reads as a template (a headline, a line, two buttons, boxes).
+  const fw = win.innerWidth || 1440;
+  const inFold = (r) => r.bottom > 0 && r.top < vh && r.right > 0 && r.left < fw;
+  const area = (r) => Math.max(0, Math.min(r.right, fw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+  const pictured = Array.from(doc.querySelectorAll("img, svg, video, canvas, picture, [style*='url(']")).some((el) => {
+    if (!visible(el)) return false;
+    const r = el.getBoundingClientRect();
+    return inFold(r) && area(r) >= fw * vh * 0.04;
+  }) || Array.from(doc.querySelectorAll("body *")).some((el) => {
+    const bi = cs(el).backgroundImage;
+    if (!bi || !/url\(/.test(bi)) return false;
+    const r = el.getBoundingClientRect();
+    return inFold(r) && area(r) >= fw * vh * 0.04;
+  });
+  const bodySize = parseFloat(cs(doc.querySelector("p") || doc.body).fontSize) || 16;
+  const biggest = Math.max(0, ...Array.from(doc.querySelectorAll("h1, h2, p, span, a, strong, b, div"))
+    .filter((el) => visible(el) && inFold(el.getBoundingClientRect()) && Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
+    .map((el) => parseFloat(cs(el).fontSize) || 0));
+  if (!pictured && biggest < bodySize * 3) {
+    add("flat-first-screen", "major", "the first screen has no picture and no large type (largest text " + Math.round(biggest) + "px, body " + Math.round(bodySize) + "px): it reads as a template; show the work, the product or the place, or set a fact large enough to be the picture", doc.querySelector("h1") || doc.body);
+  }
+
   const looks = new Map();
   for (const el of doc.querySelectorAll("button, a[href], input[type=submit]")) {
     if (!visible(el)) continue;
+    // a toggle, tab or disclosure is a control with its own look (a segmented switch), not an action button
+    if (el.matches("[aria-pressed], [role=tab], [role=switch], [role=radio], [aria-expanded]")) continue;
     const s = cs(el);
     const bg = parseColor(s.backgroundColor);
     const boxed = (bg && bg.a > 0.1) || parseFloat(s.borderTopWidth) > 0;

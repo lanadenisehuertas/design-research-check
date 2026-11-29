@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "templates");
-const RUN_FILES = ["brief.md", "baseline.md", "queries.md", "synthesis.md", "design-spec.md", "decision-map.md", "verification.md", "references.json"];
+const RUN_FILES = ["brief.md", "baseline.md", "queries.md", "synthesis.md", "design-spec.md", "art-direction.md", "decision-map.md", "verification.md", "references.json"];
 const SUBDIRS = ["baseline", "refs", "proposals", "final"];
 
 export function runId({ slug, now = new Date() }) {

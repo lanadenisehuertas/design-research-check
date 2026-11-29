@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.0-beta.3 (2026-11-29)
+
+Art direction, the step that was missing. A page can pass every check and still read as a clean template. This
+release adds the graphic designer's pass between the spec and the proposals:
+- `references/art-direction.md` and `templates/art-direction.md`: one card per proposal with a concept built from a
+  fact (not adjectives), a graphic device made for the business that carries information, type with real scale
+  contrast, colour assigned to meaning, what the images show and where they come from, the one deliberate break in
+  the grid, the signature moment, at least three inspected references, and a critique written after the first
+  render beside the strongest references.
+- Gate: research and redesign runs need `art-direction.md` with a filled card per proposal. It fails a concept that
+  is only adjectives, an empty field, a critique under 20 characters, or fewer than three inspected references.
+- New render check `flat-first-screen`: the first screen has no picture of real size and no type at least three
+  times the body size.
+- The button-look count no longer counts toggles, tabs and disclosure buttons (`aria-pressed`, `role=tab`,
+  `aria-expanded`) as action buttons.
+- The three proposals must differ in concept first: one built on the product, one on a fact, one on how people choose.
+
+Landing page:
+- The run section is now interactive: switch between the three proposals, drag to compare with the original, numbered
+  pins tied to notes that cite the references, a whole-page view that scrolls both pages together, a phone view, and
+  a measured comparison of type, colour, graphic device, AI-tell score and audit findings.
+- The three Halden proposals were rebuilt with the art-direction step (the roast docket, the label, pick by taste)
+  and are published as live pages under `site/samples/halden/` with their cards. Each scores 0 on the AI-tell scan
+  (the original scores 14) and has 0 critical audit findings at 1440, 768 and 390.
+
 ## 0.1.0-beta.2 (2026-11-29)
 
 Taste rules, from a study of a design-taste skill:

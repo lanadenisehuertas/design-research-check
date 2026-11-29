@@ -66,7 +66,49 @@ function unwaivedCritical(dir, file, waivers) {
 
 /** Unfilled template markers left in a file mean the phase was skipped. */
 function stillTemplate(text) {
-  return /\[assumed\|stated\] \.\.\.|\| P1 \| \| \| \||\| 1 \| pinterest \| mood\/composition \| \| \| \||- \*\*D1\*\*\s+\[refs: \]|### Direction A:\s*\n### Direction B:/.test(text);
+  return /\[assumed\|stated\] \.\.\.|\| P1 \| \| \| \||\| 1 \| pinterest \| mood\/composition \| \| \| \||- \*\*D1\*\*\s+\[refs: \]|### Direction A:\s*\n### Direction B:|- Concept: <one sentence/.test(text);
+}
+
+const AD_FIELDS = ["Concept", "Graphic device", "Type", "Colour", "Images", "Composition", "Signature", "Refs", "Critique"];
+const ADJECTIVES = /^(?:(?:clean|modern|minimal|minimalist|premium|elegant|bold|simple|sleek|fresh|warm|luxurious|playful|professional|timeless|contemporary|sophisticated|vibrant|calm)[\s,.;]*(?:and\s+)?)+$/i;
+
+/**
+ * Art direction: one card per proposal in art-direction.md (## A: name ... ## B: name), every field filled,
+ * a concept that is more than adjectives, and at least three inspected references from the ledger.
+ * @returns {{errors: string[], warnings: string[]}}
+ */
+export function checkArtDirection({ text, proposals, ledger }) {
+  const errors = [];
+  const warnings = [];
+  const cards = new Map();
+  for (const part of text.split(/^##\s+/m).slice(1)) {
+    const m = part.match(/^([A-Ca-c])\b/);
+    if (m) cards.set(m[1].toLowerCase(), part);
+  }
+  const byId = new Map((ledger?.references ?? []).map((r) => [r.id, r]));
+  for (const p of proposals) {
+    const key = p.replace(/\.html$/, "").toLowerCase().slice(0, 1);
+    const card = cards.get(key);
+    if (!card) { errors.push(`art-direction.md has no card for proposal ${p} (a "## ${key.toUpperCase()}: <name>" section)`); continue; }
+    const field = (name) => {
+      const m = card.match(new RegExp(`^[-*]\\s*\\**${name}\\**:\\s*(.*)$`, "im"));
+      return m ? m[1].trim() : null;
+    };
+    for (const f of AD_FIELDS) {
+      const v = field(f);
+      if (v === null || v.length < 3 || /^<.*>$/.test(v)) errors.push(`art-direction card ${key.toUpperCase()}: "${f}" is empty`);
+    }
+    const concept = field("Concept");
+    if (concept && (ADJECTIVES.test(concept.replace(/[.!]$/, "")) || concept.split(/\s+/).length < 6)) {
+      errors.push(`art-direction card ${key.toUpperCase()}: the concept "${concept}" is adjectives, not an idea; say what the page is about, from a fact`);
+    }
+    const critique = field("Critique");
+    if (critique && critique.length < 20) errors.push(`art-direction card ${key.toUpperCase()}: the critique is too short; compare the render with the strongest references and say what changed`);
+    const ids = [...new Set(card.match(/\b[A-Z]{1,2}\d{1,3}[a-z]?\b/g) ?? [])].filter((id) => byId.has(id));
+    const inspected = ids.filter((id) => byId.get(id).evidence_type?.startsWith("visually_inspected"));
+    if (ledger && inspected.length < 3) errors.push(`art-direction card ${key.toUpperCase()} cites ${inspected.length} inspected references; needs at least 3`);
+  }
+  return { errors, warnings };
 }
 
 /**
@@ -167,6 +209,13 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     // Directions must differ in more than color: the same primary face in every proposal usually means one layout recolored.
     const faces = props.map((p) => findFonts(readFileSync(join(dir, "proposals", p), "utf8"))[0]?.family).filter(Boolean);
     if (faces.length >= 2 && new Set(faces).size === 1) warnings.push(`every proposal uses the same primary font (${faces[0]}); directions should differ in type and composition, not only color`);
+    // The graphic designer's pass: a concept, a made device and a critique per proposal, before and after rendering.
+    const ad = props.length ? need("art-direction.md") : null;
+    if (ad) {
+      const r = checkArtDirection({ text: ad, proposals: props, ledger });
+      errors.push(...r.errors);
+      warnings.push(...r.warnings);
+    }
     if (!noRender) {
       const shots = [...images(dir, "proposals"), ...images(dir, "final")].filter((f) => !/^final-|^after-/i.test(f));
       if (shots.length < props.length * 2) errors.push(`${shots.length} proposal renders found; need desktop and mobile for each proposal (or pass --no-render and disclose it)`);

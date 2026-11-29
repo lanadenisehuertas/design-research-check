@@ -40,6 +40,9 @@ test("audit-ui flags the classic UI defects on a bad page", { skip: NO_BROWSER &
 test("audit-ui passes a clean page", { skip: NO_BROWSER && "no browser available" }, () => {
   assert.equal(probe.code, 0, JSON.stringify(probe.json.summary));
   assert.equal(probe.json.counts.critical, 0);
+  // a segmented switch of toggle buttons is a control, not four button looks
+  assert.ok(!probe.json.summary.some((s) => s.id === "button-styles"), "toggles (aria-pressed) are not counted as button looks");
+  assert.ok(!probe.json.summary.some((s) => s.id === "flat-first-screen"), "a 60px headline over 18px text is large type, not a flat first screen");
 });
 
 test("audit-ui refuses remote addresses without --allow-remote", () => {
@@ -89,6 +92,6 @@ test("gate: audit mode needs the report, both scans and a baseline render, and n
 test("audit-ui flags templated-page tells: hidden reveal content, many button looks, flat headings, action below the fold", { skip: NO_BROWSER && "no browser available" }, () => {
   const r = audit(join(FIX, "templated.html"), ["--widths", "1440"]);
   const ids = r.json.summary.map((s) => s.id);
-  for (const id of ["hidden-content", "button-styles", "heading-scale", "fold-action"]) assert.ok(ids.includes(id), `expected ${id}, got ${ids.join(", ")}`);
+  for (const id of ["hidden-content", "button-styles", "heading-scale", "fold-action", "flat-first-screen"]) assert.ok(ids.includes(id), `expected ${id}, got ${ids.join(", ")}`);
   assert.ok(!ids.includes("contrast"), "the fixture itself has readable contrast");
 });

@@ -43,6 +43,8 @@
 <link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
 <link rel="stylesheet" href="assets/ui/code/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/run/run.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,800&family=Bricolage+Grotesque:opsz,wdth,wght@96,75,800&family=Fraunces:ital,wght@1,400&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -51,9 +53,7 @@
 <link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
 <style>
   /* page CSS: inside visuals only */
-  #run .panel { --p-h: 300px; }
-  #run .panel .frame__img { object-fit: cover; object-position: top center; }
-  #outputs .panel { --p-h: 300px; }
+    #outputs .panel { --p-h: 300px; }
   #how .panel { --p-h: 520px; }
   .cmd { font-family: var(--font-mono); font-size: 15px; line-height: 1.6; background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); margin: 0; overflow-x: auto; white-space: pre; }
   .cmd { white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: 0; border-radius: 0; padding: 0; }
@@ -80,11 +80,9 @@
     .hero .d-row .num, .hero .d-tabs span:nth-child(3) { display: none; }
     .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px; }
     .hero .d-row:nth-child(n+3) { display: none; }
-    #run .panel { --p-h: 340px; }
     .hero .d-row:nth-child(6) small { color: #4d5257; }
   }
   @media (max-width: 639px) {
-    #run .panel { --p-h: 184px; }
     #outputs .panel { --p-h: 220px; }
     #how .panel, #install .panel { --p-h: 236px; }
     #cost .panel { --p-h: 300px; }
@@ -159,10 +157,10 @@
       <div class="hero__text span-5">
         <h1 id="hero-h">A design research skill for coding agents</h1>
         <p class="hero__lead">Your agent studies real work on Pinterest, Behance, Dribbble and Cosmos, renders two or three directions, builds the one you pick and checks every render in a browser.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#run">See a real run</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#run">See the three proposals</a></div>
         <p class="hero__proof">Free and MIT. An audit took 88 seconds and $0.29.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="The reference ledger of a run: six references with their platform and whether they were inspected or blocked, and a render check that fixed a contrast failure">
+      <div class="hero__art span-6 start-7" role="img" aria-label="The reference ledger of a run, a render check that fixed a contrast failure, and the three proposals it produced">
         <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>references.json · halden-redesign</span></div>
           <div class="d-win__body">
@@ -183,6 +181,12 @@
             </div>
           </div>
         </div>
+        <div class="ly-piece ly-piece--fan" aria-hidden="true">
+          <img src="img/run/fold-a-720.webp" width="720" height="450" alt="" loading="eager">
+          <img src="img/run/fold-b-720.webp" width="720" height="450" alt="" loading="eager">
+          <img src="img/run/fold-c-720.webp" width="720" height="450" alt="" loading="eager">
+          <span class="fan__sticker">A&nbsp;B&nbsp;C</span>
+        </div>
         <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
           <div class="d-card__row"><span class="d-h5">Render check, proposal B</span><span class="d-chip" data-step data-step-at="4">Passed</span></div>
           <div class="d-note__line" data-step><i class="warn">!</i><span>Label contrast <b>4.21:1</b>, needs 4.5</span></div>
@@ -193,36 +197,95 @@
     </div></div>
   </section>
 
-  <section class="section g2 ground-inverse" id="run" aria-labelledby="run-h">
+  <section class="section g2 ground-inverse run" id="run" aria-labelledby="run-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="run-h">A real run on a generic shop page. <span class="muted">Same coffees and prices, three directions from 41 inspected references.</span></h2>
+      <div class="group run__one">
+        <div class="run__head">
+          <div><h2 id="run-h">One generic shop page, three art-directed proposals.</h2><p class="run__sub muted">Same coffees and prices, built from 41 inspected references. Drag across the page to compare, or open each proposal live.</p></div>
+          <div class="run__sticker" aria-label="AI-tell score: 14 before, 0 after in all three proposals"><span>AI-tell score</span><b>14<i aria-hidden="true">→</i>0</b></div>
         </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>Before: the default design</h3>
-            <p>Purple gradient, emoji icons, three equal cards. The AI-tell scan scored it 14.</p>
-            <div class="panel"><img class="frame__img" src="img/before-720.webp" srcset="img/before-720.webp 720w, img/before-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="The Halden test page before the run: a purple gradient hero reading Elevate Your Coffee Experience over three centred cards" loading="lazy" width="1440" height="1000"></div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>Direction A: the roast day first</h3>
-            <p>A spec grid per coffee, taken from a bag label on Behance. Scan score 5.</p>
-            <div class="panel"><img class="frame__img" src="img/dir-a-720.webp" srcset="img/dir-a-720.webp 720w, img/dir-a-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction A: a headline about roasting on Tuesdays and shipping on Wednesdays, coffees listed with origin and process rows" loading="lazy" width="1440" height="1000"></div>
-          </article>
+        <div class="run__tabs" role="group" aria-label="Proposals">
+          <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The roast docket<small>Archivo Condensed, IBM Plex Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#e9dfcc"></i><i style="background:#17130e"></i><i style="background:#c8321b"></i></span></button>
+          <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The label<small>Fraunces, Instrument Sans</small></span><span class="run__chips" aria-hidden="true"><i style="background:#1d3a2d"></i><i style="background:#e98e48"></i><i style="background:#b8352b"></i><i style="background:#f5d77c"></i></span></button>
+          <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">Pick by taste<small>Bricolage Grotesque, JetBrains Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#c22f22"></i><i style="background:#3b2416"></i><i style="background:#f1efe9"></i></span></button>
+        </div>
+        <div class="run__stage" id="run-stage" data-dir="a" data-view="compare">
+          <div class="run__viewer">
+            <div class="run__views" role="group" aria-label="View">
+              <button type="button" class="run__view" aria-pressed="true" data-view="compare">Compare</button>
+              <button type="button" class="run__view" aria-pressed="false" data-view="full">Whole page</button>
+              <button type="button" class="run__view" aria-pressed="false" data-view="phone">Phone</button>
+            </div>
+            <span class="run__mark run__mark--tl" aria-hidden="true"></span><span class="run__mark run__mark--br" aria-hidden="true"></span>
+            <figure class="cmp" style="--pos: 25%" data-view-panel="compare">
+              <img class="cmp__after" data-src="fold" src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Proposal A, the roast docket: Roast Tuesday, Ship Wednesday in condensed capitals beside a photograph of beans leaving the roaster, with a red rubber stamp">
+              <div class="cmp__before"><img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Before: a purple gradient hero reading Elevate Your Coffee Experience over three equal cards with emoji icons"></div>
+              <span class="cmp__tag cmp__tag--l">Before · score 14</span><span class="cmp__tag cmp__tag--r">After · score 0</span>
+              <span class="cmp__handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+              <input class="cmp__range" type="range" min="0" max="100" value="25" aria-label="Reveal the page before the run (left) and after it (right)">
+              <div class="cmp__pins" data-pins></div>
+            </figure>
+            <div class="run__full" data-view-panel="full" hidden>
+              <div class="run__scroll"><span class="run__cap">Before</span><img src="img/run/full-before-900.webp" width="900" height="824" alt="The whole page before the run" loading="lazy"></div>
+              <div class="run__scroll run__scroll--after"><span class="run__cap">After</span><img data-src="full" src="img/run/full-a-900.webp" width="900" height="2871" alt="The whole of proposal A, top to bottom" loading="lazy"></div>
+            </div>
+            <div class="run__phones" data-view-panel="phone" hidden>
+              <div class="run__phone"><span class="run__cap">Before</span><div class="run__screen"><img src="img/run/phone-before.webp" width="390" height="1918" alt="The page before the run at phone width" loading="lazy"></div></div>
+              <div class="run__phone"><span class="run__cap">After</span><div class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6468" alt="Proposal A at phone width" loading="lazy"></div></div>
+            </div>
+          </div>
+          <aside class="run__notes" aria-live="polite">
+            <p class="run__concept"><span class="t-label">Concept</span><b data-f="concept">Every bag leaves on a docket. The week is the brand: roast Tuesday, ship Wednesday.</b></p>
+            <ol class="run__list" data-f="notes">
+              <li data-n="1"><b>The headline is the fact.</b> Condensed capitals set like a printed form. <span class="run__ref">X08</span></li>
+              <li data-n="2"><b>A rubber stamp</b> printed over the photo: roasted in Gothenburg every Tuesday. <span class="run__ref">X17</span></li>
+              <li data-n="3"><b>The work, not a cup.</b> Beans leaving the drum, framed with a torn ticket edge. <span class="run__ref">A02</span> <span class="run__ref">W11</span></li>
+              <li data-n="4"><b>Three facts</b> in the top bar, read before anything else. <span class="run__ref">W01</span></li>
+              <li data-n="5"><b>One word in outline:</b> SHIP is the quiet word in the stack, so the two days stay loudest. <span class="run__ref">X08</span></li>
+            </ol>
+
+            <a class="btn btn--primary run__open" data-f="href" href="samples/halden/a.html">Open proposal A live<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </aside>
         </div>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>Direction B: the bag first</h3>
-          <p>A serif masthead and product shots in warm paper tones. Scan score 5.</p>
-          <div class="panel"><img class="frame__img" src="img/dir-b-720.webp" srcset="img/dir-b-720.webp 720w, img/dir-b-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction B: a serif headline, three coffees roasted every Tuesday, on a dark brown hero over paper-coloured product tiles" loading="lazy" width="1440" height="1000"></div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>Direction C: a colour per coffee</h3>
-          <p>The name set across the page and a numbered tile per lot. Scan score 7.</p>
-          <div class="panel"><img class="frame__img" src="img/dir-c-720.webp" srcset="img/dir-c-720.webp 720w, img/dir-c-1200.webp 1200w" sizes="(max-width: 639px) 92vw, 1000px" alt="Direction C: the word Halden in huge black capitals over three coloured tiles numbered 01, 02 and 03" loading="lazy" width="1440" height="1000"></div>
-        </article>
+      <div class="group run__two">
+        <div class="run__head run__head--two">
+          <h3 class="run__h3">What changed, measured by the plugin's own checks</h3>
+          <p class="muted">Scores from <code>detect-slop</code>, findings from <code>audit-ui</code> at 1440, 768 and 390. Each proposal started from an <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">art-direction card</a>.</p>
+        </div>
+        <div class="spec-table" role="table" aria-label="Before and the three proposals compared">
+          <div class="spec-row spec-row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The roast docket</span><span role="columnheader">B · The label</span><span role="columnheader">C · Pick by taste</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Type</span>
+            <span role="cell"><b class="spec-aa" style="font-family:Inter,system-ui,sans-serif;font-weight:700">Aa</b>Inter only</span>
+            <span role="cell"><b class="spec-aa" style="font-family:Archivo,sans-serif;font-stretch:62%;font-weight:800">AA</b>Archivo Condensed, IBM Plex Mono</span>
+            <span role="cell"><b class="spec-aa" style="font-family:Fraunces,serif;font-style:italic;font-weight:400">Aa</b>Fraunces, Instrument Sans</span>
+            <span role="cell"><b class="spec-aa" style="font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-weight:800">AA</b>Bricolage Grotesque, JetBrains Mono</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Colour</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:linear-gradient(135deg,#6366f1,#a855f7)"></i><i style="background:#fff"></i><i style="background:#1f2937"></i></span>Purple gradient on white</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#e9dfcc"></i><i style="background:#17130e"></i><i style="background:#c8321b"></i></span>Kraft paper, ink, stamp red</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#1d3a2d"></i><i style="background:#e98e48"></i><i style="background:#b8352b"></i><i style="background:#5f3b22"></i></span>Pine, one colour per coffee</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#c22f22"></i><i style="background:#3b2416"></i></span>The colour of each taste</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Graphic device</span>
+            <span role="cell">Emoji icons, three equal cards</span>
+            <span role="cell">Week strip, rubber stamp, perforated docket</span>
+            <span role="cell">Illustrated bag labels, turning badge</span>
+            <span role="cell">Visible 12-column grid, pinned tags</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">AI-tell score</span>
+            <span role="cell"><span class="spec-bar" style="--v:14"><i></i></span>14</span>
+            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span>
+            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span>
+            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Critical audit findings</span>
+            <span role="cell">2: an unlabelled email field, button text at 4.47:1</span>
+            <span role="cell">0 at three widths</span>
+            <span role="cell">0 at three widths</span>
+            <span role="cell">0 at three widths</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Live page</span>
+            <span role="cell">Not published</span>
+            <span role="cell"><a href="samples/halden/a.html">Open A</a></span>
+            <span role="cell"><a href="samples/halden/b.html">Open B</a></span>
+            <span role="cell"><a href="samples/halden/c.html">Open C</a></span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -444,7 +507,7 @@ claude plugin install design-research-check@design-research-check-marketplace</p
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Install design-research-check</h2>
-        <p>Free public beta, MIT licence, version 0.1.0-beta.2.</p>
+        <p>Free public beta, MIT licence, version 0.1.0-beta.3.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -473,5 +536,6 @@ claude plugin install design-research-check@design-research-check-marketplace</p
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/run/run.js"></script>
 </body>
 </html>

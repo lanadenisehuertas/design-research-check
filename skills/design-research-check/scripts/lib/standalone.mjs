@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 const ORDER = [
   "modes", "capabilities", "brief", "baseline", "product-patterns", "research", "fanout", "component-sources", "ledger", "elements",
-  "synthesis", "proposals", "implement", "verify", "providers", "fallbacks", "final-response",
+  "synthesis", "art-direction", "proposals", "implement", "verify", "providers", "fallbacks", "final-response",
 ];
 
 const PREAMBLE = `# design-research-check: standalone operating prompt

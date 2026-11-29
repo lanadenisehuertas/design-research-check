@@ -1,4 +1,4 @@
-# Status (v0.1.0-beta.2)
+# Status (v0.1.0-beta.3)
 
 Date: 2026-11-24. This is a beta. Each host is tracked by three separate claims: **files exist**, **format validated**, **tested in the host**. A file existing does not mean it was tested.
 
@@ -96,6 +96,6 @@ Not checked by `check-system`: named colors (`red`, `white`), the `font` shortha
 
 ## Checks
 
-- `npm test`: 134 tests pass (Node 24.21.0). CI runs them on Node 20 and 22.
+- `npm test`: 136 tests pass (Node 24.21.0). CI runs them on Node 20 and 22.
 - `claude plugin validate --strict .`: passes, with no findings.
 - The standalone prompt is regenerated, and a test fails if it drifts from the skill.

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Coffee Roasters: roasted Tuesday, shipped Wednesday</title>
+<!-- Proposal A "The roast docket".
+     Concept: every bag leaves on a docket. The week is the brand: roast Tuesday, ship Wednesday.
+     Graphic devices: the week strip, a rubber stamp, perforated docket edges, spec rows with dot leaders.
+     Refs (run 20261124-0312, 41 inspected): X07 (roast level as a tick-mark ruler), X08 (condensed caps set like a form),
+     A02 (ticket-shaped shop button over the roaster drum), X17 (roast date stamped in mono), W01 (a bar of three facts),
+     W11 (the roaster at work, boxed heavy caps). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #e9dfcc; --paper-2: #f5efe3; --ink: #17130e; --ink-2: #4f463b; --red: #c8321b; --red-ink: #fff4ea;
+  --display: "Archivo", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 3.4vw, 48px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body { color: var(--ink); font: 15px/1.55 var(--mono); background:
+  radial-gradient(rgba(23,19,14,.05) 1px, transparent 1.4px) 0 0 / 5px 5px, var(--paper); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.cond { font-family: var(--display); font-stretch: 62%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: .84; }
+.wide { font-family: var(--display); font-stretch: 125%; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.lab { font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.wrap { padding-inline: var(--pad); max-width: 1600px; margin-inline: auto; }
+
+.strip { background: var(--ink); color: var(--paper-2); }
+.strip .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; }
+.nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; border-bottom: 2px solid var(--ink); }
+.logo { font-size: 34px; line-height: 1; text-decoration: none; }
+.nav nav { display: flex; gap: 28px; justify-self: center; }
+.nav nav a { display: inline-block; padding-block: 10px; }
+.nav nav a, .cart { text-decoration: none; font: 500 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.cart { justify-self: end; padding: 10px 0; background: none; border: 0; color: inherit; }
+
+.hero .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding-block: 40px 56px; position: relative; }
+.hero h1 { grid-column: 1 / span 7; font-size: clamp(80px, 12.4vw, 190px); align-self: center; position: relative; z-index: 4; }
+.hero h1 span { display: block; }
+.hero h1 .out { color: transparent; -webkit-text-stroke: 3px var(--ink); }
+.hero h1 .red { color: var(--red); }
+.hero .photo { grid-column: 8 / span 5; position: relative; align-self: stretch; min-height: 560px; }
+.hero .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(.85); }
+.hero .photo::before, .hero .photo::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; z-index: 2;
+  background: radial-gradient(circle at 6px 0, var(--paper) 5px, transparent 5.5px) 0 0 / 16px 12px repeat-x; }
+.hero .photo::before { top: -1px; }
+.hero .photo::after { bottom: -1px; transform: scaleY(-1); }
+.stamp { position: absolute; width: 230px; height: 230px; left: -120px; bottom: 60px; z-index: 3; transform: rotate(-14deg); color: var(--red); mix-blend-mode: multiply; filter: url(#rough); }
+.hero .lede { grid-column: 1 / span 5; font-size: 17px; max-width: 44ch; }
+.hero .actions { grid-column: 8 / span 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 14px; background: var(--red); color: var(--red-ink); padding: 18px 26px; text-decoration: none; font: 600 14px var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+
+.week { border-block: 2px solid var(--ink); background: var(--paper-2); }
+.week .wrap { display: grid; grid-template-columns: 220px repeat(7, 1fr); align-items: stretch; }
+.week .key { padding: 22px 0; border-right: 2px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.day { border-right: 1px solid var(--ink); padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 172px; position: relative; }
+.day:last-child { border-right: 0; }
+.day b { font-size: 72px; }
+.day.roast { background: var(--red); color: var(--red-ink); }
+.day.ship { background: var(--ink); color: var(--paper-2); }
+.day.ship::before { content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; display: grid; place-items: center; background: var(--paper-2); color: var(--ink); border: 2px solid var(--ink); border-radius: 50%; font: 600 20px var(--mono); }
+
+.docket { padding-block: 120px 96px; }
+.docket .head { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-bottom: 40px; }
+.docket h2 { grid-column: 1 / span 7; font-size: clamp(64px, 8vw, 128px); }
+.docket .head p { grid-column: 9 / span 4; }
+.ticket { background: var(--paper-2); border: 2px solid var(--ink); position: relative; }
+.ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 36px; height: 36px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); transform: translateY(-50%); }
+.ticket::before { left: -19px; clip-path: inset(0 0 0 50%); }
+.ticket::after { right: -19px; clip-path: inset(0 50% 0 0); }
+.lot { display: grid; grid-template-columns: 150px 1.3fr 1fr 210px; gap: 32px; padding: 36px 40px; border-bottom: 2px dashed var(--ink); align-items: start; }
+.lot:last-child { border-bottom: 0; }
+.lot .no { font-size: 132px; }
+.lot .no small { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; margin-top: 10px; }
+.lot h3 { font-size: 56px; margin-bottom: 12px; }
+.lot .notes { font-size: 18px; }
+.gauge { margin-top: 22px; }
+.gauge .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 8px 0 6px; }
+.gauge .bar i { height: 14px; border: 1.5px solid var(--ink); }
+.gauge .bar i.on { background: var(--ink); }
+.gauge .ends { display: flex; justify-content: space-between; }
+.spec { list-style: none; }
+.spec li { display: flex; gap: 8px; align-items: baseline; padding: 7px 0; font-size: 14px; }
+.spec li span:first-child { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 500; }
+.spec li i { flex: 1; border-bottom: 2px dotted var(--ink-2); transform: translateY(-4px); }
+.buy { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.price { font-size: 76px; }
+
+
+.process { background: var(--ink); color: var(--paper-2); padding-block: 112px; }
+.process .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; }
+.process h2 { font-size: clamp(64px, 8vw, 128px); }
+.process h2 em { font-style: normal; color: var(--red); }
+.steps { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.step { position: relative; }
+.step .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 2px solid var(--paper-2); }
+.step:first-child .frame { aspect-ratio: 5 / 5; }
+.step .frame img { width: 100%; height: 100%; object-fit: cover; }
+.step .tag { position: absolute; top: 16px; left: 16px; background: var(--paper-2); color: var(--ink); padding: 6px 10px; z-index: 2; }
+.step h3 { font-size: 44px; margin: 22px 0 8px; }
+.step p { color: #cfc5b4; max-width: 40ch; }
+
+.list { padding-block: 112px; }
+.list .card { display: grid; grid-template-columns: 1.1fr 1fr; border: 2px solid var(--ink); background: var(--red); color: var(--red-ink); box-shadow: 10px 10px 0 var(--ink); }
+.list .l { padding: 56px; border-right: 2px dashed var(--red-ink); }
+.list h2 { font-size: clamp(72px, 9vw, 150px); margin: 18px 0 22px; }
+.list .r { padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 14px; background: var(--paper-2); color: var(--ink); }
+.field { display: flex; border: 2px solid var(--ink); background: #fff; }
+.field input { flex: 1; min-width: 0; border: 0; padding: 18px; font: 500 18px var(--mono); background: transparent; }
+.field .btn { box-shadow: none; border-width: 0 0 0 2px; }
+
+footer { border-top: 2px solid var(--ink); }
+footer .big { font-size: clamp(120px, 26.5vw, 420px); line-height: .78; padding-top: 36px; letter-spacing: -.02em; }
+footer .row { display: flex; justify-content: space-between; gap: 24px; padding-block: 24px 36px; border-top: 2px solid var(--ink); margin-top: 24px; flex-wrap: wrap; }
+.credit { font-size: 11px; color: var(--ink-2); padding-bottom: 24px; }
+
+@media (max-width: 900px) {
+  .nav nav { display: none; }
+  .nav .wrap { grid-template-columns: 1fr auto; height: 68px; }
+  .logo { font-size: 28px; }
+  .strip .wrap span:nth-child(2) { display: none; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 28px 40px; gap: 20px; }
+  .hero h1, .hero .photo, .hero .lede, .hero .actions { grid-column: 1; }
+  .hero h1 { font-size: 16.4vw; }
+  .hero h1 .out { -webkit-text-stroke-width: 2px; }
+  .hero .photo { min-height: 360px; }
+  .stamp { width: 132px; height: 132px; left: auto; right: 12px; top: -56px; bottom: auto; }
+  .week .wrap { grid-template-columns: repeat(7, minmax(0, 1fr)); padding-inline: 0; }
+  .day { overflow: hidden; }
+  .list h2 { font-size: 20vw; }
+  .week .key { flex-wrap: wrap; }
+  .week .key { grid-column: 1 / -1; border-right: 0; border-bottom: 2px solid var(--ink); padding: 16px var(--pad); flex-direction: row; }
+  .day { min-height: 104px; padding: 10px 6px; }
+  .day b { font-size: 26px; }
+  .day .lab { font-size: 9px; letter-spacing: .06em; }
+  .day.ship::before { display: none; }
+  .docket { padding-block: 72px; }
+  .docket .head { grid-template-columns: 1fr; }
+  .docket h2, .docket .head p { grid-column: 1; }
+  .lot { grid-template-columns: 1fr; gap: 16px; padding: 28px 24px; }
+  .lot .no { font-size: 88px; }
+  .lot h3 { font-size: 44px; }
+  .buy { align-items: flex-start; text-align: left; flex-direction: row; justify-content: space-between; width: 100%; }
+  .price { font-size: 60px; }
+  .process { padding-block: 72px; }
+  .process .head { flex-direction: column; align-items: start; }
+  .steps { grid-template-columns: 1fr; }
+  .list { padding-block: 72px; }
+  .list .card { grid-template-columns: minmax(0, 1fr); box-shadow: 6px 6px 0 var(--ink); }
+  .list .l { border-right: 0; border-bottom: 2px dashed var(--red-ink); padding: 32px 24px; }
+  .list .r { padding: 32px 24px; }
+}
+button.btn, button.cart { cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25"/><feComposite in="SourceGraphic" operator="in"/></filter>
+</svg>
+<div class="strip"><div class="wrap lab"><span>Roast day: Tuesday</span><span>This week: 3 lots on the docket</span><span>Ships Wednesday · Gothenburg</span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo cond" href="./">Halden</a>
+  <nav aria-label="Main"><a href="#docket">Coffees</a><a href="#process">Roastery</a><a href="#list">Roast list</a></nav>
+  <a class="cart" href="#docket">Cart (0)</a>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1 class="cond"><span>Roast</span><span class="red">Tuesday.</span><span class="out">Ship</span><span>Wednesday.</span></h1>
+    <div class="photo">
+      <img src="img/photo-m147143963.webp" srcset="img/photo-m147143963-960.webp 960w, img/photo-m147143963.webp 1280w" sizes="(max-width: 900px) 100vw, 40vw" alt="Freshly roasted beans pouring from the drum into the cooling tray, steam rising" style="object-position: 40% 50%">
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+        <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+        <text font-family="IBM Plex Mono" font-weight="600" font-size="15" letter-spacing="3.2" fill="currentColor"><textPath href="#ring">ROASTED IN GOTHENBURG · EVERY TUESDAY ·</textPath></text>
+        <text x="100" y="114" text-anchor="middle" font-family="Archivo" font-stretch="62%" font-weight="900" font-size="46" fill="currentColor">TUE</text>
+      </svg>
+    </div>
+    <p class="lede">Three coffees, roasted in small batches every Tuesday in Gothenburg and in the post on Wednesday. Your bag is never more than a day off the drum when it leaves.</p>
+    <div class="actions"><a class="btn" href="#docket">Shop this week's coffees →</a><a class="btn ghost" href="#list">Join the roast list</a></div>
+  </div></section>
+
+  <section class="week" aria-label="The roasting week"><div class="wrap">
+    <div class="key"><span class="lab">The Halden week</span><span class="lab">Order by Monday night</span></div>
+    <div class="day"><b class="cond">Mon</b><span class="lab">Orders close</span></div>
+    <div class="day roast"><b class="cond">Tue</b><span class="lab">Roast</span></div>
+    <div class="day ship"><b class="cond">Wed</b><span class="lab">Ships</span></div>
+    <div class="day"><b class="cond">Thu</b><span class="lab">In transit</span></div>
+    <div class="day"><b class="cond">Fri</b><span class="lab">At your door</span></div>
+    <div class="day"><b class="cond">Sat</b><span class="lab">Rest the beans</span></div>
+    <div class="day"><b class="cond">Sun</b><span class="lab">Brew</span></div>
+  </div></section>
+
+  <section class="docket" id="docket"><div class="wrap">
+    <div class="head"><h2 class="cond">This week's docket</h2><p>Each lot is roasted on Tuesday and leaves on Wednesday. When a lot runs out, it comes off the docket.</p></div>
+    <div class="ticket">
+      <article class="lot">
+        <div class="no cond">01<small>Light roast</small></div>
+        <div><h3 class="cond">Ethiopia Guji</h3><p class="notes">Jasmine, bergamot, stone fruit.</p>
+          <div class="gauge"><span class="lab">Roast level</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ends lab"><span>Light</span><span>Dark</span></div></div></div>
+        <ul class="spec"><li><span>Origin</span><i></i><span>Guji, Ethiopia</span></li><li><span>Process</span><i></i><span>Washed</span></li><li><span>For</span><i></i><span>Filter</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul>
+        <div class="buy"><span class="price cond">€16</span><button class="btn" type="button">Add 250 g</button></div>
+      </article>
+      <article class="lot">
+        <div class="no cond">02<small>Medium roast</small></div>
+        <div><h3 class="cond">Colombia Huila</h3><p class="notes">Red apple, panela, cocoa.</p>
+          <div class="gauge"><span class="lab">Roast level</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="ends lab"><span>Light</span><span>Dark</span></div></div></div>
+        <ul class="spec"><li><span>Origin</span><i></i><span>Huila, Colombia</span></li><li><span>Process</span><i></i><span>Washed</span></li><li><span>For</span><i></i><span>Filter, espresso</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul>
+        <div class="buy"><span class="price cond">€14</span><button class="btn" type="button">Add 250 g</button></div>
+      </article>
+      <article class="lot">
+        <div class="no cond">03<small>House espresso</small></div>
+        <div><h3 class="cond">House Espresso</h3><p class="notes">Hazelnut, milk chocolate.</p>
+          <div class="gauge"><span class="lab">Roast level</span><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="ends lab"><span>Light</span><span>Dark</span></div></div></div>
+        <ul class="spec"><li><span>Origin</span><i></i><span>Brazil &amp; Guatemala</span></li><li><span>Use</span><i></i><span>Espresso blend</span></li><li><span>For</span><i></i><span>Espresso, milk</span></li><li><span>Weight</span><i></i><span>1 kg</span></li></ul>
+        <div class="buy"><span class="price cond">€42</span><button class="btn" type="button">Add 1 kg</button></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="process" id="process"><div class="wrap">
+    <div class="head"><h2 class="cond">From drum to door <em>in a day</em></h2><span class="lab">Gothenburg roastery</span></div>
+    <div class="steps">
+      <div class="step"><div class="frame"><span class="tag lab">Tue · 07:00</span><img src="img/photo-m147143943.webp" srcset="img/photo-m147143943-960.webp 960w, img/photo-m147143943.webp 1280w" sizes="(max-width: 900px) 100vw, 40vw" alt="The last roasted beans dropping into the cooling tray, the stirring arm turning" loading="lazy"></div><h3 class="cond">Roast</h3><p>Each lot is roasted to its own profile, then rests overnight to settle.</p></div>
+      <div class="step"><div class="frame"><span class="tag lab">Tue · 11:00</span><img src="img/photo-m147143894-1200.webp" alt="A steel sample trier pulled from the roaster's drum, holding beans mid-roast" loading="lazy"></div><h3 class="cond">Taste</h3><p>We pull samples from the drum and cup every batch before it is bagged.</p></div>
+      <div class="step"><div class="frame"><span class="tag lab">Wed · 09:00</span><img src="img/photo-m62054123-960.webp" alt="A hand sorting green coffee beans in a wide basket" loading="lazy" style="object-position: 25% 35%"></div><h3 class="cond">Pack and post</h3><p>Bagged by hand and handed to the post on Wednesday morning.</p></div>
+    </div>
+  </div></section>
+
+  <section class="list" id="list"><div class="wrap">
+    <div class="card">
+      <div class="l"><span class="lab">One email a week, on Tuesday</span><h2 class="cond">The roast list</h2><p>What is on the drum this week, and when a new lot lands. Nothing else.</p></div>
+      <form class="r" action="#"><label class="lab" for="em">Email address</label><div class="field"><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Join</button></div><span class="lab">Leave any time</span></form>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div class="big cond">Halden</div>
+  <div class="row lab"><span>Halden Coffee Roasters · Gothenburg</span><span>Roasted Tuesdays · Shipped Wednesdays</span><span>Shop · Roast list · <a href="credits.html">Credits</a></span></div>
+  <p class="credit">Photographs via Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Alex Jones, Joshua Newton and Thomas Martinsen (CC0). <a href="credits.html">Full credits</a>. A sample proposal made with <a href="../../#run">design-research-check</a>.</p>
+</div></footer>
+</body>
+</html>

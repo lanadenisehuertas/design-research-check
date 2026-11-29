@@ -107,9 +107,11 @@ One line per decision: `- **D3** <decision> [refs: R02, R07]`. Cite at least one
 - **Motion in three layers only:** an entrance, hover and press feedback, and at most one or two signature moments for the whole page. Give each motion a "why it moves" line. No fade-in on every scroll, no tilt, no bounce. Every moment has a finished still state for phones, reduced motion and no-script, so content is never hidden waiting for a script.
 - **The main action is visible in the first screen.** Buttons say a verb and an object ("Buy the 250 g bag"), never "Learn more", "Explore" or "Discover". Then run `node "$SKILL_DIR/scripts/check-claims.mjs" --ceiling <X> --spec "$RUN/design-spec.md" --ledger "$RUN/references.json"` and fix every error.
 
-## 8. Proposals -> `proposals/*.html`, rendered PNGs
+## 8. Art direction and proposals -> `art-direction.md`, `proposals/*.html`, rendered PNGs
 
-Build two or three self-contained HTML/CSS proposals in `proposals/` (two at depth `quick`) using the user's real content, logo and brand. Vary composition, hierarchy and art direction, not just color. Render each with `screenshot.mjs --url "$RUN/proposals/<x>.html" --out "$RUN/proposals" --name <x>` where `<x>` is the file name (`a`, `b`, `c`). That writes the 1440 and 390 renders and `proposals/<x>.audit.json`. Look at every image. Fix every critical finding it prints, re-render, and repeat until none are left. The gate fails a proposal with a critical finding unless `waivers.json` waives it with a reason (at most five waivers per run). Proposals must differ in composition and primary font, not only color. Live runs shipped proposals with 1.07:1 text and 463px of overflow at mobile width, because eyeballing missed them. Generated images may support concept imagery only, labeled "generated concept". They never enter the ledger. Details: `references/proposals.md`.
+**First, art-direct like a graphic designer.** A page can pass every check and still read as a clean template: a headline, a paragraph, two buttons, a grid of boxes. The bar is a page that could be a case study on Behance. Before writing HTML, fill one card per proposal in `art-direction.md` (template in the run folder): a **concept** in one sentence built from a fact (not adjectives: "clean, modern, premium" is not a concept), a **graphic device** made for this business that carries information (a stamp, a label, a ticket, a week strip, a lot number, a spec table, a map), **type** with real scale contrast (the largest first-screen text at least 3x the body), **colour** assigned to meaning, **images** of the work, the product or the place (the client's, licensed stand-ins or drawn for the proposal; never mood pictures), a **composition** with one deliberate break, a **signature** someone would screenshot, and at least three inspected **refs**. The three proposals differ in concept first: one built on the product, one on a fact, one on how people choose. After the first render, put each render beside its strongest references and write the **critique** line: where it is weaker and what you changed. The gate checks every card. Details: `references/art-direction.md`.
+
+Then build two or three self-contained HTML/CSS proposals in `proposals/` (two at depth `quick`) using the user's real content, logo and brand. Vary composition, hierarchy and art direction, not just color. Render each with `screenshot.mjs --url "$RUN/proposals/<x>.html" --out "$RUN/proposals" --name <x>` where `<x>` is the file name (`a`, `b`, `c`). That writes the 1440 and 390 renders and `proposals/<x>.audit.json`. Look at every image. Fix every critical finding it prints, re-render, and repeat until none are left. The gate fails a proposal with a critical finding unless `waivers.json` waives it with a reason (at most five waivers per run). Proposals must differ in concept, composition and primary font, not only color. A first screen with no picture and no large type is flagged as `flat-first-screen`. Live runs shipped proposals with 1.07:1 text and 463px of overflow at mobile width, because eyeballing missed them. Generated images may support concept imagery only, labeled "generated concept". They never enter the ledger. Details: `references/proposals.md`.
 - `preview-first`: show the board, the renders and the recommendation, then **stop and wait** for the user's choice.
 - `research`: run step 10 with `--mode research`, then give the final response. Do not edit the app.
 - `auto` redesign: state the chosen direction and why, and continue.
@@ -563,6 +565,74 @@ Every decision is one line in this exact form so it can be checked:
 
 ---
 
+# Art direction (between the spec and the proposals)
+
+A correct page is not a designed page. The checks catch defaults (purple gradients, emoji, three equal cards), but a
+page can pass every check and still look like a clean template: a headline, a paragraph, two buttons and a grid of
+boxes. What separates it from a case study on Behance is that a designer decided what the page is *about* and made
+things for it. This step makes that decision explicit, one card per proposal, before any HTML is written.
+
+Learned from the strongest references in live runs (bag-label systems, roaster identities, packaging case studies)
+and from what was wrong with the proposals that preceded them: those proposals had good type and good spacing, and
+nothing a person would remember.
+
+## The card: `RUN/art-direction.md`, one `## A: <name>` section per proposal
+
+Copy `templates/art-direction.md`. Every line is required. The gate checks that each proposal has a card, that every
+field is filled, and that the card cites inspected references from the ledger.
+
+- **Concept:** one sentence that says what the page is about, built from a fact on the fact sheet. Not adjectives.
+  "Clean, modern and premium" is not a concept. "Every bag leaves on a docket: roast Tuesday, ship Wednesday" is.
+  Test: could a competitor use the same sentence? Then it says nothing (the rival-name test, applied to the idea).
+- **Graphic device:** at least one thing *made* for this business, from its own world. A stamp, a label, a ticket,
+  a week strip, a map, a lot number, a spec table, a cut-paper picture of where something comes from, a ruler, a
+  receipt. It must carry information, not decorate. Name the references it comes from.
+- **Type:** a display face with a character that fits the concept, and a working face. Say the role of each. The
+  largest text on the first screen is at least three times the body size; real scale contrast is the cheapest way
+  to look designed. Never one default sans for everything.
+- **Colour:** a dominant field, an ink and at most one or two accents, each with a reason taken from the subject
+  (the stamp is red because rubber stamps are; each coffee gets the colour of its taste). Colour is assigned to
+  meaning, not sprinkled.
+- **Images:** what is pictured and where it comes from: the client's photographs, licensed stand-ins (listed as
+  stand-ins to replace), or drawn graphics made for the proposal. Show the work, the product or the place, never a
+  mood picture. A first screen with no picture and no large type is a template; the audit flags it
+  (`flat-first-screen`).
+- **Composition:** the grid, and the one place it is broken on purpose: an overlap, a bleed off the edge, a rotation,
+  a word set larger than the column. One deliberate break reads as intent; several read as accidents.
+- **Signature:** the single thing someone would screenshot and send to a friend. If there is none, the proposal is
+  not finished.
+- **Refs:** the inspected reference IDs this card draws on, at least three.
+- **Critique:** written after the first render. Put the render beside the two or three strongest references and
+  answer honestly: where is it weaker? (Flatter type? Less made? Emptier first screen? Busier?) Name what you
+  changed. A card whose critique says "no changes" after the first render is almost always wrong.
+
+## Three proposals, three ideas
+
+The proposals differ in concept first: one built on the product (the label, the bag, the object), one on a fact
+(the schedule, the place, the number), one on how people choose (taste, use, mood of the buyer). Then they differ in
+type, colour and composition because the concept demands it. Three recolours of one layout fail the point of the
+step, and the gate already warns when every proposal shares a primary font.
+
+## The craft layer (where templates stay empty)
+
+Small things a designer adds without being asked. Use the ones the concept supports, not all of them:
+- Spec rows with dot leaders; numbered lots (Nº 01); a short fact strip above the nav.
+- Hairline rules and registration marks; a visible grid in a poster-like direction.
+- Outline type for the one quiet word in a stack; italics that carry the fact.
+- A turning badge or a stamp with real text on a path; perforated or torn edges on a ticket.
+- Photographs cropped with intent: a circle, an arch, a full bleed, a tall frame; never every picture the same box.
+- Buttons in the brand's voice (a hard offset shadow on a docket, a soft pill on a label) but still one system.
+
+## What this step is not
+
+- Not decoration for its own sake: every device carries information or the concept.
+- Not effects: no shader backgrounds, glows, beams or particles to make a plain page look busy. Those are tells.
+- Not invention of facts: a roast curve with made-up temperatures, a fake award or an invented number is still a lie
+  when it is drawn beautifully.
+- Not copying: take a device's logic (a spec table on a bag label), never another brand's artwork, name or layout.
+
+---
+
 # Proposals and reference board (phase 7)
 
 Produce these before any application change.
@@ -571,7 +641,7 @@ Produce these before any application change.
 Shows inspected source material only: image, reference ID, link, creator (or "unknown"), and annotations of the elements taken. Generate it with `node "$SKILL_DIR/scripts/build-board.mjs" "$RUN/references.json" "$RUN/board.html"` (the template is only its style source). Keep it separate from proposals. Blocked or text-only references are listed without images.
 
 ## Proposals
-Two or three high-fidelity directions, each using the user's actual brand and representative content (real copy, real product names, real logo). Each must include:
+Two or three high-fidelity directions, each using the user's actual brand and representative content (real copy, real product names, real logo). Each starts from its art-direction card (`references/art-direction.md`): the concept, the graphic device, type, colour, images, composition and signature are decided before the HTML. Each must include:
 - A short descriptive name.
 - Reference IDs and the specific elements adapted.
 - A visible desktop composition and a meaningful mobile adaptation.

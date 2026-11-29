@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden: three coffees, roasted on Tuesday</title>
+<!-- Proposal B "The label".
+     Concept: the bag label is the brand. Every coffee gets a label with its own colour and a flat cut-paper
+     picture of where it grows; the site is built from those labels.
+     Graphic devices: illustrated labels, spec table with dot leaders, a round badge, a band of tasting notes.
+     Refs (run 20261124-0312, 41 inspected): X01 (big flat illustrations, one colour per coffee), X03 (label split into a
+     flat colour panel with a picture), X15 (a soft colour panel per coffee), B01 (label grid, colour per origin),
+     X14 (engraved mountains on the badge), X09 (numbered card per lot). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine: #1d3a2d; --pine-2: #27493a; --cream: #f4ecdd; --cream-2: #fbf6ec; --ink: #1d1a15; --ink-2: #5a5146;
+  --apricot: #ee9f57; --jasmine: #f5d77c; --apple: #c4392e; --panela: #b97a3d; --hazel: #6a4427; --milk: #c99d73;
+  --serif: "Fraunces", Georgia, serif; --sans: "Instrument Sans", "Helvetica Neue", sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 3.6vw, 56px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--cream); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 1560px; margin-inline: auto; padding-inline: var(--pad); }
+.mono { font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.serif { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; }
+
+/* the label: the brand's one component, used at every size */
+.label { --c: var(--apricot); --c2: var(--jasmine); --t: var(--ink); width: 300px; aspect-ratio: 300 / 430; background: var(--cream-2); color: var(--ink); padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 30px 60px -20px rgba(0,0,0,.45); font-size: 10px; container-type: inline-size; }
+.label .top { display: flex; justify-content: space-between; align-items: center; }
+.label .wm { font: 800 16cqw/1 var(--serif); letter-spacing: -.02em; font-size: 6.4cqw; }
+.label .pic { background: var(--c); aspect-ratio: 272 / 178; position: relative; overflow: hidden; }
+.label .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.label .band { background: var(--c2); padding: 3.4cqw 4cqw; display: flex; justify-content: space-between; align-items: end; }
+.label .band b { font: 600 13.5cqw/0.9 var(--serif); font-style: italic; letter-spacing: -.02em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.label .band span { font: 500 3.2cqw/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-align: right; }
+.label ul { list-style: none; font: 400 3.4cqw/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.label li { display: flex; gap: 1.5cqw; padding: 1.3cqw 0; border-bottom: 1px solid rgba(29,26,21,.25); }
+.label li i { flex: 1; border-bottom: 1.5px dotted var(--ink-2); transform: translateY(-1cqw); }
+.label .foot { margin-top: auto; display: flex; justify-content: space-between; font: 500 3.2cqw/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.l-guji { --c: #e98e48; --c2: #f5d77c; }
+.l-huila { --c: #b8352b; --c2: #e9b3a2; }
+.l-esp { --c: #5f3b22; --c2: #d8b48e; }
+
+.nav { background: var(--pine); color: var(--cream); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 88px; }
+.logo { font: 800 34px/1 var(--serif); letter-spacing: -.02em; text-decoration: none; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.nav nav { display: flex; gap: 36px; font-size: 15px; }
+.nav nav a { text-decoration: none; }
+
+.hero { background: var(--pine); color: var(--cream); overflow: hidden; position: relative; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: 760px; padding-block: 40px 96px; }
+.hero h1 { font: 380 clamp(64px, 7.6vw, 128px)/.96 var(--serif); letter-spacing: -.03em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.hero h1 em { font-style: italic; color: var(--jasmine); font-weight: 300; }
+.hero .lede { font-size: 19px; max-width: 40ch; margin: 32px 0 40px; color: #d9d3c4; }
+.btns { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--apricot); color: var(--ink); padding: 18px 28px; border-radius: 4px; text-decoration: none; font-weight: 600; border: 0; font-size: 16px; }
+.btn.line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.fan { position: relative; height: 620px; }
+.fan .label { position: absolute; top: 50%; left: 58%; width: 300px; }
+.fan .l-guji { transform: translate(-115%, -46%) rotate(-9deg); }
+.fan .l-huila { transform: translate(-50%, -54%) rotate(1.5deg); z-index: 2; }
+.fan .l-esp { transform: translate(14%, -44%) rotate(9deg); }
+.badge { position: absolute; z-index: 3; right: 2%; top: 4%; width: 150px; height: 150px; color: var(--jasmine); animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
+
+.notes { background: var(--apricot); border-block: 1.5px solid var(--ink); overflow: hidden; }
+.notes p { white-space: nowrap; font: italic 400 64px/1 var(--serif); letter-spacing: -.02em; padding: 26px 0; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.notes p span { font-style: normal; margin: 0 .35em; font-size: .5em; vertical-align: .3em; }
+
+.coffee { display: grid; grid-template-columns: 1fr 1fr; min-height: 820px; }
+.coffee .stage { display: grid; place-items: center; position: relative; overflow: hidden; }
+.coffee .stage .label { width: min(440px, 76%); transform: rotate(-3deg); }
+.coffee:nth-of-type(even) .stage { order: 2; }
+.coffee:nth-of-type(even) .stage .label { transform: rotate(3deg); }
+.coffee .stage .ghost { position: absolute; width: 560px; bottom: -120px; left: -30px; pointer-events: none; }
+.coffee .stage .ghost text { font: italic 300 420px/1 Fraunces, serif; letter-spacing: -.05em; fill: var(--g); color: var(--g); }
+.coffee .info { padding: 96px clamp(28px, 6vw, 112px); display: flex; flex-direction: column; justify-content: center; gap: 22px; background: var(--cream); }
+.coffee .info h2 { font: 360 clamp(56px, 6vw, 104px)/.95 var(--serif); letter-spacing: -.03em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+.coffee .info h2 em { display: block; font-style: italic; font-weight: 300; }
+.coffee .taste { font: italic 400 26px/1.3 var(--serif); color: var(--ink-2); }
+.spec { list-style: none; max-width: 520px; font: 400 14px/1.3 var(--mono); }
+.spec li { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid #d8ccb6; }
+.spec li span:first-child { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; color: var(--ink-2); }
+.spec li i { flex: 1; border-bottom: 1.5px dotted #b5a88f; transform: translateY(-5px); }
+.buy { display: flex; align-items: center; gap: 24px; margin-top: 12px; }
+.price { font: 400 54px/1 var(--serif); letter-spacing: -.02em; }
+.buy .btn { background: var(--ink); color: var(--cream); }
+
+.roastery { background: var(--cream-2); padding-block: 136px; }
+.roastery .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+.roastery .big { grid-column: 1 / span 7; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: 0 240px 0 0; }
+.roastery .txt { grid-column: 9 / span 4; padding-top: 40px; }
+.roastery h2 { font: 360 72px/.98 var(--serif); letter-spacing: -.03em; margin: 18px 0 24px; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.roastery h2 em { font-style: italic; color: var(--apple); }
+.roastery .small { grid-column: 8 / span 4; margin-top: -220px; aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: 50%; border: 10px solid var(--cream-2); }
+
+.list { background: var(--jasmine); padding-block: 120px; position: relative; overflow: hidden; }
+.list .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.list h2 { font: 360 clamp(64px, 7vw, 120px)/.95 var(--serif); letter-spacing: -.03em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.list h2 em { font-style: italic; }
+.list p { font-size: 19px; margin-top: 20px; max-width: 42ch; }
+.field { display: flex; background: var(--cream-2); border-radius: 4px; padding: 6px; border: 1.5px solid var(--ink); }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 22px; font: 400 18px var(--sans); }
+.field button { border: 0; background: var(--ink); color: var(--cream); border-radius: 4px; padding: 18px 28px; font: 600 15px var(--sans); }
+
+footer { background: var(--pine); color: var(--cream); padding-block: 96px 32px; }
+footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+footer .wm { font: 800 120px/.8 var(--serif); letter-spacing: -.04em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+footer .col { display: flex; flex-direction: column; gap: 10px; }
+footer .credit { grid-column: 1 / -1; margin-top: 64px; padding-top: 20px; border-top: 1px solid rgba(244,236,221,.2); font-size: 12px; color: #b9b2a2; }
+
+@media (max-width: 900px) {
+  .nav nav { display: none; }
+  .nav .wrap { height: 68px; }
+  .logo { font-size: 28px; }
+  .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding-block: 24px 40px; gap: 0; }
+  .hero h1 { font-size: 15vw; }
+  .fan { height: 430px; margin-top: 16px; }
+  .fan .label { width: 190px; }
+  .badge { width: 104px; height: 104px; right: -8px; top: 0; }
+  .notes p { font-size: 38px; padding: 18px 0; }
+  .coffee { grid-template-columns: 1fr; min-height: 0; }
+  .coffee .stage { padding: 56px 0; }
+  .coffee:nth-of-type(even) .stage { order: 0; }
+  .coffee .stage .label { width: 64%; }
+  .coffee .stage .ghost { width: 340px; bottom: -70px; }
+  .coffee .info { padding: 48px 24px 64px; }
+  .roastery { padding-block: 72px; }
+  .roastery .wrap { grid-template-columns: 1fr; }
+  .roastery .big, .roastery .txt, .roastery .small { grid-column: 1; }
+  .roastery .small { margin-top: -110px; width: 60%; justify-self: end; }
+  .roastery .txt { padding-top: 0; }
+  .roastery h2 { font-size: 52px; }
+  .list { padding-block: 72px; }
+  .list .wrap { grid-template-columns: 1fr; gap: 32px; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+  footer .wm { grid-column: 1 / -1; font-size: 90px; }
+}
+button.btn, button.cart { cursor: pointer; font-family: inherit; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Guji: highland hills, the sun, a jasmine flower -->
+  <symbol id="pic-guji" viewBox="0 0 272 178">
+    <circle cx="196" cy="58" r="30" fill="#f5d77c"/>
+    <path d="M0 120 C40 80 80 76 120 100 S200 70 272 96 V178 H0Z" fill="#c9692f"/>
+    <path d="M0 150 C50 118 110 120 150 140 S230 124 272 132 V178 H0Z" fill="#1d3a2d"/>
+    <path d="M150 140 c10 -30 30 -44 50 -46 c-4 22 -22 40 -50 46z M168 150 c22 -16 46 -16 64 -6 c-20 12 -44 14 -64 6z" fill="#27493a"/>
+    <g transform="translate(64 66)" fill="#fbf6ec"><circle r="9"/><ellipse cx="0" cy="-17" rx="7" ry="11"/><ellipse cx="16" cy="-5" rx="7" ry="11" transform="rotate(72 16 -5)"/><ellipse cx="10" cy="14" rx="7" ry="11" transform="rotate(144 10 14)"/><ellipse cx="-10" cy="14" rx="7" ry="11" transform="rotate(216 -10 14)"/><ellipse cx="-16" cy="-5" rx="7" ry="11" transform="rotate(288 -16 -5)"/><circle r="5" fill="#f5d77c"/></g>
+    <path d="M0 0 H272 V18 H0Z" fill="#f5d77c" opacity=".35"/>
+  </symbol>
+  <!-- Huila: the volcano ridge, terraces, a red apple -->
+  <symbol id="pic-huila" viewBox="0 0 272 178">
+    <path d="M30 178 L120 44 L150 70 L178 40 L272 150 V178Z" fill="#7d1f19"/>
+    <path d="M120 44 L134 64 L126 70 L112 58Z M178 40 L190 54 L180 60 L170 52Z" fill="#fbf6ec"/>
+    <path d="M0 140 Q68 118 136 140 T272 140 V178 H0Z" fill="#e9b3a2"/>
+    <path d="M0 156 Q68 136 136 156 T272 156" stroke="#7d1f19" stroke-width="3" fill="none"/>
+    <path d="M0 168 Q68 150 136 168 T272 168" stroke="#7d1f19" stroke-width="3" fill="none"/>
+    <g transform="translate(222 52)"><circle r="26" fill="#fbf6ec"/><path d="M-14 -8 a14 14 0 0 1 14 -4 a14 14 0 0 1 14 4 c4 14 -2 30 -14 30 c-12 0 -18 -16 -14 -30z" fill="#b8352b"/><path d="M0 -12 c0 -6 3 -10 7 -12" stroke="#1d1a15" stroke-width="2.5" fill="none"/><path d="M3 -16 c6 -6 12 -4 14 -2 c-6 4 -10 4 -14 2z" fill="#27493a"/></g>
+  </symbol>
+  <!-- Espresso: two cups and a hazelnut, a counter line -->
+  <symbol id="pic-esp" viewBox="0 0 272 178">
+    <rect y="128" width="272" height="50" fill="#3d2414"/>
+    <path d="M58 82 h66 v18 a33 33 0 0 1 -66 0z" fill="#fbf6ec"/><path d="M124 88 a12 12 0 0 1 0 22" stroke="#fbf6ec" stroke-width="6" fill="none"/><ellipse cx="91" cy="132" rx="46" ry="6" fill="#d8b48e"/>
+    <path d="M150 96 h46 v12 a23 23 0 0 1 -46 0z" fill="#d8b48e"/><ellipse cx="173" cy="134" rx="34" ry="5" fill="#fbf6ec"/>
+    <path d="M78 74 c-6 -12 6 -16 0 -30 M100 74 c-6 -12 6 -16 0 -30" stroke="#d8b48e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g transform="translate(226 70)"><path d="M0 -24 c16 0 22 18 18 30 c-4 12 -14 16 -18 16 c-4 0 -14 -4 -18 -16 c-4 -12 2 -30 18 -30z" fill="#c99d73"/><path d="M-18 -4 h36 c-2 -14 -10 -22 -18 -22 s-16 8 -18 22z" fill="#8a5a33"/></g>
+  </symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./">Halden</a>
+  <nav aria-label="Main"><a href="#coffees">Coffees</a><a href="#roastery">The roastery</a><a href="#list">Roast list</a><a href="#coffees">Shop</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <p class="mono" style="color:var(--jasmine);margin-bottom:28px">Halden Coffee Roasters · Gothenburg</p>
+      <h1>Three coffees, <em>roasted on Tuesday.</em></h1>
+      <p class="lede">Two washed single origins and a house espresso. Roasted in Gothenburg every Tuesday, in the post every Wednesday.</p>
+      <div class="btns"><a class="btn" href="#coffees">Shop the three coffees</a><a class="btn line" href="#list">Join the roast list</a></div>
+    </div>
+    <div class="fan" role="img" aria-label="The three Halden bag labels: Guji in apricot, Huila in red, the house espresso in brown">
+      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="DM Mono" font-size="15" letter-spacing="4.4" fill="currentColor"><textPath href="#bring">SMALL BATCH · ROASTED TUESDAY · GOTHENBURG ·</textPath></text><path d="M100 70 l8 22 h23 l-19 14 7 22 -19 -13 -19 13 7 -22 -19 -14 h23z" fill="currentColor"/></svg>
+      <div class="label l-guji" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 01</span></div><div class="pic"><svg><use href="#pic-guji"/></svg></div><div class="band"><b>Guji</b><span>Ethiopia<br>Washed</span></div><ul><li><span>Notes</span><i></i><span>Jasmine, bergamot</span></li><li><span>Roast</span><i></i><span>Light</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div>
+      <div class="label l-huila" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 02</span></div><div class="pic"><svg><use href="#pic-huila"/></svg></div><div class="band"><b>Huila</b><span>Colombia<br>Washed</span></div><ul><li><span>Notes</span><i></i><span>Red apple, panela</span></li><li><span>Roast</span><i></i><span>Medium</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div>
+      <div class="label l-esp" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 03</span></div><div class="pic"><svg><use href="#pic-esp"/></svg></div><div class="band"><b>House</b><span>Brazil &amp;<br>Guatemala</span></div><ul><li><span>Notes</span><i></i><span>Hazelnut, chocolate</span></li><li><span>Use</span><i></i><span>Espresso</span></li><li><span>Weight</span><i></i><span>1 kg</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div>
+    </div>
+  </div></section>
+
+  <div class="notes" aria-hidden="true"><p>jasmine <span>✺</span> bergamot <span>✺</span> stone fruit <span>✺</span> red apple <span>✺</span> panela <span>✺</span> cocoa <span>✺</span> hazelnut <span>✺</span> milk chocolate <span>✺</span> jasmine</p></div>
+
+  <div id="coffees">
+  <section class="coffee" aria-labelledby="c1"><div class="stage" style="background:#e98e48;--g:#7a3a0e"><svg class="ghost" viewBox="0 0 520 380" aria-hidden="true"><text x="0" y="330">01</text></svg>
+      <div class="label l-guji" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 01</span></div><div class="pic"><svg><use href="#pic-guji"/></svg></div><div class="band"><b>Guji</b><span>Ethiopia<br>Washed</span></div><ul><li><span>Notes</span><i></i><span>Jasmine, bergamot</span></li><li><span>Roast</span><i></i><span>Light</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div></div>
+    <div class="info"><p class="mono">Nº 01 · Single origin · Filter</p><h2 id="c1">Ethiopia <em>Guji</em></h2><p class="taste">Jasmine first, then bergamot and a stone-fruit finish. Our lightest roast.</p>
+      <ul class="spec"><li><span>Origin</span><i></i><span>Guji, Ethiopia</span></li><li><span>Process</span><i></i><span>Washed</span></li><li><span>Roast</span><i></i><span>Light</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul>
+      <div class="buy"><span class="price">€16</span><button class="btn" type="button">Add to cart</button></div></div></section>
+  <section class="coffee" aria-labelledby="c2"><div class="stage" style="background:#b8352b;--g:#f3c2b4"><svg class="ghost" viewBox="0 0 520 380" aria-hidden="true"><text x="0" y="330">02</text></svg>
+      <div class="label l-huila" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 02</span></div><div class="pic"><svg><use href="#pic-huila"/></svg></div><div class="band"><b>Huila</b><span>Colombia<br>Washed</span></div><ul><li><span>Notes</span><i></i><span>Red apple, panela</span></li><li><span>Roast</span><i></i><span>Medium</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div></div>
+    <div class="info"><p class="mono">Nº 02 · Single origin · Filter or espresso</p><h2 id="c2">Colombia <em>Huila</em></h2><p class="taste">Red apple and panela sweetness, with cocoa underneath. Works as filter or espresso.</p>
+      <ul class="spec"><li><span>Origin</span><i></i><span>Huila, Colombia</span></li><li><span>Process</span><i></i><span>Washed</span></li><li><span>Roast</span><i></i><span>Medium</span></li><li><span>Weight</span><i></i><span>250 g</span></li></ul>
+      <div class="buy"><span class="price">€14</span><button class="btn" type="button">Add to cart</button></div></div></section>
+  <section class="coffee" aria-labelledby="c3"><div class="stage" style="background:#5f3b22;--g:#c99d73"><svg class="ghost" viewBox="0 0 520 380" aria-hidden="true"><text x="0" y="330">03</text></svg>
+      <div class="label l-esp" aria-hidden="true"><div class="top"><span class="wm">Halden</span><span class="mono" style="font-size:9px">Nº 03</span></div><div class="pic"><svg><use href="#pic-esp"/></svg></div><div class="band"><b>House</b><span>Brazil &amp;<br>Guatemala</span></div><ul><li><span>Notes</span><i></i><span>Hazelnut, chocolate</span></li><li><span>Use</span><i></i><span>Espresso</span></li><li><span>Weight</span><i></i><span>1 kg</span></li></ul><div class="foot"><span>Roasted Tue</span><span>Gothenburg</span></div></div></div>
+    <div class="info"><p class="mono">Nº 03 · Blend · Espresso</p><h2 id="c3">House <em>Espresso</em></h2><p class="taste">Hazelnut and milk chocolate. Made for milk, sold by the kilo for home machines.</p>
+      <ul class="spec"><li><span>Origin</span><i></i><span>Brazil &amp; Guatemala</span></li><li><span>Use</span><i></i><span>Espresso blend</span></li><li><span>Roast</span><i></i><span>Medium-dark</span></li><li><span>Weight</span><i></i><span>1 kg</span></li></ul>
+      <div class="buy"><span class="price">€42</span><button class="btn" type="button">Add to cart</button></div></div></section>
+  </div>
+
+  <section class="roastery" id="roastery"><div class="wrap">
+    <img class="big" src="img/photo-m61712989.webp" srcset="img/photo-m61712989-960.webp 960w, img/photo-m61712989.webp 1280w" sizes="(max-width: 900px) 100vw, 56vw" alt="Roasted beans turning in the cooling tray under the stirring arm" loading="lazy">
+    <div class="txt"><p class="mono">Tuesdays, Gothenburg</p><h2>Roasted on <em>one day</em> a week.</h2><p>We roast all three coffees on Tuesday, rest them overnight and post them on Wednesday morning. Smaller batches, and a bag that is never more than a day old when it leaves.</p></div>
+    <img class="small" src="img/photo-m61713103-960.webp" alt="Filter coffee dripping into a glass server on a scale" loading="lazy" style="object-position: 58% 45%">
+  </div></section>
+
+  <section class="list" id="list"><div class="wrap">
+    <div><h2>The <em>roast list</em></h2><p>One email on Tuesday: what is on the drum, and when a new lot lands.</p></div>
+    <form action="#"><label class="mono" for="em" style="display:block;margin-bottom:12px">Email address</label><div class="field"><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><button type="submit">Join the list</button></div></form>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <div class="wm">Halden</div>
+  <div class="col"><span class="mono">Shop</span><a href="#coffees">Coffees</a><a href="#list">Roast list</a></div>
+  <div class="col"><span class="mono">Roastery</span><span>Gothenburg</span><span>Roasting Tuesdays</span></div>
+  <div class="col"><span class="mono">Roast list</span><a href="#list">Subscribe</a><a href="credits.html">Credits</a></div>
+  <p class="credit">Photographs via Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Alex Jones, Joshua Newton and Thomas Martinsen (CC0). <a href="credits.html">Full credits</a>. A sample proposal made with <a href="../../#run">design-research-check</a>.</p>
+</div></footer>
+</body>
+</html>

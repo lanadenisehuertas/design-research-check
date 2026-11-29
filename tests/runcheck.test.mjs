@@ -126,3 +126,31 @@ test("research and redesign need a filled fact sheet and voice card in brief.md"
   assert.ok(checkRun({ dir, mode: "research" }).errors.some((e) => /Fact sheet/.test(e)));
   assert.ok(!checkRun({ dir, mode: "review" }).errors.some((e) => /Fact sheet/.test(e)), "review mode does not need it");
 });
+
+test("art direction: every proposal needs a filled card with a concept that is not adjectives and three inspected refs", () => {
+  const dir = join(tmpDir(), "copy");
+  cpSync(example, dir, { recursive: true });
+  assert.deepEqual(checkRun({ dir, mode: "research" }).errors.filter((e) => /art-direction/.test(e)), []);
+  const card = readFileSync(join(dir, "art-direction.md"), "utf8");
+  // drop card C, make A's concept adjectives, empty B's critique
+  const broken = card.split("## C:")[0]
+    .replace(/- Concept: Each product is a page[^\n]*/, "- Concept: Clean, modern and premium.")
+    .replace(/(## B:[\s\S]*?)- Critique: [^\n]*/, "$1- Critique: ");
+  writeFileSync(join(dir, "art-direction.md"), broken);
+  const e = checkRun({ dir, mode: "research" }).errors.join("\n");
+  assert.match(e, /no card for proposal c\.html/);
+  assert.match(e, /card A: the concept .* is adjectives/);
+  assert.match(e, /card B: "Critique" is empty/);
+  rmSync(join(dir, "art-direction.md"));
+  assert.ok(checkRun({ dir, mode: "research" }).errors.includes("missing art-direction.md"));
+});
+
+test("art direction: a card citing fewer than three inspected references fails", () => {
+  const dir = join(tmpDir(), "copy");
+  cpSync(example, dir, { recursive: true });
+  const card = readFileSync(join(dir, "art-direction.md"), "utf8").replace("- Refs: R02, R05, R07", "- Refs: R02, R08, R09")
+    .replace("[refs: R05, R02]", "[refs: R02]").replace("(R05)", "").replace("beside R05", "beside it");
+  writeFileSync(join(dir, "art-direction.md"), card);
+  const e = checkRun({ dir, mode: "research" }).errors.join("\n");
+  assert.match(e, /card C cites [0-2] inspected references/);
+});

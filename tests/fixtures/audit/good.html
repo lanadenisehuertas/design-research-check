@@ -6,6 +6,7 @@
 .skip-link:focus { width: auto; height: auto; clip: auto; }
 body { margin: 0; font: 18px/1.6 Georgia, serif; color: #1b1b1b; background: #ffffff; }
 main { max-width: 36rem; padding: 2rem 1rem; }
+h1 { font-size: 60px; line-height: 1.05; }
 label { display: block; margin-bottom: .25rem; }
 input, button { font: inherit; min-height: 48px; padding: 0 1rem; }
 button { background: #1b1b1b; color: #fff; border: 0; }
@@ -19,5 +20,6 @@ button:focus-visible { outline: 3px solid #a44a2e; outline-offset: 2px; }
 <h2>Join the list</h2>
 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" alt="Roasting drum">
 <form><label for="e">Email address</label><input id="e" type="email" autocomplete="email"> <button type="submit">Subscribe</button></form>
+<div role="group" aria-label="View"><button type="button" aria-pressed="true" style="background:#eee;color:#1b1b1b;border-radius:6px">Compare</button><button type="button" aria-pressed="false" style="background:#ddd;color:#1b1b1b;border-radius:2px">Whole page</button><button type="button" aria-pressed="false" style="background:#ccc;color:#1b1b1b;border-radius:9px;font-weight:700">Phone</button><button type="button" aria-pressed="false" style="background:#bbb;color:#1b1b1b;border-radius:12px">Print</button></div>
 <div class="spin" aria-hidden="true">o</div>
 </main></body></html>

@@ -4,9 +4,11 @@
 
 Free and MIT-licensed. Public beta. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
 
-| Before: what the agent made on its own | After: one of three directions from the research |
+| Before: what the agent made on its own | After: one of three art-directed proposals |
 |---|---|
-| ![A generic coffee shop page: purple gradient hero, emoji icons, three equal cards](site/img/before-720.webp) | ![The same shop after a run: roast days set large, each coffee in a spec grid](site/img/dir-a-720.webp) |
+| ![A generic coffee shop page: purple gradient hero, emoji icons, three equal cards](site/img/run/fold-before-720.webp) | ![The same shop after a run: Roast Tuesday, Ship Wednesday in condensed capitals beside the roaster, with a red rubber stamp](site/img/run/fold-a-720.webp) |
+
+All three proposals are live: [the roast docket](https://lanadenisehuertas.github.io/design-research-check/samples/halden/a.html), [the label](https://lanadenisehuertas.github.io/design-research-check/samples/halden/b.html) and [pick by taste](https://lanadenisehuertas.github.io/design-research-check/samples/halden/c.html). Their [art-direction cards](site/samples/halden/art-direction.md) show the thinking behind each.
 
 ## The problem
 
@@ -16,7 +18,7 @@ Asked to "make it look better", coding agents guess, and they guess the same thi
 
 1. **Brief.** Reads your project and writes down the facts, the voice and what must stay. Specific copy comes from facts, so every headline has to use one.
 2. **Research.** Looks at real work on Pinterest, Behance, Dribbble and Cosmos (and your own boards), plus six component libraries for how parts are built. Every reference it opened is logged with what it saw and its link.
-3. **Proposals.** Renders two or three directions with your own content, at desktop and phone widths.
+3. **Art direction, then proposals.** Decides what each direction is about before writing any code, the way a graphic designer would: one idea built from a fact, something made for your business (a label, a stamp, a schedule, a spec table), type with real scale, colour with a reason. Then renders two or three proposals with your own content at desktop and phone widths, and compares each with the best references before you see it.
 4. **Build and check.** Builds the one you pick, audits every render for contrast, overflow, labels and layout, scores the AI-default tells before and after, and saves the design system so later sessions keep it.
 
 A short prompt is enough: "make this look premium". It works out the brief from your project and lists its assumptions so you can correct them.
@@ -56,6 +58,7 @@ The agent says the expected time before it starts. A full run uses roughly $4 to
 Everything lands in `design-research-check/<run-id>/` in your project:
 
 - **`board.html`**: the references it studied, with notes on what each one contributes.
+- **`art-direction.md`**: one card per proposal: the concept, the graphic device, type, colour, images, the signature moment and a critique against the references.
 - **`proposals/`**: two or three directions, rendered at desktop and mobile widths.
 - **`compare.html`**: your page before and after, side by side.
 - **`references.json`**: every source, and whether it was actually looked at or only found.
@@ -71,7 +74,8 @@ After a redesign it also leaves two things in your project root:
 - **Every render is audited automatically.** When the agent screenshots your page or a proposal, the same step checks contrast, horizontal scrolling, missing labels and alt text, zoom, focus styles and tap-target size at 1440, 768 and 390 px. A proposal with a critical problem cannot pass the final check. This exists because eyeballing failed: two earlier proposals shipped with 1.07:1 text and 463 px of sideways scroll that the agent had looked at and missed.
 - **Drift is measured.** `check-system` lists every color or font in your code that `design-system.md` does not declare, with file and line.
 - **AI-default tells are counted.** Purple gradients, gradient text, emoji icons, stock copy, three equal cards, decorative effect components, placeholders and similar defaults are scored before and after.
-- **Taste rules are checked on the render.** One button style pair, a small radius family, a clear heading scale, the main action in the first screen, and no content hidden until a script reveals it.
+- **Taste rules are checked on the render.** One button style pair, a small radius family, a clear heading scale, the main action in the first screen, and no content hidden until a script reveals it. A first screen with no picture and no large type is flagged as a template.
+- **Every proposal has an art-direction card.** The gate fails a card whose concept is only adjectives ("clean, modern, premium"), that leaves a field empty, or that cites fewer than three inspected references.
 - **A completion gate** refuses to call a run done until every deliverable exists and the evidence rules hold. A critical finding is fixed, or waived in `waivers.json` with a written reason (five at most).
 
 ## Where references come from
@@ -155,7 +159,7 @@ node skills/design-research-check/scripts/build-standalone.mjs
 
 `examples/skincare-fixture/` is a complete example run built from fixture data, not real research.
 
-`site/` is the landing page: static HTML, no build step. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
+`site/` is the landing page: static HTML, no build step. `site/samples/halden/` holds the three live proposals; their photographs are Wikimedia Commons stand-ins credited in `credits.html`. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
 
 ## License
 

@@ -6,7 +6,7 @@ Produce these before any application change.
 Shows inspected source material only: image, reference ID, link, creator (or "unknown"), and annotations of the elements taken. Generate it with `node "$SKILL_DIR/scripts/build-board.mjs" "$RUN/references.json" "$RUN/board.html"` (the template is only its style source). Keep it separate from proposals. Blocked or text-only references are listed without images.
 
 ## Proposals
-Two or three high-fidelity directions, each using the user's actual brand and representative content (real copy, real product names, real logo). Each must include:
+Two or three high-fidelity directions, each using the user's actual brand and representative content (real copy, real product names, real logo). Each starts from its art-direction card (`references/art-direction.md`): the concept, the graphic device, type, colour, images, composition and signature are decided before the HTML. Each must include:
 - A short descriptive name.
 - Reference IDs and the specific elements adapted.
 - A visible desktop composition and a meaningful mobile adaptation.

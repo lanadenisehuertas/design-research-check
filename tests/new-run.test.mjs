@@ -12,7 +12,7 @@ test("runId is date-stamped and slugged", () => {
 test("createRun writes every template with variables filled", () => {
   const out = tmpDir();
   const r = createRun({ out, slug: "skincare", id: "t1", ceiling: "B" });
-  for (const f of ["brief.md", "baseline.md", "queries.md", "synthesis.md", "design-spec.md", "decision-map.md", "verification.md", "references.json"]) {
+  for (const f of ["brief.md", "baseline.md", "queries.md", "synthesis.md", "design-spec.md", "art-direction.md", "decision-map.md", "verification.md", "references.json"]) {
     assert.ok(existsSync(join(r.dir, f)), f);
   }
   const ledger = JSON.parse(readFileSync(join(r.dir, "references.json"), "utf8"));
