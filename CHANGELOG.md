@@ -3,12 +3,14 @@
 ## Unreleased
 
 Landing page:
-- Scroll-driven motion on every section, scrubbed by the scroll position rather than fired once on reveal: the
-  AI-tell sticker stamps on, the proposal tabs and comparison rise in, the measured table writes itself row by row,
-  the run steps, output cards and source rows deal in, the time-per-depth bars draw left to right, the install
-  commands wipe on, the right-hand panels drift for depth, and the closing call settles at the end of the page.
-  A line under the nav tracks progress through the page. Under reduced motion nothing moves; text is never hidden
-  before the script runs.
+- Motion on every section, tuned to feel smooth rather than mechanical. Scroll-linked motion (the hero drifting
+  apart, the trailer, the panels' parallax, the page progress line) glides after the scroll with a short damped
+  follow, so wheel steps never show as jumps. Content enters once, quickly, when it reaches the viewport: headings
+  rise word by word out of their own masks, text and lists follow in short staggers, panels settle from a slight
+  scale, the AI-tell sticker stamps on, the time-per-depth bars draw in order, and the install commands wipe on, each
+  within about 0.7 seconds on an expo ease. The trailer is a quarter shorter, and its final score stays on screen as
+  it hands over to the proposals. Under reduced motion nothing moves and nothing waits; without the script nothing is
+  hidden.
 - The share image is now a frame from the trailer, with absolute share tags and a canonical link.
 
 ## 0.1.0-beta.3 (2026-11-29)
