@@ -50,7 +50,8 @@
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="assets/run/run.css">
 <link rel="stylesheet" href="assets/reel/reel.css">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,800&family=Bricolage+Grotesque:opsz,wdth,wght@96,75,800&family=Fraunces:ital,wght@1,400&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hero/hero.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,300&family=Antonio:wght@300&family=Fraunces:wght@600&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -159,47 +160,32 @@
 </header>
 <div class="page-progress" data-reel="page" aria-hidden="true"><i data-k="0 1 lin sx:0>1"></i></div>
 <main id="top">
-  <section class="hero hero--collage" data-enter data-reel="exit" aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5" data-k="0 1 y:0px>-80px; 0.1 0.75 o:1>0">
-        <h1 id="hero-h">A design research skill for coding agents</h1>
-        <p class="hero__lead">Your agent studies real work on Pinterest, Behance, Dribbble and Cosmos, renders two or three directions, builds the one you pick and checks every render in a browser.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#run">See the three proposals</a></div>
-        <p class="hero__proof">Free and MIT. An audit took 88 seconds and $0.29.</p>
+  <section class="hero hx" data-enter data-reel="exit" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hx__grid">
+      <div class="hx__text" data-k="0 1 y:0px>-80px; 0.1 0.75 o:1>0">
+        <h1 id="hero-h">Design research for coding agents</h1>
+        <p class="hx__lead">Show it a reference and it rebuilds it to measure, motion included. Or let it study real work and propose three directions.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#trailer">Watch a run</a></div>
+        <ul class="hx__facts">
+          <li><b>41</b>references inspected</li>
+          <li><b>3</b>directions</li>
+          <li><b>14 <em>→ 0</em></b>AI tells</li>
+        </ul>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="The reference ledger of a run, a render check that fixed a contrast failure, and the three proposals it produced">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true" data-k="0 1 y:0px>-90px">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>references.json · halden-redesign</span></div>
-          <div class="d-win__body">
-            <div class="d-side">
-              <span><i></i>Brief</span><span class="is-on"><i></i>References</span><span><i></i>Proposals</span><span><i></i>Spec</span><span><i></i>Verify</span>
-                          </div>
-            <div class="d-main">
-              <div class="d-main__head"><span class="d-h4">References</span><span class="d-btn">Board</span></div>
-              <div class="d-tabs"><span class="is-on">All 62</span><span>Inspected 41</span><span>Blocked 3</span></div>
-              <div class="d-rows">
-                <div class="d-row"><span class="d-thumb" style="background:#c9b89a"></span><div><b>B01 Bag spec grid</b><small>Behance · italic serif field labels</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#2f3b2c"></span><div><b>P03 Price list</b><small>Pinterest · hairline rows, mono figures</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e8d7b5"></span><div><b>D02 Lot cards</b><small>Dribbble · one colour per coffee</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#5c2b22"></span><div><b>C04 Masthead</b><small>Cosmos · wordmark across the page</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#d6d2c8"></span><div><b>P07 Saved board</b><small>Pinterest · asked for a login</small></div><span class="num">–</span><span class="d-chip d-chip--out">Blocked</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#a5b0a0"></span><div><b>W01 Roaster site</b><small>Live page · order form layout</small></div><span class="num">A</span><span class="d-chip">Inspected</span></div>
-              </div>
-            </div>
-          </div>
+      <div class="hx__stage" data-enter-media>
+        <div class="hx__before" data-k="0 1 y:0px>-60px">
+          <figure class="hx__shot" data-reel="enter" data-k="0 1.2 xo o:0>1 s:1.06>1"><img src="img/run/fold-before-720.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 639px) 82vw, (max-width: 1023px) 68vw, 44vw" width="720" height="380" alt="The default page an agent made on its own: a purple gradient hero, emoji icons and three equal cards">
+            <span class="hx__stamp" data-reel="enter" data-k="0.45 1.25 xo o:0>1 s:1.9>1 r:-24>0">AI tells<b>14</b></span></figure>
         </div>
-        <div class="ly-piece ly-piece--fan" aria-hidden="true" data-k="0 1 y:0px>-200px r:0>7">
-          <img src="img/run/fold-a-720.webp" width="720" height="450" alt="" loading="eager">
-          <img src="img/run/fold-b-720.webp" width="720" height="450" alt="" loading="eager">
-          <img src="img/run/fold-c-720.webp" width="720" height="450" alt="" loading="eager">
-          <span class="fan__sticker">A&nbsp;B&nbsp;C</span>
-        </div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700" data-k="0 1 y:0px>-150px x:0px>-30px">
-          <div class="d-card__row"><span class="d-h5">Render check, proposal B</span><span class="d-chip" data-step data-step-at="4">Passed</span></div>
-          <div class="d-note__line" data-step><i class="warn">!</i><span>Label contrast <b>4.21:1</b>, needs 4.5</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Colour changed to <b>#56634a</b></span></div>
-          <div class="d-note__line" data-step><i>✓</i><span><b>0 critical</b> at 1440, 768 and 390</span></div>
-        </div>
+        <a class="hx__card hx__card--a" href="samples/halden/a.html" aria-label="Open proposal A, The packshot, live" data-k="0 1 x:0px>-70px y:0px>-160px r:0>-5">
+          <figure class="hx__shot" data-reel="enter" data-k="0.62 1.7 xo x:45%>0% y:-34%>0% r:7>0 o:0>1"><img src="img/run/fold-a-720.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>A</i><span>The packshot</span></span></figure>
+        </a>
+        <a class="hx__card hx__card--b" href="samples/halden/b.html" aria-label="Open proposal B, The roast day, live" data-k="0 1 y:0px>-240px">
+          <figure class="hx__shot" data-reel="enter" data-k="0.74 1.7 xo y:-14%>0% s:0.94>1 o:0>1"><img src="img/run/fold-b-720.webp" srcset="img/run/fold-b-720.webp 720w, img/run/fold-b-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>B</i><span>The roast day</span></span></figure>
+        </a>
+        <a class="hx__card hx__card--c" href="samples/halden/c.html" aria-label="Open proposal C, The corner roastery, live" data-k="0 1 x:0px>90px y:0px>-190px r:0>6">
+          <figure class="hx__shot" data-reel="enter" data-k="0.86 1.8 xo x:-42%>0% y:-42%>0% r:-7>0 o:0>1"><img src="img/run/fold-c-720.webp" srcset="img/run/fold-c-720.webp 720w, img/run/fold-c-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>C</i><span>The corner roastery</span></span></figure>
+        </a>
       </div>
     </div></div>
   </section>
@@ -210,8 +196,8 @@
       <li>Asked for a coffee shop website, an agent on its own made a purple gradient hero with emoji icons and three equal cards.</li>
       <li>The AI-tell scan scored it 14, and the audit found an unlabelled email field.</li>
       <li>The plugin inspected 41 references and was blocked by 3.</li>
-      <li>Before any code, it wrote one art-direction card per proposal. Card A: every bag leaves on a docket.</li>
-      <li>It built three proposals on three different ideas: the roast docket, the label, and pick by taste.</li>
+      <li>Before any code, it wrote one art-direction card per proposal, each built to one measured roaster site. Card A: three bags, each shot like a studio still, built to Assembly Coffee.</li>
+      <li>It built three proposals to three measured references: the packshot, the roast day, and the corner roastery. They score 82, 82 and 80 against them.</li>
       <li>Each proposal scores 0 on the AI-tell scan, with 0 critical findings at 1440, 768 and 390.</li>
     </ol>
     <div class="reel__stage" aria-hidden="true">
@@ -246,14 +232,14 @@
         <p class="rv-title" data-k="0.505 0.535 out o:0>1 y:5vh>0vh; 0.635 0.665 o:1>0 y:0vh>-5vh">First, one idea. <em>Not three adjectives.</em></p>
         <div class="rv-card" data-k="0.50 0.54 out o:0>1 y:12vh>0vh r:-4>-1 s:0.9>1; 0.635 0.665 y:0vh>-10vh o:1>0">
           <div class="rv-card__head"><span>art-direction.md</span><span>Card A</span></div>
-          <div class="rv-row"><span class="rv-row__k">Concept</span><span class="rv-row__v" data-k="0.535 0.555 clip:100>0">Every bag leaves on a docket.</span></div><div class="rv-row"><span class="rv-row__k">Graphic device</span><span class="rv-row__v" data-k="0.551 0.571 clip:100>0">A week strip and a rubber stamp</span></div><div class="rv-row"><span class="rv-row__k">Type</span><span class="rv-row__v" data-k="0.567 0.587 clip:100>0">Archivo, condensed, set at 190px</span></div><div class="rv-row"><span class="rv-row__k">Colour</span><span class="rv-row__v" data-k="0.583 0.603 clip:100>0">Kraft, ink, and stamp red for Tuesday</span></div><div class="rv-row"><span class="rv-row__k">Refs</span><span class="rv-row__v" data-k="0.599 0.619 clip:100>0">X07 · X08 · X17 · A02 · W01 · W11</span></div>
-          <span class="rv-stamp" data-k="0.615 0.635 out o:0>1 s:2.2>1 r:-30>-14">A<small>The roast docket</small></span>
+          <div class="rv-row"><span class="rv-row__k">Concept</span><span class="rv-row__v" data-k="0.535 0.555 clip:100>0">Three bags, each shot like a studio still.</span></div><div class="rv-row"><span class="rv-row__k">Anchor</span><span class="rv-row__v" data-k="0.551 0.571 clip:100>0">Assembly Coffee, measured, 82/100</span></div><div class="rv-row"><span class="rv-row__k">Type</span><span class="rv-row__v" data-k="0.567 0.587 clip:100>0">Newsreader Light Italic at 46px</span></div><div class="rv-row"><span class="rv-row__k">Colour</span><span class="rv-row__v" data-k="0.583 0.603 clip:100>0">Coffee brown, harbour slate, cream</span></div><div class="rv-row"><span class="rv-row__k">Refs</span><span class="rv-row__v" data-k="0.599 0.619 clip:100>0">R01 · M01 · M02 · M04</span></div>
+          <span class="rv-stamp" data-k="0.615 0.635 out o:0>1 s:2.2>1 r:-30>-14">A<small>The packshot</small></span>
         </div>
       </div>
 
       <div class="rv-sc rv-sc--props">
         <p class="rv-title" data-k="0.675 0.705 out o:0>1 y:5vh>0vh; 0.81 0.845 o:1>0 y:0vh>-5vh">Three directions. <em>Three different ideas.</em></p>
-        <div class="rv-props"><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:31vw>0vw r:0>-3; 0.810 0.845 x:0vw>-70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-a-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>A</b> The roast docket</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:0vw>0vw r:0>0; 0.810 0.845 x:0vw>0vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:0vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>B</b> The label</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:-31vw>0vw r:0>3; 0.810 0.845 x:0vw>70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:-39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>C</b> Pick by taste</figcaption></figure></div>
+        <div class="rv-props"><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:31vw>0vw r:0>-3; 0.810 0.845 x:0vw>-70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-a-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>A</b> The packshot</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:0vw>0vw r:0>0; 0.810 0.845 x:0vw>0vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:0vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>B</b> The roast day</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:-31vw>0vw r:0>3; 0.810 0.845 x:0vw>70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:-39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>C</b> The corner roastery</figcaption></figure></div>
       </div>
 
       <div class="rv-sc rv-sc--check">
@@ -269,13 +255,13 @@
     <div class="wrap">
       <div class="group run__one">
         <div class="run__head">
-          <div><h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="run-h">One generic shop page, three art-directed proposals.</h2><p class="run__sub muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Same coffees and prices, built from 41 inspected references. Drag across the page to compare, or open each proposal live.</p></div>
+          <div><h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="run-h">One shop page, three proposals.</h2><p class="run__sub muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Drag across the page to compare.</p></div>
           <div class="run__sticker" data-reel="enter" data-k="0.25 1.2 xo r:-28>0 s:1.45>1 o:0>1" aria-label="AI-tell score: 14 before, 0 after in all three proposals"><span>AI-tell score</span><b>14<i aria-hidden="true">→</i>0</b></div>
         </div>
         <div class="run__tabs" data-reel="enter" data-ks="0.07 | 0.1 1 xo y:28px>0px o:0>1" role="group" aria-label="Proposals">
-          <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The roast docket<small>Archivo Condensed, IBM Plex Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#e9dfcc"></i><i style="background:#17130e"></i><i style="background:#c8321b"></i></span></button>
-          <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The label<small>Fraunces, Instrument Sans</small></span><span class="run__chips" aria-hidden="true"><i style="background:#1d3a2d"></i><i style="background:#e98e48"></i><i style="background:#b8352b"></i><i style="background:#f5d77c"></i></span></button>
-          <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">Pick by taste<small>Bricolage Grotesque, JetBrains Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#c22f22"></i><i style="background:#3b2416"></i><i style="background:#f1efe9"></i></span></button>
+          <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The packshot<small>Newsreader, Hanken Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i><i style="background:#efe7da"></i></span></button>
+          <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The roast day<small>Antonio, Host Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span></button>
+          <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">The corner roastery<small>Fraunces, Inclusive Sans, DM Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span></button>
         </div>
         <div class="run__stage" id="run-stage" data-dir="a" data-view="compare">
           <div class="run__viewer" data-reel="enter" data-k="0.1 1.3 xo y:72px>0px s:0.96>1 o:0>1">
@@ -286,7 +272,7 @@
             </div>
             <span class="run__mark run__mark--tl" aria-hidden="true"></span><span class="run__mark run__mark--br" aria-hidden="true"></span>
             <figure class="cmp" style="--pos: 25%" data-view-panel="compare">
-              <img class="cmp__after" data-src="fold" src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Proposal A, the roast docket: Roast Tuesday, Ship Wednesday in condensed capitals beside a photograph of beans leaving the roaster, with a red rubber stamp">
+              <img class="cmp__after" data-src="fold" src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Proposal A, the packshot: Roasted on Tuesday, posted on Wednesday in a light italic serif over a dark roastery photograph, with a cream Halden bag standing like a studio still">
               <div class="cmp__before"><img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Before: a purple gradient hero reading Elevate Your Coffee Experience over three equal cards with emoji icons"></div>
               <span class="cmp__tag cmp__tag--l">Before · score 14</span><span class="cmp__tag cmp__tag--r">After · score 0</span>
               <span class="cmp__handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
@@ -295,21 +281,21 @@
             </figure>
             <div class="run__full" data-view-panel="full" hidden>
               <div class="run__scroll"><span class="run__cap">Before</span><img src="img/run/full-before-900.webp" width="900" height="824" alt="The whole page before the run" loading="lazy"></div>
-              <div class="run__scroll run__scroll--after"><span class="run__cap">After</span><img data-src="full" src="img/run/full-a-900.webp" width="900" height="2871" alt="The whole of proposal A, top to bottom" loading="lazy"></div>
+              <div class="run__scroll run__scroll--after"><span class="run__cap">After</span><img data-src="full" src="img/run/full-a-900.webp" width="900" height="3085" alt="The whole of proposal A, top to bottom" loading="lazy"></div>
             </div>
             <div class="run__phones" data-view-panel="phone" hidden>
               <div class="run__phone"><span class="run__cap">Before</span><div class="run__screen"><img src="img/run/phone-before.webp" width="390" height="1918" alt="The page before the run at phone width" loading="lazy"></div></div>
-              <div class="run__phone"><span class="run__cap">After</span><div class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6468" alt="Proposal A at phone width" loading="lazy"></div></div>
+              <div class="run__phone"><span class="run__cap">After</span><div class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6603" alt="Proposal A at phone width" loading="lazy"></div></div>
             </div>
           </div>
           <aside class="run__notes" data-reel="enter" data-ks="0.08 | 0.3 1.2 xo y:28px>0px o:0>1" aria-live="polite">
-            <p class="run__concept"><span class="t-label">Concept</span><b data-f="concept">Every bag leaves on a docket. The week is the brand: roast Tuesday, ship Wednesday.</b></p>
+            <p class="run__concept"><span class="t-label">Concept</span><b data-f="concept">Three coffees, three bags: each one shot like a studio still on the colour of its taste.</b></p>
             <ol class="run__list" data-f="notes">
-              <li data-n="1"><b>The headline is the fact.</b> Condensed capitals set like a printed form. <span class="run__ref">X08</span></li>
-              <li data-n="2"><b>A rubber stamp</b> printed over the photo: roasted in Gothenburg every Tuesday. <span class="run__ref">X17</span></li>
-              <li data-n="3"><b>The work, not a cup.</b> Beans leaving the drum, framed with a torn ticket edge. <span class="run__ref">A02</span> <span class="run__ref">W11</span></li>
-              <li data-n="4"><b>Three facts</b> in the top bar, read before anything else. <span class="run__ref">W01</span></li>
-              <li data-n="5"><b>One word in outline:</b> SHIP is the quiet word in the stack, so the two days stay loudest. <span class="run__ref">X08</span></li>
+              <li data-n="1"><b>A light italic serif,</b> 46px at weight 300, measured from the anchor. <span class="run__ref">R01</span></li>
+              <li data-n="2"><b>The bag as a packshot,</b> standing in a dark still life, Halden's own label. <span class="run__ref">R01</span> <span class="run__ref">M01</span></li>
+              <li data-n="3"><b>This week's coffees</b> stacked as a list, the next ones dimmed until they turn. <span class="run__ref">R01</span></li>
+              <li data-n="4"><b>A quiet nav:</b> 14px light sans over a 1px hairline. <span class="run__ref">R01</span></li>
+              <li data-n="5"><b>A thin top bar</b> with what is on the drum this week. <span class="run__ref">M01</span></li>
             </ol>
 
             <a class="btn btn--primary run__open" data-f="href" href="samples/halden/a.html">Open proposal A live<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -318,26 +304,26 @@
       </div>
       <div class="group run__two">
         <div class="run__head run__head--two">
-          <h3 class="run__h3" data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0">What changed, measured by the plugin's own checks</h3>
-          <p class="muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Scores from <code>detect-slop</code>, findings from <code>audit-ui</code> at 1440, 768 and 390. Each proposal started from an <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">art-direction card</a>.</p>
+          <h3 class="run__h3" data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0">What changed</h3>
+          <p class="muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1"><code>detect-slop</code> and <code>audit-ui</code> at 1440, 768 and 390. <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">Art-direction cards</a>.</p>
         </div>
         <div class="spec-table" data-reel="enter" data-ks="0.055 | 0.05 0.95 xo y:20px>0px o:0>1" role="table" aria-label="Before and the three proposals compared">
-          <div class="spec-row spec-row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The roast docket</span><span role="columnheader">B · The label</span><span role="columnheader">C · Pick by taste</span></div>
+          <div class="spec-row spec-row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The packshot</span><span role="columnheader">B · The roast day</span><span role="columnheader">C · The corner roastery</span></div>
           <div class="spec-row" role="row"><span role="rowheader">Type</span>
             <span role="cell"><b class="spec-aa" style="font-family:Inter,system-ui,sans-serif;font-weight:700">Aa</b>Inter only</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Archivo,sans-serif;font-stretch:62%;font-weight:800">AA</b>Archivo Condensed, IBM Plex Mono</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Fraunces,serif;font-style:italic;font-weight:400">Aa</b>Fraunces, Instrument Sans</span>
-            <span role="cell"><b class="spec-aa" style="font-family:'Bricolage Grotesque',sans-serif;font-stretch:75%;font-weight:800">AA</b>Bricolage Grotesque, JetBrains Mono</span></div>
+            <span role="cell"><b class="spec-aa" style="font-family:Newsreader,serif;font-style:italic;font-weight:300">Aa</b>Newsreader, Hanken Grotesk</span>
+            <span role="cell"><b class="spec-aa" style="font-family:Antonio,sans-serif;font-weight:300">AA</b>Antonio, Host Grotesk</span>
+            <span role="cell"><b class="spec-aa" style="font-family:Fraunces,serif;font-weight:600">Aa</b>Fraunces, Inclusive Sans</span></div>
           <div class="spec-row" role="row"><span role="rowheader">Colour</span>
             <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:linear-gradient(135deg,#6366f1,#a855f7)"></i><i style="background:#fff"></i><i style="background:#1f2937"></i></span>Purple gradient on white</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#e9dfcc"></i><i style="background:#17130e"></i><i style="background:#c8321b"></i></span>Kraft paper, ink, stamp red</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#1d3a2d"></i><i style="background:#e98e48"></i><i style="background:#b8352b"></i><i style="background:#5f3b22"></i></span>Pine, one colour per coffee</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#ff8a3d"></i><i style="background:#c22f22"></i><i style="background:#3b2416"></i></span>The colour of each taste</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Graphic device</span>
-            <span role="cell">Emoji icons, three equal cards</span>
-            <span role="cell">Week strip, rubber stamp, perforated docket</span>
-            <span role="cell">Illustrated bag labels, turning badge</span>
-            <span role="cell">Visible 12-column grid, pinned tags</span></div>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i></span>Coffee brown, harbour slate, cream</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span>Off-white, ink, one brick red</span>
+            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span>Cream, roast brown, lingonberry</span></div>
+          <div class="spec-row" role="row"><span role="rowheader">Built to</span>
+            <span role="cell">Nothing measured</span>
+            <span role="cell">Assembly Coffee, 82/100</span>
+            <span role="cell">Escape Cafe, 82/100</span>
+            <span role="cell">Little Amps Coffee, 80/100</span></div>
           <div class="spec-row" role="row"><span role="rowheader">AI-tell score</span>
             <span role="cell"><span class="spec-bar" style="--v:14"><i></i></span>14</span>
             <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span>
@@ -363,7 +349,7 @@
       <div class="grid grid--top fill" data-reel="through">
         <div class="span-5 stack-4">
           <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="how-h">How a research run works. <span class="muted">Each step writes a file you can open.</span></h2>
+            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="how-h">How a run works.</h2>
           </div>
           <ol class="rows" data-reel="enter" data-ks="0.07 | 0.1 1 xo y:28px>0px o:0>1">
             <li><span class="rows__name">1. Brief</span><p>Writes a fact sheet, a voice card and what must stay.</p></li>
@@ -383,12 +369,11 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="outputs-h">What a research run writes. <span class="muted">Real output from the Halden run.</span></h2>
+          <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="outputs-h">What a run writes.</h2>
         </div>
         <div class="grid" data-reel="enter" data-ks="0.1 | 0.05 1.15 xo y:56px>0px o:0>1">
           <article class="card card--row card--open span-6">
             <h3>Audit report at 1440, 768 and 390</h3>
-            <p>Contrast, labels, overflow and tap size, checked in headless Chrome.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -413,7 +398,6 @@
           </article>
           <article class="card card--row card--open span-6">
             <h3>AI-tell scan: 14 before, 5 after</h3>
-            <p>Each tell with its file and line, weighted into one score you can compare.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
                 <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -439,7 +423,6 @@
       <div class="grid" data-reel="enter" data-ks="0.1 | 0.05 1.15 xo y:56px>0px o:0>1">
         <article class="card card--row card--open span-6">
           <h3>Reference ledger: 41 inspected</h3>
-          <p>What it saw, what to take and what to leave, with the source link.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:32px;--ay-sm:16px">
               <div class="ui ui-panel ui-code" data-ui="code">
@@ -456,7 +439,6 @@
         </article>
         <article class="card card--row card--open span-6">
           <h3>Design system kept between sessions</h3>
-          <p>Tokens live in design-system.md; a drift check flags colours and fonts outside them.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
               <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -486,7 +468,6 @@
         <div class="span-5">
           <div class="section-head">
             <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="sources-h">Design galleries for the look, libraries for the code.</h2>
-            <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Pinterest, Behance, Dribbble and Cosmos decide what a page should look like. Six component libraries supply how a part is built and moves, restyled to your tokens.</p>
           </div>
         </div>
         <ul class="rows span-6 start-7" data-reel="enter" data-ks="0.055 | 0.1 1 xo y:28px>0px o:0>1">
@@ -499,7 +480,7 @@
         </ul>
       </div>
       <div data-moment="marquee-row" data-moment-opts='{"speed": 36}' data-moment-still="reduced">
-        <ul class="mo-mq__track"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
+        <ul class="mo-mq__track"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Mobbin</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
       </div>
     </div>
   </section>
@@ -509,10 +490,10 @@
       <div class="grid grid--top fill" data-reel="through">
         <div class="span-5">
           <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="cost-h">Time and usage per research run.</h2>
-            <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Say “quick” or “deep” in the request; research and redesign default to deep. Usage is billed by your agent at its normal rate.</p>
+            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="cost-h">Time per run.</h2>
+            <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Say “quick” or “deep”. Usage bills at your agent’s normal rate.</p>
           </div>
-          <p class="measure" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">It never logs in, passes a bot check or uses a paid asset you have no licence for. A blocked page is logged as blocked.</p>
+          <p class="measure" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">It never logs in or gets past a bot check. Blocked pages are logged as blocked.</p>
         </div>
         <div class="span-6 start-7" data-k="0 1 lin y:40px>-40px">
           <div class="panel" data-reel="enter" data-k="0.08 1.25 xo y:56px>0px s:0.965>1 o:0>1">
@@ -535,7 +516,7 @@
       <div class="grid grid--top fill" data-reel="through">
         <div class="span-6">
           <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="install-h">Install in Claude Code. <span class="muted">Two commands.</span></h2>
+            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="install-h">Install in Claude Code.</h2>
           </div>
           <pre class="cmd" data-reel="enter" data-k="0.15 1.2 xo clip:100>0; 0.15 0.6 xo o:0>1" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
 claude plugin install design-research-check@design-research-check-marketplace</pre>
@@ -575,7 +556,7 @@ claude plugin install design-research-check@design-research-check-marketplace</p
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="close-h">Install design-research-check</h2>
-        <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Free public beta, MIT licence, version 0.1.0-beta.3.</p>
+        <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Free beta · MIT · v0.1.0-beta.3</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" data-reel="enter" data-k="0.3 1.3 xo y:28px>0px o:0>1" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -583,7 +564,6 @@ claude plugin install design-research-check@design-research-check-marketplace</p
       <div class="grid" data-reel="enter" data-ks="0.06 | 0.1 1.1 xo y:24px>0px o:0>1">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top">design-research-check</a>
-          <p class="footer__lede">An open-source skill that makes coding agents research design before they change it.</p>
         </div>
         <div class="span-2 footer__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Outputs</h3><ul><li><a href="#outputs">Run folder</a></li><li><a href="#sources">Sources</a></li></ul></div>

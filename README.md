@@ -8,18 +8,29 @@ Free and MIT-licensed. Public beta. [See the landing page](https://lanadenisehue
 |---|---|
 | ![A generic coffee shop page: purple gradient hero, emoji icons, three equal cards](site/img/run/fold-before-720.webp) | ![The same shop after a run: Roast Tuesday, Ship Wednesday in condensed capitals beside the roaster, with a red rubber stamp](site/img/run/fold-a-720.webp) |
 
-All three proposals are live: [the roast docket](https://lanadenisehuertas.github.io/design-research-check/samples/halden/a.html), [the label](https://lanadenisehuertas.github.io/design-research-check/samples/halden/b.html) and [pick by taste](https://lanadenisehuertas.github.io/design-research-check/samples/halden/c.html). Their [art-direction cards](site/samples/halden/art-direction.md) show the thinking behind each.
+All three proposals are live: [the packshot](https://lanadenisehuertas.github.io/design-research-check/samples/halden/a.html), [the roast day](https://lanadenisehuertas.github.io/design-research-check/samples/halden/b.html) and [the corner roastery](https://lanadenisehuertas.github.io/design-research-check/samples/halden/c.html). Each is built to one real roaster site found on Mobbin and measured, and scores 82, 82 and 80 against it. Their [art-direction cards](site/samples/halden/art-direction.md) and [match specs](site/samples/halden/match) show how.
 
 ## The problem
 
-Asked to "make it look better", coding agents guess, and they guess the same things: purple gradients, emoji icons, three equal cards, "Elevate your experience". Nothing checks the result, and the next session forgets what was decided.
+Asked to "make it look better", coding agents guess, and they guess the same things: purple gradients, emoji icons, three equal cards, "Elevate your experience". Give them a reference picture or a link and they come back with something loosely "inspired by" it: the same mood, a different page. Nothing checks the result, and the next session forgets what was decided.
+
+## Its edge: it rebuilds what the reference shows
+
+Give it a link or a screenshot and say "make it like this". It opens the reference in a real browser and measures it: every text style and role, spacing, radii, grid, sections, and the motion (an entrance filmstrip, a scroll filmstrip, and each animation's duration, delay and easing, plus the scroll library behind it). It looks for what the reference leaves out (the creator's other work, the live product, the same pattern on Mobbin, Behance, Dribbble or Cosmos, the same component in a component library), plans the build element by element, builds it with your content, then measures the build the same way and scores the match out of 100. Each miss is fixed or explained.
+
+```
+/design-research-check:design-research-check make our hero exactly like https://example.com, including the scroll animation
+```
+
+Your words, photographs, logo and brand colours stay yours. It never copies a reference's logo, artwork, photography or copy, and takes component code only from libraries whose licence allows it.
 
 ## What this skill does instead
 
 1. **Brief.** Reads your project and writes down the facts, the voice and what must stay. Specific copy comes from facts, so every headline has to use one.
 2. **Research.** Looks at real work on Pinterest, Behance, Dribbble and Cosmos (and your own boards), plus six component libraries for how parts are built. Every reference it opened is logged with what it saw and its link.
 3. **Art direction, then proposals.** Decides what each direction is about before writing any code, the way a graphic designer would: one idea built from a fact, something made for your business (a label, a stamp, a schedule, a spec table), type with real scale, colour with a reason. Then renders two or three proposals with your own content at desktop and phone widths, and compares each with the best references before you see it.
-4. **Build and check.** Builds the one you pick, audits every render for contrast, overflow, labels and layout, scores the AI-default tells before and after, and saves the design system so later sessions keep it.
+4. **Match a reference exactly** when you give one: measured, rebuilt element by element, scored against the build (above).
+5. **Build and check.** Builds the one you pick, audits every render for contrast, overflow, labels and layout, scores the AI-default tells before and after, and saves the design system so later sessions keep it.
 
 A short prompt is enough: "make this look premium". It works out the brief from your project and lists its assumptions so you can correct them.
 

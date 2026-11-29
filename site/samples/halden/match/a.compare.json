@@ -1,0 +1,663 @@
+{
+  "reference": "C:/Users/Lana/AppData/Local/Temp/claude/0d77d008f20dd404/9329f518-becd-4488-91af-2da3a6221d16/scratchpad/refs/R01.inspect.json",
+  "build": "site/samples/halden/a.html",
+  "compared_at": "2026-11-29T13:01:36.099Z",
+  "threshold": 80,
+  "score": 82,
+  "widths": {
+    "390": {
+      "score": 80,
+      "passed": 32,
+      "total": 40,
+      "checks": [
+        {
+          "area": "type",
+          "what": "h2 size",
+          "ref": "20px",
+          "build": "20px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "h2 weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "h2 family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "h2 line height",
+          "ref": "1.20",
+          "build": "1.20",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "h2 letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "h3 size",
+          "ref": "16px",
+          "build": "16px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "h3 weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "h3 family",
+          "ref": "ID00 Serif",
+          "build": "Newsreader",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "h3 line height",
+          "ref": "1.00",
+          "build": "1.00",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "h3 letter spacing",
+          "ref": "0.000em",
+          "build": "-0.010em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "p size",
+          "ref": "12px",
+          "build": "12px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "p weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "p family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "p line height",
+          "ref": "1.25",
+          "build": "1.25",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "p letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "button size",
+          "ref": "16px",
+          "build": "16px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "button weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "button family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "button line height",
+          "ref": "1.50",
+          "build": "1.50",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "button letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "body size",
+          "ref": "14px",
+          "build": "13px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "body weight",
+          "ref": 400,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "body family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "shape",
+          "what": "radius 4px",
+          "ref": "4px",
+          "build": "4px",
+          "ok": true,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "radius 9999px",
+          "ref": "9999px",
+          "build": "4, 50, 2",
+          "ok": false,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "radius 2px",
+          "ref": "2px",
+          "build": "4px",
+          "ok": true,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "shadows",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "layout",
+          "what": "section count",
+          "ref": 9,
+          "build": 8,
+          "ok": true,
+          "tolerance": "within 1"
+        },
+        {
+          "area": "layout",
+          "what": "section padding (median)",
+          "ref": "0px",
+          "build": "0px",
+          "ok": true,
+          "tolerance": "within 20%"
+        },
+        {
+          "area": "layout",
+          "what": "main gap",
+          "ref": "20px",
+          "build": "24px",
+          "ok": true,
+          "tolerance": "within 20%"
+        },
+        {
+          "area": "layout",
+          "what": "container width",
+          "ref": "228px",
+          "build": "390px",
+          "ok": false,
+          "tolerance": "within 6%"
+        },
+        {
+          "area": "layout",
+          "what": "main content edge",
+          "ref": "40px",
+          "build": "24px",
+          "ok": true,
+          "tolerance": "within 16px"
+        },
+        {
+          "area": "layout",
+          "what": "grid",
+          "ref": "1 columns",
+          "build": "1 columns",
+          "ok": true,
+          "tolerance": "same column count"
+        },
+        {
+          "area": "layout",
+          "what": "first-screen picture cover",
+          "ref": 2.73,
+          "build": 2.73,
+          "ok": true,
+          "tolerance": "within 0.15"
+        },
+        {
+          "area": "motion",
+          "what": "hover and state transitions",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "motion",
+          "what": "transition duration (median)",
+          "ref": "300ms",
+          "build": "300ms",
+          "ok": true,
+          "tolerance": "within 30%"
+        },
+        {
+          "area": "motion",
+          "what": "transition easing",
+          "ref": "ease-in-out",
+          "build": "cubic-bezier(0.59, 0, 0.68, 0.69)",
+          "ok": true,
+          "tolerance": "same curve family"
+        },
+        {
+          "area": "motion",
+          "what": "entrance or running animation",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "motion",
+          "what": "scroll-triggered animation",
+          "ref": "none",
+          "build": "24",
+          "ok": false,
+          "tolerance": "both or neither"
+        },
+        {
+          "area": "motion",
+          "what": "smooth (inertia) scrolling",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        }
+      ]
+    },
+    "1440": {
+      "score": 83,
+      "passed": 33,
+      "total": 40,
+      "checks": [
+        {
+          "area": "type",
+          "what": "h2 size",
+          "ref": "20px",
+          "build": "20px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "h2 weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "h2 family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "h2 line height",
+          "ref": "1.20",
+          "build": "1.20",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "h2 letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "h3 size",
+          "ref": "18px",
+          "build": "19px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "h3 weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "h3 family",
+          "ref": "ID00 Serif",
+          "build": "Newsreader",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "h3 line height",
+          "ref": "1.00",
+          "build": "1.10",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "h3 letter spacing",
+          "ref": "0.000em",
+          "build": "-0.010em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "p size",
+          "ref": "14px",
+          "build": "13px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "p weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "p family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "p line height",
+          "ref": "1.25",
+          "build": "1.25",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "p letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "button size",
+          "ref": "16px",
+          "build": "16px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "button weight",
+          "ref": 300,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "button family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "type",
+          "what": "button line height",
+          "ref": "1.50",
+          "build": "1.50",
+          "ok": true,
+          "tolerance": "within 0.12"
+        },
+        {
+          "area": "type",
+          "what": "button letter spacing",
+          "ref": "0.000em",
+          "build": "0.000em",
+          "ok": true,
+          "tolerance": "within 0.02em"
+        },
+        {
+          "area": "type",
+          "what": "body size",
+          "ref": "14px",
+          "build": "14px",
+          "ok": true,
+          "tolerance": "within 10%"
+        },
+        {
+          "area": "type",
+          "what": "body weight",
+          "ref": 400,
+          "build": 300,
+          "ok": true,
+          "tolerance": "within 100"
+        },
+        {
+          "area": "type",
+          "what": "body family",
+          "ref": "GT America Standard",
+          "build": "Hanken Grotesk",
+          "ok": false,
+          "tolerance": "same family"
+        },
+        {
+          "area": "shape",
+          "what": "radius 4px",
+          "ref": "4px",
+          "build": "4px",
+          "ok": true,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "radius 9999px",
+          "ref": "9999px",
+          "build": "4, 50, 2",
+          "ok": false,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "radius 2px",
+          "ref": "2px",
+          "build": "4px",
+          "ok": true,
+          "tolerance": "within 2px"
+        },
+        {
+          "area": "shape",
+          "what": "shadows",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "layout",
+          "what": "section count",
+          "ref": 10,
+          "build": 9,
+          "ok": true,
+          "tolerance": "within 1"
+        },
+        {
+          "area": "layout",
+          "what": "section padding (median)",
+          "ref": "0px",
+          "build": "0px",
+          "ok": true,
+          "tolerance": "within 20%"
+        },
+        {
+          "area": "layout",
+          "what": "main gap",
+          "ref": "24px",
+          "build": "24px",
+          "ok": true,
+          "tolerance": "within 20%"
+        },
+        {
+          "area": "layout",
+          "what": "container width",
+          "ref": "1440px",
+          "build": "1440px",
+          "ok": true,
+          "tolerance": "within 6%"
+        },
+        {
+          "area": "layout",
+          "what": "main content edge",
+          "ref": "44px",
+          "build": "44px",
+          "ok": true,
+          "tolerance": "within 16px"
+        },
+        {
+          "area": "layout",
+          "what": "grid",
+          "ref": "4 columns",
+          "build": "4 columns",
+          "ok": true,
+          "tolerance": "same column count"
+        },
+        {
+          "area": "layout",
+          "what": "first-screen picture cover",
+          "ref": 2.53,
+          "build": 2.55,
+          "ok": true,
+          "tolerance": "within 0.15"
+        },
+        {
+          "area": "motion",
+          "what": "hover and state transitions",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "motion",
+          "what": "transition duration (median)",
+          "ref": "250ms",
+          "build": "300ms",
+          "ok": true,
+          "tolerance": "within 30%"
+        },
+        {
+          "area": "motion",
+          "what": "transition easing",
+          "ref": "cubic-bezier(0.59, 0, 0.68, 0.69)",
+          "build": "cubic-bezier(0.59, 0, 0.68, 0.69)",
+          "ok": true,
+          "tolerance": "same curve family"
+        },
+        {
+          "area": "motion",
+          "what": "entrance or running animation",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        },
+        {
+          "area": "motion",
+          "what": "scroll-triggered animation",
+          "ref": "none",
+          "build": "24",
+          "ok": false,
+          "tolerance": "both or neither"
+        },
+        {
+          "area": "motion",
+          "what": "smooth (inertia) scrolling",
+          "ref": "yes",
+          "build": "yes",
+          "ok": true,
+          "tolerance": "same"
+        }
+      ]
+    }
+  }
+}

@@ -1,39 +1,39 @@
 // The #run showcase: switch proposals, drag to compare, pins tied to notes, three views.
 const D = {
   a: {
-    letter: "A", name: "the roast docket",
-    concept: "Every bag leaves on a docket. The week is the brand: roast Tuesday, ship Wednesday.",
-    alt: "Proposal A, the roast docket: Roast Tuesday, Ship Wednesday in condensed capitals beside a photograph of beans leaving the roaster, with a red rubber stamp",
+    letter: "A", name: "the packshot", fullH: 3085, phoneH: 6603,
+    concept: "Three coffees, three bags: each one shot like a studio still on the colour of its taste.",
+    alt: "Proposal A, the packshot: Roasted on Tuesday, posted on Wednesday in a light italic serif over a dark roastery photograph, with a cream Halden bag standing like a studio still",
     notes: [
-      [12, 31, "The headline is the fact.", "Condensed capitals set like a printed form.", ["X08"]],
-      [55, 73, "A rubber stamp", "printed over the photo: roasted in Gothenburg every Tuesday.", ["X17"]],
-      [82, 36, "The work, not a cup.", "Beans leaving the drum, framed with a torn ticket edge.", ["A02", "W11"]],
-      [48, 3, "Three facts", "in the top bar, read before anything else.", ["W01"]],
-      [22, 70, "One word in outline:", "SHIP is the quiet word in the stack, so the two days stay loudest.", ["X08"]],
+      [13, 22, "A light italic serif,", "46px at weight 300, measured from the anchor.", ["R01"]],
+      [61, 34, "The bag as a packshot,", "standing in a dark still life, Halden's own label.", ["R01", "M01"]],
+      [10, 55, "This week's coffees", "stacked as a list, the next ones dimmed until they turn.", ["R01"]],
+      [44, 10, "A quiet nav:", "14px light sans over a 1px hairline.", ["R01"]],
+      [55, 2.5, "A thin top bar", "with what is on the drum this week.", ["M01"]],
     ],
   },
   b: {
-    letter: "B", name: "the label",
-    concept: "The bag label is the brand. Each coffee gets its own colour and a cut-paper picture of where it grows.",
-    alt: "Proposal B, the label: a serif headline, Three coffees, roasted on Tuesday, on deep green beside three fanned illustrated bag labels",
+    letter: "B", name: "the roast day", fullH: 4172, phoneH: 7092,
+    concept: "The schedule is the headline: roasted Tuesday, shipped Wednesday, set across the drum where it happens.",
+    alt: "Proposal B, the roast day: Roasted Tuesday Shipped Wednesday in tall light capitals across a full-bleed photograph of beans leaving the drum, with a vertical rail at the right edge",
     notes: [
-      [76, 45, "Illustrated labels,", "one colour and one flat picture per coffee: hills and jasmine, a volcano and an apple, two cups.", ["X01", "X03"]],
-      [16, 47, "A soft display serif", "in two weights; the italic carries the fact.", ["X15"]],
-      [91, 26, "A turning badge:", "small batch, roasted Tuesday, Gothenburg.", ["X14"]],
-      [70, 78, "Spec rows with dot leaders", "taken from the bag-label references.", ["B01", "X09"]],
-      [10, 91, "Two buttons only,", "an apricot action and an outline, on every screen.", ["X15"]],
+      [26, 42, "Tall light capitals", "across the photograph, sized and spaced from the anchor's display type.", ["R02"]],
+      [97.5, 30, "A rail on the right edge:", "menu, free shipping set vertically, bag and language.", ["R02"]],
+      [86, 88, "One short line and a boxed label", "instead of a row of buttons.", ["R02", "M03"]],
+      [62, 55, "The work, full bleed:", "beans leaving the drum, nothing laid over them but the words.", ["R02"]],
+      [5, 5, "A small condensed wordmark", "and nothing else at the top.", ["R02"]],
     ],
   },
   c: {
-    letter: "C", name: "pick by taste",
-    concept: "People choose coffee by taste, not by country. The tasting notes are the headline, set like a Swiss poster.",
-    alt: "Proposal C, pick by taste: the words Jasmine, Red apple and Hazelnut set huge in orange, red and brown, each pinned to its coffee and price",
+    letter: "C", name: "the corner roastery", fullH: 2543, phoneH: 6500,
+    concept: "A roastery you can walk into in Majorna: the drum in a frame, the shop around it, this week's coffee on the counter.",
+    alt: "Proposal C, the corner roastery: Halden Coffee in a soft heavy serif over a roastery photograph in a rounded frame on an apricot ground, with this week's coffee in a cream card",
     notes: [
-      [18, 36, "Tasting notes are the headline,", "each in its coffee's colour. You choose by taste first.", ["W05", "X04"]],
-      [41, 32, "Each word is pinned", "to its coffee, roast and price.", ["X12"]],
-      [86, 45, "One round crop", "of the roaster, the only photo on the first screen.", ["X10"]],
-      [57, 80, "A visible 12-column grid,", "drawn in hairlines like a poster's guides.", ["X11"]],
-      [97.5, 73, "The promise set vertically", "along the edge: roasted Tuesday, shipped Wednesday.", ["X11"]],
+      [12, 18, "A soft heavy serif,", "tight, over the photograph, as the anchor sets its name.", ["R03"]],
+      [45, 50, "The drum in a frame:", "22px corners on an apricot ground.", ["R03", "M02"]],
+      [82, 80, "This week's coffee", "on a cream card, ready to add.", ["R03"]],
+      [92, 73, "Mono for the small print:", "the process, the roast, the price.", ["R03"]],
+      [99, 40, "A coloured ground", "around the frame, one per section, as the anchor does.", ["R03"]],
     ],
   },
 };
@@ -63,9 +63,11 @@ if (run) {
     after.alt = d.alt;
     const full = run.querySelector('[data-src="full"]');
     full.src = `img/run/full-${dir}-900.webp`;
+    full.height = d.fullH;
     full.alt = `The whole of proposal ${d.letter}, top to bottom`;
     const phone = run.querySelector('[data-src="phone"]');
     phone.src = `img/run/phone-${dir}.webp`;
+    phone.height = d.phoneH;
     phone.alt = `Proposal ${d.letter} at phone width`;
     run.querySelector('[data-f="concept"]').textContent = d.concept;
     const open = run.querySelector('[data-f="href"]');

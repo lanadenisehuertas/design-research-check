@@ -3,222 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halden: pick a coffee by how it tastes</title>
-<!-- Proposal C "Pick by taste".
-     Concept: people choose coffee by taste, not by country. The tasting notes are the headline, each in its
-     coffee's colour, and the page is set like a Swiss poster on a visible grid.
-     Graphic devices: the visible 12-column grid, notes set huge with pinned tags, round photo crops,
-     a vertical wordmark, one colour per coffee.
-     Refs (run 20261124-0312, 41 inspected): W05 (one flat colour per item on a near-empty page), X04 (each bag a
-     saturated field with a giant cropped word), X10 (oxblood, green and pink panels), X12 (bold grotesk, lot numbers
-     like 003), X11 (huge letters with monospace data). -->
+<title>Halden Coffee Roasters: three coffees, roasted Tuesday in Majorna</title>
+<meta name="description" content="Halden is a small coffee roaster in Majorna, Gothenburg. Three coffees, roasted every Tuesday and posted every Wednesday. Free shipping in Sweden over 400 kr.">
+<!-- Proposal C, rebuilt in match mode to one measured reference: R03, littleampscoffee.com (inspected 2026-11-29,
+     plus the Mobbin sections "hero with framed roastery video" and "Got a coffee shop? wholesale split").
+     Kept from the reference: the photograph in a 22px-rounded frame on a coloured ground with the name set large over it,
+     the slim nav with hairline cells under the hero, the 41px intro sentence, a four-column product row with 13px spec
+     lines and small boxed mono buttons, a framed photo-and-panel split, a coloured band, a framed footer with the
+     wordmark large, and a running photo strip. Halden's own: the words, the lingonberry accent, one ground per coffee,
+     the drawn bags. Fonts: Fraunces stands in for the licensed "Little Amps" serif, DM Mono for "Necto Mono". -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inclusive+Sans&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f1efe9; --ink: #121110; --ink-2: #57534c; --line: rgba(18,17,16,.12);
-  --guji: #ff8a3d; --huila: #c22f22; --esp: #3b2416; --sky: #1f4bd8;
-  --display: "Bricolage Grotesque", "Helvetica Neue", sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
-  --pad: clamp(20px, 3.4vw, 48px);
+  --cream: #fdf7ee; --panel: #f6ede2; --ink: #4a2a21; --ink-2: #6b4a3f; --line: #e4d5c8;
+  --lingon: #a3233a; --lingon-dk: #861a2e;
+  --guji: #f4c07c; --huila: #e6a28c; --esp: #a8c6d7; --band: #e39a4f; --frame: #9dbdcf;
+  --serif: "Fraunces", "Georgia", serif; --sans: "Inclusive Sans", "Helvetica Neue", Arial, sans-serif; --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --edge: 36px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--display); font-variation-settings: "opsz" 14; }
+html { scroll-behavior: smooth; background: var(--cream); }
+body { background: var(--cream); color: var(--ink); font: 400 13px/1.35 var(--sans); overflow-x: clip; }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
-.wrap { max-width: 1600px; margin-inline: auto; padding-inline: var(--pad); position: relative; }
-.mono { font: 500 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.d { font-family: var(--display); font-variation-settings: "opsz" 96, "wdth" 75; font-weight: 800; letter-spacing: -.035em; line-height: .82; text-transform: uppercase; }
-.grid-bg { position: absolute; inset: 0; pointer-events: none; padding-inline: var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-.grid-bg i { border-inline: 1px solid var(--line); }
+img { display: block; }
+.serif { font-family: var(--serif); font-weight: 550; font-variation-settings: "SOFT" 100; letter-spacing: -0.04em; }
+.mono { font-family: var(--mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+.accent { color: var(--lingon); font-style: normal; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--lingon); outline-offset: 3px; }
 
-.nav .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; height: 76px; align-items: center; border-bottom: 1.5px solid var(--ink); }
-.logo { grid-column: span 3; font: 800 26px/1 var(--display); font-variation-settings: "opsz" 96, "wdth" 75; letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; }
-.nav nav { grid-column: 4 / span 6; display: flex; gap: 32px; }
-.nav nav a, .nav .cart { text-decoration: none; display: inline-block; padding-block: 6px; }
-.tag a, footer a { display: inline-block; padding-block: 4px; }
-.nav .cart { grid-column: 10 / span 3; justify-self: end; background: none; border: 0; color: inherit; }
+/* Buttons: small dark boxed mono, 2px corners (the reference's QUICK VIEW / SHOP NOW boxes) */
+.btn { display: inline-block; font: 400 12px/0.9 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; color: var(--cream); background: var(--ink); border: 0; border-radius: 2px; padding: 8px 9px 7px; min-height: 26px; cursor: pointer; transition: background-color 300ms ease, color 300ms ease; }
+.btn:hover { background: var(--lingon); }
+.btn.lingon { background: var(--lingon); } .btn.lingon:hover { background: var(--ink); }
+.btn.caramel { background: #8a4813; } .btn.caramel:hover { background: var(--ink); }
 
-.hero { position: relative; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding-block: 44px 64px; }
-.hero .kick { grid-column: 1 / span 6; display: flex; gap: 24px; }
-.hero .kick span:first-child { color: var(--ink-2); }
-.words { grid-column: 1 / span 12; list-style: none; margin-top: 28px; }
-.words li { display: flex; align-items: flex-start; gap: 20px; }
-.words .w { font-size: clamp(88px, 13.6vw, 218px); }
-.words li:nth-child(1) .w { color: #c4500f; }
-.words li:nth-child(2) { padding-left: 11%; }
-.words li:nth-child(2) .w { color: var(--huila); }
-.words li:nth-child(3) { padding-left: 8.3%; }
-.words li:nth-child(3) .w { color: var(--esp); }
-.tag { margin-top: 18px; display: inline-flex; flex-direction: column; gap: 4px; border-top: 1.5px solid var(--ink); padding-top: 8px; min-width: 210px; }
-.tag b { font: 700 20px/1.1 var(--display); text-transform: none; letter-spacing: -.01em; }
-.tag a { text-decoration: underline; text-underline-offset: 4px; }
-.disc { position: absolute; right: 5%; top: 100px; width: 300px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; z-index: 2; }
-.disc img { width: 100%; height: 100%; object-fit: cover; }
-.vert { position: absolute; right: var(--pad); top: 108px; writing-mode: vertical-rl; font-size: 15px; letter-spacing: .3em; }
-.hero .foot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 48px; padding-top: 20px; border-top: 1.5px solid var(--ink); align-items: start; }
-.hero .foot p { grid-column: 1 / span 5; font-size: 20px; line-height: 1.4; }
-.hero .foot .act { grid-column: 7 / span 6; display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--bg); padding: 18px 26px; text-decoration: none; font-weight: 600; border: 0 solid transparent; font-size: 16px; }
-.btn.alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* Hero: photograph in a rounded frame on the apricot ground, name set large over it */
+.hero { padding: 15px; background: var(--guji); }
+.frame { position: relative; height: 765px; border-radius: 22px; overflow: hidden; background: #2b1a14; }
+.frame img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transform: scale(1.16); transform-origin: 55% 45%; }
+.frame::after { content: ""; position: absolute; inset: 0; background: rgba(32, 16, 10, 0.34); pointer-events: none; }
+.mark { position: absolute; z-index: 2; left: 40px; top: 34px; font-family: var(--serif); font-weight: 560; font-variation-settings: "SOFT" 100; font-size: 112px; line-height: 0.82; letter-spacing: -0.045em; color: #fde3bd; text-decoration: none; }
+.mark span { display: block; }
+.feature { position: absolute; z-index: 2; right: 55px; bottom: 40px; width: 440px; display: flex; gap: 20px; padding: 16px 20px 16px 16px; background: var(--cream); border-radius: 8px; }
+.feature .thumb { position: relative; flex: none; width: 114px; height: 128px; border-radius: 3px; background: var(--guji); overflow: hidden; }
+.feature .thumb .bag { position: absolute; left: 50%; top: 50%; margin: -102px 0 0 -75px; transform: scale(0.5); }
+.feature .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.feature .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.feature h3 { font-size: 18px; line-height: 1; }
+.feature .price { font: 400 14px/1 var(--mono); }
+.feature .origin { font-size: 11px; color: var(--ink-2); }
+.feature p { font-size: 11px; line-height: 1.1; }
+.feature .btn { align-self: flex-start; margin-top: 6px; }
 
-.band { position: relative; color: var(--bg); overflow: hidden; }
-.band .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding-block: 72px; min-height: 640px; align-items: end; }
-.band .n { font-size: clamp(220px, 34vw, 520px); line-height: .72; letter-spacing: -.06em; }
-.band .body { display: flex; flex-direction: column; gap: 20px; }
-.band h2 { font-size: clamp(64px, 7.4vw, 120px); }
-.band .notes { font: 400 24px/1.3 var(--display); max-width: 30ch; }
-.band dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; font: 400 14px/1.5 var(--mono); border-top: 1.5px solid currentColor; padding-top: 14px; max-width: 460px; }
-.band dt { text-transform: uppercase; }
-.band .buy { display: flex; align-items: center; gap: 20px; }
-.band .price { font-size: 88px; }
-.band .btn { background: var(--bg); color: var(--ink); }
-.band .round { width: 280px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1.5px solid currentColor; }
-.band .round img { width: 100%; height: 100%; object-fit: cover; }
-.b1 { background: var(--guji); color: var(--ink); }
-.b1 .btn { background: var(--ink); color: var(--bg); }
-.b1 .n { grid-column: 1 / span 5; }
-.b1 .body { grid-column: 6 / span 4; }
-.b1 .round { grid-column: 10 / span 3; align-self: start; justify-self: end; }
-.b2 { background: var(--huila); }
-.b2 .round { grid-column: 1 / span 3; align-self: start; }
-.b2 .body { grid-column: 4 / span 4; }
-.b2 .n { grid-column: 8 / span 5; text-align: right; }
-.b3 { background: var(--esp); }
-.b3 .n { grid-column: 1 / span 5; color: #c99d73; }
-.b3 .body { grid-column: 6 / span 5; }
+.bar { background: var(--esp); text-align: center; padding: 9px 16px; font-size: 12px; line-height: 14px; }
 
-.week { padding-block: 120px; position: relative; }
-.week .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-.week h2 { grid-column: 1 / span 12; font-size: clamp(110px, 17vw, 270px); display: flex; align-items: center; gap: .15em; }
-.week h2 .arrow { flex: 1; height: .09em; background: var(--ink); position: relative; margin-top: -.06em; }
-.week h2 .arrow::after { content: ""; position: absolute; right: -2px; top: 50%; width: .3em; height: .3em; border-top: .09em solid var(--ink); border-right: .09em solid var(--ink); transform: translateY(-50%) rotate(45deg); }
-.week .cap { grid-column: 1 / span 4; margin-top: 28px; font-size: 20px; line-height: 1.4; }
-.week .cap2 { grid-column: 9 / span 4; margin-top: 28px; font-size: 20px; line-height: 1.4; }
-.strip { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-top: 64px; }
-.strip img { width: 100%; height: 420px; object-fit: cover; }
+/* Nav: slim bar with hairline cells */
+.nav { position: sticky; top: 0; z-index: 20; background-color: rgba(253, 247, 238, 0); border-bottom: 1px solid var(--line); transition: background-color 250ms ease; }
+.nav.stuck { background-color: var(--cream); }
+.nav .in { display: flex; align-items: stretch; height: 68px; }
+.nav .cell { display: flex; align-items: center; padding: 0 var(--edge); border-right: 1px solid var(--line); }
+.nav .cell:last-child { border-right: 0; }
+.nav .brand { width: 268px; font-family: var(--serif); font-weight: 600; font-variation-settings: "SOFT" 100; font-size: 30px; letter-spacing: -0.035em; text-decoration: none; }
+.nav .links { display: flex; gap: 36px; list-style: none; padding-left: 48px; }
+.nav .links a, .nav .r a { text-decoration: none; font-size: 14px; padding: 6px 0; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 250ms ease, color 300ms ease; }
+.nav .links a:hover, .nav .r a:hover { background-size: 100% 1px; color: var(--lingon); }
+.nav .search { flex: 1; justify-content: flex-end; }
+.nav .search input { width: 180px; font: 400 14px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 6px 0; transition: border-color 300ms ease; }
+.nav .search input::placeholder { color: var(--ink-2); }
+.nav .search input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nav .r { gap: 28px; }
+.nav .count { display: inline-block; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line); }
+.nav .menu { display: none; }
 
-.list { background: var(--ink); color: var(--bg); }
-.list .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding-block: 112px; align-items: end; }
-.list h2 { grid-column: 1 / span 7; font-size: clamp(80px, 10vw, 168px); }
-.list h2 span { color: var(--guji); }
-.list form { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 12px; }
-.field { display: flex; align-items: center; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
-.field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--bg); padding: 16px 0; font: 400 26px var(--display); }
-.field input::placeholder { color: #8f8a80; }
-.field .btn { background: var(--bg); color: var(--ink); }
-footer .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding-block: 28px 40px; border-top: 1.5px solid var(--ink); }
-footer .wrap > * { grid-column: span 3; }
-footer .credit { grid-column: 1 / -1; color: var(--ink-2); font-size: 12px; margin-top: 24px; }
+/* Intro sentence */
+.intro .in { padding: 72px var(--edge) 84px; }
+.intro .lede { max-width: 1000px; }
+.intro p { max-width: 1000px; font-family: var(--serif); font-weight: 550; font-variation-settings: "SOFT" 100; font-size: 41px; line-height: 1; letter-spacing: -0.04em; }
 
-@media (max-width: 900px) {
-  .grid-bg { grid-template-columns: repeat(4, 1fr); }
-  .grid-bg i:nth-child(n+5) { display: none; }
-  .nav .wrap { grid-template-columns: 1fr auto; height: 64px; }
-  .logo { grid-column: 1; }
-  .nav nav { display: none; }
-  .nav .cart { grid-column: 2; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 28px 40px; }
-  .words, .hero .kick, .hero .foot { grid-column: 1 / -1; }
-  .hero .kick { flex-direction: column; gap: 4px; }
-  .words .w { font-size: 17vw; }
-  .words li { flex-direction: column; gap: 0; margin-bottom: 14px; }
-  .words li:nth-child(2), .words li:nth-child(3) { padding-left: 0; }
-  .tag { margin-top: 8px; }
-  .disc { width: 132px; right: 16px; top: auto; bottom: 330px; }
-  .vert { display: none; }
-  .hero .foot { grid-template-columns: 1fr; gap: 20px; }
-  .hero .foot p, .hero .foot .act { grid-column: 1; justify-content: flex-start; }
-  .band .wrap { grid-template-columns: 1fr; min-height: 0; padding-block: 48px; }
-  .band .wrap > * { grid-column: 1 !important; text-align: left !important; justify-self: start !important; }
-  .band .n { font-size: 54vw; }
-  .band .round { width: 180px; }
-  .band .price { font-size: 64px; }
-  .week { padding-block: 72px; }
-  .week .wrap { grid-template-columns: 1fr; }
-  .week h2, .week .cap, .week .cap2, .strip { grid-column: 1; }
-  .week h2 { font-size: 26vw; }
-  .strip { grid-template-columns: 1fr 1fr; }
-  .strip img:first-child { grid-column: 1 / -1; }
-  .strip img { height: 220px; }
-  .list .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 72px; }
-  .list h2, .list form { grid-column: 1; }
-  .list h2 { font-size: 17vw; }
-  footer .wrap { grid-template-columns: 1fr 1fr; }
-  footer .wrap > * { grid-column: span 1; }
+/* Product row: four columns with hairline dividers */
+.shop .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--edge) 28px; }
+.shop h1 { font-size: 50px; line-height: 1; }
+.shop .head a { font-size: 14px; text-decoration: none; padding: 6px 0; border-bottom: 1px solid currentColor; transition: color 300ms ease; }
+.shop .head a:hover { color: var(--lingon); }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.card { padding: 36px var(--edge) 40px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.card:last-child { border-right: 0; }
+.shot { position: relative; height: 262px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; }
+.shot .bag { transition: transform 500ms ease; }
+.shot::after { content: ""; position: absolute; left: 50%; bottom: 22px; width: 150px; height: 16px; margin-left: -75px; border-radius: 50%; background: rgba(58, 28, 14, 0.32); filter: blur(7px); transition: opacity 250ms linear; }
+.card:hover .shot .bag { transform: translateY(-6px); }
+.card:hover .shot::after { opacity: 0.6; }
+.card .meta > * { max-width: 100%; }
+.card .meta { display: flex; flex-direction: column; gap: 2px; margin-top: 26px; }
+.card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card h3 { font-size: 18px; line-height: 1; }
+.card .price { font: 400 14px/1.1 var(--mono); white-space: nowrap; }
+.card .origin { font-size: 13px; color: var(--ink-2); margin: 4px 0 12px; }
+.card .notes { font-size: 13px; }
+.roast { position: relative; height: 4px; margin: 10px 0 8px; border-radius: 2px; background: linear-gradient(90deg, #e2b27a, #6b3a22 60%, #2e1a12); }
+.roast i { position: absolute; top: -3px; width: 2px; height: 10px; background: var(--cream); outline: 1px solid var(--ink); }
+.card .btn { align-self: flex-start; margin-top: 18px; }
+.card.note { justify-content: flex-start; }
+.card.note img { width: 100%; height: 262px; object-fit: cover; border-radius: 8px; }
+.card.note p { margin-top: 26px; font-size: 13px; max-width: 30ch; }
+.card.note a { transition: color 300ms ease; } .card.note a:hover { color: var(--lingon); }
+
+/* The drawn bag: flat matte pouch, crimped top, valve, printed label */
+.bag { position: relative; width: 150px; height: 204px; border-radius: 3px 3px 4px 4px; background: var(--bag, #f1e9dc); box-shadow: inset -14px 0 22px rgba(0, 0, 0, 0.09), inset 10px 0 16px rgba(255, 255, 255, 0.12); color: #3a2119; text-align: left; }
+.bag::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-radius: 3px 3px 0 0; background: rgba(0, 0, 0, 0.09); border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
+.bag .valve { position: absolute; top: 30px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 6px; background: rgba(0, 0, 0, 0.12); }
+.bag .label { position: absolute; left: 14px; right: 14px; top: 56px; padding: 9px 9px 8px; background: #fbf6ec; border-radius: 2px; }
+.bag .lb-brand { font: 500 9px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.bag .lb-name { display: block; margin: 8px 0 5px; font-family: var(--serif); font-weight: 600; font-variation-settings: "SOFT" 100; font-size: 18px; line-height: 0.92; letter-spacing: -0.03em; }
+.bag .lb-notes { display: block; font-size: 9px; line-height: 1.2; }
+.bag .lb-foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 5px; border-top: 1px solid rgba(58, 33, 25, 0.35); font: 400 9px/1 var(--mono); text-transform: uppercase; }
+.bag.big { width: 168px; height: 214px; }
+.bag.dark { --bag: #3f251c; }
+.bag.kraft { --bag: #b98b60; }
+
+/* Band: the roast list */
+.band { background: var(--band); color: #3b2118; }
+.band .in { display: flex; gap: 48px; align-items: center; justify-content: space-between; padding: 100px var(--edge); }
+.band .copy { flex: 0 1 560px; }
+.band h2 { font-size: 51px; line-height: 0.8; padding-bottom: 6px; }
+.band .copy > p { margin-top: 22px; font-size: 16px; line-height: 1.35; max-width: 44ch; }
+.band form { margin-top: 28px; }
+.band label { display: block; font-size: 12px; margin-bottom: 8px; }
+.band .field { display: flex; gap: 6px; max-width: 440px; }
+.band input { flex: 1; min-width: 0; font: 400 14px/1 var(--sans); color: var(--ink); background: var(--cream); border: 1px solid #3b2118; border-radius: 3px; padding: 11px 12px; }
+.band input:focus-visible { outline: 2px solid #3b2118; outline-offset: 2px; }
+.band .field .btn { font-size: 14px; padding: 0 18px; border-radius: 3px; }
+.letter { flex: 0 1 470px; background: var(--cream); border-radius: 8px; padding: 28px 30px 30px; color: var(--ink); }
+.letter .from { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.letter h3 { font-size: 24px; line-height: 1; margin: 20px 0 14px; }
+.letter ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.letter li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.letter li span:last-child { color: var(--ink-2); text-align: right; }
+.letter .ps { margin-top: 14px; font-size: 13px; }
+
+/* Split: photo left, cream panel right, inside a pale blue frame */
+.split { background: var(--frame); }
+.split .in { display: flex; gap: 0; padding: 15px; }
+.split .pic { flex: 1 1 50%; min-height: 560px; border-radius: 22px 0 0 22px; overflow: hidden; }
+.split .pic img { width: 100%; height: 100%; object-fit: cover; }
+.split .panel { flex: 1 1 50%; background: var(--cream); border-radius: 0 22px 22px 0; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.tag { display: inline-block; font-size: 12px; line-height: 1; color: var(--cream); background: var(--ink); border-radius: 2px; padding: 4px 6px 3px; }
+.split h2 { margin-top: 22px; font-size: 45px; line-height: 0.92; max-width: 13ch; }
+.split p { margin-top: 20px; font-size: 13px; line-height: 1.4; max-width: 46ch; }
+.split .btn { margin-top: 26px; }
+
+/* Brew notes: one row per coffee, hairlines between */
+.brew .head { padding: 100px var(--edge) 30px; }
+.brew h2 { font-size: 51px; line-height: 0.8; padding-bottom: 6px; }
+.grid3 { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 100px; }
+.grid3 > div { display: grid; grid-template-columns: minmax(200px, 3fr) minmax(220px, 3fr) 6fr; align-items: baseline; column-gap: 24px; padding: 26px var(--edge) 28px; border-bottom: 1px solid var(--line); }
+.grid3 > div:last-child { border-bottom: 0; }
+.grid3 h3 { font-size: 21.6px; line-height: 1; }
+.grid3 .spec { display: inline-block; justify-self: start; margin: 0; font-size: 12px; line-height: 1; color: var(--cream); border-radius: 2px; padding: 4px 6px 3px; }
+.grid3 p { font-size: 13px; line-height: 1.4; max-width: 40ch; }
+
+/* Footer: cream panel in a lingonberry frame, the wordmark large; then the running photo strip */
+.foot { background: var(--lingon); padding: 15px 15px 0; }
+.foot .panel { background: var(--cream); border-radius: 22px; padding: 30px 34px 30px; }
+.foot .grid4 { border: 0; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; align-items: start; }
+.foot .big { font-family: var(--serif); font-weight: 560; font-variation-settings: "SOFT" 100; font-size: 104px; line-height: 0.82; letter-spacing: -0.045em; }
+.foot .big span { display: block; }
+.foot h4 { font-size: 12px; font-weight: 400; margin-bottom: 12px; }
+.foot ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.foot li a { display: inline-block; padding: 4px 0; font-size: 14px; text-decoration: none; transition: color 300ms ease; }
+.foot li a:hover { color: var(--lingon); text-decoration: underline; }
+.foot address { font-style: normal; font-size: 14px; line-height: 1.6; margin-top: 12px; }
+.foot address a { transition: color 300ms ease; } .foot address a:hover { color: var(--lingon); }
+.foot .credit { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+.foot .credit a { transition: color 300ms ease; } .foot .credit a:hover { color: var(--lingon); }
+.strip { background: var(--lingon); overflow: hidden; padding: 20px 0 22px; }
+.strip .track { display: flex; gap: 12px; width: max-content; animation: run 59.4s linear infinite; }
+.strip img { width: 120px; height: 90px; object-fit: cover; border-radius: 3px; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* Motion: reveals on scroll (opacity and transform 500ms ease), the footer block fades in over 1500ms ease */
+html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease, transform 500ms ease; }
+html.js .rv.on { opacity: 1; transform: none; }
+html.js .fb { opacity: 0; transition: opacity 1500ms ease 50ms; }
+html.js .fb.on { opacity: 1; }
+@keyframes drift { from { transform: scale(1.16); } to { transform: scale(1.22) translate(-1.2%, -0.8%); } }
+.frame img.photo { animation: drift 24s ease-in-out infinite alternate; }
+
+/* Tablet */
+@media (max-width: 1180px) {
+  .nav .links { gap: 24px; padding-left: 28px; }
+  .nav .search input { width: 110px; }
+  .nav .brand { width: 200px; }
 }
-button.btn, button.cart { cursor: pointer; font-family: inherit; }
+@media (max-width: 1023px) {
+  :root { --edge: 28px; }
+  .frame { height: 640px; }
+  .mark { font-size: 88px; left: 30px; top: 28px; }
+  .feature { right: 30px; bottom: 30px; }
+  .nav .search, .nav .r .acc { display: none; }
+  .nav .links { flex: 1; }
+  .intro p { font-size: 36px; }
+  .shop h1 { font-size: 42px; }
+  .grid4 { grid-template-columns: repeat(2, 1fr); }
+  .card:nth-child(2) { border-right: 0; }
+  .card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .band .in { flex-direction: column; align-items: stretch; }
+  .band .copy, .letter { flex: none; }
+  .split .in { flex-direction: column; }
+  .split .pic { min-height: 420px; border-radius: 22px 22px 0 0; }
+  .split .panel { border-radius: 0 0 22px 22px; padding: 48px 40px; }
+  .foot .grid4 { grid-template-columns: 1fr 1fr 1fr; }
+  .foot .grid4 > :first-child { grid-column: 1 / -1; }
+}
+/* Phone */
+@media (max-width: 767px) {
+  :root { --edge: 24px; }
+  body { font-size: 13px; }
+  .hero { padding: 12px; }
+  .frame { height: 520px; border-radius: 22px; }
+  .mark { font-size: 66px; left: 12px; top: 22px; }
+  .feature { display: none; }
+  .bar { font-size: 11px; padding: 8px 12px; }
+  .nav .in { height: 60px; }
+  .nav .cell { padding: 0 var(--edge); }
+  .nav .brand { width: auto; flex: 1; font-size: 26px; border-right: 1px solid var(--line); }
+  .nav .links, .nav .search, .nav .r .acc { display: none; }
+  .nav .r { padding: 0 18px; }
+  .nav .menu { display: flex; position: static; padding: 0 18px; }
+  .menu summary { list-style: none; cursor: pointer; font-size: 14px; line-height: 1.1; padding: 8px 0; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu ul { position: absolute; left: 0; right: 0; top: 60px; list-style: none; background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px var(--edge) 16px; }
+  .menu li a { display: block; padding: 12px 0; font-size: 14px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .intro .in { padding: 48px var(--edge) 56px; }
+  .intro p { font-size: 41px; }
+  .shop h1 { font-size: 33px; }
+  .shop .head { padding-bottom: 20px; }
+  .grid4, .grid3, .foot .grid4 { grid-template-columns: 1fr; }
+  .card, .card:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); padding: 32px 32px 36px; margin: 0 var(--edge); padding-left: 8px; padding-right: 8px; }
+  .card:last-child { border-bottom: 0; }
+  .btn { font-size: 14px; line-height: 1.1; }
+  .band .in { padding: 60px var(--edge); gap: 36px; }
+  .band h2, .brew h2 { font-size: 40px; }
+  .letter { padding: 22px 20px 24px; }
+  .letter li { flex-direction: column; gap: 2px; }
+  .letter li span:last-child { text-align: left; }
+  .split .in { padding: 12px; }
+  .split .pic { min-height: 300px; }
+  .split .panel { padding: 36px 24px 40px; }
+  .split h2 { font-size: 33.6px; }
+  .brew .head { padding-top: 64px; }
+  .grid3 { margin-bottom: 64px; }
+  .grid3 > div { display: block; border-right: 0; border-bottom: 1px solid var(--line); padding: 26px var(--edge) 30px; }
+  .grid3 .spec { margin: 12px 0 14px; }
+  .grid3 > div:last-child { border-bottom: 0; }
+  .foot { padding: 12px 12px 0; }
+  .foot .panel { padding: 26px 22px; }
+  .foot .big { font-size: 64px; }
+  .foot .grid4 > :first-child { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frame img.photo, .strip .track { animation: none; }
+  html.js .rv, html.js .fb { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 1ms !important; }
+}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="./">Halden</a>
-  <nav class="mono" aria-label="Main"><a href="#coffees">Coffees</a><a href="#week">The week</a><a href="#list">Roast list</a></nav>
-  <a class="cart mono" href="#coffees">Cart 0</a>
-</div></header>
-<main>
-  <section class="hero">
-    <div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <h1 class="kick mono"><span>Halden Coffee Roasters, Gothenburg:</span><span>pick a coffee by how it tastes</span></h1>
-      <ul class="words">
-        <li><span class="w d">Jasmine.</span><span class="tag mono"><span>01 · Light · Filter</span><b>Ethiopia Guji</b><a href="#c1">€16 / 250 g</a></span></li>
-        <li><span class="w d">Red apple.</span><span class="tag mono"><span>02 · Medium · Filter or espresso</span><b>Colombia Huila</b><a href="#c2">€14 / 250 g</a></span></li>
-        <li><span class="w d">Hazelnut.</span><span class="tag mono"><span>03 · Espresso blend</span><b>House Espresso</b><a href="#c3">€42 / 1 kg</a></span></li>
+<header class="hero">
+  <div class="frame">
+    <img class="photo" src="img/photo-m147143963.webp" srcset="img/photo-m147143963-500.webp 500w, img/photo-m147143963-960.webp 960w, img/photo-m147143963.webp 1280w" sizes="100vw" alt="Freshly roasted beans pouring from the drum into the cooling tray" fetchpriority="high">
+    <a class="mark" href="#top" aria-label="Halden Coffee, home"><span>Halden</span><span>Coffee</span></a>
+    <aside class="feature" aria-label="This week's light roast">
+      <div class="thumb" aria-hidden="true">
+        <div class="bag"><span class="valve"></span><div class="label"><span class="lb-brand">Halden</span><span class="lb-name">Ethiopia Guji</span><span class="lb-notes">Jasmine, bergamot, stone fruit</span><span class="lb-foot"><span>Light</span><span>250 g</span></span></div></div>
+      </div>
+      <div class="meta">
+        <div class="row"><h3 class="serif">Ethiopia Guji</h3><span class="price">EUR 16</span></div>
+        <span class="origin mono">Washed, for filter</span>
+        <p>Notes: jasmine, bergamot, stone fruit</p>
+        <div class="roast" aria-hidden="true"><i style="left: 18%"></i></div>
+        <span class="origin">Light roast, 250 g</span>
+        <a class="btn lingon" href="#shop">Shop now</a>
+      </div>
+    </aside>
+  </div>
+</header>
+<div class="bar mono">Roasted Tuesday, shipped Wednesday. Free shipping in Sweden over 400 kr</div>
+<div id="top-sentinel" aria-hidden="true"></div>
+<header class="nav" id="top">
+  <div class="in">
+    <a class="cell brand" href="#top">Halden</a>
+    <nav class="cell" aria-label="Main" style="padding-left:0; border-right:0; flex: 0 0 auto;">
+      <ul class="links mono">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#list">The roast list</a></li>
+        <li><a href="#roastery">Roastery</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="disc"><img src="img/photo-m147143943.webp" srcset="img/photo-m147143943-960.webp 960w, img/photo-m147143943.webp 1280w" sizes="380px" alt="Roasted beans dropping into the cooling tray" style="object-position: 42% 55%"></div>
-      <span class="vert mono" aria-hidden="true">Roasted Tuesday · Shipped Wednesday</span>
-      <div class="foot"><p>Three coffees, roasted every Tuesday in Gothenburg and posted on Wednesday. Start with the taste you like; the country comes second.</p>
-        <div class="act"><a class="btn" href="#coffees">Find your coffee</a><a class="btn alt" href="#list">Join the roast list</a></div></div>
+    </nav>
+    <form class="cell search" role="search" action="#shop"><label class="sr" for="q">Search coffees</label><input id="q" type="search" placeholder="Search"></form>
+    <div class="cell r mono"><a class="acc" href="#contact">Account</a><a href="#shop">Cart<span class="count">0</span></a></div>
+    <details class="cell menu mono"><summary>Menu</summary>
+      <ul><li><a href="#shop">Shop</a></li><li><a href="#list">The roast list</a></li><li><a href="#roastery">Roastery</a></li><li><a href="#contact">Contact</a></li></ul>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="in"><div class="lede rv">
+      <p><em class="accent">Halden</em> roasts three coffees on a small drum in Majorna, Gothenburg. We roast on Tuesday and the bags go in the post on Wednesday, one for the filter, one for either, one for the espresso machine.</p>
+    </div></div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="head rv"><h1 class="serif">Three coffees, <span class="accent">this Tuesday</span></h1><a class="mono" href="#shop">Shop all</a></div>
+    <div class="grid4">
+      <article class="card rv">
+        <div class="shot" style="background: var(--guji)">
+          <div class="bag" aria-hidden="true"><span class="valve"></span><div class="label"><span class="lb-brand">Halden</span><span class="lb-name">Ethiopia Guji</span><span class="lb-notes">Jasmine, bergamot, stone fruit</span><span class="lb-foot"><span>Light</span><span>250 g</span></span></div></div>
+        </div>
+        <div class="meta">
+          <div class="row"><h3 class="serif">Ethiopia Guji</h3><span class="price">EUR 16</span></div>
+          <span class="origin mono">Ethiopia, washed</span>
+          <span class="notes">Notes: jasmine, bergamot, stone fruit</span>
+          <div class="roast" aria-hidden="true"><i style="left: 18%"></i></div>
+          <span class="notes">Light roast, 250 g, for filter</span>
+        </div>
+        <button class="btn lingon" type="button">Add to cart</button>
+      </article>
+      <article class="card rv">
+        <div class="shot" style="background: var(--huila)">
+          <div class="bag kraft" aria-hidden="true"><span class="valve"></span><div class="label"><span class="lb-brand">Halden</span><span class="lb-name">Colombia Huila</span><span class="lb-notes">Red apple, panela, cocoa</span><span class="lb-foot"><span>Medium</span><span>250 g</span></span></div></div>
+        </div>
+        <div class="meta">
+          <div class="row"><h3 class="serif">Colombia Huila</h3><span class="price">EUR 14</span></div>
+          <span class="origin mono">Colombia, washed</span>
+          <span class="notes">Notes: red apple, panela, cocoa</span>
+          <div class="roast" aria-hidden="true"><i style="left: 48%"></i></div>
+          <span class="notes">Medium roast, 250 g, filter or espresso</span>
+        </div>
+        <button class="btn lingon" type="button">Add to cart</button>
+      </article>
+      <article class="card rv">
+        <div class="shot" style="background: var(--esp)">
+          <div class="bag big dark" aria-hidden="true"><span class="valve"></span><div class="label"><span class="lb-brand">Halden</span><span class="lb-name">House Espresso</span><span class="lb-notes">Hazelnut, milk chocolate</span><span class="lb-foot"><span>Medium-dark</span><span>1 kg</span></span></div></div>
+        </div>
+        <div class="meta">
+          <div class="row"><h3 class="serif">House Espresso</h3><span class="price">EUR 42</span></div>
+          <span class="origin mono">Brazil and Guatemala</span>
+          <span class="notes">Notes: hazelnut, milk chocolate</span>
+          <div class="roast" aria-hidden="true"><i style="left: 74%"></i></div>
+          <span class="notes">Medium-dark roast, 1 kg, espresso</span>
+        </div>
+        <button class="btn" type="button">Add to cart</button>
+      </article>
+      <article class="card note rv">
+        <img src="img/photo-m62054123-500.webp" srcset="img/photo-m62054123-500.webp 500w, img/photo-m62054123-960.webp 960w" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 22vw" alt="A hand turning green coffee beans in a wide bowl" loading="lazy">
+        <p>Ordering for a café or an office in Gothenburg? Write to <a href="mailto:hello@halden.example">hello@halden.example</a> and we will set up a weekly order from Tuesday's roast.</p>
+      </article>
     </div>
   </section>
 
-  <div id="coffees">
-  <section class="band b1" id="c1" aria-labelledby="c1h"><div class="wrap">
-    <span class="n d" aria-hidden="true">01</span>
-    <div class="body"><p class="mono">Light roast · Washed · Filter</p><h2 class="d" id="c1h">Ethiopia Guji</h2><p class="notes">Jasmine, bergamot and stone fruit. Bright and floral.</p>
-      <dl><dt>Origin</dt><dd>Guji, Ethiopia</dd><dt>Process</dt><dd>Washed</dd><dt>Weight</dt><dd>250 g</dd></dl>
-      <div class="buy"><span class="price d">€16</span><button class="btn" type="button">Add to cart</button></div></div>
-    <div class="round"><img src="img/photo-m147143894-1200.webp" alt="A sample trier pulled from the drum, holding beans mid-roast" loading="lazy"></div>
-  </div></section>
-  <section class="band b2" id="c2" aria-labelledby="c2h"><div class="wrap">
-    <div class="round"><img src="img/photo-m62054123-960.webp" alt="A hand sorting green coffee beans in a wide basket" loading="lazy" style="object-position: 25% 35%"></div>
-    <div class="body"><p class="mono">Medium roast · Washed · Filter or espresso</p><h2 class="d" id="c2h">Colombia Huila</h2><p class="notes">Red apple, panela and cocoa. Sweet, round, easy every day.</p>
-      <dl><dt>Origin</dt><dd>Huila, Colombia</dd><dt>Process</dt><dd>Washed</dd><dt>Weight</dt><dd>250 g</dd></dl>
-      <div class="buy"><span class="price d">€14</span><button class="btn" type="button">Add to cart</button></div></div>
-    <span class="n d" aria-hidden="true">02</span>
-  </div></section>
-  <section class="band b3" id="c3" aria-labelledby="c3h"><div class="wrap">
-    <span class="n d" aria-hidden="true">03</span>
-    <div class="body"><p class="mono">Espresso blend · Sold by the kilo</p><h2 class="d" id="c3h">House Espresso</h2><p class="notes">Hazelnut and milk chocolate. Made to sit under milk.</p>
-      <dl><dt>Origin</dt><dd>Brazil &amp; Guatemala</dd><dt>Use</dt><dd>Espresso blend</dd><dt>Weight</dt><dd>1 kg</dd></dl>
-      <div class="buy"><span class="price d">€42</span><button class="btn" type="button">Add to cart</button></div></div>
-  </div></section>
-  </div>
-
-  <section class="week" id="week">
-    <div class="grid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <h2 class="d"><span>Tue</span><span class="arrow" aria-hidden="true"></span><span>Wed</span></h2>
-      <p class="cap">Tuesday: all three coffees are roasted in small batches in Gothenburg.</p>
-      <p class="cap2">Wednesday: bagged by hand and in the post, a day off the drum.</p>
-      <div class="strip">
-        <img src="img/photo-m147143963.webp" srcset="img/photo-m147143963-960.webp 960w, img/photo-m147143963.webp 1280w" sizes="(max-width: 900px) 100vw, 50vw" alt="Freshly roasted beans pouring from the drum into the cooling tray" loading="lazy">
-        <img src="img/photo-m61712989-960.webp" alt="Beans turning in the cooling tray under the stirring arm" loading="lazy">
-        <img src="img/photo-m61713103-960.webp" alt="Filter coffee dripping into a glass server on a scale" loading="lazy" style="object-position: 58% 45%">
+  <section class="band" id="list">
+    <div class="in">
+      <div class="copy rv">
+        <h2 class="serif">The roast list</h2>
+        <p>One short email on Tuesday morning: what is on the drum, how it is tasting, and what goes in the post on Wednesday. Nothing else.</p>
+        <form action="#list">
+          <label class="mono" for="em">Email address</label>
+          <div class="field"><input id="em" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button class="btn" type="submit">Join</button></div>
+        </form>
+      </div>
+      <div class="letter rv" aria-label="What a roast list email looks like">
+        <div class="from mono"><span>The roast list</span><span>Tuesday</span></div>
+        <h3 class="serif">On the drum today</h3>
+        <ul>
+          <li><span>Ethiopia Guji</span><span>washed, light</span></li>
+          <li><span>Colombia Huila</span><span>washed, medium</span></li>
+          <li><span>House Espresso</span><span>Brazil and Guatemala, medium-dark</span></li>
+        </ul>
+        <p class="ps">All three go in the post tomorrow. Free shipping in Sweden over 400 kr.</p>
       </div>
     </div>
   </section>
 
-  <section class="list" id="list"><div class="wrap">
-    <h2 class="d">The roast <span>list.</span></h2>
-    <form action="#"><label class="mono" for="em">One email on Tuesday · Email address</label><div class="field"><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Join</button></div></form>
-  </div></section>
+  <section class="split" id="roastery">
+    <div class="in">
+      <div class="pic"><img src="img/photo-m147143894-1200.webp" alt="The sample trier pulled from the roaster door, a scoop of beans in its tip" loading="lazy"></div>
+      <div class="panel rv">
+        <span class="tag mono">The roastery</span>
+        <h2 class="serif">Tuesday we roast. <span class="accent">Wednesday it ships.</span></h2>
+        <p>Every batch is small. Near the end of each roast we pull the trier every half minute and smell the beans until that coffee is where we want it. The bags rest overnight, get packed in the morning and go out the same day.</p>
+        <p>Run a café in Gothenburg? Ask about a weekly order and we will send you samples from the next roast.</p>
+        <a class="btn" href="mailto:hello@halden.example">Ask about café orders</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brew">
+    <div class="head rv"><h2 class="serif">How we brew them</h2></div>
+    <div class="grid3">
+      <div class="rv"><h3 class="serif">Ethiopia Guji</h3><span class="spec mono" style="background: var(--lingon)">15 g, 250 g water, 94°C</span><p>Medium-fine in a V60, about three minutes. Let the cup cool for a moment: the bergamot comes up as it drops.</p></div>
+      <div class="rv"><h3 class="serif">Colombia Huila</h3><span class="spec mono" style="background: #8a4813">16 g, 250 g water, 93°C</span><p>Good on filter. As espresso, 18 g in and 36 g out in around 28 seconds gives you the apple first and cocoa after.</p></div>
+      <div class="rv"><h3 class="serif">House Espresso</h3><span class="spec mono" style="background: var(--ink)">18 g in, 38 g out, 28 s</span><p>Made for milk. On its own it is round and nutty; in a flat white the milk chocolate comes forward.</p></div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap mono">
-  <span>Halden Coffee Roasters</span><span>Gothenburg</span><span>Roasted Tue · Shipped Wed</span><a href="credits.html">Credits</a>
-  <p class="credit">Photographs via Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Alex Jones, Joshua Newton and Thomas Martinsen (CC0). <a href="credits.html">Full credits</a>. A sample proposal made with <a href="../../#run">design-research-check</a>.</p>
-</div></footer>
+
+<footer class="foot" id="contact">
+  <div class="panel fb">
+    <div class="grid4">
+      <div>
+        <div class="big" aria-hidden="true"><span>Halden</span><span>Coffee</span></div>
+        <p class="sr">Halden Coffee Roasters</p>
+        <address><span class="tag mono">Roastery</span><br>Majorna, Gothenburg<br>Roasting Tuesday, shipping Wednesday<br><a href="mailto:hello@halden.example">hello@halden.example</a></address>
+      </div>
+      <div><h4 class="mono">Shop</h4><ul><li><a href="#shop">Ethiopia Guji</a></li><li><a href="#shop">Colombia Huila</a></li><li><a href="#shop">House Espresso</a></li></ul></div>
+      <div><h4 class="mono">Halden</h4><ul><li><a href="#list">The roast list</a></li><li><a href="#roastery">Roastery</a></li><li><a href="#roastery">Café orders</a></li></ul></div>
+      <div><h4 class="mono">Help</h4><ul><li><a href="mailto:hello@halden.example">Contact</a></li><li><a href="#shop">Shipping in Sweden</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+    </div>
+    <p class="credit">Photographs via Wikimedia Commons: Jameswasswa (CC BY-SA 4.0), Alex Jones, Joshua Newton and Thomas Martinsen (CC0). <a href="credits.html">Full credits</a>. A sample proposal made with <a href="../../#run">design-research-check</a>.</p>
+  </div>
+</footer>
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <img src="img/photo-m147143963-500.webp" alt=""><img src="img/photo-m61712989-500.webp" alt=""><img src="img/photo-m61713103-500.webp" alt=""><img src="img/photo-m62054123-500.webp" alt=""><img src="img/photo-m147143943-500.webp" alt=""><img src="img/photo-m147143894-1200.webp" alt="">
+    <img src="img/photo-m147143963-500.webp" alt=""><img src="img/photo-m61712989-500.webp" alt=""><img src="img/photo-m61713103-500.webp" alt=""><img src="img/photo-m62054123-500.webp" alt=""><img src="img/photo-m147143943-500.webp" alt=""><img src="img/photo-m147143894-1200.webp" alt="">
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!("IntersectionObserver" in window)) return;
+  root.classList.add("js");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv, .fb").forEach(function (el) { io.observe(el); });
+  var nav = document.querySelector(".nav"), sentinel = document.getElementById("top-sentinel");
+  new IntersectionObserver(function (entries) {
+    nav.classList.toggle("stuck", !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+  }).observe(sentinel);
+})();
+</script>
 </body>
 </html>

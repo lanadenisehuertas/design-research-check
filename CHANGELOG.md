@@ -2,7 +2,34 @@
 
 ## Unreleased
 
+Match mode, the plugin's edge. Agents given a reference usually return something "inspired by" it. Match mode
+rebuilds what the reference shows, measured rather than guessed:
+- `inspect-ref.mjs` measures a live reference at 1440 and 390: an entrance and a scroll filmstrip, every text style
+  and the style of each role, colours, radii, shadows, sections and their padding, gaps, container, content edges,
+  grids, running and scroll-started animations with their durations and curves, declared transitions, and the motion
+  libraries in use. Newsletter popups, discount modals and cookie banners are closed or hidden first. A login wall or
+  bot check is recorded as blocked and never retried.
+- `compare-ref.mjs` measures the build the same way, scores the match from 0 to 100 (threshold 80) and writes a
+  side-by-side page with every check.
+- A `match` mode (`references/match.md`, `templates/match-spec.md`): collect, look, find relatives (the creator's
+  other work, the live product behind a Mobbin or Dribbble shot, the component in a licensed library), spec element by
+  element, build, compare. Its gate needs a filled match spec and a passing or explained compare.
+- The reference's structure, type scale, spacing and motion are rebuilt; its logo, artwork, photographs and words
+  are never taken. Code comes only from libraries whose licence allows it.
+
+Anchored proposals. Proposals imagined from a list of "designed" devices read as AI-made. Every art-direction card
+now names an **anchor**, one real shipped reference the proposal is built to. When the anchor is measured, the gate
+needs `proposals/<x>.compare.json` at 70 or more. The craft list of stamps, perforated tickets, circle crops and
+giant numerals is gone; `art-direction.md` now lists them as tells that need a reason.
+
+Full-page renders without Playwright: the system-browser session captures beyond the viewport, keeping 100vh at one
+screen.
+
+Samples: the three Halden proposals were rebuilt, each to one measured live roaster site found on Mobbin.
+
 Landing page:
+- A new hero: the default page and the three proposals dealt onto a stage, with one line on what the plugin does.
+  Copy that explained the obvious is gone.
 - Motion on every section, tuned to feel smooth rather than mechanical. Scroll-linked motion (the hero drifting
   apart, the trailer, the panels' parallax, the page progress line) glides after the scroll with a short damped
   follow, so wheel steps never show as jumps. Content enters once, quickly, when it reaches the viewport: headings
