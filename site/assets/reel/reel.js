@@ -19,11 +19,13 @@
 // splits a heading's words into masks and gives each word the segments. data-count="p0 p1 from to" writes a number;
 // data-tc writes a timecode. An element belongs to the nearest [data-reel] around it (itself included), so reels nest.
 // The resting state of every element is its CSS: segments only move it there and away again. Without the script
-// nothing is hidden. Under reduced motion nothing moves and timed reels show their end at once.
+// nothing is hidden. Under reduced motion nothing moves: timed reels only fade in, quicker, and scrubbed ones only
+// change opacity and progress lines.
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const small = matchMedia("(max-width: 639px)");
 const MOVES = new Set(["x", "y", "r", "s", "clip", "ix"]);
+const REDUCED_DUR = 0.6; // under reduced motion, timed reels still fade in (opacity only), over this share of their time
 const SET = ["translate", "rotate", "scale", "opacity", "visibility", "clipPath"]; // every style paint writes, and nothing else
 const EASE = {
   io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
@@ -33,7 +35,6 @@ const EASE = {
 };
 const clamp = (v, hi = 1) => (v < 0 ? 0 : v > hi ? hi : v);
 const FOLLOW = 0.12; // seconds for the shown progress to close most of the gap to the scroll
-const FOLLOW_SMOOTH = 0.05; // when Lenis already glides the scroll itself (html.lenis), follow it closely
 const root = document.documentElement;
 
 function parse(str) {
@@ -135,14 +136,13 @@ function target(r, now) {
   if (r.mode === "page") return clamp(scrollY / Math.max(1, room));
   const box = r.el.getBoundingClientRect();
   if (r.mode === "enter") {
-    if (reduce.matches) return r.end;
     if (!r.t0 && r.el._t0) r.t0 = r.el._t0; // kept on the element, so a rebuild never replays an entrance
     if (!r.t0) {
       if (box.top < vh * 0.9 && box.bottom > 0) r.t0 = r.el._t0 = now;
       else if (box.bottom <= 0) return r.end; // already scrolled past (a reload mid-page): show it settled
       else return 0;
     }
-    return clamp((now - r.t0) / r.dur, r.end);
+    return clamp((now - r.t0) / (r.dur * (reduce.matches ? REDUCED_DUR : 1)), r.end);
   }
   if (r.painted !== -1 && (box.bottom < -vh || box.top > 2 * vh)) return null;
   if (r.mode === "pin") return clamp(-box.top / Math.max(1, box.height - vh));
@@ -166,7 +166,7 @@ function paint(r, p) {
     const st = node.style;
     if (v.x || v.y) st.translate = `${v.x ? v.x.n.toFixed(2) + (v.x.u || "px") : "0px"} ${v.y ? v.y.n.toFixed(2) + (v.y.u || "px") : "0px"}`;
     if (v.r) st.rotate = `${v.r.n.toFixed(3)}deg`;
-    if (v.s || v.sx) st.scale = v.sx ? `${v.sx.n.toFixed(4)} 1` : `${v.s.n.toFixed(4)}`;
+    if (v.s || v.sx || v.sy) st.scale = v.sx ? `${v.sx.n.toFixed(4)} 1` : v.sy ? `1 ${v.sy.n.toFixed(4)}` : `${v.s.n.toFixed(4)}`;
     if (v.o) { st.opacity = v.o.n.toFixed(3); st.visibility = v.o.n < 0.005 ? "hidden" : ""; }
     if (v.clip) st.clipPath = v.clip.n < 0.05 ? "" : `inset(-0.2em ${v.clip.n.toFixed(2)}% -0.2em 0)`;
     if (v.ix) st.clipPath = v.ix.n < 0.05 ? "" : `inset(0 ${v.ix.n.toFixed(2)}${v.ix.u || "%"} round ${Math.min(32, v.ix.n * 12).toFixed(1)}px)`;
@@ -187,18 +187,27 @@ function frame(now) {
   queued = false;
   const dt = last ? Math.min(0.1, (now - last) / 1000) : 1;
   last = now;
-  const k = 1 - Math.exp(-dt / (root.classList.contains("lenis") ? FOLLOW_SMOOTH : FOLLOW));
+  // Lenis already glides the scroll itself (html.lenis), so the shown progress follows it exactly; without it, a damped
+  // follow hides a mouse wheel's steps.
+  const smooth = root.classList.contains("lenis");
+  const k = 1 - Math.exp(-dt / FOLLOW);
   let busy = false;
+  // Read every position first, then write every style: interleaving them would force a layout per reel.
+  const todo = [];
   for (const r of reels) {
+    if (r.done) continue;
     const t = target(r, now);
-    if (t === null) continue;
+    if (t !== null) todo.push([r, t]);
+  }
+  for (const [r, t] of todo) {
     let p = t;
-    if (r.mode !== "enter" && r.shown !== -1 && !reduce.matches) {
+    if (r.mode !== "enter" && !smooth && r.shown !== -1 && !reduce.matches) {
       p = r.shown + (t - r.shown) * k;
       if (Math.abs(t - p) < 0.0004) p = t;
     }
     if (p !== t || (r.mode === "enter" && r.t0 && t < r.end)) busy = true;
     r.shown = p;
+    if (r.mode === "enter" && r.t0 && p >= r.end) r.done = true; // played: never measured again
     if (p === r.painted) continue;
     r.painted = p;
     paint(r, p);

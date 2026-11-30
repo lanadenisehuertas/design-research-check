@@ -24,7 +24,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300&family=Fraunces:wght@600&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
 <link rel="stylesheet" href="assets/site/site.css">
-<link rel="stylesheet" href="assets/reel/reel.css">
 <link rel="stylesheet" href="assets/copy/copy.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -76,7 +75,7 @@
           <p class="hero__lead" data-k="0.35 1 xo y:16px>0px o:0>1">Show it a reference and it rebuilds it to measure, motion included. Or let it study real work and propose three directions.</p>
           <div class="hero__actions" data-k="0.45 1.1 xo y:16px>0px o:0>1">
             <a class="btn btn--dark" href="#install">Install the plugin<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--line" href="#trailer">Watch a run</a>
+            <a class="btn btn--line" href="#trailer">See a run</a>
           </div>
           <p class="hero__meta" data-k="0.55 1.2 xo o:0>1">Free beta · MIT · Claude Code, Codex, Cursor</p>
         </div>
@@ -115,63 +114,75 @@
     </div>
   </section>
 
-  <section class="reel" id="trailer" data-reel="pin" aria-labelledby="reel-h">
-    <h2 class="sr-only" id="reel-h">One run, from the default page to three checked proposals</h2>
-    <ol class="sr-only">
-      <li>Asked for a coffee shop website, an agent on its own made a purple gradient hero with emoji icons and three equal cards.</li>
-      <li>The AI-tell scan scored it 14, and the audit found an unlabelled email field.</li>
-      <li>The plugin inspected 41 references and was blocked by 3.</li>
-      <li>Before any code, it wrote one art-direction card per proposal, each built to one measured roaster site. Card A: three bags, each shot like a studio still, built to Assembly Coffee.</li>
-      <li>It built three proposals to three measured references: the packshot, the roast day, and the corner roastery. They score 82, 82 and 80 against them.</li>
-      <li>Each proposal scores 0 on the AI-tell scan, with 0 critical findings at 1440, 768 and 390.</li>
-    </ol>
-    <div class="reel__stage" aria-hidden="true">
-      <div class="rv-bar rv-bar--t" data-k="0 0.03 y:-100%>0%; 0.965 1 y:0%>-100%">
-        <span class="rv-rec"><i></i>REC</span><span class="rv-file">halden-redesign / run 20261124-0312</span><span class="rv-tc" data-tc>00:00:00:00</span>
-      </div>
-      <div class="rv-bar rv-bar--b" data-k="0 0.03 y:100%>0%; 0.965 1 y:0%>100%">
-        <span class="rv-scenes"><span class="rv-scene" data-k="0.000 0.010 o:1>1; 0.140 0.150 o:1>0"><b>SC 01</b> The default</span><span class="rv-scene" data-k="0.140 0.160 o:0>1; 0.310 0.320 o:1>0"><b>SC 02</b> The tells</span><span class="rv-scene" data-k="0.310 0.330 o:0>1; 0.490 0.500 o:1>0"><b>SC 03</b> The research</span><span class="rv-scene" data-k="0.490 0.510 o:0>1; 0.650 0.660 o:1>0"><b>SC 04</b> The idea</span><span class="rv-scene" data-k="0.650 0.670 o:0>1; 0.830 0.840 o:1>0"><b>SC 05</b> The proposals</span><span class="rv-scene" data-k="0.830 0.850 o:0>1"><b>SC 06</b> The check</span></span>
-        <span class="rv-progress"><i data-k="0 1 sx:0>1"></i></span>
-      </div>
-
-      <div class="rv-sc rv-sc--open">
-        <p class="rv-big" data-k="0.012 0.05 out o:0>1 y:6vh>0vh; 0.092 0.122 y:0vh>-10vh o:1>0">Ask an agent for a website.</p>
-        <p class="rv-big rv-big--accent" data-k="0.045 0.08 out o:0>1 y:6vh>0vh; 0.092 0.122 y:0vh>-10vh o:1>0">You get this.</p>
-      </div>
-
-      <div class="rv-sc">
-        <div class="rv-before" data-k="0.112 0.165 out o:0>1 s:0.55>1 y:40vh>0vh r:-8>0; 0.295 0.33 s:1>0.5 x:0vw>-40vw o:1>0">
-          <img src="img/run/fold-before-1440.webp" width="1440" height="760" alt="" loading="lazy" decoding="async">
-          <span class="rv-tag" style="left:8%;top:14%;--rot:-4deg" data-k="0.175 0.193 out o:0>1 s:1.8>1">Purple gradient hero</span><span class="rv-tag" style="left:46%;top:30%;--rot:3deg" data-k="0.197 0.215 out o:0>1 s:1.8>1">“Elevate your experience”</span><span class="rv-tag" style="left:70%;top:52%;--rot:-2deg" data-k="0.219 0.237 out o:0>1 s:1.8>1">Unlabelled email field</span><span class="rv-tag" style="left:10%;top:64%;--rot:5deg" data-k="0.241 0.259 out o:0>1 s:1.8>1">Emoji icons</span><span class="rv-tag" style="left:52%;top:78%;--rot:-3deg" data-k="0.263 0.281 out o:0>1 s:1.8>1">Three equal cards</span>
-          <div class="rv-score" data-k="0.165 0.19 out o:0>1 y:20px>0px"><span>AI-tell score</span><b data-count="0.17 0.28 0 14">0</b></div>
+  <!-- 2. The run log: one run, start to finish, with the numbers it produced -->
+  <section class="sec sec--dark log" id="trailer" aria-labelledby="log-h">
+    <div class="wrap">
+      <div class="head head--split" data-reel="enter">
+        <div>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">One run, start to finish</p>
+          <h2 id="log-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">From the default page to three checked proposals.</h2>
         </div>
+        <p class="log__file" data-k="0.25 1 xo o:0>1 y:12px>0px"><span class="log__rec" aria-hidden="true"></span>halden-redesign / run 20261124-0312</p>
       </div>
-
-      <div class="rv-sc rv-sc--research">
-        <p class="rv-title" data-k="0.32 0.355 out o:0>1 y:5vh>0vh; 0.47 0.50 o:1>0 y:0vh>-5vh">So it goes and looks at <em>real work.</em></p>
-        <div class="rv-tiles"><div class="rv-tile" style="--sw:#c9b89a" data-k="0.4165 0.4765 out o:0>1 x:-47vw>0vw y:21vh>0vh r:11>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X07</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#2f3b2c" data-k="0.4110 0.4710 out o:0>1 x:-60vw>0vw y:-40vh>0vh r:15>0 s:0.6>1; 0.470 0.500 x:0vw>10.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X08</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e8d7b5" data-k="0.3505 0.4105 out o:0>1 x:-48vw>0vw y:21vh>0vh r:-11>0 s:0.6>1; 0.470 0.500 x:0vw>8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">A02</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#5c2b22" data-k="0.3835 0.4435 out o:0>1 x:-47vw>0vw y:-29vh>0vh r:1>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X17</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#a5b0a0" data-k="0.4330 0.4930 out o:0>1 x:-47vw>0vw y:-38vh>0vh r:-6>0 s:0.6>1; 0.470 0.500 x:0vw>7.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">W01</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#d6c3a5" data-k="0.3945 0.4545 out o:0>1 x:-33vw>0vw y:-31vh>0vh r:-19>0 s:0.6>1; 0.470 0.500 x:0vw>5.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">W11</span><span class="rv-tile__meta">Fed proposal A</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#24402f" data-k="0.3725 0.4325 out o:0>1 x:-48vw>0vw y:-39vh>0vh r:-12>0 s:0.6>1; 0.470 0.500 x:0vw>8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X01</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e6a96b" data-k="0.3670 0.4270 out o:0>1 x:51vw>0vw y:44vh>0vh r:-5>0 s:0.6>1; 0.470 0.500 x:0vw>-8.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X03</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#7b4a33" data-k="0.4055 0.4655 out o:0>1 x:48vw>0vw y:31vh>0vh r:-6>0 s:0.6>1; 0.470 0.500 x:0vw>-8.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X15</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#f1ece1" data-k="0.3560 0.4160 out o:0>1 x:-55vw>0vw y:-42vh>0vh r:24>0 s:0.6>1; 0.470 0.500 x:0vw>9.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">B01</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#b8492e" data-k="0.4385 0.4985 out o:0>1 x:-32vw>0vw y:36vh>0vh r:6>0 s:0.6>1; 0.470 0.500 x:0vw>5.3vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X14</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#3b2416" data-k="0.3780 0.4380 out o:0>1 x:53vw>0vw y:29vh>0vh r:13>0 s:0.6>1; 0.470 0.500 x:0vw>-8.8vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X09</span><span class="rv-tile__meta">Fed proposal B</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#ff8a3d" data-k="0.4275 0.4875 out o:0>1 x:-33vw>0vw y:25vh>0vh r:23>0 s:0.6>1; 0.470 0.500 x:0vw>5.5vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">W05</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#1f4bd8" data-k="0.3890 0.4490 out o:0>1 x:34vw>0vw y:33vh>0vh r:-23>0 s:0.6>1; 0.470 0.500 x:0vw>-5.7vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--lines"></span><span class="rv-tile__id">X04</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#c22f22" data-k="0.3450 0.4050 out o:0>1 x:-54vw>0vw y:30vh>0vh r:19>0 s:0.6>1; 0.470 0.500 x:0vw>9.0vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--dots"></span><span class="rv-tile__id">X10</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#e9dfcc" data-k="0.4000 0.4600 out o:0>1 x:49vw>0vw y:38vh>0vh r:4>0 s:0.6>1; 0.470 0.500 x:0vw>-8.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--arc"></span><span class="rv-tile__id">X11</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile" style="--sw:#8a7a63" data-k="0.3615 0.4215 out o:0>1 x:-56vw>0vw y:-28vh>0vh r:5>0 s:0.6>1; 0.470 0.500 x:0vw>9.3vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--block"></span><span class="rv-tile__id">X12</span><span class="rv-tile__meta">Fed proposal C</span><span class="rv-tile__chip">Inspected</span></div><div class="rv-tile is-blocked" style="--sw:#55585c" data-k="0.4220 0.4820 out o:0>1 x:-31vw>0vw y:40vh>0vh r:11>0 s:0.6>1; 0.470 0.500 x:0vw>5.2vw y:0vh>0vh s:1>0.3 o:1>0"><span class="rv-tile__img rv-pat--none"></span><span class="rv-tile__id">P07</span><span class="rv-tile__meta">Asked for a login</span><span class="rv-tile__chip">Blocked</span></div></div>
-        <p class="rv-tally" data-k="0.345 0.37 out o:0>1; 0.47 0.50 o:1>0"><b data-count="0.35 0.46 0 41">0</b> inspected <span>·</span> <b data-count="0.40 0.46 0 3">0</b> blocked<span class="rv-tally__x">, and said so</span></p>
-      </div>
-
-      <div class="rv-sc rv-sc--idea">
-        <p class="rv-title" data-k="0.505 0.535 out o:0>1 y:5vh>0vh; 0.635 0.665 o:1>0 y:0vh>-5vh">First, one idea. <em>Not three adjectives.</em></p>
-        <div class="rv-card" data-k="0.50 0.54 out o:0>1 y:12vh>0vh r:-4>-1 s:0.9>1; 0.635 0.665 y:0vh>-10vh o:1>0">
-          <div class="rv-card__head"><span>art-direction.md</span><span>Card A</span></div>
-          <div class="rv-row"><span class="rv-row__k">Concept</span><span class="rv-row__v" data-k="0.535 0.555 clip:100>0">Three bags, each shot like a studio still.</span></div><div class="rv-row"><span class="rv-row__k">Anchor</span><span class="rv-row__v" data-k="0.551 0.571 clip:100>0">Assembly Coffee, measured, 82/100</span></div><div class="rv-row"><span class="rv-row__k">Type</span><span class="rv-row__v" data-k="0.567 0.587 clip:100>0">Newsreader Light Italic at 46px</span></div><div class="rv-row"><span class="rv-row__k">Colour</span><span class="rv-row__v" data-k="0.583 0.603 clip:100>0">Coffee brown, harbour slate, cream</span></div><div class="rv-row"><span class="rv-row__k">Refs</span><span class="rv-row__v" data-k="0.599 0.619 clip:100>0">R01 · M01 · M02 · M04</span></div>
-          <span class="rv-stamp" data-k="0.615 0.635 out o:0>1 s:2.2>1 r:-30>-14">A<small>The packshot</small></span>
-        </div>
-      </div>
-
-      <div class="rv-sc rv-sc--props">
-        <p class="rv-title" data-k="0.675 0.705 out o:0>1 y:5vh>0vh; 0.81 0.845 o:1>0 y:0vh>-5vh">Three directions. <em>Three different ideas.</em></p>
-        <div class="rv-props"><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:31vw>0vw r:0>-3; 0.810 0.845 x:0vw>-70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-a-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>A</b> The packshot</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:0vw>0vw r:0>0; 0.810 0.845 x:0vw>0vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:0vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>B</b> The roast day</figcaption></figure><figure class="rv-prop" data-k="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 x:-31vw>0vw r:0>3; 0.810 0.845 x:0vw>70vw o:1>0" data-km="0.665 0.690 out o:0>1 s:0.86>1; 0.700 0.765 y:-39.4vw>0vw; 0.810 0.845 o:1>0"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"><figcaption><b>C</b> The corner roastery</figcaption></figure></div>
-      </div>
-
-      <div class="rv-sc rv-sc--check">
-        <p class="rv-kicker" data-k="0.845 0.87 out o:0>1 y:3vh>0vh">AI-tell score, before and after</p>
-        <b class="rv-zero" data-k="0.845 0.875 out o:0>1 s:0.9>1"><span data-count="0.87 0.925 14 0">14</span></b>
-        <p class="rv-proof" data-k="0.915 0.945 out o:0>1 y:3vh>0vh">0 critical findings at 1440, 768 and 390.<br>Every render checked in a real browser.</p>
-        <p class="rv-cue" data-k="0.93 0.955 out o:0>1 y:2vh>0vh">Now compare them yourself <span>↓</span></p>
+      <div class="log__body" data-reel="view">
+        <span class="log__rail" aria-hidden="true"><i data-k="0 1 lin sy:0>1"></i></span>
+        <ol class="log__list">
+          <li class="log__row" data-reel="enter">
+            <code class="log__cmd" data-k="0 0.7 xo o:0>1">detect-slop</code>
+            <div class="log__main" data-k="0.05 0.9 xo y:24px>0px o:0>1">
+              <p class="log__n"><span data-count="0.05 0.8 0 14">14</span></p>
+              <h3>AI tells on the page an agent made alone</h3>
+              <p>Asked for a coffee shop website, it made a purple gradient hero with emoji icons and three equal cards. The audit also found an unlabelled email field.</p>
+            </div>
+            <figure class="log__media" data-k="0.15 1.1 xo y:32px>0px s:0.97>1 o:0>1"><img src="img/run/fold-before-720.webp" width="720" height="380" alt="The default page: a purple gradient hero reading Elevate Your Coffee Experience" loading="lazy"></figure>
+          </li>
+          <li class="log__row" data-reel="enter">
+            <code class="log__cmd" data-k="0 0.7 xo o:0>1">capture-refs</code>
+            <div class="log__main" data-k="0.05 0.9 xo y:24px>0px o:0>1">
+              <p class="log__n"><span data-count="0.05 0.8 0 41">41</span><small>inspected</small></p>
+              <h3>References opened and logged</h3>
+              <p>Each one with its link and what it gave. 3 more were behind a login or a bot check: logged as blocked, never forced.</p>
+            </div>
+            <ul class="log__chips" data-ks="0.04 | 0.15 0.8 xo y:12px>0px o:0>1" aria-label="Some of the references">
+              <li>B01 · Behance</li><li>A02 · live site</li><li>X03</li><li>X09</li><li>X10</li><li>X12</li><li class="is-blocked">X17 · blocked</li>
+            </ul>
+          </li>
+          <li class="log__row" data-reel="enter">
+            <code class="log__cmd" data-k="0 0.7 xo o:0>1">art-direction.md</code>
+            <div class="log__main" data-k="0.05 0.9 xo y:24px>0px o:0>1">
+              <p class="log__n"><span data-count="0.05 0.6 0 3">3</span><small>cards</small></p>
+              <h3>A direction per proposal, before any code</h3>
+              <p>Each one built to one measured roaster site. <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">Read the cards</a></p>
+            </div>
+            <dl class="log__cards" data-ks="0.08 | 0.15 0.9 xo y:16px>0px o:0>1">
+              <div><dt>A · The packshot</dt><dd>Assembly Coffee</dd></div>
+              <div><dt>B · The roast day</dt><dd>Escape Cafe</dd></div>
+              <div><dt>C · The corner roastery</dt><dd>Little Amps Coffee</dd></div>
+            </dl>
+          </li>
+          <li class="log__row" data-reel="enter">
+            <code class="log__cmd" data-k="0 0.7 xo o:0>1">compare-ref</code>
+            <div class="log__main" data-k="0.05 0.9 xo y:24px>0px o:0>1">
+              <p class="log__n log__n--set"><span data-count="0.05 0.8 0 82">82</span><span data-count="0.1 0.85 0 82">82</span><span data-count="0.15 0.9 0 80">80</span></p>
+              <h3>Three proposals, scored against their references</h3>
+              <p>Out of 100, against the measured site each one was built to. 80 passes.</p>
+            </div>
+            <div class="log__thumbs" data-ks="0.08 | 0.15 1 xo y:24px>0px o:0>1">
+              <img src="img/run/fold-a-720.webp" width="720" height="380" alt="Proposal A, the packshot" loading="lazy">
+              <img src="img/run/fold-b-720.webp" width="720" height="380" alt="Proposal B, the roast day" loading="lazy">
+              <img src="img/run/fold-c-720.webp" width="720" height="380" alt="Proposal C, the corner roastery" loading="lazy">
+            </div>
+          </li>
+          <li class="log__row log__row--end" data-reel="enter">
+            <code class="log__cmd" data-k="0 0.7 xo o:0>1">audit-ui</code>
+            <div class="log__main" data-k="0.05 0.9 xo y:24px>0px o:0>1">
+              <p class="log__n">0</p>
+              <h3>AI tells, and 0 critical findings</h3>
+              <p>Each proposal checked at 1440, 768 and 390. <a href="#run">Compare them yourself</a></p>
+            </div>
+            <p class="log__widths" data-ks="0.08 | 0.15 0.9 xo y:12px>0px o:0>1"><span>1440</span><span>768</span><span>390</span></p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
