@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Living — Halle 9</title>
+<meta name="description" content="Concrete Living: housing estates 1950–1975. An exhibition at Halle 9, 14 March – 30 August 2027.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #5c5c5c;
+    --rule: #111111;
+    --guide: #ececec;
+    --signal: #d8261c;
+    --m: 40px;   /* outer margin */
+    --g: 20px;   /* gutter */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    font-feature-settings: "ss02" 0;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    padding: 0 var(--m);
+  }
+  .small { font-size: 14px; line-height: 1.4; }
+  .muted { color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- header ---------- */
+  .top {
+    height: 72px;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    z-index: 2;
+    background: var(--paper);
+  }
+  .mark { grid-column: 1 / 3; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; text-decoration: none; line-height: 1; }
+  .addr { grid-column: 3 / 5; }
+  .nav { grid-column: 5 / 10; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); column-gap: var(--g); margin: 0; padding: 0; list-style: none; }
+  .nav a, .lang a, .prog .r a, footer a, .mark { display: inline-block; padding: 4px 0; }
+  .lang a { padding: 4px 4px; margin: 0 -4px; }
+  .nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
+  .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .lang { grid-column: 10 / 11; font-size: 15px; }
+  .lang b { font-weight: 500; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: var(--signal); color: #fff; text-decoration: none; font-weight: 500;
+    font-size: 15px; height: 44px; padding: 0 16px; border: 0;
+  }
+  .btn:hover { background: #b51e15; }
+  .btn .arr { font-weight: 400; }
+  .top .btn { grid-column: 11 / 13; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    height: calc(1080px - 72px);
+    grid-template-rows: 52px auto auto 1fr;
+  }
+  .hero::before { /* the visible column grid */
+    content: ""; position: absolute; inset: 0 var(--m); pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(90deg,
+      transparent 0, transparent calc((100% - 11 * var(--g)) / 12),
+      var(--guide) calc((100% - 11 * var(--g)) / 12), var(--guide) calc((100% - 11 * var(--g)) / 12 + 1px),
+      transparent calc((100% - 11 * var(--g)) / 12 + 1px), transparent calc((100% - 11 * var(--g)) / 12 + var(--g)));
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .meta { grid-row: 1; align-self: center; margin: 0; }
+  .meta.m1 { grid-column: 1 / 4; }
+  .meta.m2 { grid-column: 4 / 7; }
+  .meta.m3 { grid-column: 7 / 10; }
+  .meta.m4 { grid-column: 10 / 13; }
+  h1 { grid-row: 2 / 4; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; margin: 0; font-size: clamp(64px, 19vw, 274px); font-weight: 700; line-height: 0.8; }
+  .t {
+    position: relative; z-index: 1;
+    font-weight: 700;
+    font-size: 1em;
+    line-height: 0.8;
+    letter-spacing: -0.055em;
+    margin-left: -0.06em;
+    white-space: nowrap;
+    text-box: trim-both cap alphabetic;
+  }
+  /* lines trimmed to cap height and baseline, so row 3 starts exactly on the cap line of "Living" */
+  .t1 { grid-row: 1; grid-column: 1 / -1; padding: 0.2em 0 0.16em; }
+  .t2 { grid-row: 2; grid-column: 1 / 7; }
+  .photo {
+    grid-row: 3 / 5; grid-column: 7 / 13;
+    margin: 0 calc(-1 * var(--m)) 0 0;
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .photo img { flex: 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 18% 22%; }
+  .photo figcaption { padding: 10px var(--m) 14px 0; display: flex; justify-content: space-between; gap: var(--g); }
+  .lede { grid-row: 4; grid-column: 1 / 6; align-self: end; padding-bottom: 44px; }
+  .sub { grid-row: 2; grid-column: 11 / 13; align-self: end; margin: 0 0 calc(min(19vw, 274px) * 0.16 - 4px); font-size: 30px; text-wrap: nowrap; line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; text-box: trim-end alphabetic; }
+  .lede p { margin: 0 0 30px; max-width: 46ch; text-wrap: pretty; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 40px; margin: 0 0 30px; padding: 18px 0 0; border-top: 1px solid var(--rule); }
+  .facts dt { font-size: 14px; color: var(--muted); order: 2; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts dd { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .act { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .act .btn { min-width: 250px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 0 0 120px; }
+  .head {
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    margin-bottom: 56px;
+    row-gap: 8px;
+  }
+  .head h2 { grid-column: 1 / 7; margin: 0; font-size: 72px; line-height: 0.92; letter-spacing: -0.045em; font-weight: 700; }
+  .head .count { grid-column: 7 / 10; align-self: end; margin: 0; }
+  .head .note { grid-column: 10 / 13; align-self: end; margin: 0; }
+
+  /* programme */
+  .prog-img { grid-column: 1 / 4; align-self: start; }
+  .prog-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 50%; }
+  .prog-img p { margin: 10px 0 0; }
+  .prog { grid-column: 4 / 13; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .prog li {
+    display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); column-gap: var(--g);
+    padding: 18px 0 20px; border-bottom: 1px solid var(--rule); align-items: baseline;
+  }
+  .prog .d { grid-column: 1 / 2; font-weight: 500; }
+  .prog .k { grid-column: 2 / 3; }
+  .prog .ti { grid-column: 3 / 8; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; }
+  .prog .ti span { display: block; font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  .prog .r { grid-column: 8 / 10; }
+  .prog .r a { font-weight: 500; text-underline-offset: 4px; }
+
+  /* estates */
+  .band { padding: 0 0 0 var(--m); margin-bottom: 14px; }
+  .band img { width: 100%; height: 520px; object-fit: cover; object-position: 50% 62%; }
+  .band-cap { margin-bottom: 64px; }
+  .band-cap p { margin: 0; max-width: 64ch; }
+  .band-cap .c1 { grid-column: 1 / 4; }
+  .band-cap .c2 { grid-column: 4 / 9; }
+  .est-intro { grid-column: 1 / 4; margin: 0; }
+  .est-intro p { margin: 0 0 18px; }
+  .est { grid-column: 4 / 13; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--g); }
+  .est li { break-inside: avoid; display: grid; grid-template-columns: 44px 1fr auto; column-gap: 12px; padding: 12px 0 13px; border-top: 1px solid var(--rule); }
+  .est .no { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .est .nm { font-weight: 500; }
+  .est .yr { font-variant-numeric: tabular-nums; }
+  .est .ci { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }
+
+  /* visit */
+  .vis h3 { font-size: 15px; font-weight: 500; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .vis .c { margin: 0; }
+  .v1 { grid-column: 1 / 4; }
+  .v2 { grid-column: 4 / 7; }
+  .v3 { grid-column: 7 / 10; }
+  .v4 { grid-column: 10 / 13; }
+  .vis table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .vis td { padding: 4px 0; vertical-align: top; }
+  .vis td + td { text-align: right; }
+  .vis p { margin: 0 0 12px; }
+  .vis .btn { margin-top: 8px; width: 100%; }
+
+  footer { background: var(--ink); color: #fff; padding: 40px 0 48px; }
+  footer .grid { row-gap: 24px; }
+  footer .f1 { grid-column: 1 / 4; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+  footer .f2 { grid-column: 4 / 7; }
+  footer .f3 { grid-column: 7 / 10; }
+  footer .f4 { grid-column: 10 / 13; color: #bdbdbd; }
+  footer p { margin: 0; }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width: 900px) {
+    :root { --m: 16px; --g: 12px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .top { height: auto; padding-top: 14px; padding-bottom: 14px; row-gap: 12px; }
+    .mark { grid-column: 1 / 3; }
+    .addr { display: none; }
+    .lang { grid-column: 3 / 4; }
+    .top .btn { display: none; }
+    .nav { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(5, auto); justify-content: start; column-gap: 16px; }
+    .hero { height: auto; grid-template-rows: none; }
+    .hero::before { display: none; }
+    .meta.m1, .meta.m2 { grid-column: span 2; grid-row: auto; padding-top: 14px; }
+    .meta.m3, .meta.m4 { display: none; }
+    h1 { font-size: 22.5vw; }
+    .t1, .t2 { grid-column: 1 / -1; grid-row: auto; }
+    .t1 { padding: 28px 0 0.14em; }
+    .t2 { padding-bottom: 0.3em; }
+    .photo { grid-column: 1 / -1; grid-row: auto; margin: 16px calc(-1 * var(--m)) 0; }
+    .photo img { aspect-ratio: 4 / 5; flex: none; height: auto; }
+    .photo figcaption { padding: 8px var(--m) 0; flex-direction: column; gap: 2px; }
+    .lede { grid-column: 1 / -1; grid-row: auto; padding: 32px 0 48px; }
+    .sub { grid-column: 1 / -1; grid-row: auto; font-size: 26px; margin: 28px 0 0; }
+    .facts { column-gap: 24px; }
+    .facts dd { font-size: 30px; }
+    .act .btn { min-width: 0; width: 100%; }
+    section { padding-bottom: 72px; }
+    .head { margin-bottom: 32px; }
+    .head h2 { grid-column: 1 / -1; font-size: 48px; }
+    .head .count, .head .note { grid-column: 1 / -1; }
+    .prog-img { grid-column: 1 / -1; margin-bottom: 24px; }
+    .prog-img img { aspect-ratio: 3 / 2; }
+    .prog { grid-column: 1 / -1; }
+    .prog li { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+    .prog .d { grid-column: 1; } .prog .k { grid-column: 2; }
+    .prog .ti, .prog .r { grid-column: 1 / -1; }
+    .prog .ti { font-size: 20px; }
+    .band { padding-left: 0; }
+    .band img { height: 260px; }
+    .band-cap .c1, .band-cap .c2 { grid-column: 1 / -1; }
+    .band-cap { margin-bottom: 40px; padding: 0 var(--m); }
+    .est-intro, .est { grid-column: 1 / -1; }
+    .est-intro { margin-bottom: 24px; }
+    .est { columns: 1; }
+    .v1, .v2, .v3, .v4 { grid-column: 1 / -1; margin-bottom: 28px; }
+    footer .f1, footer .f2, footer .f3, footer .f4 { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="grid top">
+  <a class="mark" href="/en/">Halle 9</a>
+  <p class="addr small muted">Hafenstrasse 9<br>4057 Basel</p>
+  <ul class="nav">
+    <li><a href="/en/exhibitions/" aria-current="page">Exhibitions</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#estates">Archive</a></li>
+    <li><a href="/en/shop/">Shop</a></li>
+  </ul>
+  <p class="lang"><b>EN</b> <span class="muted">/ <a href="/de/" class="muted" lang="de">DE</a></span></p>
+  <a class="btn" href="/en/tickets/">Book a timed ticket <span class="arr" aria-hidden="true">→</span></a>
+</header>
+
+<main>
+  <div class="grid hero">
+    <p class="meta m1 small">Main exhibition, Hall B</p>
+    <p class="meta m2 small num">14 March – 30 August 2027</p>
+    <p class="meta m3 small num">Tue–Sun 10–18, Thu until 21</p>
+    <p class="meta m4 small">212 works from 31 estates</p>
+
+    <h1>
+      <span class="t t1">Concrete</span>
+      <span class="t t2">Living</span>
+    </h1>
+
+    <figure class="photo" style="margin-top:0">
+      <img src="img/bijlmer-facade.jpg" width="1100" height="1652" alt="A slab block of flats in the Bijlmermeer under construction in 1968: rows of concrete balconies, scaffolding at the right edge, two flags in front.">
+      <figcaption class="small"><span>Bijlmermeer, Amsterdam, 4 April 1968</span><span class="muted">Photo Ron Kroon / Anefo, Nationaal Archief</span></figcaption>
+    </figure>
+
+    <p class="sub">Housing<br>estates<br><span class="num">1950–1975</span></p>
+
+    <div class="lede">
+      <p>Between 1950 and 1975 Europe built more homes than in any quarter-century before or since, most of them in concrete. The exhibition walks through 31 estates, from Park Hill to Halle-Neustadt, in plans, models, photographs and the furniture people lived with.</p>
+      <dl class="facts">
+        <div><dt>estates</dt><dd>31</dd></div>
+        <div><dt>cities</dt><dd>19</dd></div>
+        <div><dt>works on show</dt><dd>212</dd></div>
+      </dl>
+      <div class="act">
+        <a class="btn" href="/en/tickets/">Book a timed ticket <span class="arr" aria-hidden="true">→</span></a>
+        <span class="small muted num">CHF 18, reduced 12, under 16 free</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="programme">
+    <div class="grid head">
+      <h2>Programme</h2>
+      <p class="count small num">6 events, March–May 2027</p>
+      <p class="note small">Talks and films in the auditorium, level 1. Walks start at the ticket desk.</p>
+    </div>
+    <div class="grid">
+      <figure class="prog-img" style="margin:0">
+        <img src="img/bijlmer-paving.jpg" width="1400" height="932" alt="Workers laying paving stones in front of a half-built slab of flats, Bijlmermeer, 1968.">
+        <p class="small muted">Paving the forecourt, Bijlmermeer, 1968. Photo Ron Kroon / Anefo</p>
+      </figure>
+      <ol class="prog">
+        <li><span class="d num">Sat 13.3.</span><span class="k small">Opening<br><span class="muted num">18:00</span></span><span class="ti">Opening night with the curators<span>Free entry from 18:00, speeches at 19:00</span></span><span class="r small"><a href="/en/programme/2027-03-13-opening.ics">Add to calendar</a></span></li>
+        <li><span class="d num">Thu 18.3.</span><span class="k small">Talk<br><span class="muted num">19:00</span></span><span class="ti">Living in a slab: residents remember the first winter<span>Three former tenants of the Bijlmermeer and Park Hill in conversation</span></span><span class="r small"><a href="/en/programme/living-in-a-slab/">Reserve a seat</a></span></li>
+        <li><span class="d num">Sun 28.3.</span><span class="k small">Walk<br><span class="muted num">11:00</span></span><span class="ti">Precast: the model hall in 60 minutes<span>With curator Mirjam Halder, max. 20 people</span></span><span class="r small"><a href="/en/programme/precast-walk/">Reserve a place</a></span></li>
+        <li><span class="d num">Thu 8.4.</span><span class="k small">Film<br><span class="muted num">19:00</span></span><span class="ti">Les Minguettes, 1971–1983<span>Three short documentaries, French with English subtitles, 94 min</span></span><span class="r small"><a href="/en/programme/les-minguettes/">Reserve a seat</a></span></li>
+        <li><span class="d num">Sat 24.4.</span><span class="k small">Workshop<br><span class="muted num">14:00</span></span><span class="ti">Draw your own floor plan<span>For ages 8 to 12, materials provided</span></span><span class="r small"><a href="/en/programme/floor-plan-workshop/">Book a place</a></span></li>
+        <li><span class="d num">Thu 6.5.</span><span class="k small">Talk<br><span class="muted num">19:00</span></span><span class="ti">Repair, not demolition: what Park Hill teaches<span>Architect and researcher Tom Okafor</span></span><span class="r small"><a href="/en/programme/repair-not-demolition/">Reserve a seat</a></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="estates">
+    <div class="grid head">
+      <h2>The estates</h2>
+      <p class="count small num">31 estates in 19 cities</p>
+      <p class="note small">Each estate has its own bay in Hall B, ordered by year of first occupancy.</p>
+    </div>
+    <figure class="band" style="margin-left:0;margin-right:0;margin-top:0">
+      <img src="img/bijlmer-slabs.jpg" width="1600" height="1070" alt="Long slab blocks of the Bijlmermeer standing on open, unpaved ground under a cloudy sky, 1971.">
+    </figure>
+    <div class="grid band-cap">
+      <p class="c1 small">Bijlmermeer, Amsterdam, 16 February 1971</p>
+      <p class="c2 small muted">Photo Rob Mieremet / Anefo, Nationaal Archief. The first blocks were let in 1968; the metro reached them in 1977.</p>
+    </div>
+    <div class="grid">
+      <div class="est-intro">
+        <p>The selection follows one question: what did these estates promise the people who moved in, and what did they deliver?</p>
+        <p class="small muted">A full list with plans and sources is in the catalogue (Halle 9 / Park Books, 288 pages, CHF 48).</p>
+      </div>
+      <ol class="est">
+        <li><span class="no">01</span><span class="nm">Unité d’habitation</span><span class="yr">1947–52</span><span class="ci">Marseille</span></li>
+        <li><span class="no">02</span><span class="nm">Alton Estate</span><span class="yr">1951–58</span><span class="ci">London</span></li>
+        <li><span class="no">03</span><span class="nm">Hansaviertel</span><span class="yr">1955–60</span><span class="ci">Berlin</span></li>
+        <li><span class="no">04</span><span class="nm">Park Hill</span><span class="yr">1957–61</span><span class="ci">Sheffield</span></li>
+        <li><span class="no">05</span><span class="nm">Tscharnergut</span><span class="yr">1958–65</span><span class="ci">Bern</span></li>
+        <li><span class="no">06</span><span class="nm">Le Lignon</span><span class="yr">1963–71</span><span class="ci">Geneva</span></li>
+        <li><span class="no">07</span><span class="nm">Märkisches Viertel</span><span class="yr">1963–74</span><span class="ci">Berlin</span></li>
+        <li><span class="no">08</span><span class="nm">Halle-Neustadt</span><span class="yr">1964–75</span><span class="ci">Halle (Saale)</span></li>
+        <li><span class="no">09</span><span class="nm">Bijlmermeer</span><span class="yr">1966–75</span><span class="ci">Amsterdam</span></li>
+        <li><span class="no">10</span><span class="nm">Les Minguettes</span><span class="yr">1966–73</span><span class="ci">Vénissieux, Lyon</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="grid head">
+      <h2>Visit</h2>
+      <p class="count small">Hafenstrasse 9, 4057 Basel</p>
+      <p class="note small">Step-free entrance on Uferweg. Lockers and cloakroom free.</p>
+    </div>
+    <div class="grid vis">
+      <div class="v1">
+        <h3>Opening hours</h3>
+        <table class="c small"><tbody>
+          <tr><td>Tuesday – Sunday</td><td>10–18</td></tr>
+          <tr><td>Thursday</td><td>10–21</td></tr>
+          <tr><td>Monday</td><td>closed</td></tr>
+          <tr><td>Easter Monday, Whit Monday</td><td>10–18</td></tr>
+        </tbody></table>
+      </div>
+      <div class="v2">
+        <h3>Admission</h3>
+        <table class="c small"><tbody>
+          <tr><td>Adults</td><td>CHF 18</td></tr>
+          <tr><td>Students, AHV/AVS</td><td>CHF 12</td></tr>
+          <tr><td>Under 16</td><td>free</td></tr>
+          <tr><td>Thursday after 17:00</td><td>CHF 10</td></tr>
+        </tbody></table>
+      </div>
+      <div class="v3">
+        <h3>Getting here</h3>
+        <p class="small">Tram 8 to Kleinhüningen, then 4 minutes on foot along the harbour basin. No visitor parking; 60 bicycle stands at the entrance.</p>
+      </div>
+      <div class="v4">
+        <h3>Timed tickets</h3>
+        <p class="small">Entry slots every 30 minutes keep the halls at 120 people. Members and Museumspass holders walk in.</p>
+        <a class="btn" href="/en/tickets/">Book a timed ticket <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="grid">
+    <p class="f1">Halle 9</p>
+    <p class="f2 small">Hafenstrasse 9<br>4057 Basel<br>+41 61 000 09 09</p>
+    <p class="f3 small"><a href="/en/newsletter/">Newsletter</a><br><a href="/en/press/">Press</a><br><a href="/en/accessibility/">Accessibility</a></p>
+    <p class="f4 small">Photographs: Nationaal Archief / Anefo, CC0. Halle 9 and this exhibition are fictional; this page is a design sample.</p>
+  </div>
+</footer>
+
+</body>
+</html>

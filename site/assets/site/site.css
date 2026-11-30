@@ -472,118 +472,25 @@ main { counter-reset: sec; }
 .foot__legal { padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
 .foot__legal a { color: var(--muted); }
 
-/* ---------- 5. styles: a specimen catalogue ----------
-   One sentence, the skill's first rule, set in twelve genres' type logic. Built from how foundries and archives show
-   a genre (Commercial Type's catalogue grid, Fonts In Use credits, Letterform Archive's tiled specimens): type is the
-   only picture, cropped by its frame. No drawn props. Sizes are container units on each cell, so a specimen scales as
-   one picture. The fonts are free Google Fonts stand-ins, loaded only for the letters set here. */
+/* ---------- 5. styles: six genre pages the skill built ----------
+   Each shot is the first screen of a real page in site/samples/atlas/, built for an invented client in one genre of
+   the atlas, with credited public-domain or Creative Commons photographs. The shot links to the page. */
 .nw { white-space: nowrap; }
-.plates__line { max-width: 80ch; margin-bottom: 24px; text-wrap: pretty; font-size: 18px; line-height: 1.5; }
+.plates__line { max-width: 80ch; margin-bottom: 32px; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .plates__line span { color: var(--muted); }
-.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.pl { container-type: inline-size; padding: 14px 20px 24px; background: var(--bg); }
-.pl__meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; font: 400 12px/1.4 var(--font-mono); color: var(--faint); }
-.pl__name { margin-top: 18px; font: 500 17px/1.25 var(--font-display); letter-spacing: -0.005em; }
-.pl__set { margin-top: 4px; font: 400 12px/1.5 var(--font-mono); color: var(--faint); }
-.pl__set i { font-style: normal; font-size: 14px; color: var(--ink); }
-.pl__why { margin-top: 8px; max-width: 44ch; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.plates__note { margin-top: 24px; max-width: 72ch; font: 400 12px/1.6 var(--font-mono); color: var(--faint); }
-.f-arc { font-family: "Archivo", sans-serif; font-weight: 600; }
-.f-cnd { font-family: "Archivo", sans-serif; font-weight: 600; font-stretch: 62%; }
-.f-mono { font-family: var(--font-mono); }
-.f-nws { font-family: "Newsreader", Georgia, serif; }
-.f-lim { font-family: "Limelight", serif; }
-.f-min { font-family: "Shippori Mincho", serif; }
-.f-tms { font-family: "Times New Roman", Times, serif; }
-.f-bod { font-family: "Bodoni Moda", serif; font-style: italic; }
-.f-jst { font-family: "Jost", sans-serif; }
-.f-alf { font-family: "Alfa Slab One", serif; }
-.f-elt { font-family: "Special Elite", monospace; }
-
-/* the specimen field: a 4:3 crop of a page set in the genre */
-.sp { position: relative; aspect-ratio: 4 / 3; overflow: hidden; color: #141412; }
-.sp p { margin: 0; }
-
-/* 01 Swiss: grotesk, flush left, ragged right, leading under 1, one word in a second ink */
-.sp--swiss { background: #f2f0ea; font-family: "Archivo", sans-serif; font-stretch: 100%; }
-.sw-t { position: absolute; left: 5cqw; top: 3.5cqw; font-weight: 700; font-size: 15.5cqw; line-height: 0.88; letter-spacing: -0.045em; }
-.sw-t em { font-style: normal; color: #e3221b; }
-.sw-s { position: absolute; left: 51cqw; bottom: 4.5cqw; font-weight: 500; font-size: 2.7cqw; line-height: 1.25; }
-
-/* 02 Editorial: kicker, headline with one italic, deck, rule, two columns with a drop cap, cropped at the foot */
-.sp--edit { padding: 5cqw 5.5cqw 0; background: #f5f1e8; font-family: "Newsreader", Georgia, serif; }
-.ed-k { padding-bottom: 1.6cqw; border-bottom: 1px solid #141412; font: 600 2.3cqw/1 "Archivo", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #9a2b17; }
-.ed-h { margin-top: 2.8cqw !important; font-size: 8.4cqw; line-height: 0.98; letter-spacing: -0.025em; }
-.ed-h em { font-style: italic; }
-.ed-d { margin-top: 2.2cqw !important; max-width: 70cqw; font-size: 3.3cqw; line-height: 1.25; font-style: italic; color: #4a4640; }
-.ed-b { margin-top: 3cqw !important; column-count: 2; column-gap: 4cqw; font-size: 2.35cqw; line-height: 1.42; hyphens: auto; }
-.ed-b::first-letter { float: left; margin: 0.4cqw 1cqw 0 0; font-size: 7.6cqw; line-height: 0.82; }
-
-/* 03 Acid and rave: one word stretched past legibility, one acid ink on black, dense small print */
-.sp--acid { background: #0b0b0b; color: #c6ff00; }
-.ac-k { position: absolute; left: 5cqw; right: 5cqw; top: 4.5cqw; display: flex; justify-content: space-between; font: 500 2.5cqw/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
-.ac-w { position: absolute; left: 3.5cqw; top: 9cqw; font: 700 31cqw/0.8 "Archivo", sans-serif; font-stretch: 62%; letter-spacing: -0.02em; text-transform: uppercase; transform: scaleY(1.72); transform-origin: 0 0; }
-.ac-f { position: absolute; left: 5cqw; right: -40cqw; bottom: 4cqw; font: 500 2.3cqw/1.35 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-
-/* 04 Art Deco: a specimen sheet, the line repeated in thick-and-thin capitals, cropped on every edge */
-.sp--deco { background: #f3eee3; }
-.dc-t { position: absolute; left: -5cqw; top: -4cqw; width: 116cqw; font: 400 10.6cqw/1.04 "Limelight", serif; letter-spacing: 0.01em; text-transform: uppercase; word-spacing: 0.08em; }
-
-/* 05 Japanese minimal: vertical lines at a small size, the paper left empty, a horizontal translation as footnote */
-.sp--jp { background: #eeeae0; font-family: "Shippori Mincho", serif; }
-.jp-v { position: absolute; right: 13cqw; top: 8cqw; writing-mode: vertical-rl; font-size: 5.2cqw; line-height: 2.2; letter-spacing: 0.26em; }
-.jp-e { position: absolute; left: 7cqw; bottom: 7cqw; max-width: 34cqw; font-size: 2.6cqw; line-height: 1.5; color: #6d685f; }
-
-/* 06 Brutalist web: browser defaults, blue underlined links, the folder showing through */
-.sp--brut { padding: 3.5cqw 4.5cqw; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; }
-.br-h { font-weight: 700; font-size: 7.2cqw; line-height: 1.12; }
-.br-m { margin-top: 3cqw !important; padding-top: 2.4cqw; border-top: 1px solid #888; font-size: 3.8cqw; }
-.br-l { margin-top: 1.6cqw !important; font-size: 3.8cqw; line-height: 1.45; color: #0000ee; }
-.br-f { margin-top: 2cqw !important; font-size: 3cqw; font-style: italic; }
-
-/* 07 Constructivism: condensed capitals on a diagonal, one red bar with the line reversed out, black on paper */
-.sp--cons { background: #ebe3d1; font-family: "Archivo", sans-serif; font-stretch: 62%; font-weight: 700; text-transform: uppercase; }
-.cn-a { position: absolute; left: 3cqw; top: 39cqw; font-size: 22cqw; line-height: 0.82; letter-spacing: -0.01em; rotate: -22deg; transform-origin: 0 100%; }
-.cn-bar { position: absolute; left: -8cqw; right: -8cqw; top: 41cqw; padding: 1.4cqw 0 1.4cqw 20cqw; background: #b3241a; color: #ebe3d1; font-size: 6.2cqw; line-height: 1; letter-spacing: 0.04em; rotate: -22deg; }
-.cn-b { position: absolute; right: 5cqw; bottom: 4.5cqw; font-size: 9.5cqw; line-height: 0.9; }
-
-/* 08 Luxury fashion: a Didone word at a huge size, cropped both sides, everything else tiny and widely tracked */
-.sp--lux { background: #fbfaf6; font-family: "Bodoni Moda", serif; }
-.lx-k, .lx-f { position: absolute; left: 0; right: 0; text-align: center; font-size: 2.5cqw; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; }
-.lx-k { top: 8cqw; }
-.lx-f { bottom: 8cqw; }
-.lx-w { position: absolute; left: 50%; top: 14cqw; translate: -50% 0; font-size: 38cqw; line-height: 1; font-style: italic; letter-spacing: -0.03em; white-space: nowrap; }
-
-/* 09 Risograph: the line printed twice, fluorescent pink over blue, slightly out of register, cropped */
-.sp--riso { background: #f4efe3; }
-.rs-t { position: absolute; left: 4cqw; top: 2.5cqw; width: 112cqw; font: 700 18.5cqw/0.84 "Archivo", sans-serif; font-stretch: 62%; letter-spacing: -0.01em; text-transform: uppercase; mix-blend-mode: multiply; }
-.rs-t--blue { color: #0078bf; }
-.rs-t--pink { color: #e3007a; translate: 1.2cqw 0.8cqw; }
-
-/* 10 Bauhaus: lowercase only, a heavy rule, a word turned on its side, red for one word */
-.sp--bh { background: #e8e1cf; font-family: "Jost", sans-serif; font-weight: 500; }
-.bh-bar { position: absolute; left: 25cqw; right: 6cqw; top: 9cqw; height: 3cqw; background: #141412; }
-.bh-r { position: absolute; left: 5cqw; bottom: 5cqw; writing-mode: vertical-rl; rotate: 180deg; font-size: 15cqw; line-height: 0.8; letter-spacing: -0.02em; color: #ad2a1a; }
-.bh-t { position: absolute; left: 25cqw; top: 17cqw; font-size: 8cqw; line-height: 1.02; letter-spacing: -0.01em; }
-.bh-s { position: absolute; left: 25cqw; bottom: 5cqw; font-size: 2.6cqw; line-height: 1.35; }
-
-/* 11 Americana: a playbill, centred lines in different faces, each sized to fill the measure, inside a double rule */
-.sp--wood { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; background: #ede3cb; color: #1d1b17; text-align: center; }
-.sp--wood::before { content: ""; position: absolute; inset: 3cqw; border: 0.9cqw double #1d1b17; }
-.wd-1 { font: 400 13.6cqw/0.92 "Alfa Slab One", serif; text-transform: uppercase; }
-.wd-2 { font: italic 400 5.4cqw/1 "Newsreader", Georgia, serif; }
-.wd-3 { font: 700 15cqw/0.86 "Archivo", sans-serif; font-stretch: 125%; text-transform: uppercase; color: #a8321f; }
-.wd-4 { font: 700 8.6cqw/0.9 "Archivo", sans-serif; font-stretch: 62%; letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* 12 Punk zine: strips of type cut from different sources, pasted at angles on photocopy grey */
-.sp--zine { background: #d9d7d1; }
-.zn { position: absolute; padding: 0.6cqw 1.6cqw; background: #fbfaf6; line-height: 1; box-shadow: 0.3cqw 0.4cqw 0 rgba(0, 0, 0, 0.18); }
-.zn-1 { left: 5cqw; top: 6cqw; font: 700 13cqw/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: -0.02em; rotate: -3deg; }
-.zn-2 { left: 34cqw; top: 29cqw; font: 400 5.4cqw/1 "Special Elite", monospace; rotate: 2deg; }
-.zn-3 { left: 8cqw; top: 39cqw; background: #141412; color: #fbfaf6; font: 700 16cqw/0.95 "Archivo", sans-serif; font-stretch: 62%; text-transform: uppercase; rotate: 2.5deg; }
-.zn-4 { left: 47cqw; top: 59cqw; font: 400 5.8cqw/1 "Special Elite", monospace; rotate: -2deg; }
-
-/* the index of every genre, and a style-match run */
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
+.shot a { display: block; color: inherit; text-decoration: none; }
+.shot__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+.shot a:hover .shot__img { box-shadow: 0 0 0 1px var(--line-strong); }
+.shot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
+.shot__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 18px; }
+.shot__name { font: 500 17px/1.25 var(--font-display); }
+.shot__name span { color: var(--muted); font-weight: 400; }
+.shot__n { font: 400 12px/1.4 var(--font-mono); color: var(--faint); white-space: nowrap; }
+.shot__why { margin-top: 6px; max-width: 56ch; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.shot__set { margin-top: 8px; font: 400 12px/1.5 var(--font-mono); color: var(--faint); }
+.plates__note { margin-top: 32px; max-width: 80ch; font: 400 12px/1.6 var(--font-mono); color: var(--faint); }
+.plates__note a { color: var(--muted); }
 .atlas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: clamp(64px, 8vw, 112px); padding-top: 40px; border-top: 1px solid var(--line); }
 .atlas__h { margin-bottom: 24px; font: 500 22px/1.2 var(--font-display); letter-spacing: -0.01em; }
 .atlas__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: g; }
@@ -672,7 +579,6 @@ main { counter-reset: sec; }
   .files__tree button[aria-selected="true"]::before { left: 16px; right: 16px; top: auto; bottom: 4px; width: auto; height: 2px; }
   .srcs__group { grid-template-columns: minmax(0, 1fr); }
   .srcs__head { position: static; }
-  .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .atlas__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .craft { grid-template-columns: minmax(0, 1fr); }
   .atlas__foot { grid-template-columns: minmax(0, 1fr); }
@@ -738,13 +644,8 @@ main { counter-reset: sec; }
   .log__file { white-space: normal; }
   .log__n { font-size: 56px; }
   .plates__line { font-size: 16px; }
-  .pl { padding: 10px 10px 18px; }
-  .pl__meta span:first-child { display: none; }
-  .pl__meta { margin-bottom: 10px; }
-  .pl__name { margin-top: 12px; font-size: 15px; }
-  .pl__set { font-size: 11px; }
-  .pl__set i { font-size: 12px; }
-  .pl__why { font-size: 13px; }
+  .shots { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .shot__cap { margin-top: 14px; }
   .atlas__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .squint { grid-template-columns: minmax(0, 1fr); }
 }

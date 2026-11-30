@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Meridian Bar · Hotel Calloway</title>
+<meta name="description" content="The 1931 bar on the mezzanine of Hotel Calloway reopens on 1 March 2027 after a three-year restoration. Hours, the list and reservations.">
+<meta name="theme-color" content="#0e1b17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --field: #0e1b17;      /* bottle green, almost black */
+    --surface: #13241e;
+    --ink: #ede4cf;        /* cream */
+    --muted: #b8b09b;
+    --brass: #b08d57;
+    --brass-ink: #c9a46a;  /* brass for small text, a step lighter */
+    --line: #4d4631;
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sans: "Josefin Sans", "Futura", "Century Gothic", sans-serif;
+    --gutter: clamp(20px, 4.4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--field);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 18px;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--brass-ink); outline-offset: 4px; }
+
+  .caps {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .double { border: 0; border-top: 3px double var(--brass); margin: 0; }
+
+  /* Header */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 26px var(--gutter) 22px;
+    border-bottom: 3px double var(--brass);
+  }
+  .top nav { display: flex; gap: 32px; }
+  .top a { text-decoration: none; padding: 14px 4px; }
+  .top a:hover { color: var(--brass-ink); }
+  .top .house { text-align: center; color: var(--muted); }
+  .top .house b { color: var(--ink); font-weight: 400; }
+  .top .book { justify-self: end; color: var(--brass-ink); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 7px; }
+
+  /* Hero */
+  .hero { padding: 40px var(--gutter) 64px; text-align: center; }
+  .name { position: relative; display: inline-block; margin: 0; font-weight: 400; font-size: clamp(40px, 11.6vw, 146px); line-height: 0.9; }
+  .name .the { display: block; color: var(--brass-ink); margin-bottom: 14px; }
+  .name .word {
+    display: block;
+    font-family: var(--display);
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.1em;
+    margin-right: -0.1em;
+    text-transform: uppercase;    /* take the trailing tracking off so the word sits on the axis */
+    font-variation-settings: "opsz" 96;
+  }
+  .name .bar {
+    position: absolute;
+    right: -0.2em;
+    bottom: -0.86em;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 0.52em;
+    line-height: 1;
+    color: var(--brass-ink);
+    letter-spacing: 0;
+  }
+  .subline { margin: 26px 0 0; color: var(--muted); text-wrap: balance; }
+
+  .axis { width: 1px; height: 36px; background: var(--brass); margin: 22px auto 0; }
+
+  .triptych {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px) 1fr;
+    gap: clamp(32px, 4.5vw, 72px);
+    align-items: end;
+    max-width: 1220px;
+    margin: 4px auto 0;
+  }
+  .arch { width: 100%; height: auto; }
+  .col { padding-bottom: 46px; }
+  .col.left { text-align: right; }
+  .col.right { text-align: left; }
+  .label { color: var(--brass-ink); margin: 0 0 14px; }
+  .date {
+    font-size: 40px;
+    line-height: 1.08;
+    margin: 0 0 22px;
+    font-variant-numeric: lining-nums;
+    font-variation-settings: "opsz" 48;
+  }
+  .lede { font-style: italic; color: var(--ink); margin: 0 0 0 auto; max-width: 30ch; text-wrap: pretty; }
+
+  .hours { margin: 0 0 30px; display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 28px; row-gap: 8px; }
+  .hours dt { font-family: var(--sans); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; padding-top: 4px; color: var(--muted); }
+  .hours dd { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+  .reserve {
+    display: inline-block;
+    background: var(--brass);
+    color: var(--field);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 17px 26px 14px;
+    outline: 1px solid var(--brass);
+    outline-offset: 4px;
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+  }
+  .reserve:hover { background: var(--ink); outline-color: var(--ink); }
+  .reserve:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .walkin { margin: 14px 0 0; font-size: 15px; color: var(--muted); font-style: italic; }
+
+  /* Sections */
+  section { padding: 104px var(--gutter); }
+  .head { text-align: center; margin: 0 auto 64px; max-width: 46ch; }
+  .head h2 {
+    font-weight: 400;
+    font-size: clamp(30px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 12px 0 18px;
+    font-variation-settings: "opsz" 72;
+  }
+  .head p { margin: 0; color: var(--muted); font-style: italic; text-wrap: pretty; }
+  .head .label { font-style: normal; color: var(--brass-ink); }
+
+  /* The list */
+  .list { border-top: 3px double var(--brass); background: var(--surface); }
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 300px) 1fr;
+    gap: clamp(32px, 4.5vw, 72px);
+    align-items: start;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+  .menu ol { list-style: none; margin: 0; padding: 34px 0 0; }
+  .menu li + li { margin-top: 38px; }
+  .drink { display: flex; align-items: baseline; gap: 12px; }
+  .drink h3 {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .drink .lead { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-5px); min-width: 24px; }
+  .drink .price { font-size: 20px; font-variant-numeric: lining-nums tabular-nums; }
+  .menu li p { margin: 6px 0 0; font-style: italic; color: var(--muted); font-size: 17px; max-width: 34ch; }
+  .menu .zero { font-family: var(--sans); font-style: normal; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-ink); white-space: nowrap; }
+  .coupe { width: 100%; height: auto; }
+  .note { text-align: center; margin: 64px auto 0; max-width: 60ch; color: var(--muted); font-size: 16px; }
+
+  /* The room */
+  .room-figure { max-width: 1220px; margin: 0 auto; }
+  .room-frame { border: 1px solid var(--brass); padding: 10px; }
+  .room-frame img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; }
+  .room-figure figcaption { text-align: center; margin-top: 16px; color: var(--muted); }
+  .room-text { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 980px; margin: 64px auto 0; }
+  .room-text p { margin: 0; text-wrap: pretty; }
+  .room-text p:first-child::first-letter { font-size: 3.1em; float: left; line-height: 0.8; padding: 6px 10px 0 0; color: var(--brass-ink); }
+
+  /* Visit */
+  .visit { border-top: 3px double var(--brass); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 56px; max-width: 980px; margin: 0 auto; }
+  .visit-grid .rule { background: var(--line); }
+  .visit h3 { margin: 0 0 10px; color: var(--brass-ink); }
+  .visit p { margin: 0 0 30px; }
+  .visit p:last-child { margin-bottom: 0; }
+  .visit .tel { font-variant-numeric: lining-nums; }
+
+  footer { padding: 34px var(--gutter) 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+  footer p { margin: 0 auto 8px; max-width: 74ch; }
+  footer .caps { font-size: 12px; color: var(--ink); }
+
+  @media (max-width: 1000px) {
+    .triptych, .menu { grid-template-columns: 1fr; max-width: 520px; }
+    .triptych .arch-wrap { order: -1; max-width: 420px; margin: 0 auto; width: 100%; }
+    .col, .col.left, .col.right { text-align: center; padding-bottom: 0; }
+    .lede { margin: 0 auto; }
+    .hours { justify-content: center; }
+    .menu .coupe-wrap { order: -1; max-width: 260px; margin: 0 auto; }
+    .menu ol { padding-top: 0; }
+    .room-text, .visit-grid { grid-template-columns: 1fr; gap: 28px; }
+    .visit-grid .rule { height: 1px; }
+  }
+  @media (max-width: 720px) {
+    .top { grid-template-columns: 1fr auto; padding-top: 18px; padding-bottom: 16px; }
+    .top nav { display: none; }
+    .top .house { text-align: left; }
+    .top .mz { display: none; }
+    .hero { padding-top: 32px; }
+    .name .the { margin-bottom: 8px; }
+    .name .bar { bottom: -0.95em; right: 0; }
+    .subline { margin-top: 30px; }
+    section { padding-top: 72px; padding-bottom: 72px; }
+    .head { margin-bottom: 44px; }
+    .date { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="caps" aria-label="Sections">
+    <a href="#list">The list</a>
+    <a href="#room">The room</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <p class="house caps" style="margin:0"><b>Hotel Calloway</b><span class="mz"> · Mezzanine</span></p>
+  <a class="book caps" href="#visit">Reserve</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="bar-name" style="padding-top:40px;padding-bottom:64px">
+    <h1 class="name" id="bar-name">
+      <span class="the caps">The</span>
+      <span class="word">Meridian</span>
+      <span class="bar">bar</span>
+    </h1>
+    <p class="subline caps">Opened&nbsp;1931 · Closed&nbsp;2024 · Restored</p>
+    <div class="axis" aria-hidden="true"></div>
+
+    <div class="triptych">
+      <div class="col left">
+        <p class="label caps">Reopening</p>
+        <p class="date">Monday<br>1 March 2027</p>
+        <p class="lede">Three years with the walnut, the nickel rail and the black marble taken out piece by piece and put back the same way. Take the bronze lift to the first landing.</p>
+      </div>
+
+      <div class="arch-wrap">
+        <svg class="arch" viewBox="0 0 440 620" role="img" aria-labelledby="arch-t">
+          <title id="arch-t">The bronze lift doors in the hotel lobby, set in a stepped black marble portal</title>
+          <defs>
+            <clipPath id="step-hero">
+              <path d="M20 600 V110 H65 V80 H110 V50 H155 V20 H285 V50 H330 V80 H375 V110 H420 V600 Z"/>
+            </clipPath>
+          </defs>
+          <image href="img/fisher-lift.jpg" x="-62.5" y="-75" width="550" height="733.5" clip-path="url(#step-hero)" preserveAspectRatio="xMidYMid slice"/>
+          <path d="M9.5 610.5 V99.5 H54.5 V69.5 H99.5 V39.5 H144.5 V9.5 H295.5 V39.5 H340.5 V69.5 H385.5 V99.5 H430.5 V610.5 Z" fill="none" stroke="#b08d57" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="col right">
+        <p class="label caps">Hours from 1 March</p>
+        <dl class="hours">
+          <dt>Mon–Thu</dt><dd>5 pm – midnight</dd>
+          <dt>Fri–Sat</dt><dd>5 pm – 1 am</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+        <a class="reserve" href="#visit">Reserve a table for Friday</a>
+        <p class="walkin">Six seats at the counter are kept for walk-ins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="list" id="list" aria-labelledby="list-h">
+    <div class="head">
+      <p class="caps label" style="margin:0">Printed nightly</p>
+      <h2 id="list-h">The list</h2>
+      <p>Six drinks for the reopening. Three are from the 1931 bar book found behind the back-bar mirror; three are new.</p>
+    </div>
+
+    <div class="menu">
+      <ol>
+        <li>
+          <div class="drink"><h3>Meridian</h3><span class="lead" aria-hidden="true"></span><span class="price">19</span></div>
+          <p>Rye, two vermouths, a bar spoon of Bénédictine, orange oil. The house drink since 1931.</p>
+        </li>
+        <li>
+          <div class="drink"><h3>Mezzanine Martini</h3><span class="lead" aria-hidden="true"></span><span class="price">18</span></div>
+          <p>Gin and dry vermouth kept in the freezer, poured at the table, lemon peel.</p>
+        </li>
+        <li>
+          <div class="drink"><h3>Calloway Fizz</h3><span class="lead" aria-hidden="true"></span><span class="price">17</span></div>
+          <p>Gin, lemon, egg white, orange-flower water, shaken long, topped with soda.</p>
+        </li>
+      </ol>
+
+      <div class="coupe-wrap">
+        <svg class="coupe" viewBox="0 0 300 400" role="img" aria-labelledby="coupe-t">
+          <title id="coupe-t">A Meridian in a coupe on the copper bar top</title>
+          <defs>
+            <clipPath id="step-coupe">
+              <path d="M14 386 V74 H44 V54 H74 V34 H104 V14 H196 V34 H226 V54 H256 V74 H286 V386 Z"/>
+            </clipPath>
+          </defs>
+          <image href="img/manhattan.jpg" x="-6" y="-4" width="312" height="416" clip-path="url(#step-coupe)" preserveAspectRatio="xMidYMid slice"/>
+          <path d="M6.5 393.5 V66.5 H36.5 V46.5 H66.5 V26.5 H96.5 V6.5 H203.5 V26.5 H233.5 V46.5 H263.5 V66.5 H293.5 V393.5 Z" fill="none" stroke="#b08d57" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <ol start="4">
+        <li>
+          <div class="drink"><h3>1931</h3><span class="lead" aria-hidden="true"></span><span class="price">21</span></div>
+          <p>Cognac, amontillado sherry, demerara, Angostura, stirred over one large cube.</p>
+        </li>
+        <li>
+          <div class="drink"><h3>Bronze Lift</h3><span class="lead" aria-hidden="true"></span><span class="price">20</span></div>
+          <p>Aged rum, apricot, lime, shaken and finished with a float of Champagne.</p>
+        </li>
+        <li>
+          <div class="drink"><h3>Day Shift</h3><span class="lead" aria-hidden="true"></span><span class="price">11</span></div>
+          <p>Verjus, cold white tea, honey, tonic. <span class="zero">No alcohol</span></p>
+        </li>
+      </ol>
+    </div>
+    <p class="note">Bar snacks until 11 pm: salted almonds, gougères, a plate of ham from the hotel kitchen. The full list, wines by the glass and the spirits book are at the bar.</p>
+  </section>
+
+  <section class="room" id="room" aria-labelledby="room-h">
+    <div class="head">
+      <p class="caps label" style="margin:0">The room</p>
+      <h2 id="room-h">Up one floor</h2>
+      <p>Forty-two seats, eleven of them at the counter, above the hotel lobby.</p>
+    </div>
+    <figure class="room-figure" style="margin-left:auto;margin-right:auto">
+      <div class="room-frame">
+        <img src="img/pine-lobby.jpg" width="1280" height="960" alt="Two lift portals of stepped red marble with engraved nickel doors, in a lobby of yellow marble">
+      </div>
+      <figcaption class="caps">The lift lobby on the ground floor. The Meridian is one landing up.</figcaption>
+    </figure>
+    <div class="room-text">
+      <p>The bar opened with the hotel in the autumn of 1931 and kept its room through two refits that left the rest of the building unrecognisable. By 2024 the nickel had gone grey, the walnut was under five coats of varnish and the ceiling had come down twice.</p>
+      <p>The restoration kept everything that could be kept. The counter is the original Belgian black marble, cracked in two places and left that way. The lamps are new, made from the one surviving drawing. The terrazzo was ground back by hand over eleven weeks.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="head">
+      <p class="caps label" style="margin:0">Visit</p>
+      <h2 id="visit-h">Reservations</h2>
+      <p>Tables are held for two hours. Booking opens on 1 February 2027 for the first four weeks.</p>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <h3 class="caps">Where</h3>
+        <p>Hotel Calloway, mezzanine<br>40 Calloway Street<br>Enter through the hotel lobby; the lift and the stair are on the left of the desk.</p>
+        <h3 class="caps">Access</h3>
+        <p>Step-free from the street by the lift. An accessible washroom is on the mezzanine.</p>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div>
+        <h3 class="caps">Book</h3>
+        <p>Tables for two to six, by telephone or email.<br><a class="tel" href="tel:+10000000000">+1 (000) 000 1931</a><br><a href="mailto:meridian@hotelcalloway.example">meridian@hotelcalloway.example</a></p>
+        <h3 class="caps">Groups</h3>
+        <p>The Map Room behind the bar seats fourteen for private evenings, Monday to Thursday.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="caps">The Meridian Bar · Hotel Calloway · Since 1931</p>
+  <p>An invented bar and hotel, made as a design sample. Photographs, used as stand-ins under CC BY-SA 4.0 from Wikimedia Commons: Fisher Building lift doors and 70 Pine Street lobby by Andre Carrotflower; Manhattan cocktail by Babbage. See credits.md.</p>
+</footer>
+
+</body>
+</html>

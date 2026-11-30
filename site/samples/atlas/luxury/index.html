@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arlet, 1947–1967: The Evening Line · Maison Arlet</title>
+<meta name="description" content="Twenty years of evening dress from the Maison Arlet archive. Paris 8e, 20 May – 26 September 2027.">
+<meta name="theme-color" content="#ECE6DC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #ECE6DC;
+    --bone-2: #E3DCD0;
+    --ink: #17140F;
+    --ink-2: #57504A;
+    --line: rgba(23, 20, 15, 0.24);
+    --line-dark: rgba(236, 230, 220, 0.22);
+    --oxblood: #5E1B1D;
+    --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sans: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+    --margin: 96px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  sup { font-size: 12px; line-height: 0; vertical-align: 0.5em; text-transform: lowercase; letter-spacing: 0; }
+  a { color: inherit; }
+  a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+
+  .label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ---------- Masthead ---------- */
+  .mast {
+    position: absolute; inset: 0 0 auto 0; z-index: 5;
+    height: 76px;
+    display: grid;
+    grid-template-columns: var(--margin) auto 1fr 56px;
+    right: calc(100% - 688px);
+    align-items: center;
+  }
+  .mast__mark {
+    grid-column: 2;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-variation-settings: "opsz" 18;
+    justify-self: start;
+    padding: 6px 0;
+  }
+  .mast__nav { grid-column: 3; display: flex; justify-content: flex-end; gap: 32px; }
+  .mast__nav a { text-decoration: none; display: inline-block; padding: 4px 0; min-width: 24px; text-align: center; }
+  .mast__nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .mast__rule {
+    position: absolute; left: var(--margin); right: 0; bottom: 0;
+    height: 1px; background: var(--line);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 1080px;
+    overflow: hidden;
+    --split: 688px;
+  }
+  .hero__photo {
+    position: absolute; top: 0; right: 0; bottom: 0; left: var(--split);
+    margin: 0;
+    background: #B9B9B7;
+    overflow: hidden;
+  }
+  .hero__photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 46% 0%;
+    transform: scale(1.18);
+    transform-origin: 46% 0%;
+  }
+  .hero__plate {
+    position: absolute; right: 40px; top: 30px; margin: 0; text-align: right;
+    color: var(--ink);
+  }
+  .hero__no {
+    position: absolute; right: 40px; top: 52px;
+    font-family: var(--serif); font-style: italic; font-size: 15px;
+    color: var(--ink);
+  }
+
+  .hero__eyebrow {
+    position: absolute; left: var(--margin); top: 124px;
+    display: flex; gap: 28px; align-items: baseline;
+  }
+  .hero__eyebrow .tick { width: 40px; height: 1px; background: var(--ink); align-self: center; }
+
+  .hero__house {
+    position: absolute; left: var(--margin); top: 174px;
+    font-size: 30px; font-style: italic; line-height: 1.1;
+    letter-spacing: 0.005em;
+    font-variation-settings: "opsz" 40;
+  }
+  .hero__house span { font-style: normal; font-variant-numeric: lining-nums; letter-spacing: 0.02em; }
+
+  .title {
+    position: absolute; left: calc(var(--margin) - 14px); top: 284px;
+    margin: 0;
+    font-weight: 400;
+    font-size: 252px;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    font-variation-settings: "opsz" 96;
+    z-index: 3;
+    white-space: nowrap;
+  }
+  .title .w { display: block; }
+  .title .the {
+    font-size: 84px; font-style: italic; letter-spacing: -0.01em;
+    margin: 0 0 18px 14px;
+  }
+  .title .eve { font-style: italic; letter-spacing: -0.045em; }
+  .title .line { padding-left: 252px; }
+
+  .hero__deck {
+    position: absolute; left: var(--margin); top: 818px;
+    width: 548px; margin: 0;
+    font-size: 17.5px; line-height: 1.6;
+    font-variation-settings: "opsz" 14;
+    text-wrap: pretty;
+  }
+
+  .hero__foot {
+    position: absolute; left: var(--margin); right: calc(100% - var(--split) + 48px); bottom: 44px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: grid; grid-template-columns: 1.3fr 0.7fr 1fr; gap: 24px;
+    color: var(--ink);
+  }
+  .hero__foot .k { color: var(--ink-2); display: block; margin-bottom: 4px; }
+
+  .act {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--sans); font-weight: 500; font-size: 12px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; color: var(--oxblood);
+    padding: 0 0 7px; border-bottom: 1px solid currentColor;
+    transition: gap 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .act:hover { gap: 22px; }
+  .act svg { width: 26px; height: 8px; }
+  .hero__act { position: absolute; left: var(--margin); top: 904px; }
+
+  /* ---------- Rooms ---------- */
+  .rooms {
+    padding: 168px var(--margin) 160px;
+    display: grid;
+    grid-template-columns: 424px 1fr;
+    column-gap: 120px;
+    border-top: 1px solid var(--line);
+  }
+  .rooms__side { position: relative; }
+  .rooms__fig { margin: 0; position: sticky; top: 48px; }
+  .rooms__fig .frame { aspect-ratio: 4 / 5; overflow: hidden; background: #A9A7A3; }
+  .rooms__fig img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .cap { margin-top: 14px; color: var(--ink-2); font-family: var(--sans); font-size: 12.5px; line-height: 1.55; letter-spacing: 0.02em; }
+  .cap i { font-family: var(--serif); font-size: 14px; color: var(--ink); }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+  .h2 {
+    margin: 0;
+    font-weight: 400; font-size: 92px; line-height: 0.95; letter-spacing: -0.03em;
+    font-variation-settings: "opsz" 96;
+    text-wrap: balance;
+  }
+  .h2 em { font-style: italic; }
+  .quote { margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
+  .quote p { margin: 0; font-size: 30px; line-height: 1.25; font-style: italic; letter-spacing: -0.01em; font-variation-settings: "opsz" 40; text-wrap: balance; }
+  .quote footer { margin-top: 18px; color: var(--ink-2); }
+  .intro { max-width: 34em; margin: 0 0 64px; font-size: 19px; color: var(--ink); text-wrap: pretty; }
+
+  .rooms__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .room {
+    display: grid;
+    grid-template-columns: 56px 1fr 128px;
+    column-gap: 24px;
+    padding: 28px 0 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .room__n { font-style: italic; font-size: 17px; padding-top: 12px; color: var(--ink-2); }
+  .room__name {
+    margin: 0; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 60;
+  }
+  .room__name em { font-style: italic; }
+  .room p { margin: 8px 0 0; max-width: 36em; font-family: var(--sans); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .room__yrs {
+    text-align: right; font-size: 22px; padding-top: 12px;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.01em;
+    font-variation-settings: "opsz" 8;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit {
+    background: var(--ink); color: var(--bone);
+    display: grid; grid-template-columns: 1fr 560px;
+  }
+  .visit__body { padding: 152px 96px 136px var(--margin); }
+  .visit .h2 { color: var(--bone); }
+  .visit .label { color: rgba(236, 230, 220, 0.72); }
+  .facts { margin: 72px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
+  .fact { border-top: 1px solid var(--line-dark); padding: 20px 0 32px; }
+  .fact dt { margin-bottom: 10px; }
+  .fact dd { margin: 0; font-size: 19px; line-height: 1.5; font-variant-numeric: lining-nums; }
+  .fact dd small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 14.5px; color: rgba(236, 230, 220, 0.74); line-height: 1.55; }
+  .visit__acts { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 44px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 30px;
+    background: var(--bone); color: var(--ink);
+    font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+  .btn:hover { background: #fff; }
+  .btn svg { width: 26px; height: 8px; }
+  .visit .quiet { display: inline-block; padding: 6px 0; color: var(--bone); font-family: var(--sans); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+  .visit__fig { margin: 0; position: relative; background: #ABAAA7; min-height: 100%; }
+  .visit__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+
+  /* ---------- Colophon ---------- */
+  .colo {
+    padding: 56px var(--margin) 64px;
+    display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 48px;
+    font-family: var(--sans); font-size: 13px; line-height: 1.65; color: var(--ink-2);
+  }
+  .colo a { display: inline-block; padding: 4px 0; }
+  .colo .mark { font-family: var(--serif); font-size: 15px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--ink); }
+
+  /* ---------- Smaller screens ---------- */
+  @media (max-width: 1180px) {
+    :root { --margin: 40px; }
+    .hero { height: auto; display: flex; flex-direction: column; padding-top: 96px; }
+    .mast { grid-template-columns: var(--margin) 1fr auto var(--margin); right: 0; }
+    .mast__rule { right: var(--margin); }
+    .mast__nav a:not(.keep) { display: none; }
+    .hero__eyebrow, .hero__house, .title, .hero__deck, .hero__foot, .hero__act, .hero__plate, .hero__no { position: static; }
+    .hero__eyebrow { order: 1; margin: 40px var(--margin) 0; flex-wrap: wrap; gap: 8px 20px; }
+    .hero__eyebrow .tick { display: none; }
+    .hero__house { order: 2; margin: 20px var(--margin) 0; font-size: 24px; }
+    .title { order: 3; margin: 28px 0 0 calc(var(--margin) - 6px); font-size: clamp(80px, 23vw, 200px); white-space: normal; }
+    .title .the { font-size: 0.34em; margin: 0 0 10px 6px; }
+    .title .line { padding-left: 0.6em; }
+    .hero__photo { order: 4; position: relative; inset: auto; margin: -0.5em 0 0 18%; aspect-ratio: 4 / 5; z-index: 1; }
+    .title { z-index: 3; }
+    .hero__plate { order: 5; text-align: left; margin: 12px var(--margin) 0 18%; }
+    .hero__no { display: none; }
+    .hero__deck { order: 6; margin: 48px var(--margin) 0; width: auto; max-width: 34em; }
+    .hero__act { order: 7; margin: 28px var(--margin) 0; align-self: flex-start; }
+    .hero__foot { order: 8; margin: 48px var(--margin) 56px; grid-template-columns: 1fr; gap: 16px; }
+    .rooms { grid-template-columns: 1fr; padding: 104px var(--margin) 96px; row-gap: 56px; }
+    .rooms__fig { position: static; max-width: 420px; }
+    .h2 { font-size: clamp(52px, 11vw, 92px); }
+    .visit { grid-template-columns: 1fr; }
+    .visit__body { padding: 96px var(--margin); }
+    .visit__fig { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
+    .facts { grid-template-columns: 1fr; }
+    .colo { grid-template-columns: 1fr; gap: 20px; padding: 48px var(--margin); }
+  }
+  @media (max-width: 560px) {
+    :root { --margin: 20px; }
+    body { font-size: 16px; }
+    .mast { height: 64px; }
+    .mast__mark { font-size: 13px; letter-spacing: 0.32em; }
+    .hero { padding-top: 64px; }
+    .hero__photo { margin-left: 14%; }
+    .hero__plate { margin-left: 14%; }
+    .room { grid-template-columns: 1fr auto; row-gap: 4px; padding: 24px 0; }
+    .room__n { grid-column: 1 / -1; padding-top: 0; }
+    .room__name { font-size: 30px; }
+    .room__yrs { padding-top: 6px; font-size: 18px; }
+    .room__body { grid-column: 1 / -1; grid-row: 2; }
+    .room__yrs { grid-column: 2; grid-row: 1; }
+    .intro { font-size: 17px; margin-bottom: 44px; }
+    .sec-head { flex-direction: column; gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <a class="mast__mark" href="#top">Arlet</a>
+  <nav class="mast__nav label" aria-label="Primary">
+    <a href="#rooms">The rooms</a>
+    <a href="#visit">Visit</a>
+    <a href="#colophon">The archive</a>
+    <a class="keep" href="#visit" lang="fr">FR</a>
+  </nav>
+  <span class="mast__rule" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="title">
+    <p class="hero__eyebrow label">
+      <span>Exhibition</span><span class="tick" aria-hidden="true"></span><span>The house archive, shown for the first time</span>
+    </p>
+    <p class="hero__house">Arlet, <span>1947–1967</span></p>
+
+    <h1 class="title" id="title">
+      <span class="w the">The</span>
+      <span class="w eve">Evening</span>
+      <span class="w line">Line</span>
+    </h1>
+
+    <figure class="hero__photo">
+      <img src="img/gown-black-1946.jpg" width="1280" height="1914" alt="A black silk evening gown with full puffed sleeves and a tulle-and-appliqué band at the hem, hung on a white hanger against a grey backdrop.">
+    </figure>
+    <p class="hero__plate label">Pl. I &nbsp;·&nbsp; Black faille, 1946–50<br>Stand-in photograph</p>
+    
+
+    <p class="hero__deck">Twenty years of evening dress from the house’s own archive, shown in six rooms beside the toiles and order books.</p>
+    <a class="act hero__act" href="#visit">Reserve an evening visit
+      <svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4h25M21.5 0.5 25 4l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    </a>
+
+    <div class="hero__foot label">
+      <p style="margin:0"><span class="k">Dates</span>20 May – 26 Sept 2027</p>
+      <p style="margin:0"><span class="k">Place</span>Paris 8<sup>e</sup></p>
+      <p style="margin:0"><span class="k">Evenings</span>Thu–Sat to 22:00</p>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <div class="rooms__side">
+      <figure class="rooms__fig">
+        <div class="frame"><img src="img/gown-taupe-1952.jpg" width="1280" height="2210" loading="lazy" alt="A brown-grey shot-silk evening gown with a wrapped bodice, a buckled sash at the hip and a falling drape, on a grey backdrop."></div>
+        <figcaption class="cap"><i>Pl. II</i> · Shot silk, wrapped and buckled at the hip, 1952. Room III. Stand-in photograph.</figcaption>
+        <blockquote class="quote">
+          <p>“An evening dress is finished twice: once from across the room, and once from a hand’s width away.”</p>
+          <footer class="label">Madeleine Arlet, order book, 1955</footer>
+        </blockquote>
+      </figure>
+    </div>
+
+    <div>
+      <div class="sec-head">
+        <h2 class="h2" id="rooms-h">Six rooms, <em>twenty years</em></h2>
+      </div>
+      <p class="intro">The exhibition follows the house from its first borrowed workroom to the night the atelier closed. Each room holds the dresses of a few seasons beside their toiles, sketches and the pages of the order book that record who wore them.</p>
+
+      <ol class="rooms__list">
+        <li class="room">
+          <span class="room__n">i.</span>
+          <div class="room__body">
+            <h3 class="room__name">Rue de Ponthieu</h3>
+            <p>Eleven dresses cut in a borrowed third-floor workroom and shown to fourteen clients on 4 March 1947.</p>
+          </div>
+          <span class="room__yrs">1947–49</span>
+        </li>
+        <li class="room">
+          <span class="room__n">ii.</span>
+          <div class="room__body">
+            <h3 class="room__name"><em>Faille</em></h3>
+            <p>Stiff silks held away from the body: the dresses that made the house’s name, each beside its calico toile.</p>
+          </div>
+          <span class="room__yrs">1950–53</span>
+        </li>
+        <li class="room">
+          <span class="room__n">iii.</span>
+          <div class="room__body">
+            <h3 class="room__name">La Ligne du soir</h3>
+            <p>The long, narrow line the exhibition is named for: one seam from shoulder to hem, and no visible fastening.</p>
+          </div>
+          <span class="room__yrs">1954–56</span>
+        </li>
+        <li class="room">
+          <span class="room__n">iv.</span>
+          <div class="room__body">
+            <h3 class="room__name">Noir d’Opéra</h3>
+            <p>Black only. Twenty-two dresses made for first nights, shown under the low light they were designed for.</p>
+          </div>
+          <span class="room__yrs">1957–60</span>
+        </li>
+        <li class="room">
+          <span class="room__n">v.</span>
+          <div class="room__body">
+            <h3 class="room__name"><em>Les Registres</em></h3>
+            <p>The order books: every client, fitting and price for twenty years, in Madeleine Arlet’s own hand.</p>
+          </div>
+          <span class="room__yrs">1947–67</span>
+        </li>
+        <li class="room">
+          <span class="room__n">vi.</span>
+          <div class="room__body">
+            <h3 class="room__name">Dernière soirée</h3>
+            <p>The last two collections, and the dress still pinned to its stand when the atelier closed in June 1967.</p>
+          </div>
+          <span class="room__yrs">1961–67</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="visit__body">
+      <p class="label" style="margin:0 0 28px">Visit</p>
+      <h2 class="h2" id="visit-h">By day, <em>or after dark</em></h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt class="label">Dates</dt>
+          <dd>20 May – 26 September 2027<small>Closed Mondays and on 14 July.</small></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">Hours</dt>
+          <dd>Tuesday to Sunday, 11:00 – 19:00<small>Last entry 18:15.</small></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">Evening visits</dt>
+          <dd>Thursday to Saturday, 19:30 – 22:00<small>Twelve guests at a time, guided through the six rooms by a member of the archive.</small></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">Admission</dt>
+          <dd>€16 by day, €38 for an evening visit<small>Reduced €10. Free by day for visitors under 18.</small></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">Getting here</dt>
+          <dd>Maison Arlet, Paris 8<sup>e</sup><small>Entrance through the courtyard. Métro Concorde (1, 8, 12) or Madeleine (8, 12, 14).</small></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">Access</dt>
+          <dd>Step-free throughout<small>A lift serves all six rooms; there are seats in every room.</small></dd>
+        </div>
+      </dl>
+      <div class="visit__acts">
+        <a class="btn" href="#visit">Reserve an evening visit
+          <svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4h25M21.5 0.5 25 4l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </a>
+        <a class="quiet" href="#visit">Book a day ticket</a>
+      </div>
+    </div>
+    <figure class="visit__fig">
+      <img src="img/gown-navy-1957.jpg" width="1280" height="1991" alt="A midnight-blue silk taffeta evening dress with beaded and sequinned embroidery across the bodice and a gathered drape at one hip, on a dress form against a grey backdrop.">
+    </figure>
+  </section>
+</main>
+
+<footer class="colo" id="colophon">
+  <div><span class="mark">Arlet</span><br>Maison Arlet · Archive &amp; Heritage<br>Paris 8<sup>e</sup></div>
+  <div>Press and loans<br><a href="#colophon">Download the press kit</a> (PDF, 4 MB)</div>
+  <div>Photographs on this page are stand-ins: evening gowns from the collection of Museum Rotterdam, via Wikimedia Commons, CC BY-SA 3.0. They are not Arlet garments. Maison Arlet is a fictional house.</div>
+</footer>
+
+</body>
+</html>

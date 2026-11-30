@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mori Kōbō — Spring kiln opening, 12 April 2027</title>
+<meta name="description" content="Mori Kōbō, a two-person pottery studio in Mashiko, Tochigi. Forty-one wood-fired pieces from the spring firing go on sale on 12 April 2027.">
+<meta name="theme-color" content="#f2eee6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2eee6;
+    --paper-deep: #e9e3d8;
+    --ink: #1f1c18;
+    --ink-soft: #5f584f;
+    --line: #d6cec1;
+    --iron: #7b3f1e;
+    --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --m: 72px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 15px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 1px solid var(--iron); outline-offset: 4px; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .jp { font-family: var(--serif); font-feature-settings: "palt" 0; }
+
+  /* ── header ─────────────────────────────── */
+  .top {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 24px;
+    height: 96px;
+    padding: 34px var(--m) 0;
+  }
+  .mark { justify-self: start; min-height: 24px; display: flex; align-items: baseline; gap: 14px; }
+  .mark b { font: 500 15px/1 var(--sans); letter-spacing: 0.01em; }
+  .mark span { font: 400 13px/1 var(--serif); color: var(--ink-soft); letter-spacing: 0.12em; }
+  .top nav { display: flex; gap: 36px; font-size: 13px; }
+  .top nav a { color: var(--ink-soft); display: inline-block; padding: 4px 0; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+  /* ── hero (the shot: first 1440 × 1080) ── */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+    min-height: 984px;
+  }
+  .hero-text {
+    position: relative;
+    padding: 64px 0 0 var(--m);
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .verticals { display: flex; gap: 22px; align-items: flex-start; }
+  .v-main {
+    writing-mode: vertical-rl;
+    font: 400 56px/1 var(--serif);
+    letter-spacing: 0.22em;
+    margin: 0;
+  }
+  .v-sub {
+    writing-mode: vertical-rl;
+    font: 400 14px/1 var(--serif);
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    padding-top: 14px;
+    border-right: 1px solid var(--line);
+    padding-right: 10px;
+  }
+  .lead { padding-bottom: 96px; max-width: 420px; }
+  .lead h1 {
+    font: 400 54px/1.06 var(--serif);
+    letter-spacing: -0.012em;
+    margin: 0 0 40px;
+    text-wrap: balance;
+  }
+  .facts { margin: 0; border-top: 1px solid var(--ink); }
+  .facts div {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    padding: 11px 0 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .facts dt { color: var(--ink-soft); }
+  .facts dd { margin: 0; }
+  .act {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 30px;
+    font: 500 14px/1 var(--sans);
+    color: var(--iron);
+    padding: 6px 0 7px;
+    border-bottom: 1px solid var(--iron);
+  }
+  .act:hover { color: var(--ink); border-color: var(--ink); }
+
+  .plate {
+    position: relative;
+    margin: 0;
+    padding-top: 24px;
+  }
+  .plate .frame {
+    position: relative;
+    height: 860px;
+    overflow: hidden;
+    background: #6f6c68;
+  }
+  .plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    transform: scale(1.1);
+    transform-origin: 64% 30%;
+  }
+  .grade { filter: sepia(0.16) saturate(0.92) contrast(1.02); }
+  .plate figcaption {
+    display: flex;
+    gap: 28px;
+    padding: 14px 0 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .plate figcaption b { font-weight: 500; color: var(--ink); }
+  .plate .tag {
+    position: absolute;
+    left: -38px;
+    top: 24px;
+    writing-mode: vertical-rl;
+    font: 400 12px/1 var(--serif);
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+  }
+
+  /* ── pieces ─────────────────────────────── */
+  section { padding: 0 var(--m); }
+  .head {
+    display: grid;
+    grid-template-columns: 488px 1fr auto;
+    align-items: baseline;
+    gap: 24px;
+    padding: 160px 0 28px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .head h2 { font: 400 34px/1.15 var(--serif); margin: 0; }
+  .head p { margin: 0; color: var(--ink-soft); font-size: 14px; max-width: 46ch; }
+  .head .jp { font-size: 14px; letter-spacing: 0.2em; color: var(--ink-soft); }
+  .group {
+    display: grid;
+    grid-template-columns: 488px 1fr;
+    gap: 24px;
+    padding: 32px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .group > h3 { margin: 0; font: 400 15px/1.5 var(--sans); }
+  .group > h3 span { display: block; color: var(--ink-soft); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .piece .ph { aspect-ratio: 4 / 3; overflow: hidden; background: #8a8680; }
+  .piece .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); transform-origin: 50% 62%; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+  .group.above .ph img { transform: scale(1.5); transform-origin: 50% 50%; }
+  .piece:hover .ph img { transform: scale(1.36); }
+  .group.above .piece:hover .ph img { transform: scale(1.56); }
+  @media (prefers-reduced-motion: reduce) { .piece .ph img { transition: none; } }
+  .piece .meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding-top: 12px;
+    font-size: 13px;
+  }
+  .piece .no { color: var(--ink-soft); grid-column: 1 / -1; font-size: 12px; }
+  .piece .name { font-family: var(--serif); font-size: 16px; }
+  .piece .name i { font-style: normal; color: var(--ink-soft); font-size: 13px; margin-left: 8px; letter-spacing: 0.08em; }
+  .piece .price { text-align: right; }
+  .piece .spec { color: var(--ink-soft); grid-column: 1 / -1; }
+  .more {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 0 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ── kiln ───────────────────────────────── */
+  .kiln {
+    display: grid;
+    grid-template-columns: 488px 1fr;
+    gap: 24px;
+    padding-top: 160px;
+    padding-bottom: 140px;
+  }
+  .kiln-v {
+    justify-self: start;
+    writing-mode: vertical-rl;
+    font: 400 34px/1 var(--serif);
+    letter-spacing: 0.25em;
+    margin: 0;
+  }
+  .kiln-body { max-width: 640px; }
+  .kiln-body h2 { font: 400 34px/1.2 var(--serif); margin: 0 0 32px; text-wrap: balance; }
+  .kiln-body p { margin: 0 0 18px; font-size: 16px; line-height: 1.7; max-width: 60ch; text-wrap: pretty; color: #2e2a25; }
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 56px 0 0;
+    border-top: 1px solid var(--ink);
+  }
+  .figures div { padding: 16px 16px 0 0; }
+  .figures dt { font-size: 12px; color: var(--ink-soft); }
+  .figures dd { margin: 6px 0 0; font: 400 28px/1.1 var(--serif); }
+  .figures dd small { font: 400 13px var(--sans); color: var(--ink-soft); margin-left: 4px; }
+
+  footer {
+    display: grid;
+    grid-template-columns: 488px 1fr auto;
+    gap: 24px;
+    padding: 28px var(--m) 48px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  footer p { margin: 0; max-width: 62ch; }
+
+  /* ── narrow ─────────────────────────────── */
+  @media (max-width: 1100px) {
+    :root { --m: 32px; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-text { padding: 40px var(--m) 0; grid-template-rows: auto; grid-template-columns: auto 1fr; align-items: end; gap: 56px; }
+    .lead { padding-bottom: 48px; }
+    .lead { padding-bottom: 56px; }
+    .plate { padding: 0 0 0 var(--m); }
+    .plate .frame { height: 70vw; }
+    .plate .tag { display: none; }
+    .head, .group, .kiln, footer { grid-template-columns: 1fr; }
+    .head { padding-top: 104px; }
+    .kiln { padding-top: 104px; padding-bottom: 96px; }
+    .kiln-v { writing-mode: horizontal-tb; font-size: 22px; letter-spacing: 0.3em; }
+  }
+  @media (max-width: 640px) {
+    :root { --m: 20px; }
+    .top { height: auto; padding-top: 22px; grid-template-columns: 1fr; gap: 14px; }
+    .top nav { gap: 22px; }
+    .v-main { font-size: 44px; }
+    .hero-text { grid-template-columns: 1fr; gap: 40px; }
+    .lead h1 { font-size: 40px; margin-bottom: 28px; }
+    .head h2, .kiln-body h2 { font-size: 28px; }
+    .facts div { grid-template-columns: 96px 1fr; }
+    .plate .frame { height: 92vw; }
+    .plate figcaption { flex-wrap: wrap; gap: 4px 18px; padding-right: var(--m); }
+    .grid { grid-template-columns: 1fr; gap: 20px; }
+    .piece { display: grid; grid-template-columns: 44% 1fr; gap: 14px; align-items: start; }
+    .piece .meta { padding-top: 0; }
+    .piece .meta { grid-template-columns: 1fr; }
+    .piece .price { text-align: left; }
+    .piece .name i { display: block; margin: 0; }
+    .figures { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+    .more { flex-direction: column; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Mori Kōbō, home"><b>Mori Kōbō</b><span class="jp" lang="ja">森工房</span></a>
+  <nav aria-label="Main">
+    <a href="#pieces" aria-current="page">Pieces</a>
+    <a href="#kiln">The kiln</a>
+    <a href="#visit">Visit</a>
+    <a href="#cart" class="num">Cart 0</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="verticals">
+        <p class="v-main" lang="ja">春の窯出し</p>
+        <p class="v-sub num" lang="ja">益子　二〇二七年四月</p>
+      </div>
+      <div class="lead">
+        <h1>The spring kiln opens on 12 April.</h1>
+        <dl class="facts num">
+          <div><dt>Kiln opening</dt><dd>Saturday 12 April 2027, 10:00 JST</dd></div>
+          <div><dt>From the firing</dt><dd>41 pieces: chawan, yunomi, plates</dd></div>
+          <div><dt>Prices</dt><dd>¥4,400 – ¥38,500, tax included</dd></div>
+        </dl>
+        <a class="act" href="#pieces">View the 41 pieces <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <figure class="plate">
+      <span class="tag num" lang="ja">柿釉茶碗</span>
+      <div class="frame"><img class="grade" src="img/hare-fur-bowl.jpg" width="1800" height="1350" alt="A deep tea bowl with a dark iron glaze that breaks to rust-brown streaks at the rim, standing on a narrow unglazed foot."></div>
+      <figcaption class="num"><b>No. 07</b><span>Chawan, kaki and ash glaze</span><span>⌀ 12.6 × h 7.4 cm</span><span>¥28,600</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="pieces" aria-labelledby="pieces-h">
+    <div class="head">
+      <h2 id="pieces-h">From the spring firing</h2>
+      <p>Six of the forty-one. Every piece is one of one; sizes are measured after firing and vary by a few millimetres from the photographs.</p>
+      <span class="jp" lang="ja">作品</span>
+    </div>
+
+    <div class="group">
+      <h3>Chawan<span>Tea bowls, thrown and trimmed by Mori Haruki</span></h3>
+      <div class="grid">
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/hare-fur-bowl.jpg" width="1800" height="1350" alt="Tea bowl No. 07, dark iron glaze with rust streaks."></div>
+          <div class="meta num">
+            <span class="no">No. 07</span>
+            <span class="name">Kaki and ash<i lang="ja">柿釉</i></span><span class="price">¥28,600</span>
+            <span class="spec">⌀ 12.6 × h 7.4 cm, chamber two</span>
+          </div>
+        </article>
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/brown-bowl.jpg" width="1400" height="1050" alt="Tea bowl No. 12, amber-brown glaze darkening to blue-black at the base."></div>
+          <div class="meta num">
+            <span class="no">No. 12</span>
+            <span class="name">Amber iron<i lang="ja">飴釉</i></span><span class="price">¥24,200</span>
+            <span class="spec">⌀ 12.2 × h 6.9 cm, chamber three</span>
+          </div>
+        </article>
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/black-bowl.jpg" width="600" height="450" alt="Tea bowl No. 19, glossy black glaze with a thin brown rim."></div>
+          <div class="meta num">
+            <span class="no">No. 19</span>
+            <span class="name">Black temmoku<i lang="ja">黒釉</i></span><span class="price">¥32,000</span>
+            <span class="spec">⌀ 12.9 × h 7.1 cm, chamber two</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group above">
+      <h3>Bowls and plates<span>Shown from above, glazed by Mori Ayako</span></h3>
+      <div class="grid">
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/leaf-bowl.jpg" width="600" height="450" alt="Shallow bowl No. 23 seen from above, black glaze with the amber print of a single leaf."></div>
+          <div class="meta num">
+            <span class="no">No. 23</span>
+            <span class="name">Leaf temmoku<i lang="ja">木葉天目</i></span><span class="price">¥38,500</span>
+            <span class="spec">⌀ 15.0 × h 5.2 cm, a mulberry leaf from the garden</span>
+          </div>
+        </article>
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/tortoiseshell-bowl.jpg" width="600" height="450" alt="Shallow bowl No. 30 seen from above, black glaze splashed with amber spots."></div>
+          <div class="meta num">
+            <span class="no">No. 30</span>
+            <span class="name">Tortoiseshell<i lang="ja">鼈甲釉</i></span><span class="price">¥16,500</span>
+            <span class="spec">⌀ 16.4 × h 4.8 cm, ash splashed by hand</span>
+          </div>
+        </article>
+        <article class="piece">
+          <div class="ph"><img class="grade" src="img/seto-bowl.jpg" width="600" height="450" alt="Small bowl No. 36 seen from above, brown glaze with fine streaks around a dark well."></div>
+          <div class="meta num">
+            <span class="no">No. 36</span>
+            <span class="name">Hare’s fur, small<i lang="ja">禾目</i></span><span class="price">¥12,100</span>
+            <span class="spec">⌀ 11.8 × h 5.6 cm, first chamber</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="more num">
+      <span>Thirty-five more pieces, from ¥4,400 yunomi to large serving plates, go on sale at 10:00 on 12 April.</span>
+      <a class="act" href="#pieces" style="margin-top:0">View all 41 pieces <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section id="kiln" class="kiln" aria-labelledby="kiln-h">
+    <p class="kiln-v" lang="ja">窯のこと</p>
+    <div class="kiln-body">
+      <h2 id="kiln-h">Two firings a year, four days each, in a climbing kiln on the hill behind the workshop.</h2>
+      <p>Haruki throws; Ayako mixes the glazes from local ash, rice-straw and the iron-rich Mashiko stone that gives kaki glaze its persimmon colour. Our kiln is a three-chamber noborigama we rebuilt in 2019 from the bricks of the one Haruki’s teacher fired for thirty years.</p>
+      <p>We stoked it in turns from 1 to 4 April, day and night, with red pine split last winter. The fire leaves ash on whatever faces it, so no two pieces from the same chamber come out alike. After a week of cooling we open the door on Saturday morning, sort what survived, and put the best of it here at 10:00.</p>
+      <dl class="figures num">
+        <div><dt>Firing</dt><dd>96<small>hours</small></dd></div>
+        <div><dt>Red pine</dt><dd>6.5<small>tonnes</small></dd></div>
+        <div><dt>Peak</dt><dd>1,280<small>°C</small></dd></div>
+        <div><dt>Kept</dt><dd>41<small>of 230</small></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="visit">
+  <p>Mori Kōbō, 3204 Mashiko, Haga District, Tochigi 321-4217</p>
+  <p class="num">The workshop is open Saturday and Sunday, 10:00–16:00. Fifteen minutes on foot from Mashiko Station on the Mooka Railway.</p>
+  <p class="num">© 2027</p>
+  <p>Mori Kōbō is fictional; this page is a design sample. The photographs are stand-ins: Song-dynasty Jian and Jizhou tea bowls and a 16th-century Seto tea bowl from The Metropolitan Museum of Art, Open Access, CC0. They are not the studio’s work.</p>
+</footer>
+
+</body>
+</html>

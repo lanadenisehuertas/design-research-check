@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The River That Moved Its Town · Tideline 14</title>
+<meta name="description" content="After three floods in eleven years, Orrin’s Landing gave its bottomland back to the Sallow River and rebuilt on the bluff. A feature from Tideline, Issue 14.">
+<meta name="theme-color" content="#f2ede4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2ede4;
+    --ink: #1d1a16;
+    --ink-muted: #5c544a;
+    --rule: #cfc6b8;
+    --silt: #7b5a2f;          /* accent: the colour of the floodwater in the opener */
+    --on-photo: #f7f3ec;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+    --margin: 64px;
+    --gutter: 24px;
+    --body: 19px;
+    --display: 148px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--body);
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--silt); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--margin);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  /* ---------- Masthead strip ---------- */
+  .masthead {
+    align-items: baseline;
+    height: 60px;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .wordmark {
+    grid-column: 1 / 4;
+    align-self: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 560;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-decoration: none;
+    line-height: 1;
+    padding-block: 8px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-variation-settings: "opsz" 48;
+  }
+  .issue { grid-column: 4 / 10; align-self: center; text-align: center; color: var(--ink-muted); }
+  .issue b { color: var(--ink); font-weight: 500; }
+  .folio-top { grid-column: 10 / 13; align-self: center; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+  .folio-top a { text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; margin-left: 20px; }
+  .folio-top a:hover { border-color: var(--ink); }
+
+  /* ---------- Opener ---------- */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* The opener photograph is the background of the opener block, so the first line of the
+     headline genuinely sits on the picture and the second hangs below its edge onto the paper. */
+  .opener {
+    position: relative;
+    height: 560px;
+    margin-bottom: calc(var(--display) * 0.9 - 6px);
+    background-color: #dcdcdc;
+    background-image: url("img/town-aerial.jpg");
+    background-size: cover;
+    background-position: 50% 38%;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;   /* grade: pulls the photo down about 14% so paper type holds on it */
+  }
+  .opener-type {
+    position: absolute;
+    left: 0; right: 0;
+    top: calc(100% - var(--display) * 0.9 + 6px);
+  }
+  h1 {
+    grid-column: 1 / 13;
+    grid-row: 1;
+    margin: 0;
+    font-weight: 380;
+    font-size: var(--display);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-variation-settings: "opsz" 72;
+    text-wrap: balance;
+  }
+  h1 span { display: block; margin-left: -0.05em; }
+  h1 .on-photo { color: var(--on-photo); }
+  h1 em { font-style: italic; font-weight: 340; }
+
+  .credit-hero {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    margin: 0 0 20px;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+  .credit-hero b { color: var(--ink); font-weight: 500; }
+  .photo-credit { display: block; margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase; font-size: 12px; }
+
+  .lead {
+    padding-top: 30px;
+    padding-bottom: 72px;
+    align-items: start;
+  }
+  .standfirst { grid-column: 1 / 7; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .kicker {
+    margin: 0 0 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--silt);
+  }
+  .deck {
+    margin: 0;
+    font-style: italic;
+    font-weight: 350;
+    font-size: 29px;
+    line-height: 1.34;
+    letter-spacing: -0.005em;
+    font-variation-settings: "opsz" 36;
+    text-wrap: pretty;
+    max-width: 30em;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-variant-numeric: lining-nums;
+  }
+  .byline b { color: var(--ink); font-weight: 500; }
+
+  .body-col { grid-column: 8 / 13; grid-row: 1 / span 2; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .body-col p, .cols p { margin: 0; text-wrap: pretty; hyphens: auto; }
+  .body-col p + p, .cols p + p { text-indent: 1.4em; }
+  .dropcap::first-letter {
+    initial-letter: 4;
+    -webkit-initial-letter: 4;
+    font-weight: 420;
+    color: var(--silt);
+    margin-right: 10px;
+    font-variation-settings: "opsz" 72;
+  }
+  .smallcaps { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+
+  .archive { grid-column: 1 / 7; grid-row: 2; margin: 64px 0 0; }
+  .archive img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: saturate(0.85); }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    max-width: 62ch;
+  }
+  figcaption b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- Pull quote ---------- */
+  .pull {
+    grid-column: 2 / 10;
+    margin: 0 0 88px;
+    padding: 0;
+    border: 0;
+  }
+  .pull p {
+    margin: 0;
+    font-style: italic;
+    font-weight: 330;
+    font-size: 64px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 72;
+    text-indent: -0.42em;           /* hang the opening quote into the margin */
+    text-wrap: balance;
+  }
+  .pull cite {
+    display: block;
+    margin-top: 20px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--silt);
+    font-weight: 600;
+  }
+
+  /* ---------- Full-bleed spread ---------- */
+  .spread { margin: 0 0 0; }
+  .spread img { width: 100%; max-width: none; height: 720px; object-fit: cover; object-position: 50% 60%; filter: brightness(0.94) saturate(0.92); }
+  .spread-cap { padding-top: 12px; }
+  .spread-cap figcaption { grid-column: 1 / 5; margin: 0; }
+
+  .cols { padding-top: 64px; padding-bottom: 96px; }
+  .cols .a { grid-column: 2 / 7; }
+  .cols .b { grid-column: 8 / 13; }
+  .end { color: var(--silt); font-size: 0.8em; margin-left: 4px; }
+
+  /* ---------- Colophon ---------- */
+  .colophon {
+    border-top: 1px solid var(--ink);
+    padding-top: 20px;
+    padding-bottom: 48px;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .colophon .note { grid-column: 1 / 8; margin: 0; max-width: 72ch; }
+  .colophon .pg { grid-column: 10 / 13; text-align: right; margin: 0; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ---------- Narrower screens ---------- */
+  @media (max-width: 1100px) {
+    :root { --margin: 40px; --display: 104px; }
+    .credit-hero { grid-column: 1 / 13; grid-row: 2; justify-self: start; max-width: 62ch; margin: 16px 0 0; }
+    .opener { margin-bottom: 0; height: auto; background: var(--paper); }
+    .opener::before { content: ""; display: block; height: 460px; background: #dcdcdc url("img/town-aerial.jpg") 50% 38% / cover no-repeat; background-blend-mode: multiply; }
+    .opener-type { position: static; padding-top: 24px; }
+    h1 .on-photo { color: var(--ink); }
+    .standfirst { grid-column: 1 / 13; }
+    .body-col { grid-column: 1 / 13; grid-row: auto; margin-top: 40px; max-width: 36em; }
+    .archive { grid-column: 1 / 13; grid-row: auto; }
+    .pull { grid-column: 1 / 13; padding-left: 0.4em; }
+    .cols .a, .cols .b { grid-column: 1 / 13; max-width: 36em; }
+    .cols .b { margin-top: 1.55em; }
+    .spread-cap figcaption { grid-column: 1 / 13; }
+    .colophon .note, .colophon .pg { grid-column: 1 / 13; text-align: left; }
+  }
+  @media (max-width: 640px) {
+    :root { --margin: 20px; --display: 56px; --body: 18px; }
+    .masthead { height: auto; padding-block: 14px; row-gap: 6px; }
+    .wordmark { grid-column: 1 / 7; font-size: 26px; }
+    .folio-top { grid-column: 7 / 13; }
+    .folio-top a { display: none; }
+    .issue { grid-column: 1 / 13; grid-row: 2; text-align: left; font-size: 12px; }
+    .opener::before { height: 300px; }
+    h1 { font-weight: 400; letter-spacing: -0.03em; line-height: 0.95; }
+    h1 span { display: inline; margin-left: 0; }
+    h1 span + span::before { content: " "; }
+    .deck { font-size: 22px; line-height: 1.42; }
+    .pull p { font-size: 38px; }
+    .spread img { height: 300px; }
+    .cols { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead grid">
+  <a class="wordmark" href="#top">Tideline</a>
+  <div class="issue"><b>Issue 14</b> &nbsp;·&nbsp; Winter 2026 &nbsp;·&nbsp; The Bottomland Issue</div>
+  <div class="folio-top">Feature, p. 34<a href="#subscribe">Subscribe</a></div>
+</header>
+
+<main id="top">
+  <article>
+    <header class="opener">
+      <p class="sr-only">Photograph: aerial view of a river town in flood. The street grid stays dry behind a floodwall while brown water covers the ballfields, trees and roads below it.</p>
+      <div class="grid opener-type">
+        <h1><span class="on-photo">The River That</span><span>Moved Its <em>Town</em></span></h1>
+        <p class="credit-hero"><b>Above the wall, the town; below it, the river’s.</b> A Mississippi River town in the June 2008 flood.
+          <span class="photo-credit">Photograph: Jocelyn Augustino&nbsp;/&nbsp;FEMA</span></p>
+      </div>
+    </header>
+
+    <div class="grid lead">
+      <div class="standfirst">
+        <p class="kicker">Feature &nbsp;/&nbsp; Rivers</p>
+        <p class="deck">After the third hundred-year flood in eleven years, the nine hundred people of Orrin’s Landing voted to give the bottomland back to the Sallow and rebuild on the bluff. This is how a town packed itself up — and what the river did next.</p>
+        <ul class="byline">
+          <li>Words by <b>Ruth Ambler</b></li>
+          <li>Photographs from the public record</li>
+          <li>14 min read</li>
+        </ul>
+      </div>
+
+      <div class="body-col">
+        <p class="dropcap">The water came up Front Street the way it always had, politely at first. It filled the low corner by the grain elevator, then the lot behind the Methodist church, then the cellar of Prewitt’s Hardware, where the high-water marks on the doorframe — 1965, 1993, 2008, 2019 — had been painted over so many times they had become a kind of ladder. By the third morning the river was in the post office. By the fifth it was in the school.</p>
+        <p>That spring the council met in the fire hall on the bluff, the only public building still dry, and put a question to the room that nobody had said out loud: what if we stopped fighting it? The levee district had already spent $14 million raising the wall twice. The next estimate was three times that, and it came with a caveat in small type about channel migration.</p>
+        <p>“Everybody knew what that meant,” says the former town clerk, who kept the minutes that night. “The river wasn’t coming over the wall. It was coming around it.”</p>
+        <p>Relocation is the oldest flood strategy there is and the least used, because it asks people to value a place above an address. Orrin’s Landing did it with a federal buyout, a donated cornfield and a ballot that passed by sixty-one votes. Over four summers, 212 households moved a mile and a half east and 140 feet up. A few houses were jacked onto trailers and driven up the county road at walking pace; most were taken down and rebuilt, their porch posts and newels numbered in chalk.</p>
+      </div>
+
+      <figure class="archive">
+        <img src="img/houses-1965.jpg" width="1148" height="792" alt="Houses standing in floodwater up to their windows beyond a dry road, under a bare-branched spring sky.">
+        <figcaption><b>1965, the first rung of the ladder.</b> The Minnesota River in the houses at North Mankato; the same spring flood is the oldest mark on most doorframes in the valley. Photograph: Robert Swedberg.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid">
+      <blockquote class="pull">
+        <p>“The river wasn’t coming over the wall. It was coming around it.”</p>
+        <cite>The former town clerk, on the night of the vote</cite>
+      </blockquote>
+    </div>
+
+    <figure class="spread">
+      <img src="img/floodplain.jpg" width="1920" height="1278" alt="Aerial view of a wide brown river spilling across its floodplain, wooded islands in long rows and flooded farm fields along a raised road.">
+      <div class="grid spread-cap">
+        <figcaption><b>What bottomland is for.</b> The Mississippi spread across fields and timber near Louisiana, Missouri, June 2008. Photograph: Jocelyn Augustino / FEMA.</figcaption>
+      </div>
+    </figure>
+
+    <div class="grid cols">
+      <div class="a">
+        <p>What was left behind is harder to name. The old grid is still there, faint in the grass, and the bank vault stands alone in a field of switchgrass because nobody could find a reason to move a vault. In wet years the Sallow spreads across the bottom exactly where the 1850 survey said it would, then drains away slowly, leaving silt the colour of milky tea.</p>
+        <p>The river has started to move, too. Freed of the wall, it cut a new chute through the old ballfield in 2023 and has been working west ever since. Biologists from the state university count paddlefish in water that was a Little League outfield. Farmers downstream say the crest now arrives a day later and a foot lower than it used to: the bottomland doing what bottomland is for.</p>
+
+      </div>
+      <div class="b">
+        <p>Every June the old town holds a picnic on the bottom, on whatever ground is dry. Families bring folding chairs to the lots where their houses stood and argue about which elm was whose. Last year the river was up, so the picnic moved to the levee, the one stretch of wall the town chose to keep. Nobody minded. It is, people say, the best view of the place they used to live.</p>
+        <p>On the bluff, the new Front Street has the same names in the same order. The hardware store kept its doorframe, marks and all, and hung it inside by the register. “People want to see it,” the owner says. “They want to know how high it got. I tell them it doesn’t get that high up here.”<span class="end" aria-hidden="true">■</span></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="grid colophon" id="subscribe">
+  <p class="note">Tideline is an independent quarterly about coasts and rivers. Orrin’s Landing, the Sallow River, the writer and the people quoted are invented for this design sample; the photographs are real, public-domain documentary images, credited in place.</p>
+  <p class="pg">Tideline 14 &nbsp;·&nbsp; 34–41</p>
+</footer>
+
+</body>
+</html>

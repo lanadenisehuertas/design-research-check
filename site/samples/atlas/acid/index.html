@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal 04 — Sat 13 Feb 2027, Ashcombe Street depot</title>
+<meta name="description" content="Signal 04: two rooms in the old Ashcombe Street tram depot, Saturday 13 February 2027, 23:00 to 07:00. Tickets £14.">
+<meta name="theme-color" content="#0a0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c6ff00'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='16' text-anchor='middle' fill='%230a0a09'%3E04%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --field:#0a0a09;
+  --surface:#141412;
+  --ink:#ecece6;
+  --muted:#a3a39b;
+  --line:#3b3b37;
+  --acid:#c6ff00;
+  --on-acid:#0a0a09;
+  --m:32px;
+  --g:16px;
+  --display:"Archivo", "Arial Narrow", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--field);color-scheme:dark}
+body{background:var(--field);color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* grain over everything, quiet */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.cap{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+
+/* ───────── bar ───────── */
+.bar{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);align-items:center;height:56px;padding:0 var(--m);border-bottom:1px solid var(--line)}
+.bar .brand{grid-column:1/4;display:flex;gap:12px;align-items:center}
+.bar .brand b{font-family:var(--display);font-stretch:62.5%;font-weight:900;font-size:22px;letter-spacing:.01em;text-transform:uppercase;color:var(--acid);line-height:1}
+.bar .what{grid-column:4/8;color:var(--muted)}
+.bar .when{grid-column:8/11}
+.bar .buy{grid-column:11/13;justify-self:end;text-decoration:none;border-bottom:1px solid var(--acid);padding:9px 0 6px;color:var(--acid)}
+.bar .buy:hover{background:var(--acid);color:var(--on-acid)}
+
+/* ───────── hero / flyer ───────── */
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding:24px var(--m) 0;height:1024px;grid-template-rows:auto auto 1fr}
+.side{grid-column:1/4;grid-row:1;display:flex;flex-direction:column;gap:22px;padding-top:4px}
+.disc{width:132px;height:132px;border-radius:50%;background:var(--acid);color:var(--on-acid);display:grid;place-items:center;position:relative}
+.disc::before{content:"";position:absolute;inset:7px;border:2px solid var(--on-acid);border-radius:50%}
+.disc span{font-family:var(--display);font-weight:900;font-stretch:75%;font-size:72px;line-height:1;letter-spacing:-.03em;margin-top:-4px}
+.date{font-family:var(--display);font-weight:800;font-stretch:62.5%;text-transform:uppercase;font-size:58px;line-height:.9;letter-spacing:-.01em}
+.date small{display:block;font-size:58px;color:var(--acid)}
+.side dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-top:1px solid var(--line);padding-top:12px;max-width:300px}
+.side dt{color:var(--muted)}
+
+.frame{grid-column:4/13;grid-row:1;position:relative;height:540px;background:#000}
+.frame .ph{position:absolute;inset:0;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;filter:invert(1) contrast(1.9) brightness(.82)}
+/* dot screen */
+.frame .ph::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;
+  background-image:radial-gradient(circle,rgba(10,10,9,.75) .9px,transparent 1.3px);background-size:4px 4px}
+.fig{position:absolute;left:0;top:0;background:var(--field);padding:6px 10px 6px 0;color:var(--muted)}
+.fig b{color:var(--ink);font-weight:500}
+/* crop marks */
+.mk{position:absolute;width:18px;height:18px;border-color:var(--ink);border-style:solid;border-width:0}
+.mk.tl{left:-26px;top:-12px;border-top-width:1px}  .mk.tl::after{content:"";position:absolute;left:14px;top:-14px;height:18px;border-left:1px solid var(--ink)}
+.mk.tr{right:-26px;top:-12px;border-top-width:1px} .mk.tr::after{content:"";position:absolute;right:14px;top:-14px;height:18px;border-left:1px solid var(--ink)}
+.ruler{position:absolute;right:-22px;top:40px;bottom:160px;width:9px;background-image:repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 10px)}
+.ruler::after{content:"";position:absolute;inset:0;width:15px;background-image:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 50px)}
+.reg{position:absolute;width:24px;height:24px;border:1px solid var(--ink);border-radius:50%}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+.reg::before{left:50%;top:-7px;bottom:-7px;width:1px}
+.reg::after{top:50%;left:-7px;right:-7px;height:1px}
+.frame .reg{left:-52px;bottom:180px}
+
+/* ticket tag hangs on the frame */
+.ticket{position:absolute;right:28px;top:28px;display:grid;grid-template-columns:auto auto;align-items:end;gap:6px 26px;background:var(--acid);color:var(--on-acid);text-decoration:none;padding:16px 22px 16px 30px;min-width:300px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-7px;width:14px;height:14px;border-radius:50%;background:#000}
+.ticket::before{top:14px}.ticket::after{bottom:14px}
+.ticket .t1{grid-column:1/3;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-bottom:1px dashed var(--on-acid);padding-bottom:8px;margin-bottom:4px}
+.ticket .verb{font-family:var(--display);font-weight:900;font-size:40px;line-height:.9;font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;transition:font-stretch .22s cubic-bezier(.23,1,.32,1)}
+.ticket .arr{font-family:var(--display);font-weight:900;font-size:40px;line-height:.9}
+.ticket:hover .verb{font-stretch:100%}
+.ticket:focus-visible{outline-color:var(--ink)}
+
+/* the name, set to the frame edges and overprinting the photograph */
+.name{grid-column:1/13;grid-row:2;margin-top:-118px;position:relative;z-index:2;pointer-events:none}
+.name h1{display:flex;justify-content:space-between;font-family:var(--display);font-weight:900;font-stretch:62.5%;text-transform:uppercase;color:var(--acid);
+  font-size:calc((100vw - 2 * var(--m)) / 2.8);line-height:.74;letter-spacing:0;transform:scaleY(1.2);transform-origin:50% 100%}
+.name h1 span{display:block}
+
+.foot{grid-column:1/13;grid-row:3;align-self:end;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);padding:16px 0 28px;border-top:1px solid var(--line);margin-top:22px}
+.foot h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--acid);margin-bottom:6px;display:flex;gap:14px}
+.foot h2 span{color:var(--muted);font-weight:400}
+.foot ol{list-style:none}
+.foot li{display:grid;grid-template-columns:48px 1fr;gap:8px;text-transform:uppercase;letter-spacing:.03em}
+.foot li i{font-style:normal;color:var(--muted)}
+.foot .r1{grid-column:1/5}.foot .r2{grid-column:5/9}
+.foot .small{grid-column:9/13;color:var(--muted);font-size:12px;line-height:1.5}
+.foot .small p+p{margin-top:6px}
+.foot .small strong{color:var(--ink);font-weight:500}
+
+/* ───────── sections ───────── */
+section{padding:120px var(--m) 0}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:18px}
+.shead h2{grid-column:1/9;font-family:var(--display);font-weight:900;font-stretch:62.5%;text-transform:uppercase;font-size:152px;line-height:.8;letter-spacing:-.01em}
+.shead p{grid-column:9/13;color:var(--muted);max-width:42ch}
+.shead .n{color:var(--acid)}
+
+.boards{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:40px}
+.board{grid-column:span 6}
+.board+.board{border-left:1px solid var(--line);padding-left:var(--g)}
+.board caption{text-align:left;padding-bottom:14px}
+.board caption b{display:block;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:30px;text-transform:uppercase;line-height:1;letter-spacing:-.005em;color:var(--ink);margin-bottom:6px}
+.board caption span{color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line)}
+td{padding:14px 0 12px;border-bottom:1px solid var(--line);vertical-align:baseline}
+td.t{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:38px;line-height:1;color:var(--acid);width:118px;font-variant-numeric:tabular-nums}
+td.a{font-family:var(--display);font-weight:700;font-stretch:62.5%;font-size:38px;line-height:1;text-transform:uppercase}
+td.s{text-align:right;color:var(--muted);white-space:nowrap;padding-left:12px}
+td.s em{font-style:normal;color:var(--ink)}
+th:last-child{text-align:right}
+
+.venue{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:40px}
+.still{grid-column:1/6;position:relative;aspect-ratio:4/5;background:#000;overflow:hidden;align-self:start}
+.still img{width:100%;height:100%;object-fit:cover;object-position:89% 64%;display:block;filter:grayscale(1) contrast(1.7) brightness(.8)}
+.still .ph::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background-image:radial-gradient(circle,rgba(10,10,9,.6) .8px,transparent 1.2px);background-size:4px 4px}
+.still .ph{position:absolute;inset:0}
+.still figcaption{position:absolute;left:0;bottom:0;background:var(--field);padding:8px 12px 0 0;color:var(--muted)}
+.info{grid-column:7/13;display:flex;flex-direction:column;gap:48px}
+.addr{font-family:var(--display);font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:44px;line-height:.95}
+.addr span{display:block;color:var(--muted);font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.03em;margin-top:12px;line-height:1.55;text-transform:none}
+.route{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 12px}
+.route svg{display:block;width:100%;height:auto}
+.route p{color:var(--muted);margin-top:8px}
+.how{display:grid;grid-template-columns:120px 1fr;gap:14px 16px}
+.how dt{color:var(--acid)}
+.how dd{max-width:56ch}
+
+.door{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:40px}
+.door ol{grid-column:1/13;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);column-gap:calc(var(--g)*2 + 8.33%)}
+.door li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;max-width:60ch}
+.door li b{font-family:var(--display);font-weight:900;font-stretch:75%;font-size:26px;line-height:1;color:var(--acid);font-variant-numeric:tabular-nums}
+.door li strong{font-weight:600}
+
+.tiers{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);margin-top:40px}
+.tiers table{grid-column:1/8}
+.tiers td{font-size:15px}
+.tiers td.p{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;width:110px}
+.tiers tr.gone td{color:var(--muted)}
+.tiers tr.gone td.p{text-decoration:line-through;text-decoration-thickness:2px}
+.tiers tr.now td.p{color:var(--acid)}
+.tiers .go{grid-column:9/13;align-self:end;display:flex;flex-direction:column;gap:14px}
+.btn{display:flex;justify-content:space-between;align-items:center;background:var(--acid);color:var(--on-acid);text-decoration:none;padding:20px 22px;font-family:var(--display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:34px;line-height:1;transition:font-stretch .22s cubic-bezier(.23,1,.32,1)}
+.btn:hover{font-stretch:100%}
+.btn:focus-visible{outline-color:var(--ink)}
+.go p{color:var(--muted)}
+
+/* tickets: the one place acid becomes the field */
+#tickets{background:var(--acid);color:var(--on-acid);margin-top:140px;padding-top:72px;padding-bottom:96px;--olive:#3a4500}
+#tickets .shead{border-bottom-color:var(--on-acid)}
+#tickets .shead p,#tickets .go p,#tickets caption,#tickets td.s{color:var(--olive)!important}
+#tickets td,#tickets th{border-bottom-color:var(--on-acid)}
+#tickets td.s em{color:var(--on-acid);font-weight:600}
+#tickets tr.gone td{color:var(--olive)}
+#tickets tr.now td.p{color:var(--on-acid)}
+#tickets tr.now td{font-weight:600}
+#tickets .btn{background:var(--on-acid);color:var(--acid)}
+#tickets :focus-visible{outline-color:var(--on-acid)}
+footer{border-top:0;padding:22px var(--m) 36px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);row-gap:18px;color:var(--muted);font-size:12px}
+footer .next{grid-column:1/5;color:var(--ink)}
+footer .next b{display:block;font-family:var(--display);font-weight:900;font-stretch:62.5%;font-size:40px;line-height:.9;text-transform:uppercase;color:var(--acid);margin-bottom:6px}
+footer .cr{grid-column:5/10;max-width:60ch}
+footer .cat{grid-column:10/13;text-align:right}
+footer a{text-underline-offset:3px}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ───────── narrow ───────── */
+@media (max-width: 900px){
+  :root{--m:16px;--g:12px}
+  body{font-size:14px}
+  .bar{height:auto;grid-template-columns:1fr auto;row-gap:2px;padding:10px var(--m)}
+  .bar .brand{grid-column:1}.bar .buy{grid-column:2;grid-row:1}
+  .bar .what{display:none}.bar .when{grid-column:1/3;color:var(--muted)}
+  .hero{display:flex;flex-direction:column;height:auto;padding-top:16px}
+  .side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
+  .disc{width:88px;height:88px}.disc span{font-size:46px}
+  .date,.date small{font-size:40px}
+  .side dl{flex-basis:100%;max-width:none}
+  .frame{height:420px;margin-top:24px}
+  .frame .mk,.ruler,.frame .reg{display:none}
+  .ticket{right:12px;left:12px;top:44px;min-width:0;padding:12px 16px 12px 24px;justify-content:space-between}
+  .ticket .verb,.ticket .arr{font-size:28px}
+  .name{margin-top:-64px}
+  .foot{grid-template-columns:1fr;row-gap:24px}
+  .foot .r1,.foot .r2,.foot .small{grid-column:1}
+  section{padding-top:80px}
+  .shead{grid-template-columns:1fr;row-gap:14px}
+  .shead h2,.shead p{grid-column:1}
+  .shead h2{font-size:84px}
+  .boards,.venue,.door,.tiers{grid-template-columns:1fr;row-gap:48px}
+  .board,.still,.info,.tiers table,.tiers .go,.door ol{grid-column:1}
+  .board+.board{border-left:0;padding-left:0}
+  td.t{font-size:28px;width:84px}td.a{font-size:28px}
+  .board,.board tbody{display:block}
+  .board caption{display:block}
+  .board thead{display:none}
+  .board tr{display:grid;grid-template-columns:84px 1fr;border-bottom:1px solid var(--line);padding:12px 0}
+  .board td{border:0;padding:0}
+  .board td.s{grid-column:2;text-align:left;padding:6px 0 0}
+  .door ol{grid-template-columns:1fr}
+  .addr{font-size:34px}
+  .how{grid-template-columns:1fr;gap:4px}
+  .how dd{margin-bottom:12px}
+  #tickets{margin-top:80px;padding-top:48px;padding-bottom:64px}
+  .btn{font-size:28px}
+  .tiers td.p{width:72px;font-size:28px}
+  footer{grid-template-columns:1fr}
+  footer .next,footer .cr,footer .cat{grid-column:1;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header class="bar cap">
+  <div class="brand"><b>Signal</b><span>Issue 04</span></div>
+  <div class="what">A monthly night in the old Ashcombe Street tram depot</div>
+  <div class="when num">Sat 13.02.2027 · 23:00–07:00</div>
+  <a class="buy" href="#tickets">Buy a £14 ticket</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="side">
+    <div class="disc" aria-hidden="true"><span>04</span></div>
+    <p class="date">Saturday 13 February<small class="num">23:00–07:00</small></p>
+  </div>
+
+  <figure class="frame">
+    <div class="ph"><img src="img/depot-bw.jpg" width="1920" height="1198" alt="The depot's timber roof trusses and hanging lamps, printed as a negative."></div>
+    <figcaption class="fig cap"><b>Fig. 1</b> Shed 1, looking east · negative</figcaption>
+    <span class="mk tl" aria-hidden="true"></span><span class="mk tr" aria-hidden="true"></span>
+    <span class="ruler" aria-hidden="true"></span>
+    <span class="reg" aria-hidden="true"></span>
+    <a class="ticket" href="#tickets">
+      <span class="t1">Second release · 212 left · no booking fee</span>
+      <span class="verb">Buy a £14 ticket</span><span class="arr" aria-hidden="true">→</span>
+    </a>
+  </figure>
+
+  <div class="name">
+    <h1 aria-label="Signal"><span aria-hidden="true">S</span><span aria-hidden="true">I</span><span aria-hidden="true">G</span><span aria-hidden="true">N</span><span aria-hidden="true">A</span><span aria-hidden="true">L</span></h1>
+  </div>
+
+  <div class="foot cap num">
+    <div class="r1">
+      <h2>Shed 1 <span>Main hall · 900</span></h2>
+      <ol>
+        <li><i>23:00</i>Mirela Kost</li>
+        <li><i>00:30</i>Tannoy Saints — live</li>
+        <li><i>02:00</i>Odile Faraday</li>
+        <li><i>04:00</i>Hesketh Rune</li>
+        <li><i>05:30</i>Dagny Vos — to close</li>
+      </ol>
+    </div>
+    <div class="r2">
+      <h2>The Pit <span>Inspection pit · 220</span></h2>
+      <ol>
+        <li><i>23:00</i>Nuala Prest</li>
+        <li><i>01:00</i>Cora Lindmark</li>
+        <li><i>02:30</i>Fenwick Dial — live</li>
+        <li><i>04:00</i>Ama Kettle + Ruth Ostrow</li>
+      </ol>
+    </div>
+    <div class="small">
+      <p><strong>18+ with photo ID. Last entry 03:00.</strong></p>
+      <p><strong>No photos on the floor.</strong> We sticker phone cameras at the door.</p>
+      <p>Free water at both bars. Welfare team in the old signal box by the yard gate.</p>
+      <p>N4 night tram to Ashcombe Street every 20 minutes until 05:40.</p>
+    </div>
+  </div>
+</div>
+
+<section id="running-order" aria-labelledby="ro">
+  <div class="shead">
+    <h2 id="ro">Running order</h2>
+    <p>Set times are fixed. If anything moves, it goes up here and on the board by the door before 21:00 on the night.</p>
+  </div>
+  <div class="boards">
+    <table class="board num">
+      <caption><b>Shed 1</b><span class="cap">Main hall · 900 capacity · flown rig over track 3</span></caption>
+      <thead class="cap"><tr><th scope="col">From</th><th scope="col">Artist</th><th scope="col">Set</th></tr></thead>
+      <tbody>
+        <tr><td class="t">23:00</td><td class="a">Mirela Kost</td><td class="s cap">DJ · 90 min</td></tr>
+        <tr><td class="t">00:30</td><td class="a">Tannoy Saints</td><td class="s cap"><em>Live</em> · 90 min</td></tr>
+        <tr><td class="t">02:00</td><td class="a">Odile Faraday</td><td class="s cap">DJ · 2 hrs</td></tr>
+        <tr><td class="t">04:00</td><td class="a">Hesketh Rune</td><td class="s cap">DJ · 90 min</td></tr>
+        <tr><td class="t">05:30</td><td class="a">Dagny Vos</td><td class="s cap">DJ · to close</td></tr>
+      </tbody>
+    </table>
+    <table class="board num">
+      <caption><b>The Pit</b><span class="cap">Old inspection pit · 220 capacity · rig on the floor</span></caption>
+      <thead class="cap"><tr><th scope="col">From</th><th scope="col">Artist</th><th scope="col">Set</th></tr></thead>
+      <tbody>
+        <tr><td class="t">23:00</td><td class="a">Nuala Prest</td><td class="s cap">DJ · 2 hrs</td></tr>
+        <tr><td class="t">01:00</td><td class="a">Cora Lindmark</td><td class="s cap">DJ · 90 min</td></tr>
+        <tr><td class="t">02:30</td><td class="a">Fenwick Dial</td><td class="s cap"><em>Live</em> · 90 min</td></tr>
+        <tr><td class="t">04:00</td><td class="a">Ama Kettle + Ruth Ostrow</td><td class="s cap">Residents · to close</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="getting-there" aria-labelledby="gt">
+  <div class="shead">
+    <h2 id="gt">Getting there</h2>
+    <p>The depot sits behind the bus garage. Enter by the yard gate on Carriage Lane, not the old front arch.</p>
+  </div>
+  <div class="venue">
+    <figure class="still">
+      <div class="ph"><img src="img/depot-bw.jpg" width="1920" height="1198" alt="A parked tram, number 37, with its round route disc on the roof." loading="lazy"></div>
+      <figcaption class="cap"><b>Fig. 2</b> Car 37 stays parked in the Pit</figcaption>
+    </figure>
+    <div class="info">
+      <p class="addr">Ashcombe Street depot<span>Yard gate, Carriage Lane. Step-free from the gate to both rooms. Accessible toilets beside Shed 1.</span></p>
+      <div class="route">
+        <svg viewBox="0 0 600 92" role="img" aria-label="N4 night tram line: Market Cross, Wool Exchange, Ashcombe Street, Depot Yard.">
+          <line x1="20" y1="40" x2="580" y2="40" stroke="#ecece6" stroke-width="3"/>
+          <g fill="#0a0a09" stroke="#ecece6" stroke-width="3">
+            <circle cx="20" cy="40" r="8"/><circle cx="200" cy="40" r="8"/><circle cx="580" cy="40" r="8"/>
+          </g>
+          <circle cx="400" cy="40" r="13" fill="#c6ff00"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#ecece6" letter-spacing=".8">
+            <text x="20" y="80">MARKET CROSS</text>
+            <text x="200" y="80" text-anchor="middle">WOOL EXCHANGE</text>
+            <text x="400" y="80" text-anchor="middle" fill="#c6ff00">ASHCOMBE ST</text>
+            <text x="580" y="80" text-anchor="end">DEPOT YARD</text>
+            <text x="20" y="16" fill="#a3a39b">N4 NIGHT TRAM</text>
+            <text x="580" y="16" text-anchor="end" fill="#a3a39b">EVERY 20 MIN TO 05:40</text>
+          </g>
+        </svg>
+        <p class="cap">Ashcombe Street is four minutes from Market Cross. The first day tram leaves at 06:10.</p>
+      </div>
+      <dl class="how">
+        <dt class="cap">Bike</dt><dd>Sixty racks in the yard behind a staffed gate. Collect by 07:30.</dd>
+        <dt class="cap">Taxi</dt><dd>Use the rank on Carriage Lane. Please don’t wait at the gate: forty houses back onto the yard.</dd>
+        <dt class="cap">Car</dt><dd>No parking at the depot. The bus garage is not a car park, and they tow.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="door" aria-labelledby="dp">
+  <div class="shead">
+    <h2 id="dp">Door</h2>
+    <p>Read this before you queue. Everyone on the door is paid, trained and from round here.</p>
+  </div>
+  <div class="door">
+    <ol>
+      <li><b>01</b><span><strong>18 and over, with photo ID.</strong> Passport, driving licence or a PASS card. No photos of ID.</span></li>
+      <li><b>02</b><span><strong>Last entry 03:00.</strong> Re-entry until 03:00 with a stamp, then it’s one way.</span></li>
+      <li><b>03</b><span><strong>No photos or video on the floor.</strong> We sticker phone cameras. Peel it off outside.</span></li>
+      <li><b>04</b><span><strong>Bags are searched.</strong> Small bags only. Cloakroom £2, card only, until 07:15.</span></li>
+      <li><b>05</b><span><strong>Look after each other.</strong> If someone makes you uneasy, tell any staff member in an orange armband.</span></li>
+      <li><b>06</b><span><strong>Welfare in the signal box.</strong> Water, earplugs, a quiet bench and a first-aider, all night.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="tickets" aria-labelledby="tk">
+  <div class="shead">
+    <h2 id="tk">Tickets</h2>
+    <p>One price per release, no booking fee. Names on tickets can be changed until Friday 12 February at 18:00.</p>
+  </div>
+  <div class="tiers">
+    <table class="num">
+      <caption class="cap" style="text-align:left;color:var(--muted);padding-bottom:8px">Releases</caption>
+      <tbody>
+        <tr class="gone"><td class="p">£11</td><td>First release</td><td class="s cap">Sold out</td></tr>
+        <tr class="now"><td class="p">£14</td><td>Second release</td><td class="s cap"><em>212 left</em></td></tr>
+        <tr><td class="p">£17</td><td>Final release</td><td class="s cap">After second</td></tr>
+        <tr><td class="p">£20</td><td>On the door</td><td class="s cap">If any are left</td></tr>
+      </tbody>
+    </table>
+    <div class="go">
+      <a class="btn" href="#tickets">Buy a £14 ticket <span aria-hidden="true">→</span></a>
+      <p>Tickets come by email as a QR code. Screenshots work. Refunds up to 72 hours before doors.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="next"><b>Signal 05</b>Saturday 13 March 2027. Line-up out on 1 February.</p>
+  <p class="cr">Photographs: Old tram depot (interior), Kraków, by Zygmunt Put, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Old_tram_depot_(interior),_15_%C5%9Bw._Wawrzy%C5%84ca_street,_Kazimierz,_Krakow,_Poland.jpg">Wikimedia Commons</a>; cropped, inverted and screened. Signal, the venue and every artist here are invented for a design sample.</p>
+  <p class="cat cap num">SGNL-004 · 13.02.27</p>
+</footer>
+</body>
+</html>
