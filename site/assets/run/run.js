@@ -118,6 +118,6 @@ if (run) {
     requestAnimationFrame(() => { busy = false; });
   }));
 
-  show("a");
+  show("c");
   setPos(range.value);
 }

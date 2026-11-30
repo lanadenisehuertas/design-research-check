@@ -30,6 +30,7 @@
 
   --nav: 56px;
   --gutter: clamp(20px, 4vw, 40px);
+  --hl: min(20px, calc(var(--gutter) - 8px));
   --sec: clamp(88px, 10vw, 136px);
   --r-sm: 2px;
   --r-md: 3px;
@@ -117,8 +118,8 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 main { counter-reset: sec; }
 .sec { position: relative; counter-increment: sec; border-top: 1px solid var(--line); }
 .sec > .wrap { position: relative; padding-block: var(--sec); }
-.sec > .wrap::before { content: ""; position: absolute; inset: 0 0 0 0; margin-inline: calc(var(--gutter) - 1px); border-inline: 1px solid var(--line); pointer-events: none; }
-.sec > .wrap::after { content: ""; position: absolute; top: -6px; left: calc(var(--gutter) - 6px); right: calc(var(--gutter) - 6px); height: 11px; pointer-events: none;
+.sec > .wrap::before { content: ""; position: absolute; inset: 0 0 0 0; margin-inline: calc(var(--gutter) - var(--hl) - 1px); border-inline: 1px solid var(--line); pointer-events: none; }
+.sec > .wrap::after { content: ""; position: absolute; top: -6px; left: calc(var(--gutter) - var(--hl) - 6px); right: calc(var(--gutter) - var(--hl) - 6px); height: 11px; pointer-events: none;
   background:
     linear-gradient(var(--ink), var(--ink)) 5px 0 / 1px 11px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 5px / 11px 1px no-repeat,
     linear-gradient(var(--ink), var(--ink)) calc(100% - 5px) 0 / 1px 11px no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 5px / 11px 1px no-repeat; }
@@ -137,11 +138,27 @@ main { counter-reset: sec; }
 .lead { margin-top: 20px; max-width: 48ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
 .note { margin-top: 16px; max-width: 48ch; font-size: 15px; color: var(--muted); }
 
-/* ---------- 1. hero: the canvas ---------- */
-.hero { position: relative; padding-top: var(--nav); padding-bottom: clamp(56px, 7vw, 96px);
-  background: radial-gradient(circle, rgba(18, 18, 17, 0.16) 1px, transparent 1.2px) 0 0 / 24px 24px, var(--bg); }
-.hero__wall { position: relative; height: clamp(360px, 33vw, 500px); margin: 0 0 clamp(32px, 4vw, 56px); container-type: size; border-bottom: 1px solid var(--line); }
-/* rulers */
+/* ---------- 1. hero: the title, then the canvas ---------- */
+.hero { position: relative; padding-top: calc(var(--nav) + clamp(56px, 7vw, 104px)); background: var(--bg); }
+.hero__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); align-items: end; padding-bottom: clamp(56px, 6.5vw, 96px); }
+.hero h1 { grid-column: 1 / span 8; grid-row: 1; font: var(--display-weight) clamp(44px, 6.2vw, 92px)/0.96 var(--font-display); font-stretch: 108%; letter-spacing: -0.045em; text-wrap: balance; }
+.hero__side { grid-column: 9 / -1; grid-row: 1; padding-bottom: 8px; }
+.sel { position: relative; display: inline-block; white-space: nowrap; }
+.sel::before { content: ""; position: absolute; inset: 0.04em -0.06em -0.02em; border: 1.5px solid var(--sel); pointer-events: none;
+  background:
+    linear-gradient(var(--sel), var(--sel)) 0 0 / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 0 / 8px 8px no-repeat,
+    linear-gradient(var(--sel), var(--sel)) 0 100% / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 100% / 8px 8px no-repeat;
+  margin: -4px; background-origin: border-box; }
+.sel::after { content: "H1 · Archivo 600 · 92"; position: absolute; left: -0.06em; bottom: calc(100% + 0.08em); margin-left: -4px; padding: 3px 6px; border-radius: var(--r-sm); background: var(--accent); color: #fff;
+  font: 500 11px/1.2 var(--font-mono); letter-spacing: 0; white-space: nowrap; }
+.hero__lead { max-width: 36ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero__meta { margin-bottom: 16px; font: 400 12px/1.4 var(--font-mono); color: var(--faint); }
+
+/* the canvas: one row of aligned frames under the title. Positions are in cqw (the wall's own width), so the
+   composition scales as a whole. 52px at the top holds the ruler and the frame labels. */
+.hero__wall { position: relative; height: calc(52px + 23.5vw + 64px); container-type: size; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line);
+  background: radial-gradient(circle, rgba(18, 18, 17, 0.16) 1px, transparent 1.2px) 20px 20px / 24px 24px, var(--bg); }
 .hero__wall::before, .hero__wall::after { content: ""; position: absolute; z-index: 3; background-color: var(--surface); pointer-events: none; }
 .hero__wall::before { left: 0; right: 0; top: 0; height: 20px; border-bottom: 1px solid var(--line);
   background-image: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 80px), repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px);
@@ -151,33 +168,28 @@ main { counter-reset: sec; }
   background-size: 12px 100%, 5px 100%; background-position: 100% 20px, 100% 20px; background-repeat: no-repeat; }
 .ruler { position: absolute; z-index: 4; left: 20px; right: 0; top: 0; height: 20px; overflow: hidden; pointer-events: none; }
 .ruler span { position: absolute; top: 3px; padding-left: 3px; font: 400 10px/1 var(--font-mono); color: var(--faint); }
-/* frames on the canvas */
-.tile { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 1; }
+.tile { position: absolute; left: var(--x); top: calc(var(--y) + 52px); width: var(--w); z-index: 1; }
 .tile__in { position: relative; }
-.tile img { width: 100%; aspect-ratio: var(--ar, 1440 / 760); object-fit: cover; object-position: top; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px rgba(18, 18, 17, 0.28); }
-.tile figcaption { position: absolute; left: 0; bottom: 100%; padding-bottom: 6px; font: 400 11px/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.tile img { width: 100%; aspect-ratio: 1440 / 760; object-fit: cover; object-position: top; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px rgba(18, 18, 17, 0.28); }
+.tile figcaption { position: absolute; left: 0; bottom: 100%; max-width: 100%; padding-bottom: 8px; overflow: hidden; text-overflow: ellipsis; font: 400 12px/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; }
 .tile figcaption b { font-weight: 500; color: var(--ink); margin-right: 6px; }
-.t-before { --x: 4%; --y: 14%; --w: 30%; }
-.t-a { --x: 40%; --y: 12%; --w: 27%; z-index: 2; }
-.t-pb { --x: 71%; --y: 14%; --w: 7.5%; --ar: 390 / 844; }
-.t-fc { --x: 83%; --y: 10%; --w: 11%; --ar: 3 / 5; }
-.t-b { --x: 15%; --y: 67%; --w: 20%; }
-.t-c { --x: 44%; --y: 68%; --w: 19%; }
-.t-pa { display: none; }
+.t-before { --x: 5.5cqw; --y: 0cqw; --w: 27cqw; }
+.t-c { --x: 37cqw; --y: 0cqw; --w: 34cqw; z-index: 2; }
+.t-b { --x: 75.5cqw; --y: 0cqw; --w: 19cqw; }
+.t-a { --x: 75.5cqw; --y: 13.5cqw; --w: 19cqw; }
 /* the selected frame: handles and its size */
-.t-a .tile__in::before { content: ""; position: absolute; inset: -6px; z-index: 2; border: 1.5px solid var(--sel); pointer-events: none;
+.t-c .tile__in::before { content: ""; position: absolute; inset: -6px; z-index: 2; border: 1.5px solid var(--sel); pointer-events: none;
   background:
     linear-gradient(var(--sel), var(--sel)) 0 0 / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 0 / 8px 8px no-repeat,
     linear-gradient(var(--sel), var(--sel)) 0 100% / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 100% / 8px 8px no-repeat; background-origin: border-box; }
-.t-a .tile__in::after { content: "1440 × 760"; position: absolute; left: 50%; top: calc(100% + 10px); z-index: 2; translate: -50% 0; padding: 3px 6px; border-radius: var(--r-sm); background: var(--accent); color: #fff; font: 500 11px/1.2 var(--font-mono); white-space: nowrap; }
-.t-a figcaption { color: var(--accent); }
-.t-a figcaption b { color: var(--accent); }
-/* a redline between two frames */
-.redline { position: absolute; z-index: 2; left: 34%; width: 6%; top: 32%; height: 11px; pointer-events: none;
+.t-c .tile__in::after { content: "1440 × 760"; position: absolute; left: 50%; top: calc(100% + 12px); z-index: 2; translate: -50% 0; padding: 3px 6px; border-radius: var(--r-sm); background: var(--accent); color: #fff; font: 500 11px/1.2 var(--font-mono); white-space: nowrap; }
+.t-c figcaption, .t-c figcaption b { color: var(--accent); }
+/* a redline across the gap between Before and the selected frame */
+.redline { position: absolute; z-index: 2; left: 32.5cqw; width: 4.5cqw; top: calc(52px + 7cqw); height: 11px; pointer-events: none;
   background: linear-gradient(var(--sel), var(--sel)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--sel), var(--sel)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 0 / 1px 100% no-repeat; }
 .redline span { position: absolute; left: 50%; bottom: calc(100% + 2px); translate: -50% 0; font: 500 10px/1 var(--font-mono); color: var(--accent); }
-/* the comment and the cursors */
-.comment { position: absolute; z-index: 3; left: 23%; top: 47%; display: flex; gap: 8px; align-items: flex-start; max-width: 230px; padding: 8px 10px 8px 8px;
+/* the comment pinned under Before, and the cursors */
+.comment { position: absolute; z-index: 3; left: 6.5cqw; top: calc(52px + 16.5cqw); display: flex; gap: 8px; align-items: flex-start; max-width: 250px; padding: 8px 12px 8px 8px;
   border-radius: 2px 12px 12px 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 8px 24px -12px rgba(18, 18, 17, 0.35); font-size: 13px; line-height: 1.35; }
 .comment i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--you); color: #fff; font: 500 11px/1 var(--font-mono); font-style: normal; }
 .comment b { display: block; font: 500 11px/1.4 var(--font-mono); color: var(--muted); }
@@ -186,32 +198,17 @@ main { counter-reset: sec; }
 .cursor span { position: absolute; left: 14px; top: 14px; padding: 3px 7px; border-radius: 2px 8px 8px 8px; font: 500 11px/1.2 var(--font-mono); color: #fff; white-space: nowrap; }
 .cursor--agent svg { fill: var(--sel); stroke: #fff; }
 .cursor--agent span { background: var(--accent); }
-.cursor--agent { translate: 64cqw 52cqh; animation: agent 14s var(--ease-move) infinite; }
+.cursor--agent { translate: 64cqw calc(52px + 19cqw); animation: agent 16s var(--ease-move) infinite; }
 .cursor--you svg { fill: var(--you); stroke: #fff; }
 .cursor--you span { background: var(--you); }
-.cursor--you { translate: 21cqw 42cqh; }
+.cursor--you { translate: 17cqw calc(52px + 12.4cqw); }
 @keyframes agent {
-  0%, 8% { translate: 64cqw 52cqh; }
-  22%, 32% { translate: 57cqw 88cqh; }
-  46%, 56% { translate: 30cqw 90cqh; }
-  70%, 80% { translate: 78cqw 40cqh; }
-  94%, 100% { translate: 64cqw 52cqh; }
+  0%, 8% { translate: 64cqw calc(52px + 19cqw); }
+  24%, 34% { translate: 86cqw calc(52px + 7cqw); }
+  50%, 60% { translate: 87cqw calc(52px + 20cqw); }
+  76%, 86% { translate: 18cqw calc(52px + 6cqw); }
+  96%, 100% { translate: 64cqw calc(52px + 19cqw); }
 }
-/* below the canvas: the title block */
-.hero__body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-.hero h1 { grid-column: 2; grid-row: 1; font: var(--display-weight) clamp(44px, 6.2vw, 92px)/0.96 var(--font-display); font-stretch: 108%; letter-spacing: -0.045em; text-wrap: balance; }
-.hero__side { grid-column: 1; grid-row: 1; padding-top: 8px; }
-.sel { position: relative; display: inline-block; white-space: nowrap; }
-.sel::before { content: ""; position: absolute; inset: 0.04em -0.06em -0.02em; border: 1.5px solid var(--sel); pointer-events: none;
-  background:
-    linear-gradient(var(--sel), var(--sel)) 0 0 / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 0 / 8px 8px no-repeat,
-    linear-gradient(var(--sel), var(--sel)) 0 100% / 8px 8px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 100% / 8px 8px no-repeat;
-  margin: -4px; background-origin: border-box; }
-.sel::after { content: "H1 · Archivo 600 · 92"; position: absolute; left: -0.06em; bottom: calc(100% + 0.08em); margin-left: -4px; padding: 3px 6px; border-radius: var(--r-sm); background: var(--accent); color: #fff;
-  font: 500 11px/1.2 var(--font-mono); letter-spacing: 0; white-space: nowrap; }
-.hero__lead { max-width: 38ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero__meta { margin-bottom: 16px; font: 400 12px/1.4 var(--font-mono); color: var(--faint); }
 
 /* ---------- 2. the run log ---------- */
 .log__file { display: flex; align-items: center; gap: 10px; font: 400 13px/1.4 var(--font-mono); color: var(--muted); white-space: nowrap; }
@@ -425,6 +422,8 @@ main { counter-reset: sec; }
 /* ---------- 7. sources ---------- */
 .srcs { border-top: 1px solid var(--line-strong); }
 .srcs__group { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); padding-block: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+.head__lede { max-width: 36ch; margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.srcs__head { align-self: start; position: sticky; top: calc(var(--nav) + 32px); }
 .srcs__head h3 { margin-bottom: 8px; font: 500 22px/1.2 var(--font-display); letter-spacing: -0.015em; }
 .srcs__head p { max-width: 34ch; font-size: 15px; color: var(--muted); }
 .srcs__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
@@ -488,19 +487,15 @@ main { counter-reset: sec; }
   .flow__node--out { grid-column: 1 / -1; grid-row: 2; justify-self: end; width: min(100%, 320px); }
 }
 @media (max-width: 900px) {
-  .hero__body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero__body { grid-template-columns: minmax(0, 1fr); row-gap: 32px; align-items: start; }
   .hero h1 { grid-column: 1; grid-row: 1; }
-  .hero__side { grid-column: 1; grid-row: 2; padding-top: 0; }
-  .cursor--you { display: none; }
-  .hero__wall { height: clamp(380px, 62vw, 560px); }
-  .t-before { --x: 5%; --y: 14%; --w: 42%; }
-  .t-a { --x: 52%; --y: 12%; --w: 40%; }
-  .t-b { --x: 8%; --y: 62%; --w: 32%; }
-  .t-c { --x: 50%; --y: 64%; --w: 30%; }
-  .t-pb { --x: 85%; --y: 58%; --w: 10%; }
-  .t-fc, .t-pa { display: none; }
-  .redline { left: 47%; width: 5%; top: 26%; }
-  .comment { left: 20%; top: 44%; }
+  .hero__side { grid-column: 1; grid-row: 2; padding-bottom: 0; }
+  .hero__wall { height: calc(52px + 56vw + 28px); }
+  .t-before { --x: 7cqw; --y: 0cqw; --w: 42cqw; }
+  .t-c { --x: 54cqw; --y: 0cqw; --w: 42cqw; }
+  .t-b { --x: 7cqw; --y: 30cqw; --w: 42cqw; }
+  .t-a { --x: 54cqw; --y: 30cqw; --w: 42cqw; }
+  .redline, .comment, .cursor { display: none; }
   .nav__links, .nav__gh { display: none; }
   .nav__toggle { display: block; }
   .head--split { flex-direction: column; align-items: flex-start; }
@@ -523,24 +518,22 @@ main { counter-reset: sec; }
   .files__tree button span { display: none; }
   .files__tree button[aria-selected="true"]::before { left: 16px; right: 16px; top: auto; bottom: 4px; width: auto; height: 2px; }
   .srcs__group { grid-template-columns: minmax(0, 1fr); }
+  .srcs__head { position: static; }
   .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot__grid > .nav__logo { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
-  .hero__wall { height: 128vw; }
-  .t-before { --x: 9%; --y: 9%; --w: 62%; }
-  .t-a { --x: 30%; --y: 41%; --w: 62%; }
-  .t-b { --x: 9%; --y: 75%; --w: 44%; }
-  .t-c, .t-pb, .redline { display: none; }
-  .comment { left: 34%; top: 27%; max-width: 200px; font-size: 12px; }
-  .cursor--agent span { display: none; }
-  .hero h1 { font-size: clamp(36px, 10.4vw, 52px); }
-  .t-a .tile__in::after { display: none; }
+  .hero { padding-top: calc(var(--nav) + 40px); }
+  .hero__wall { height: calc(52px + 56vw + 24px); }
+  .tile figcaption { font-size: 11px; }
+  .t-c .tile__in::after { display: none; }
   .sel::after { font-size: 10px; }
   :root { --nav: 56px; }
   .nav .btn--sm { display: none; }
   .menu__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero h1 { font-size: clamp(44px, 12.4vw, 60px); }
+  .head__lede { font-size: 15px; }
+  .srcs__head { position: static; }
   .hero__lead, .lead { font-size: 17px; }
   .hero__actions .btn { flex: 1 1 auto; }
   .cmp img { object-position: left top; }
