@@ -92,7 +92,7 @@ test("the full ladder falls through to static when no browser is found, and reco
   const out = tmpDir();
   const r = run("inspect-ref.mjs", ["--url", join(FIX, "match/ref.html"), "--out", out, "--name", "R01", "--widths", "1440"], { DRC_ENGINE: "", DRC_BROWSER: "none" });
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, /engine: static \(fell back past .*cdp: no Chrome, Edge or Chromium found; cli: no Chrome, Edge or Chromium found\)/);
+  assert.match(r.out, /engine: static \(fell back past .*cdp: (no Chrome, Edge or Chromium found|Node v\d+[^;]* has no built-in WebSocket[^;]*); cli: no Chrome, Edge or Chromium found\)/);
   const j = JSON.parse(readFileSync(join(out, "R01.inspect.json"), "utf8"));
   assert.equal(j.engine, "static");
   assert.deepEqual(j.fallbacks.map((f) => f.engine), ["playwright", "cdp", "cli"]);
