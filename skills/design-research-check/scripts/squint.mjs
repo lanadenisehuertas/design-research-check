@@ -72,10 +72,44 @@ for (let k = 0; k < lum.length; k++) {
   sat[k] = mx === 0 ? 0 : (mx - mn) / mx;
 }
 // 2. salience: how far a region is from its wide surroundings, in lightness and colour
-const wide = Math.max(4, Math.round(gw / 8));
-const lumBg = blur(lum, wide), satBg = blur(sat, wide);
+// (centre-surround: a white button on a purple band stands out from the band, not from the whole page)
+// The surround is a median, not a mean: a small bright element does not leak into its neighbours' surround, so the
+// ring lands on the button, not in a halo beside it.
+function median(src, rad) {
+  const out = new Float32Array(src.length), win = [];
+  for (let y = 0; y < gh; y++)
+    for (let x = 0; x < gw; x++) {
+      win.length = 0;
+      for (let yy = Math.max(0, y - rad); yy <= Math.min(gh - 1, y + rad); yy += 2)
+        for (let xx = Math.max(0, x - rad); xx <= Math.min(gw - 1, x + rad); xx += 2) win.push(src[yy * gw + xx]);
+      win.sort((a, b) => a - b);
+      out[y * gw + x] = win[win.length >> 1];
+    }
+  return out;
+}
+const wide = Math.max(3, Math.round(gw / 12));
+const bg = { r: median(sq.r, wide), g: median(sq.g, wide), b: median(sq.b, wide) };
+const satBg = median(sat, wide);
 const sal = new Float32Array(lum.length);
-for (let k = 0; k < sal.length; k++) sal[k] = Math.abs(lum[k] - lumBg[k]) / 255 + 0.6 * Math.max(0, sat[k] - satBg[k]);
+// Two scales: against the local surround (a button on a band), and against the frame's dominant field (a big
+// white headline over a dark photograph, which fills its own surround).
+const med = (a) => Float32Array.from(a).sort()[a.length >> 1];
+const field = { r: med(sq.r), g: med(sq.g), b: med(sq.b) };
+for (let k = 0; k < sal.length; k++) {
+  const local = Math.hypot(sq.r[k] - bg.r[k], sq.g[k] - bg.g[k], sq.b[k] - bg.b[k]) / 441.7;
+  const global = Math.hypot(sq.r[k] - field.r, sq.g[k] - field.g, sq.b[k] - field.b) / 441.7;
+  sal[k] = 0.45 * local + 0.55 * global + 0.15 * Math.max(0, sat[k] - satBg[k]);
+}
+// A band that runs the full width (a nav bar, a footer strip, a section edge) reads as structure, not as a focal
+// point, so take each row's median out (a band is salient across most of the row; a button or a headline is not).
+// The frame border has one-sided surroundings, so fade it out too.
+for (let y = 0; y < gh; y++) {
+  const row = Array.from(sal.subarray(y * gw, (y + 1) * gw)).sort((a, b) => a - b);
+  const m = row[Math.floor(gw / 2)];
+  for (let x = 0; x < gw; x++) sal[y * gw + x] = Math.max(0, sal[y * gw + x] - m);
+}
+const edge = (i, n) => Math.min(1, Math.min(i, n - 1 - i) / Math.max(1, n * 0.08));
+for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) sal[y * gw + x] *= Math.min(edge(x, gw), edge(y, gh));
 const salS = blur(sal, 2);
 // 3. three peaks with suppression
 const zones = [];

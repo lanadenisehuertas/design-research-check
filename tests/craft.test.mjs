@@ -72,6 +72,18 @@ test("squint puts zone 1 on the one strong mass and writes the ringed image", ()
   assert.ok(readPngSize(readFileSync(out)).width > 0);
 });
 
+test("squint rings a small button on a full-width band, not the band or a halo beside it", () => {
+  const dir = tmpDir();
+  const src = join(dir, "band.png");
+  writeFileSync(src, encodeRgba(1440, 760, (x, y) => {
+    if (x > 640 && x < 800 && y > 350 && y < 400) return [255, 255, 255, 255];
+    if (y > 66 && y < 520) return [130, 100, 240, 255];
+    return [248, 248, 250, 255];
+  }));
+  const res = JSON.parse(run("squint.mjs", [src, "--out", join(dir, "s.png"), "--fold", "0"]).stdout);
+  assert.ok(Math.abs(res.zones[0].x - 50) < 4 && Math.abs(res.zones[0].y - 49.3) < 4, JSON.stringify(res.zones[0]));
+});
+
 test("squint warns when nothing dominates", () => {
   const dir = tmpDir();
   const src = join(dir, "flat.png");
