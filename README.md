@@ -24,6 +24,16 @@ Give it a link or a screenshot and say "make it like this". It opens the referen
 
 Your words, photographs, logo and brand colours stay yours. It never copies a reference's logo, artwork, photography or copy, and takes component code only from libraries whose licence allows it.
 
+## It works like a designer, not a template
+
+Most agents know one look. This skill carries the knowledge a senior designer brings to a brief, and checks it on the render:
+
+- **47 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
+- **Typesetting, measured.** `check-type` reads the rendered lines: one-word last lines on headings, measure over 75 characters, cramped leading, a flat type scale, straight quotes, double hyphens, untracked capitals, proportional figures in tables.
+- **The squint test.** `squint` blurs the render and rings the three places the eye goes first. If the strongest pull is a decoration instead of the product or the headline, the hierarchy is wrong, and the run says so.
+- **A crit, not a pat on the back.** Every proposal is scored on concept, hierarchy, scale contrast, tension, space, typographic colour, image direction and craft, with evidence for each score.
+- **A case study at the end.** `build-case-study` turns the run into a portfolio page: the brief, the research wall, the directions, the type and colour system, before and after, and every decision traced to its sources.
+
 ## What this skill does instead
 
 1. **Brief.** Reads your project and writes down the facts, the voice and what must stay. Specific copy comes from facts, so every headline has to use one.
@@ -72,6 +82,7 @@ Everything lands in `design-research-check/<run-id>/` in your project:
 - **`art-direction.md`**: one card per proposal: the concept, the graphic device, type, colour, images, the signature moment and a critique against the references.
 - **`proposals/`**: two or three directions, rendered at desktop and mobile widths.
 - **`compare.html`**: your page before and after, side by side.
+- **`case-study.html`**: the whole run presented as a portfolio case study, built only from the run's own files.
 - **`references.json`**: every source, and whether it was actually looked at or only found.
 - The brief, the design spec (each decision cites the references behind it) and a verification report.
 
@@ -135,6 +146,10 @@ Node 20 or later, no dependencies, in `skills/design-research-check/scripts/`. T
 | `capture-refs` | Download a batch of reference images and write the ledger entries |
 | `annotate-refs` | Record what the agent saw in each image |
 | `check-run` | The completion gate |
+| `style-match` | Find the genre entries in the style atlas that match the user's words |
+| `check-type` | Check the rendered typesetting: widows, measure, leading, scale, tracking, punctuation, figures |
+| `squint` | Blur a render and ring the three strongest focal zones |
+| `build-case-study` | Turn a finished run into a portfolio case study page |
 
 Also: `new-run`, `save-image`, `merge-shards`, `validate-ledger`, `check-claims`, `scan-outbound`, `build-board`, `build-compare`, `detect-capabilities`, `build-standalone`.
 

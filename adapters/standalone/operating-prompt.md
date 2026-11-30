@@ -44,7 +44,7 @@ A short aesthetic request on an existing project **is** the authorization to red
 **Never hand-write tooling.** Fetching images, reading og:image, writing ledger entries, rendering, auditing and drift checks all have helpers below. Earlier runs lost minutes writing their own fetchers and ledger builders.
 
 ## Match mode (rebuild what the reference shows)
-Other tools treat a reference as a mood and return something "inspired by" it. Match mode rebuilds what the reference shows (layout, proportions, type scale, spacing, components and motion), measured in a real browser and scored against the build. Do this instead of steps 5 to 9; full procedure in `references/match.md`.
+Most generators return something "inspired by" a reference. Match mode rebuilds what the reference shows (layout, proportions, type scale, spacing, components and motion), measured in a real browser and scored against the build. Do this instead of steps 5 to 9; full procedure in `references/match.md`.
 1. `new-run.mjs --mode match --depth standard`; the brief (step 3) with the user's references as `user_provided` ledger entries. Measure each link with `inspect-ref.mjs --url <url> --out "$RUN/refs" --name R01` (first screens, entrance and scroll filmstrips, type roles, spacing, radii, grid, sections, and every animation's duration, delay and easing), and look at every frame.
 2. Find relatives for what the reference leaves out (the creator's other work, the live product, the same pattern on Mobbin, Behance, Dribbble or Cosmos, the component in `references/component-sources.md`). Fill `match-spec.md` element by element with measured values, and `## Motion` with every movement's numbers. Build to it with the user's content.
 3. `compare-ref.mjs --ref "$RUN/refs/R01.inspect.json" --build <page> --out "$RUN/match" --name R01` scores the match (threshold 80) beside a side-by-side. Fix each miss or list it under `## Deviations` with a reason, then `check-run.mjs "$RUN" --mode match`. The words, photographs, logo and brand colours stay the user's; component code comes only from a library whose licence allows it.
@@ -77,7 +77,7 @@ If earlier runs exist in `<project-root>/design-research-check/`, read their `br
 
 1. Infer the brief from the repo and conversation: product, audience, main task, scope (default: the main page plus one representative inner page), brand assets, constraints, what must be preserved (forms, links, analytics, logic). Ask nothing unless a missing fact blocks the work. At most three questions, in one message.
 2. Fill the **Assumptions** block. Mark each item `assumed` or `stated`. Fill the **Fact sheet** (what it is, who buys it, the alternative, the real difference, numbers with a source, odd true details, one honest limit, the main action) and the **Voice card** (register, person, house words, never-words). Generic copy comes from missing facts, not from bad style, so every headline later must use a fact from this sheet. Apply the **rival-name test**: if a competitor's name can be swapped into a line and it still reads true, the line says nothing; rewrite it.
-3. Turn the request into **three testable aesthetic hypotheses**, each as concrete visual claims (type, grid, palette, imagery, density, motion), not adjectives.
+3. Turn the request into **three testable aesthetic hypotheses**, each as concrete visual claims (type, grid, palette, imagery, density, motion), not adjectives. If the user names a genre, era, movement or designer ("Swiss", "Y2K", "like a 90s rave flyer"), run `style-match.mjs "<their words>"` and build from the matched entries of `references/styles.md` (47 genres): their logic, study list and query seeds, never only their costume.
 4. Baseline (redesign and review; research too if a UI exists): screenshot the main routes into `baseline/` (this also writes `baseline/<route>.audit.json`), then look at the images. Run `node "$SKILL_DIR/scripts/detect-slop.mjs" <project source folders> --out "$RUN/baseline/slop.json"`. It lists AI-default tells with file and line: purple gradients, gradient text, emoji icons, stock copy, glass panels, glows, three equal cards, pill-shaped everything, default-sans-only type, a centered hero, decorative effect components, stock sentence frames ("where X meets Y"), placeholders, unsourced proof figures and fade-in-on-scroll. List concrete problems as `P1`, `P2`..., with what, where and why each misses the brief, using the slop scan, the audit file (contrast, horizontal overflow, missing alt text and labels, zoom, focus and touch targets, with severity) and the screenshots, not adjectives. If the screenshot could not audit (remote page), run `audit-ui.mjs --url <page> --out "$RUN/baseline/audit.json"` on your own pages only. Note uncommitted changes in the project so they survive.
 
 ## 4. Research -> `queries.md`, `refs/`, `references.json`
@@ -116,9 +116,9 @@ One line per decision: `- **D3** <decision> [refs: R02, R07]`. Cite at least one
 
 ## 8. Art direction and proposals -> `art-direction.md`, `proposals/*.html`, rendered PNGs
 
-**First, art-direct like a graphic designer.** A page can pass every check and still read as a clean template: a headline, a paragraph, two buttons, a grid of boxes. The bar is a page that could be a case study on Behance. Before writing HTML, fill one card per proposal in `art-direction.md` (template in the run folder): a **concept** in one sentence built from a fact (not adjectives: "clean, modern, premium" is not a concept), an **anchor**: one real, shipped reference the proposal is built to, measured with `inspect-ref.mjs` and scored with `compare-ref.mjs` (70 or more; three proposals, three anchors; its logo, artwork, photos and words are never taken), a **graphic device** made for this business that carries information (the product shot like a packshot, an origin list, a spec table, a map), **type** with real scale contrast (the largest first-screen text at least 3x the body), **colour** assigned to meaning, **images** of the work, the product or the place (the client's, licensed stand-ins or drawn for the proposal; never mood pictures), a **composition** with one deliberate break, a **signature** someone would screenshot, and at least three inspected **refs**. The three proposals differ in concept first: one built on the product, one on a fact, one on how people choose. After the first render, put each render beside its strongest references and write the **critique** line: where it is weaker and what you changed. The gate checks every card. Details: `references/art-direction.md`.
+**First, art-direct like a graphic designer.** A page can pass every check and still read as a clean template: a headline, a paragraph, two buttons, a grid of boxes. The bar is a page that could be a case study on Behance. Before writing HTML, fill one card per proposal in `art-direction.md` (template in the run folder): a **concept** in one sentence built from a fact (not adjectives: "clean, modern, premium" is not a concept), an **anchor**: one real, shipped reference the proposal is built to, measured with `inspect-ref.mjs` and scored with `compare-ref.mjs` (70 or more; three proposals, three anchors; its logo, artwork, photos and words are never taken), a **graphic device** made for this business that carries information (the product shot like a packshot, an origin list, a spec table, a map), **type** with real scale contrast (the largest first-screen text at least 3x the body), **colour** assigned to meaning, **images** of the work, the product or the place (the client's, licensed stand-ins or drawn for the proposal; never mood pictures), a **composition** with one deliberate break, a **signature** someone would screenshot, and at least three inspected **refs**. The three proposals differ in concept first: one built on the product, one on a fact, one on how people choose. After the first render, put each render beside its strongest references and write the **critique** line: run `squint.mjs` on the 1440 render (is zone 1 what matters most?), score it with the rubric in `references/critique.md`, and say where it is weaker and what you changed. Finish details with `references/craft.md`. The gate checks every card. Details: `references/art-direction.md`.
 
-Then build two or three self-contained HTML/CSS proposals in `proposals/` (two at depth `quick`) using the user's real content, logo and brand. Vary composition, hierarchy and art direction, not just color. Render each with `screenshot.mjs --url "$RUN/proposals/<x>.html" --out "$RUN/proposals" --name <x>` where `<x>` is the file name (`a`, `b`, `c`). That writes the 1440 and 390 renders and `proposals/<x>.audit.json`. Look at every image. Fix every critical finding it prints, re-render, and repeat until none are left. The gate fails a proposal with a critical finding unless `waivers.json` waives it with a reason (at most five waivers per run). Proposals must differ in concept, composition and primary font, not only color. A first screen with no picture and no large type is flagged as `flat-first-screen`. Live runs shipped proposals with 1.07:1 text and 463px of overflow at mobile width, because eyeballing missed them. Generated images may support concept imagery only, labeled "generated concept". They never enter the ledger. Details: `references/proposals.md`.
+Then build two or three self-contained HTML/CSS proposals in `proposals/` (two at depth `quick`) using the user's real content, logo and brand. Vary composition, hierarchy and art direction, not just color. Render each with `screenshot.mjs --url "$RUN/proposals/<x>.html" --out "$RUN/proposals" --name <x>` where `<x>` is the file name (`a`, `b`, `c`). That writes the 1440 and 390 renders and `proposals/<x>.audit.json`; also run `check-type.mjs --url <page> --out "$RUN/proposals/<x>.type.json"` (widows, measure, leading, scale, punctuation). Look at every image. Fix every critical finding it prints, re-render, and repeat until none are left. The gate fails a proposal with a critical finding unless `waivers.json` waives it with a reason (at most five waivers per run). Proposals must differ in concept, composition and primary font, not only color. A first screen with no picture and no large type is flagged as `flat-first-screen`. Live runs shipped proposals with 1.07:1 text and 463px of overflow at mobile width, because eyeballing missed them. Generated images may support concept imagery only, labeled "generated concept". They never enter the ledger. Details: `references/proposals.md`.
 - `preview-first`: show the board, the renders and the recommendation, then **stop and wait** for the user's choice.
 - `research`: run step 10 with `--mode research`, then give the final response. Do not edit the app.
 - `auto` redesign: state the chosen direction and why, and continue.
@@ -130,7 +130,7 @@ Then build two or three self-contained HTML/CSS proposals in `proposals/` (two a
 3. Run the project's checks. Screenshot the result at the baseline routes with `--widths 1440,768,390` into `final/` (this also writes `final/<route>.audit.json`), look at each image, and compare with the chosen proposal and the baseline. Test the key task (for example submit the form).
    Fix every critical audit finding, or waive it in `RUN/waivers.json` as `{ "check": "<id>", "target": "<file or selector>", "reason": "<why>" }` (at most five per run). Major findings: fix or justify in `verification.md`.
    Run `detect-slop.mjs <same folders> --out "$RUN/final/slop.json" --compare "$RUN/baseline/slop.json"`. Every remaining or new tell needs a reason in `verification.md` (for example "the brand color is violet"), or a fix.
-   Then run `node "$SKILL_DIR/scripts/build-compare.mjs" "$RUN"` to write `compare.html`, the before/after page.
+   Run `check-type.mjs` on the final page too. Then run `build-compare.mjs "$RUN"` (`compare.html`, before/after) and `build-case-study.mjs "$RUN"` (`case-study.html`: the run presented as a portfolio case study).
    Record `pass`, `partial`, `fail` or `not tested` with evidence in `verification.md`. Fix material failures. At most two correction cycles (one at depth `quick`). Details: `references/verify.md`.
 4. **Persist the design system, so the next page does not drift.**
    1. Copy `$SKILL_DIR/templates/design-system.md` to `<project-root>/design-system.md` (or update the existing one) and fill it from the final spec: direction, the ```json tokens block (every color and primary font family the code uses), contrast pairs, spacing, layout, component states, do and do-not. For a page that deviates, add a `## Page: <name>` section.
@@ -142,7 +142,7 @@ Then build two or three self-contained HTML/CSS proposals in `proposals/` (two a
 
 Run `node "$SKILL_DIR/scripts/check-run.mjs" "$RUN" --mode <research|review|audit|redesign> --depth <depth>` (add `--no-render` only if rendering was impossible, and say so). It checks the run folder for every deliverable. **If it fails, go back and do the missing work.** Do not end the run with a failing gate, unless you report exactly which check failed and why it could not be met.
 
-Then give the final response: assumptions and how to redirect in one sentence; what missed the brief and what changed; the chosen direction and why; paths to the board, proposal renders and `compare.html`; the AI-tell score before and after; audit findings fixed; that `design-system.md` now guides later pages (and where the pointer was written); the most influential sources; coverage numbers from the ledger; checks run; limitations. Keep it short. The detail lives in `RUN`. Format: `references/final-response.md`.
+Then give the final response: assumptions and how to redirect in one sentence; what missed the brief and what changed; the chosen direction and why; paths to the board, proposal renders, `compare.html` and `case-study.html`; the AI-tell score before and after; audit findings fixed; that `design-system.md` now guides later pages (and where the pointer was written); the most influential sources; coverage numbers from the ledger; checks run; limitations. Keep it short. The detail lives in `RUN`. Format: `references/final-response.md`.
 
 ## Never
 
@@ -648,6 +648,613 @@ Every decision is one line in this exact form so it can be checked:
 
 ---
 
+# Style atlas: reading and building any visual genre
+
+Users name styles loosely: "make it feel like a 90s rave flyer", "Swiss", "Y2K but classy", "like a Japanese
+bookshop", "quiet luxury". A senior designer hears a genre with rules behind it: a period, a set of type families,
+a grid, a palette logic, an image treatment, a way of moving. This file is that knowledge, so a genre request turns
+into testable hypotheses and good queries instead of a costume.
+
+Find the entry with `node "$SKILL_DIR/scripts/style-match.mjs" "<the user's words>"`. It ranks entries by the words
+in each **Words** line and prints the best two or three in full. Then:
+
+1. **Name the genre and the period** in `brief.md` under the hypotheses, in the entry's terms, not the user's adjective.
+2. **Turn the entry into hypotheses.** Each of **Type**, **Grid**, **Colour**, **Image** and **Motion** becomes a
+   concrete claim to test against references ("flush-left grotesk on a 6-column modular grid, one red").
+3. **Search with the seeds**, plus the entry's **Study** list: the canonical makers and works. Look at originals
+   (posters, books, sleeves, packaging), not only web pages built in the style. A genre learned only from other
+   websites comes back as their average.
+4. **Translate, do not costume.** Keep the genre's *logic* (why the grid is strict, why the colour is flat, why the
+   type is that big) and apply it to the client's facts. Period props (fake paper texture, scanlines, chrome) are
+   seasoning at most. The **Costume** line lists what turns a genre into a theme-park version.
+5. **Blend honestly.** Two genres can share a page only if one is the structure and the other is detail ("Swiss grid,
+   risograph colour"). Write which is which in the art-direction card. Three genres is a collage.
+6. **Keep the checks.** A genre never excuses low contrast, unreadable type, missing labels or hidden content.
+   Period-correct is not a waiver: a brutalist page still needs 4.5:1 text and a visible focus ring.
+
+Fonts named here are free stand-ins (Google Fonts unless marked) chosen for character, not exact revivals. Say
+"stand-in" in the spec. If the brand owns a licensed face, use it.
+
+---
+
+## Movements and print history
+
+### Swiss / International Typographic Style (1950s to 70s)
+- **Words:** swiss, international, helvetica, grid, modernist, objective, rational, poster, zurich, basel, clean grid
+- **Reads as:** objective information set on a visible mathematical grid; type as the main image.
+- **Type:** one neo-grotesk in two or three weights (Inter, Inter Tight, Archivo; licensed: Helvetica Now, Neue Haas Unica). Flush left, ragged right, never centred. Tight leading on display (0.9 to 1.0), large size jumps.
+- **Grid:** modular grid of 4 to 8 columns and matching rows; every edge lands on a line. Asymmetric layout with deliberate white space.
+- **Colour:** white or off-white, black, one signal colour (red, orange or blue) used for one thing.
+- **Image:** black-and-white photography, cut out or cropped hard; diagrams and numerals as images.
+- **Motion:** none, or hard cuts and grid-aligned slides; nothing eases in softly for long.
+- **Study:** Josef Müller-Brockmann (concert posters, *Grid Systems in Graphic Design*), Armin Hofmann, Emil Ruder, Karl Gerstner, Wim Crouwel.
+- **Seeds:** `swiss style poster grid`, `international typographic style layout`, `modular grid editorial design`, `muller-brockmann poster`.
+- **Costume:** Helvetica centred on a white page with no grid; red for decoration everywhere.
+
+### Bauhaus (1919 to 1933)
+- **Words:** bauhaus, geometric, primary colours, circle square triangle, constructive, functional, dessau
+- **Reads as:** primary shapes and primary colours composed as structure; type built from geometry.
+- **Type:** geometric sans (Jost, Josefin Sans; licensed: Futura PT). Bauhaus revival faces for display only. Lowercase-only headlines are period-correct.
+- **Grid:** strong diagonals and right angles; blocks of colour as layout zones.
+- **Colour:** red, yellow, blue, black on cream or white. Flat, no gradients.
+- **Image:** shapes, photomontage, product photographed as an object.
+- **Motion:** shapes sliding into position along an axis, rotation by 90 degrees.
+- **Study:** Herbert Bayer (universal alphabet), László Moholy-Nagy, Joost Schmidt, Bauhaus exhibition posters 1923.
+- **Seeds:** `bauhaus poster geometric`, `bauhaus typography layout`, `primary colour geometric brand identity`.
+- **Costume:** a circle, a square and a triangle pasted in a corner of an otherwise generic page.
+
+### Constructivism (1917 to 1930s)
+- **Words:** constructivist, russian avant-garde, propaganda, diagonal, red black, photomontage, rodchenko
+- **Reads as:** urgent diagonals, heavy condensed type, red and black, photomontage.
+- **Type:** heavy condensed sans and slab caps (Anton, Oswald, Big Shoulders Display, Alfa Slab One). Words set on angles.
+- **Grid:** dynamic diagonal axes (often 15 to 45 degrees), overlapping planes.
+- **Colour:** red, black, paper cream. Nothing else.
+- **Image:** high-contrast photomontage, cut figures, halftone.
+- **Motion:** fast diagonal wipes, type slamming in on its axis.
+- **Study:** Alexander Rodchenko, El Lissitzky (*Beat the Whites with the Red Wedge*), Stenberg brothers film posters.
+- **Seeds:** `constructivist poster typography`, `russian avant-garde graphic design`, `diagonal red black poster layout`.
+- **Costume:** red stars and fists with no structure; propaganda pastiche for a coffee brand.
+
+### Art Nouveau (1890 to 1910)
+- **Words:** art nouveau, organic, ornamental, mucha, whiplash, botanical, belle epoque, flowing
+- **Reads as:** flowing botanical line, framed panels, hand-drawn lettering integrated with image.
+- **Type:** decorative display with soft stems (Cormorant, Italiana for elegance; avoid novelty "nouveau" fonts for body). Body in a classic serif.
+- **Grid:** symmetrical framed panels, arched tops, ornamental borders.
+- **Colour:** muted sage, ochre, dusty rose, gold, cream.
+- **Image:** illustrated figures and plants; the frame is part of the image.
+- **Motion:** slow line-drawing reveals along the curves.
+- **Study:** Alphonse Mucha, Henri de Toulouse-Lautrec posters, Hector Guimard Métro entrances.
+- **Seeds:** `art nouveau poster`, `art nouveau packaging label`, `botanical ornamental frame illustration`.
+- **Costume:** a swirly font on a stock flower photo.
+
+### Art Deco (1920s to 30s)
+- **Words:** art deco, gatsby, 1920s, geometric luxury, gold black, deco, streamline, hotel, cocktail
+- **Reads as:** symmetrical geometry, stepped forms, fans and sunbursts, tall thin capitals, gold on dark.
+- **Type:** high-waisted geometric display caps (Poiret One, Limelight, Marcellus, Cinzel for inscriptions), wide tracking on small caps.
+- **Grid:** strict symmetry, central axis, stepped and tiered frames.
+- **Colour:** black or deep green or navy, metallic gold or brass (as flat ochre, not shiny gradient), cream.
+- **Image:** linear illustration, sunbursts, fans, chevrons; architecture.
+- **Motion:** symmetrical reveals from the centre, line patterns drawing outward.
+- **Study:** A. M. Cassandre (*Normandie*, *Nord Express*), Chrysler Building details, Erté.
+- **Seeds:** `art deco poster`, `art deco packaging gold black`, `art deco hotel branding`, `deco sunburst pattern`.
+- **Costume:** gold gradient text and a "Gatsby" party font.
+
+### Mid-century modern (1945 to 1965)
+- **Words:** mid-century, midcentury, 50s, 60s, atomic, eames, retro modern, saul bass, jazz cover
+- **Reads as:** playful flat shapes, cut-paper illustration, warm muted palette, confident simple type.
+- **Type:** grotesks and quirky geometric display (Work Sans, Josefin Sans, Fraunces soft for warmth; hand-cut lettering).
+- **Grid:** loose asymmetric compositions; shapes overlap with print misregistration.
+- **Colour:** mustard, teal, burnt orange, olive, off-white; two or three inks.
+- **Image:** cut-paper shapes, simple figures, textured fills.
+- **Motion:** shapes pop and settle with a short overshoot (a title sequence feel).
+- **Study:** Saul Bass title sequences, Paul Rand, Alvin Lustig book covers, Blue Note sleeves (Reid Miles), Charley Harper.
+- **Seeds:** `mid century modern poster illustration`, `saul bass style title`, `1950s jazz album cover typography`.
+- **Costume:** a starburst clip-art and teal everywhere.
+
+### Psychedelic 60s
+- **Words:** psychedelic, 60s, hippie, fillmore, groovy, trippy, flower power, concert poster
+- **Reads as:** lettering that fills and warps to a shape, vibrating complementary colours.
+- **Type:** swelling display lettering (Shrikhand, Monoton for accents); for body, a plain grotesk so it stays readable.
+- **Grid:** centred, filled to the edges, letterforms as the composition.
+- **Colour:** complementary pairs at equal value (orange and blue, magenta and green). Use only on large display, never body text.
+- **Image:** illustration, op-art patterns, swirls.
+- **Motion:** slow hue or pattern drift; respect reduced motion strictly.
+- **Study:** Wes Wilson, Victor Moscoso, Bonnie MacLean Fillmore posters.
+- **Seeds:** `psychedelic concert poster lettering`, `60s fillmore poster`, `op art pattern poster`.
+- **Costume:** tie-dye backgrounds behind body text.
+
+### Punk and DIY zine (1976 to 90s)
+- **Words:** punk, zine, diy, xerox, photocopy, cut and paste, ransom note, collage, riot grrrl, flyer
+- **Reads as:** photocopied, cut, taped and stamped; urgency over polish.
+- **Type:** typewriter and stencil (Special Elite, Courier Prime), hand-written marker (Permanent Marker), mixed cut-out letters for one headline only.
+- **Grid:** rotated blocks, tape, overlaps; still one clear reading order.
+- **Colour:** black and white with one fluorescent or red spot.
+- **Image:** high-contrast xerox photos, halftone, scribbles.
+- **Motion:** stop-motion jitter at 8 to 12 fps for one element; nothing smooth.
+- **Study:** Jamie Reid (Sex Pistols), Linder Sterling, *Sniffin' Glue*, Raymond Pettibon flyers.
+- **Seeds:** `punk zine layout`, `xerox flyer design`, `cut and paste collage typography`, `riso zine spread`.
+- **Costume:** a "grunge" texture overlay on a tidy SaaS layout.
+
+### New Wave and 90s grunge type
+- **Words:** 90s, ray gun, david carson, grunge type, new wave, deconstructed, emigre, experimental typography
+- **Reads as:** layered, broken, overlapping type that still rewards reading; texture as content.
+- **Type:** mixed families and sizes in one line, distressed faces sparingly (Rubik Glitch for one word); body stays clean.
+- **Grid:** visible layers, text set over images, columns that collide.
+- **Colour:** dirty neutrals, film-photo colour, one acid accent.
+- **Image:** scanned textures, cropped photos, film grain.
+- **Motion:** layers sliding at different speeds; flickers kept rare.
+- **Study:** David Carson (*Ray Gun*), Emigre magazine (Zuzana Licko, Rudy VanderLans), Neville Brody (*The Face*), April Greiman.
+- **Seeds:** `david carson ray gun layout`, `emigre magazine typography`, `deconstructed typography poster`.
+- **Costume:** random rotation and a distressed font on everything, which reads as broken, not designed.
+
+### Memphis (1981 to 88)
+- **Words:** memphis, 80s, squiggle, confetti, sottsass, postmodern, bold pattern, playful 80s
+- **Reads as:** clashing patterns, squiggles, terrazzo, primary plus pastel, black outlines.
+- **Type:** geometric display (Righteous, Bungee, Syne) with a simple sans for text.
+- **Grid:** objects floating in space with hard shadows; tilted blocks.
+- **Colour:** pastel pink, mint, yellow, cobalt, black outline; patterns as fills.
+- **Image:** pattern tiles (squiggles, dots, grids), 3D primitive shapes.
+- **Motion:** shapes bobbing on loops; keep it to the decoration layer.
+- **Study:** Ettore Sottsass, Nathalie Du Pasquier patterns, Peter Shire.
+- **Seeds:** `memphis design pattern`, `memphis style poster 80s`, `postmodern pattern branding`.
+- **Costume:** confetti on a SaaS hero. (Not to be confused with "corporate Memphis", below.)
+
+### Risograph and screen print
+- **Words:** risograph, riso, screen print, overprint, two colour, spot colour, misregistration, print shop
+- **Reads as:** two or three flat spot inks overprinting, slight misregistration, grain.
+- **Type:** bold grotesk or rounded display (Archivo Black, Rubik, Epilogue); generous size.
+- **Grid:** simple poster grids; colour layers offset by 2 to 4px.
+- **Colour:** real riso inks: fluorescent pink, blue, yellow, green, with `mix-blend-mode: multiply` where layers cross.
+- **Image:** duotone or halftone photos, flat illustration.
+- **Motion:** layers sliding into register on load, once.
+- **Study:** riso print studios' editions, independent publishers' zines, screen-printed gig posters.
+- **Seeds:** `risograph print poster`, `riso zine layout two colour`, `screen print poster overprint`.
+- **Costume:** a noise overlay with no overprint logic.
+
+## Editorial, luxury and the book
+
+### Editorial magazine
+- **Words:** editorial, magazine, journal, publication, long read, story, feature, print-inspired
+- **Reads as:** a designed spread: large serif headline, deck, byline, drop cap, pull quote, captions, folios.
+- **Type:** expressive display serif (Instrument Serif, Playfair Display, Newsreader, Fraunces) with a readable text serif or grotesk. Small caps for kickers, old-style figures in text.
+- **Grid:** 12 columns with a text measure of 60 to 72 characters; images break the column; captions hang in the margin.
+- **Colour:** paper white, ink black, one section colour.
+- **Image:** commissioned-feeling photography, full-bleed openers, varied crops.
+- **Motion:** almost none; images reveal by crop, not fade.
+- **Study:** *The New York Times Magazine*, *Kinfolk*, *Apartamento*, *The Gentlewoman*, Bloomberg Businessweek covers.
+- **Seeds:** `editorial web design long read`, `magazine spread layout`, `editorial typography website`, `print inspired web layout`.
+- **Costume:** a serif heading on an otherwise card-based app layout.
+
+### Newspaper and broadsheet
+- **Words:** newspaper, broadsheet, gazette, news, columns, masthead, newsprint
+- **Reads as:** masthead, rules between columns, dense hierarchy of headlines.
+- **Type:** text serif (Libre Caslon Text, Old Standard TT, Source Serif) with condensed headline faces; blackletter only for a masthead.
+- **Grid:** 5 to 8 narrow columns with hairline column rules.
+- **Colour:** newsprint off-white, black, one spot.
+- **Image:** halftone photos with credits; charts.
+- **Motion:** none beyond page changes.
+- **Study:** *The Guardian* 2005 Berliner redesign, *Die Zeit*, historic front pages.
+- **Seeds:** `newspaper website layout columns`, `broadsheet front page typography`.
+- **Costume:** old-paper texture with no real hierarchy.
+
+### Luxury fashion
+- **Words:** luxury, fashion, couture, high end, maison, runway, vogue, haute, elegant, premium fashion
+- **Reads as:** enormous restraint: one huge image, tiny type, very wide tracking, a high-contrast Didone.
+- **Type:** Didone or high-contrast serif (Bodoni Moda, Playfair Display) for the wordmark and display; a light grotesk at 11 to 13px with 0.1 to 0.2em tracking for navigation.
+- **Grid:** full-bleed images, asymmetric placement, huge margins.
+- **Colour:** black, white, the photograph. No accent.
+- **Image:** campaign photography or video, full-bleed; product on a seamless backdrop.
+- **Motion:** slow cross-fades and image scale from 1.05 to 1; long, quiet.
+- **Study:** *Vogue* and *Harper's Bazaar* (Alexey Brodovitch), Peter Saville for fashion houses, Jil Sander and Celine campaigns.
+- **Seeds:** `luxury fashion website`, `fashion campaign web design`, `didone wordmark fashion brand`.
+- **Costume:** gold, script fonts and the word "exclusive".
+
+### Quiet luxury and minimal
+- **Words:** quiet luxury, minimal, minimalist, calm, refined, understated, considered, premium minimal
+- **Reads as:** few elements, perfect spacing, tactile neutrals, one material or object photographed well.
+- **Type:** one refined grotesk or a light serif (Manrope, Hanken Grotesk, Cormorant Garamond for display), modest sizes, generous leading.
+- **Grid:** wide margins, a strict baseline, long vertical rhythm.
+- **Colour:** stone, oat, clay, charcoal; contrast still at least 4.5:1 for text.
+- **Image:** material close-ups, soft daylight, shadows.
+- **Motion:** slow opacity and small translate, nothing playful.
+- **Study:** Aesop stores and print, Muji (Kenya Hara), Kinfolk.
+- **Seeds:** `minimal brand website`, `quiet luxury product page`, `japandi interior brand identity`.
+- **Costume:** beige everything with light-grey text that fails contrast.
+
+### The book: literary and classical
+- **Words:** bookish, literary, classical, library, scholarly, publisher, poetry, old style, academic
+- **Reads as:** a well-set book: classical serif, real italics, small caps, generous margins, folios.
+- **Type:** Garalde serif (EB Garamond, Cormorant Garamond, Libre Caslon Text) with true small caps, old-style figures, hanging punctuation.
+- **Grid:** manuscript grid, a single centred measure of 60 to 70 characters, canonical margins.
+- **Colour:** cream paper, warm black, red for rubrics only.
+- **Image:** engravings, scans, plates with captions.
+- **Motion:** page-turn quiet; none needed.
+- **Study:** Jan Tschichold's Penguin rules, Robert Bringhurst (*The Elements of Typographic Style*), Folio Society.
+- **Seeds:** `publisher website typography`, `book design layout classical`, `literary magazine web design`.
+- **Costume:** parchment texture and a calligraphic font.
+
+### Dark academia
+- **Words:** dark academia, gothic, library, scholarly dark, old money, oxford, moody classic
+- **Reads as:** a candle-lit library: deep greens and browns, classical serif, engravings.
+- **Type:** classical serifs (Cormorant, EB Garamond), blackletter for one mark only (UnifrakturMaguntia).
+- **Grid:** symmetrical, framed, centred titles.
+- **Colour:** bottle green, oxblood, tobacco brown, parchment, brass.
+- **Image:** still life, books, statues, warm low light.
+- **Motion:** slow fades.
+- **Study:** antiquarian book catalogues, museum collections pages.
+- **Seeds:** `dark academia branding`, `antique book typography layout`, `museum collection website`.
+- **Costume:** sepia filters on stock images.
+
+## Regional traditions (study the culture, not a stereotype)
+
+### Japanese minimal and editorial
+- **Words:** japanese, japan, tokyo, zen, wabi-sabi, muji, minimal japanese, vertical text, japandi
+- **Reads as:** precise grids, generous ma (space), mixed scripts, vertical type, small careful details.
+- **Type:** Mincho or Gothic for Japanese text (Shippori Mincho, Zen Kaku Gothic New, Noto Serif JP); pair with a light Latin grotesk. Vertical setting with `writing-mode: vertical-rl` for accents.
+- **Grid:** tight modular grids, small type in careful blocks, lots of air.
+- **Colour:** off-white, sumi black, one natural accent (vermilion, indigo).
+- **Image:** objects photographed simply, paper and material texture.
+- **Motion:** subtle, precise, often none.
+- **Study:** Kenya Hara (Muji), Ikko Tanaka, Japanese book covers and exhibition flyers (chirashi).
+- **Seeds:** `japanese graphic design poster`, `japanese editorial layout vertical type`, `chirashi flyer design`, `japanese website minimal`.
+- **Costume:** cherry blossoms, brush fonts and fake kanji. Never use script you cannot read; ask for real copy.
+
+### Scandinavian and Nordic
+- **Words:** scandinavian, nordic, scandi, danish, swedish, hygge, functional warm
+- **Reads as:** functional, light, warm wood and soft colour, friendly grotesk.
+- **Type:** humanist or friendly grotesk (Manrope, Work Sans, Instrument Sans).
+- **Grid:** simple, airy, product-led.
+- **Colour:** pale wood, soft white, muted blue, sage, one warm accent.
+- **Image:** daylight interiors and products.
+- **Motion:** gentle.
+- **Study:** Danish and Swedish design-store brands, Norwegian banknote and passport design.
+- **Seeds:** `scandinavian brand identity`, `nordic furniture website`, `danish design studio website`.
+- **Costume:** a pale palette with nothing made.
+
+### Swiss-German technical and industrial
+- **Words:** industrial, technical, engineering, spec sheet, manual, diagram, instrument, braun, dieter rams
+- **Reads as:** a product manual: numbered parts, specs, diagrams, a utilitarian palette.
+- **Type:** grotesk plus mono (IBM Plex Sans and Mono, Space Grotesk and Space Mono).
+- **Grid:** tables, callout lines, numbered references.
+- **Colour:** off-white, grey, black, signal orange or safety yellow.
+- **Image:** exploded diagrams, product on grey, technical drawing.
+- **Motion:** parts moving along construction lines.
+- **Study:** Dieter Rams and Braun manuals, Otl Aicher (Lufthansa, Munich 1972), Teenage Engineering manuals.
+- **Seeds:** `industrial design product manual layout`, `technical diagram poster`, `braun design typography`.
+- **Costume:** a fake blueprint background.
+
+## Digital eras
+
+### Web 1.0 and early net
+- **Words:** web 1.0, geocities, 90s web, early internet, netscape, html, hit counter, guestbook
+- **Reads as:** default HTML made with love: Times, blue underlined links, tables, tiled backgrounds, GIFs.
+- **Type:** Times New Roman, Arial, Courier, Comic Sans for irony only; system defaults are the point.
+- **Grid:** tables, centred content, horizontal rules, frames.
+- **Colour:** saturated web-safe colours, grey bevels.
+- **Image:** pixel GIFs, badges (88x31), under-construction signs.
+- **Motion:** marquee feel (use CSS, respect reduced motion), blinking very rarely.
+- **Study:** archived personal homepages (One Terabyte of Kilobyte Age, Cameron's World).
+- **Seeds:** `geocities style website`, `90s personal homepage design`, `web 1.0 aesthetic`.
+- **Costume:** for a real product, use it as an accent (a 404 page, a guestbook), not the main shop.
+
+### Y2K and chrome
+- **Words:** y2k, 2000s, chrome, futuristic 2000, millennium, cyber y2k, metallic, bubble, iridescent
+- **Reads as:** chrome and liquid metal, blobby 3D, translucent plastic, tech optimism.
+- **Type:** wide techno display (Michroma, Syne, Unbounded) with a clean sans.
+- **Grid:** centred hero objects, rounded panels, stickers.
+- **Colour:** silver, ice blue, lilac, lime; chrome is rendered as an image, not gradient text.
+- **Image:** 3D chrome objects, iridescent renders, translucent gadgets.
+- **Motion:** slow rotation of the hero object; reflective sweeps.
+- **Study:** early-2000s consumer electronics, Designers Republic, millennium music videos and packaging.
+- **Seeds:** `y2k graphic design chrome`, `y2k poster typography`, `chrome 3d type render`, `iridescent packaging`.
+- **Costume:** a purple-to-blue gradient with gradient text, which is an AI default, not Y2K.
+
+### Frutiger Aero (mid 2000s)
+- **Words:** frutiger aero, aero, glossy, aqua, bubbles, windows vista, skeuomorphic sky, eco tech
+- **Reads as:** glossy aqua, sky and grass, water droplets, humanist sans, optimistic tech.
+- **Type:** humanist sans (Frutiger, Myriad stand-ins: Hanken Grotesk, Source Sans 3).
+- **Grid:** soft rounded panels, centred.
+- **Colour:** sky blue, grass green, white, glass highlights.
+- **Image:** nature photography, bubbles, glossy icons.
+- **Motion:** soft floats.
+- **Study:** Windows Vista and 7 wallpapers, mid-2000s consumer tech ads.
+- **Seeds:** `frutiger aero aesthetic`, `aqua interface design`, `glossy 2000s ui`.
+- **Costume:** glassmorphism blur over a gradient, which is the 2020s AI default.
+
+### Skeuomorphic and tactile
+- **Words:** skeuomorphic, realistic ui, tactile, leather, ios 6, physical, knobs, textured interface
+- **Reads as:** controls that look like objects: depth, materials, lighting from one direction.
+- **Type:** system sans with embossed or engraved label treatments.
+- **Grid:** device-like panels.
+- **Colour:** material colours (leather, metal, paper, wood).
+- **Image:** rendered controls, real textures.
+- **Motion:** physical springs, knobs that turn.
+- **Study:** iOS 1 to 6 apps, hardware synthesizers, Teenage Engineering, audio plug-ins.
+- **Seeds:** `skeuomorphic ui design`, `tactile interface knobs`, `audio plugin interface design`.
+- **Costume:** a drop shadow on everything.
+
+### Vaporwave
+- **Words:** vaporwave, aesthetic, 80s mall, windows 95, statue, palm, retro digital, outrun pastel
+- **Reads as:** pastel pink and teal, classical busts, early CGI grids, Windows 95 chrome, Japanese text.
+- **Type:** wide sans and system UI faces, full-width characters.
+- **Grid:** retro window frames, perspective grid floor.
+- **Colour:** pastel pink, teal, lavender, sunset gradient as a background image only.
+- **Image:** marble statues, palms, early 3D.
+- **Motion:** VHS drift used sparingly.
+- **Study:** vaporwave album art (Floral Shoppe), early CGI.
+- **Seeds:** `vaporwave poster design`, `windows 95 aesthetic ui`, `retro 3d grid poster`.
+- **Costume:** works for music and culture; rarely right for a product that has to sell.
+
+### Pixel and 8-bit
+- **Words:** pixel, 8-bit, 16-bit, retro game, arcade, chiptune, sprite, nes, low res
+- **Reads as:** a game screen: pixel type on a strict pixel grid, limited palette, sprites.
+- **Type:** pixel faces (Press Start 2P, Silkscreen, VT323) for display and UI labels only; body in a readable sans at real size.
+- **Grid:** multiples of 8px; `image-rendering: pixelated` for sprites.
+- **Colour:** a fixed palette of 8 to 16 colours (NES, Game Boy greens, PICO-8).
+- **Image:** sprites, tile maps.
+- **Motion:** stepped animation (`steps()`), 2 to 4 frames.
+- **Study:** PICO-8 games, NES box art and manuals, modern indie games.
+- **Seeds:** `pixel art website`, `8-bit game ui design`, `retro game poster pixel`.
+- **Costume:** pixel font in long paragraphs.
+
+### Terminal and hacker
+- **Words:** terminal, hacker, cli, command line, monospace, matrix, green screen, console, developer
+- **Reads as:** a console: monospace, prompts, ASCII structure, one phosphor colour.
+- **Type:** monospace throughout or for structure (IBM Plex Mono, JetBrains Mono, Space Mono, VT323 for CRT).
+- **Grid:** character grid; widths in `ch`.
+- **Colour:** black or near-black, phosphor green or amber, one alert colour.
+- **Image:** ASCII diagrams, logs, real output.
+- **Motion:** typing at a believable speed, a blinking cursor (stops under reduced motion).
+- **Study:** man pages, classic terminals, TUI tools, demoscene.
+- **Seeds:** `terminal style website`, `cli tool landing page`, `ascii art web design`.
+- **Costume:** Matrix rain behind marketing copy.
+
+### Cyberpunk and sci-fi interface (FUI)
+- **Words:** cyberpunk, sci-fi, hud, futuristic ui, fui, blade runner, neon city, interface, mech, dystopian
+- **Reads as:** dense technical overlays: hairline frames, corner brackets, data labels, scan lines, one hot accent.
+- **Type:** condensed tech sans and mono (Rajdhani, Chakra Petch, Share Tech Mono, Orbitron for short labels).
+- **Grid:** frames within frames, angled corners (`clip-path`), dense annotation.
+- **Colour:** near-black, one hot accent (cyan, magenta, acid yellow), warning red.
+- **Image:** city at night, wireframes, telemetry.
+- **Motion:** brackets snapping onto targets, counters, scanning lines.
+- **Study:** Territory Studio film UI, Ash Thorp, *Blade Runner 2049* graphics, *Ghost in the Shell* interfaces.
+- **Seeds:** `fui interface design`, `sci-fi hud ui`, `cyberpunk poster typography`.
+- **Costume:** neon glow on every element (also an AI tell).
+
+## Contemporary web
+
+### Brutalist web
+- **Words:** brutalist, brutalism, raw, anti-design web, ugly on purpose, html raw, no styling
+- **Reads as:** exposed structure: default-looking type, visible borders, raw content, honest links.
+- **Type:** system serif or mono, large; underlined links.
+- **Grid:** raw stacked blocks, tables, borders of 1 to 4px.
+- **Colour:** white or one loud flat colour, black, link blue.
+- **Image:** unretouched, inline.
+- **Motion:** none, or abrupt.
+- **Study:** brutalistwebsites.com collection, artists' and studios' raw sites.
+- **Seeds:** `brutalist website`, `raw html design studio site`, `brutalist web typography`.
+- **Costume:** "brutalist" used as an excuse for broken spacing and missing states.
+
+### Neo-brutalism
+- **Words:** neo-brutalism, neubrutalism, thick borders, hard shadow, gumroad style, playful bold, offset shadow
+- **Reads as:** thick black outlines, hard offset shadows, flat saturated pastels, chunky type.
+- **Type:** heavy grotesk (Archivo Black, Space Grotesk bold, Lexend).
+- **Grid:** cards with 2 to 3px borders and 4 to 8px solid shadows; tilted stickers.
+- **Colour:** pastel yellow, pink, mint, lilac with black.
+- **Image:** flat illustrations, stickers, product UI in thick frames.
+- **Motion:** press moves the shadow (the button sinks 4px).
+- **Study:** indie product sites from 2021 onward; zine-like app UIs.
+- **Seeds:** `neubrutalism ui`, `neo brutalist website`, `thick border hard shadow ui`.
+- **Costume:** applied to a bank; check the brand can carry playful.
+
+### Bento and product grid
+- **Words:** bento, bento grid, apple style, feature grid, product tiles, keynote
+- **Reads as:** a grid of different-sized tiles, each one showing one feature with a real image or UI.
+- **Type:** one grotesk, strong size contrast between tile headline and caption.
+- **Grid:** 12-column with tiles of 3 to 4 different spans; every tile shows something specific.
+- **Colour:** neutral tiles with product colour inside them.
+- **Image:** real product renders and UI crops, never icons in boxes.
+- **Motion:** tiles reveal content on hover or scroll once.
+- **Study:** Apple product pages and keynotes, hardware launch pages.
+- **Seeds:** `bento grid website product`, `feature grid product page`.
+- **Costume:** six equal cards with icons, called "bento".
+
+### Dark product UI (developer and SaaS)
+- **Words:** dark mode, dev tool, saas dark, linear style, precise, technical product, sleek dark
+- **Reads as:** near-black surfaces in steps, hairline borders, crisp small type, the product UI as the hero.
+- **Type:** neutral grotesk (Inter, Geist from Vercel's open-source release, Manrope), 13 to 15px UI text, mono for code.
+- **Grid:** strict 8px spacing, 1px borders at low opacity.
+- **Colour:** three or four surface steps, one brand accent, no glow.
+- **Image:** real product screenshots, crisp, with a subtle frame.
+- **Motion:** fast and precise (150 to 250ms), keyboard-first.
+- **Study:** well-made developer tool sites and changelogs.
+- **Seeds:** `developer tool website dark`, `saas product page product screenshot hero`, `changelog page design`.
+- **Costume:** purple glow, gradient border, starfield.
+
+### Kinetic typography
+- **Words:** kinetic type, motion typography, moving type, animated text, type in motion, variable font
+- **Reads as:** type is the visual and the motion: words scale, stretch, scroll and respond.
+- **Type:** variable fonts with real axes (Archivo wdth, Fraunces opsz and SOFT, Recursive, Big Shoulders), set huge.
+- **Grid:** type fills the frame; few other elements.
+- **Colour:** two colours, high contrast.
+- **Image:** often none; type is the image.
+- **Motion:** axis animation tied to scroll; still state must read on its own.
+- **Study:** title design studios, variable-font specimen sites.
+- **Seeds:** `kinetic typography website`, `variable font specimen site`, `scroll typography animation`.
+- **Costume:** animating every heading on scroll.
+
+### Acid graphics and rave
+- **Words:** acid, rave, techno, club, flyer, acid graphics, warped type, chrome rave, underground, festival
+- **Reads as:** stretched and warped type, acid green or chrome, technical marks, dense small print.
+- **Type:** wide or distorted display (Unbounded, Syne, Climate Crisis), with mono for line-ups and info.
+- **Grid:** centred and symmetrical or fully filled; small technical labels at the edges.
+- **Colour:** black with acid green, hot pink or chrome image; limited.
+- **Image:** 3D renders, warped photos, smiley and technical symbols as marks.
+- **Motion:** strobe-free loops; warps on hover; never flashing more than 3 times a second.
+- **Study:** club and festival posters, techno label sleeves, Designers Republic.
+- **Seeds:** `acid graphics poster`, `rave flyer typography`, `techno poster design`, `club night poster`.
+- **Costume:** acid type on a page that needs to be trusted with money.
+
+### Anti-design and maximalist collage
+- **Words:** maximalist, maximalism, collage, anti-design, chaotic, eclectic, loud, more is more, scrapbook
+- **Reads as:** deliberate excess: many images and type styles, held together by one hidden system.
+- **Type:** two or three contrasting families at extreme sizes.
+- **Grid:** overlaps on a hidden grid; one reading path.
+- **Colour:** many colours with one dominant.
+- **Image:** cut-outs, scans, stickers, photography.
+- **Motion:** objects with personality: drag, wobble, stack.
+- **Study:** art-school and fashion editorial sites, scrapbook-style studio portfolios.
+- **Seeds:** `maximalist website design`, `collage web design`, `anti design website`.
+- **Costume:** chaos without a reading order.
+
+### Organic, earthy and wellness
+- **Words:** organic, earthy, natural, wellness, botanical, holistic, eco, sustainable, calm natural, spa
+- **Reads as:** warm neutrals, soft serif, natural photography, rounded but not bubbly shapes.
+- **Type:** soft serif (Fraunces with SOFT axis, Young Serif, Gloock) and a humanist sans.
+- **Grid:** relaxed, image-led, arched image frames.
+- **Colour:** clay, sage, sand, terracotta, deep olive; contrast checked.
+- **Image:** hands, materials, plants, daylight.
+- **Motion:** slow and soft.
+- **Study:** independent apothecary and ceramic studios' sites and packaging.
+- **Seeds:** `organic skincare packaging`, `wellness brand identity earthy`, `ceramic studio website`.
+- **Costume:** beige blobs and leaf icons.
+
+### Handmade and craft
+- **Words:** handmade, craft, artisan, cottagecore, homemade, illustrated, hand drawn, bakery, folk
+- **Reads as:** drawn marks, stamps, labels, uneven but deliberate type, paper.
+- **Type:** characterful serif or slab (Young Serif, Alfa Slab One) with hand lettering for one mark (Caveat sparingly).
+- **Grid:** label-like panels, stamps, ribbons.
+- **Colour:** inks on paper: brick, forest, mustard, cream.
+- **Image:** illustrations, scans of real stamps and labels, process photos.
+- **Motion:** stamp-down, hand-drawn underline.
+- **Study:** letterpress studios, small-batch food labels, folk art.
+- **Seeds:** `artisan bakery branding`, `hand drawn label packaging`, `letterpress poster`.
+- **Costume:** a script font and a kraft-paper texture.
+
+### Retro-futurism and space age (60s to 70s)
+- **Words:** retro futurism, space age, 70s, nasa, atomic age, sci-fi retro, cosmic, orbit
+- **Reads as:** optimistic future from the past: rounded type, orbits, warm oranges and browns, mission graphics.
+- **Type:** rounded and wide display (Righteous, Audiowide sparingly, Syne), with a grotesk for text.
+- **Grid:** circles and arcs as structure, mission-patch badges.
+- **Colour:** burnt orange, mustard, brown, cream, cosmic navy.
+- **Image:** illustration of craft and planets, mission photography.
+- **Motion:** orbits, slow rotations.
+- **Study:** NASA graphics standards manual (the "worm", Danne and Blackburn 1975), 70s sci-fi book covers.
+- **Seeds:** `space age poster 70s`, `nasa graphics standards manual`, `retro futurism illustration poster`.
+- **Costume:** a rocket emoji.
+
+### Americana and western
+- **Words:** western, americana, cowboy, rodeo, saloon, diner, roadside, vintage american, route 66
+- **Reads as:** wood type, slab serifs, badges, signage, stars and stripes used sparingly.
+- **Type:** slab and Tuscan wood-type display (Rye, Ultra, Sancreek, Holtwood One SC) with a plain serif.
+- **Grid:** poster stacks of type of varying widths, badges.
+- **Colour:** faded red, navy, mustard, cream.
+- **Image:** signage, roadside photography, engravings.
+- **Motion:** almost none.
+- **Study:** wood-type poster printers (Hatch Show Print), roadside sign photography.
+- **Seeds:** `wood type poster`, `hatch show print style`, `vintage diner branding`.
+- **Costume:** every font a "western" font.
+
+### Blackletter, metal and gothic
+- **Words:** blackletter, gothic, metal, heavy metal, tattoo, medieval, occult, dark fantasy
+- **Reads as:** blackletter marks, symmetrical sigils, black and bone white, dense ornament.
+- **Type:** blackletter for marks and short headlines only (UnifrakturMaguntia, Grenze Gotisch, Pirata One); body in a readable serif or grotesk.
+- **Grid:** symmetrical, centred, framed.
+- **Colour:** black, bone white, blood red.
+- **Image:** engravings, illustration, high-contrast photography.
+- **Motion:** slow, heavy.
+- **Study:** metal band logos and sleeves, tattoo flash, medieval manuscripts.
+- **Seeds:** `blackletter logo design`, `metal poster typography`, `tattoo flash poster`.
+- **Costume:** blackletter body text.
+
+### Streetwear and hype
+- **Words:** streetwear, hype, drop, skate, urban, sneaker, merch, limited release
+- **Reads as:** big condensed type, product on white, drop countdowns, stickers, sharp contrast.
+- **Type:** condensed heavy sans (Anton, Bebas Neue, Big Shoulders Display) with mono for product codes.
+- **Grid:** product grids, huge headlines across the full width.
+- **Colour:** black, white, one brand colour.
+- **Image:** lookbook photography, flash photography, product on white.
+- **Motion:** quick, hard cuts, marquees.
+- **Study:** skate and streetwear lookbooks and drop pages.
+- **Seeds:** `streetwear website lookbook`, `drop page design`, `skate brand identity`.
+- **Costume:** a marquee and nothing else.
+
+### Gaming and esports
+- **Words:** gaming, esports, game studio, tournament, competitive, rpg, game launch
+- **Reads as:** key art first, bold angled type, dark UI with one team colour, stats.
+- **Type:** angular condensed display (Chakra Petch, Rajdhani, Teko) with a sans for text.
+- **Grid:** angled cuts (`clip-path`), stat panels.
+- **Colour:** dark base, team or game colour.
+- **Image:** key art, character renders, trailer frames.
+- **Motion:** fast, punchy, trailer-like.
+- **Study:** game launch and studio sites, esports broadcast graphics.
+- **Seeds:** `game launch website key art`, `esports branding`, `game studio website`.
+- **Costume:** neon glow and particles over stock art.
+
+### Playful and for children
+- **Words:** playful, kids, children, fun, friendly, colourful, cartoon, toy, education kids
+- **Reads as:** rounded type, bright friendly colours, characters, big touch targets.
+- **Type:** rounded sans (Nunito, Baloo 2, Fredoka) at large sizes.
+- **Grid:** simple, big blocks, wavy dividers.
+- **Colour:** bright primaries balanced with white, contrast checked.
+- **Image:** illustration and characters.
+- **Motion:** bouncy springs (keep them short), playful hover.
+- **Study:** children's book publishers, toy packaging, educational apps.
+- **Seeds:** `children brand illustration website`, `kids app ui design`, `toy packaging design`.
+- **Costume:** Comic Sans and rainbow gradients.
+
+### Data-dense terminal and finance
+- **Words:** bloomberg, trading, finance terminal, dense data, analytics, data heavy, dashboard dense
+- **Reads as:** information first: dense tables, tabular numbers, colour only for meaning.
+- **Type:** grotesk with tabular figures and a mono for numbers (IBM Plex Sans and Mono).
+- **Grid:** tight rows (28 to 32px), aligned decimal columns, panels.
+- **Colour:** dark or light neutral, green and red only for change, amber for warning.
+- **Image:** charts drawn with care, sparklines in tables.
+- **Motion:** value ticks and flashes on change (short).
+- **Study:** Bloomberg Terminal, exchange trading screens, scientific instruments.
+- **Seeds:** `trading terminal ui`, `dense data dashboard design`, `financial data table design`.
+- **Costume:** gradient cards with one big number each.
+
+### Architecture and monograph
+- **Words:** architecture, architect, monograph, studio, gallery, museum, exhibition, portfolio minimal
+- **Reads as:** a monograph: big images, a project index, small precise captions, plans and sections.
+- **Type:** neutral grotesk at small sizes, sometimes one serif; captions in a smaller cut.
+- **Grid:** large image grid with index lists; plans as images.
+- **Colour:** white, grey, black; the work provides colour.
+- **Image:** architectural photography, drawings, models.
+- **Motion:** image sequences, slow.
+- **Study:** architecture practices' sites, exhibition catalogues, Lars Müller Publishers books.
+- **Seeds:** `architecture studio website index`, `monograph layout design`, `exhibition catalogue design`.
+- **Costume:** hover-zoom template grid.
+
+### Scientific and documentation
+- **Words:** documentation, docs, scientific, academic paper, research, technical writing, reference
+- **Reads as:** clarity: a readable measure, numbered sections, figures with captions, footnotes, code.
+- **Type:** text serif or grotesk with mono for code; small caps for section labels.
+- **Grid:** sidebar navigation, a content measure of 65 to 75 characters, margin notes.
+- **Colour:** neutral, one link colour, callout colours for meaning.
+- **Image:** figures, diagrams, plots.
+- **Motion:** none beyond navigation.
+- **Study:** Edward Tufte's books (sidenotes), Distill.pub articles, well-made API docs.
+- **Seeds:** `documentation website design`, `tufte style web layout`, `interactive article design`.
+- **Costume:** marketing gradients on a reference page.
+
+### Corporate Memphis (name it so you can avoid it)
+- **Words:** corporate memphis, alegria, flat people, big hands, tech illustration, startup illustration
+- **Reads as:** flat purple-limbed people with tiny heads; the default tech illustration of 2017 to 2022.
+- **Use:** only if the brand already owns it. Otherwise replace with photographs of the real product, people or place, or drawn graphics that carry information.
+
+---
+
+## When the user names a person, a brand or a work
+
+"Make it like Pentagram", "like the Stripe docs", "like the Wes Anderson films". Treat the named source as the
+anchor: find its real work, inspect it, and extract the logic (match mode if they want it exact). Never copy its
+logo, artwork, photographs or copy. If no entry fits, write a new entry in the run's `brief.md` in this format,
+built from at least three inspected works, and use it the same way.
+
+---
+
 # Art direction (between the spec and the proposals)
 
 A correct page is not a designed page. The checks catch defaults (purple gradients, emoji, three equal cards), but a
@@ -727,6 +1334,96 @@ These read as AI-made in a sample of agent proposals, and a page that uses any o
 
 ---
 
+# Craft: the finish a senior designer adds without being asked
+
+The checks catch what is broken. This file is what separates a correct page from a finished one: the details a
+typesetter, an art director and a production designer fix before anyone else notices. Apply it while building the
+proposals and the final page. `check-type.mjs` measures the typography part on the render; the rest you check by
+looking, with `squint.mjs` and the critique in `references/critique.md`.
+
+## Typography
+
+Run `node "$SKILL_DIR/scripts/check-type.mjs" --url <page> --out "$RUN/final/type.json"` on every proposal and the
+final page. Fix each major finding or justify it in `verification.md`.
+
+| Rule | Value | CSS |
+|---|---|---|
+| Measure (body) | 45 to 75 characters, 65 ideal | `max-width: 65ch` on the text column, not the section |
+| Body leading | 1.4 to 1.7, more for long lines and light text on dark | `line-height: 1.55` |
+| Display leading | 0.9 to 1.15; tighter as size grows | `line-height: 0.95` at 80px and up |
+| Display tracking | slightly negative as size grows | `letter-spacing: -0.02em` to `-0.045em` from 48px up |
+| Small capitals and labels | tracked out | `letter-spacing: 0.06em; text-transform: uppercase` at 11 to 13px |
+| Scale | first-screen display at least 3x body; each heading level at least 1.2x the next | a modular scale: 1.25 (text-led), 1.333 (balanced), 1.5 to 1.618 (editorial) |
+| Headlines | no one-word last line | `text-wrap: balance` on h1 to h3 |
+| Paragraphs | no runt on the last line | `text-wrap: pretty` on body text |
+| Figures | tabular in tables, prices, stats and timers; old-style in running serif text | `font-variant-numeric: tabular-nums` / `oldstyle-nums` |
+| Optical size | match the axis to the size when the font has one | `font-optical-sizing: auto` or `font-variation-settings: "opsz" 72` |
+| Justified text | only with hyphenation and a long enough measure | `text-align: justify; hyphens: auto` |
+| Hanging punctuation | quotes and bullets hang outside the text edge in large type | `hanging-punctuation: first` (Safari) or a negative `text-indent` |
+| Trim | align a heading's cap height to the grid, not its line box | `text-box: trim-both cap alphabetic` where supported |
+| Punctuation | curly quotes, apostrophes, en dash for ranges (8–12), em dash for breaks, × for dimensions, … for ellipsis | write the characters, not `"`, `--`, `x`, `...` |
+| Families | two, three at most: one for display, one for text, one mono for data | |
+| Weights | two or three per family; contrast by size before weight | |
+
+Pairing: pair by contrast with a shared trait (a high-contrast serif with a grotesk of similar x-height; a geometric
+display with a humanist text face). Never two faces that are almost the same. Name the role of each face in the spec.
+
+## Grid and space
+
+- Choose the grid from the content, not a framework default: **manuscript** (one column, books and long reads),
+  **column** (editorial, 6 or 12), **modular** (columns and rows, Swiss posters, product indexes), **hierarchical**
+  (one irregular layout per page, home pages and campaigns), **baseline** (everything sits on one 4 or 8px rhythm).
+- Margins larger than gutters; gutters larger than the space between lines. The outer margin says "designed".
+- One spacing scale (4 or 8 based) used everywhere. Space inside a group is smaller than space between groups.
+- Text starts on one or two left edges per section. Count them: three or more reads as accidental.
+- Break the grid once per page on purpose (a bleed, an overlap, an oversized word). Name it in the art-direction card.
+- Optical alignment: round letters (O, C) and pointed ones (A, V) overhang the edge slightly; icons sit on the cap
+  height of the label, not its line box; a play triangle sits right of centre.
+
+## Colour
+
+- Build colour by role: field, surface, ink, muted ink, line, one accent, semantic colours. Name roles, not hues.
+- Proportion: roughly 60 field, 30 secondary, 10 accent. Look at the render: if the accent covers a fifth of the
+  screen it is not an accent any more.
+- Make the palette in OKLCH so steps are even: keep hue, step lightness. `oklch(62% 0.17 40)`.
+- Neutrals take a little of the brand hue (a warm or cool grey), never pure grey next to a coloured photograph.
+- Dark themes are not inverted light themes: surfaces step up in lightness, saturation drops, text is off-white.
+- Contrast is not optional in any genre: 4.5:1 for text, 3:1 for large text and UI edges.
+
+## Images: art direction
+
+- **Shot list first.** Write what each image must show (the product, the hands, the place, the process) before
+  searching for stand-ins. A picture chosen because it is pretty is a mood picture.
+- **One ratio system.** Pick two or three ratios (for example 4:5 portrait, 3:2 landscape, 1:1 detail) and use only
+  them. Mixed random ratios read as a template.
+- **Crop with intent.** Subject on a third or deliberately centred; room in front of a face or gaze; crop through
+  joints, never at them; tighter crops for detail, wider for context. Set `object-position` on the subject so the
+  390px crop still shows it.
+- **One light and one grade** across a page: the same time of day, temperature and contrast. Mixed stock photos with
+  different light is the strongest "assembled" tell after layout.
+- **Packshot discipline.** Products on a consistent backdrop, same angle and shadow, scaled to their real relative size.
+- **Stand-ins are labelled.** A licensed stand-in is listed in `verification.md` as a stand-in to replace.
+
+## Motion: choreography
+
+- Motion has three layers only: an entrance, feedback (hover and press), at most one or two signature moments.
+- Choreograph, don't sprinkle: things enter in reading order, staggered 40 to 80ms, from the direction they come from.
+- Durations: feedback 100 to 200ms, small state 200 to 300ms, entrances 400 to 700ms, page-scale moments up to 1.2s.
+- Ease out to enter (`cubic-bezier(0.23, 1, 0.32, 1)`), ease in-out to move on screen, linear only for progress.
+- Every moving thing has a finished still state for reduced motion, no script and phones.
+- In match mode, take the reference's measured timings (`inspect-ref.mjs`), not these defaults.
+
+## The production pass (last hour before showing anyone)
+
+1. Favicon, page title, social image (`og:image` at 1200×630) and theme colour set.
+2. Focus states visible and on-brand; hover states exist on everything clickable.
+3. Empty, loading and error states designed for every data view.
+4. No orphaned placeholder copy, lorem ipsum or `[X]`.
+5. Images have width and height (no layout shift), modern formats, lazy below the fold.
+6. Run `check-type.mjs`, `audit-ui.mjs`, `squint.mjs` on the 1440 render, then the critique.
+
+---
+
 # Proposals and reference board (phase 7)
 
 Produce these before any application change.
@@ -783,17 +1480,93 @@ Never run this phase in `research` or `review` mode, or without authorization.
 3. Inspect: alignment with the selected direction and the brief; hierarchy, typography, spacing, imagery, brand consistency; overflow, clipping, wrapping, contrast, image cropping; navigation and key user tasks; keyboard access and states; console errors, broken assets, regressions.
 4. Run `detect-slop.mjs <source folders> --out "$RUN/final/slop.json" --compare "$RUN/baseline/slop.json"`. For each tell still present or newly introduced, either fix it or give the reason in `verification.md` (a tell can be a real brand choice). Then run `build-compare.mjs "$RUN"` to write the before/after page `compare.html`.
 5. Read the audit file from step 2 (or run `audit-ui.mjs --url <page> --out "$RUN/final/audit.json"` if the screenshot could not audit). It checks contrast, horizontal overflow, alt text, labels, control names, zoom, lang, headings, touch targets, focus outline and reduced motion at 1440, 768 and 390. Every critical finding is fixed or named by id in `verification.md` with the reason. Major findings: fix or justify. The scan cannot judge hierarchy, taste or whether the key task works, so keep looking at the screenshots.
+5b. Typesetting and attention: `check-type.mjs --url <page> --out "$RUN/final/type.json"` (widows, runts, measure, leading, scale, tracking, punctuation, figures; fix every major finding with `references/craft.md`), and `squint.mjs "$RUN/final/<route>-1440.png"`: zone 1 must be the thing the brief says matters most. Score the final render with the rubric in `references/critique.md` and write the scores in `verification.md`.
 6. Compare with the approved proposal and the extracted principles. Pixel similarity to unrelated branded sites is never the success metric.
 7. **Copy-guard.** Confirm no other brand's logo, wordmark, proprietary illustration, photography or whole-page layout was reproduced.
 8. Record `pass`, `partial`, `fail` or `not tested` per criterion in `verification.md`, with concrete evidence. A self-assigned aesthetic score is not usability validation.
 9. Fix material failures and render again. After **two** focused correction cycles, stop and report what is unresolved and what evidence or decision would resolve it.
 10. Run `node "$SKILL_DIR/scripts/check-claims.mjs" --ceiling <A|B|C> --render <true|false> --verification "$RUN/verification.md" --spec "$RUN/design-spec.md" --ledger "$RUN/references.json"`. Fix any over-claim it reports.
 11. Write the project's `design-system.md` from `templates/design-system.md`, with every color and primary font in its ```json tokens block. Run `check-system.mjs design-system.md <source folders> --out "$RUN/final/system.json"` until it reports no drift, then `remember.mjs <project-root>` so later sessions read the file before any UI change.
-12. Run the completion gate: `node "$SKILL_DIR/scripts/check-run.mjs" "$RUN" --mode redesign --depth <depth>`.
+12. Run `build-case-study.mjs "$RUN"` to write `case-study.html`, the run presented as a portfolio case study (`references/critique.md`, section 4).
+13. Run the completion gate: `node "$SKILL_DIR/scripts/check-run.mjs" "$RUN" --mode redesign --depth <depth>`.
 
 Wording by ceiling: A may say "visually verified" if the result was rendered and looked at. B may say "verified from the supplied screenshots", not "verified in the live interface". C may not claim visual verification; say what could not be checked.
 Include rows for: baseline generic defaults replaced (list `P#`), and each direction's named elements visible in the result.
 A passing build does not prove visual quality. A beautiful screenshot does not prove working UX.
+
+---
+
+# Critique and presentation: how a creative director reviews and shows the work
+
+An agent judges its own render generously. A design crit does not. Run this after the first render of every
+proposal (it feeds the **Critique** line of the art-direction card) and again on the final page. Then present the
+run as a case study, not as a log.
+
+## 1. Five tests before the rubric
+
+1. **Squint test.** `node "$SKILL_DIR/scripts/squint.mjs" "$RUN/proposals/<x>-1440.png"`. Open the ringed image. Is
+   zone 1 the thing the art-direction card says matters most (the product, the headline, the main action)? If the
+   strongest pull is a decorative shape or a before-screenshot, the hierarchy is wrong. "No clear focal point" means
+   everything is the same weight: make one thing bigger, darker or more saturated, and quiet the rest.
+2. **Thumbnail test.** Look at the render at 300px wide. A designed page still has a recognisable shape: one big
+   mass, a clear figure and ground. A template becomes a grey stripe pattern.
+3. **Grayscale test.** Imagine it without colour. If hierarchy disappears, colour was doing the job that size,
+   weight and space should do.
+4. **Swap test.** Swap the client's name for a competitor's. If every headline, image and device still fits, the page
+   says nothing about this client (the rival-name test applied to the whole page).
+5. **Five-second test.** Cover the page after five seconds and write what it is, who it is for and what to do. If
+   any answer is wrong, fix the first screen before anything else.
+
+## 2. The rubric (score 1 to 5, write the evidence)
+
+Score each line from what you see in the render, not from intent. One sentence of evidence per score, pointing at
+the place on the page. A 5 needs a reference that does it at least as well, by ID.
+
+| Criterion | 1 | 3 | 5 |
+|---|---|---|---|
+| **Concept** | no idea beyond "clean" | an idea, applied in places | one idea visible in every section, built from a fact |
+| **Hierarchy** | everything the same weight | clear first read, muddy after | first, second and third reads obvious at a squint |
+| **Scale contrast** | sizes within 2x | display about 3x body | dramatic, purposeful jumps (5x and up where the genre allows) |
+| **Tension** | static, centred, symmetrical by default | one break | a deliberate break that the rest of the grid makes visible |
+| **Space** | evenly spread, no grouping | grouped, but margins timid | space as material: generous margins, tight groups |
+| **Typographic colour** | uneven grey, widows, wrong figures | clean text, one family doing everything | even texture, pairing with roles, finished punctuation |
+| **Image direction** | mood pictures, mixed light and ratios | relevant images, inconsistent | a shot list carried out: one light, one ratio system, intentional crops |
+| **Unity and variety** | either monotone or a collage | one system, repetitive | one system with variation in rhythm and scale |
+| **Craft** | misaligned edges, default states | aligned, states present | optical alignment, transitions, the production pass done |
+| **Genre fluency** (when a style was asked for) | costume: props only | the look without the logic | the logic of the genre applied to this client's facts |
+
+Write the scores in `verification.md` (final) or under the card's **Critique** (proposals). Any line at 1 or 2 is a
+change to make before showing the user, not a note. Do not average the scores into one number: the lowest line is
+the one that tells you what to fix.
+
+## 3. Writing critique like a creative director
+
+- Specific and located: "the price sits in the same grey as the caption, so it disappears at a squint", not "the
+  hierarchy could be stronger".
+- One cause per note, and the change: "headline at 48px is 2.4x body; set it at 88px and cut it to six words".
+- Compare against the references by ID: "R04 sets the product at 60 percent of the first screen; ours is at 25".
+- Say what works, once, so it is kept in the next round.
+- Never "make it pop", "more premium", "modernise". Those are requests for a critique, not a critique.
+
+## 4. Presenting the work: the case study
+
+Designers do not hand over a folder; they present the thinking. After the final page passes, run
+`node "$SKILL_DIR/scripts/build-case-study.mjs" "$RUN"`. It writes `RUN/case-study.html` from the run's own files:
+
+1. **Cover:** the chosen direction's name and its concept sentence.
+2. **Brief:** the fact sheet and the baseline problems (`P1`, `P2`...).
+3. **Research:** the wall of inspected references with IDs, creators and what each gave; blocked sources counted.
+4. **Directions:** every proposal render with its concept, signature and critique; the chosen one marked.
+5. **System:** type specimens and colour swatches from `design-system.md`.
+6. **Before and after:** the 1440 baseline and final renders, with the AI-tell score.
+7. **Decisions:** the decision map, each change traced to a spec line and references.
+
+A chapter with no source file is left out, never filled in. Give the user the path beside `compare.html`. When you
+present in chat, follow the same order in three or four short lines: the concept, why it fits the brief, what it
+replaced, and what to look at first.
+
+Reference images on the case study belong to their creators; the page says so. If the user wants to publish it,
+remind them to replace the research wall with their own work or get permission.
 
 ---
 
@@ -881,7 +1654,7 @@ Include, in this order:
 1. **Assumptions** you made (one short list), and how to redirect: one sentence.
 2. **What missed the brief and what changed.** Two or three concrete diagnoses, then the change.
 3. **Selected direction and why it fits**, and its main tradeoff.
-4. **Visuals:** reference board, proposal previews, before and after screenshots. Link or show the files. Say if they were not rendered.
+4. **Visuals:** reference board, proposal previews, before and after screenshots, and `case-study.html` (the run as a portfolio case study). Link or show the files. Say if they were not rendered. Present the chosen direction the way a creative director would: the concept, why it fits the brief, what it replaced, what to look at first (`references/critique.md`).
 5. **Most influential sources:** the few reference links that shaped the result, with creators where known.
 6. **Checks performed** and **material limitations:** evidence ceiling, blocked sources, what was not tested, unresolved issues, unsupported assumptions, placeholders.
 7. **Run folder:** `design-research-check/<run-id>/`.

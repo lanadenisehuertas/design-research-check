@@ -107,3 +107,51 @@ export function encodeRgba(width, height, pixel) {
   hdr[8] = 8; hdr[9] = 6;
   return Buffer.concat([SIG, chunk("IHDR", hdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }
+
+/** Decode an 8-bit, non-interlaced PNG to RGBA. Returns { width, height, data } with 4 bytes per pixel. */
+export function decodePng(buf) {
+  if (!buf.subarray(0, 8).equals(SIG)) throw new Error("not a PNG");
+  let off = 8;
+  let ihdr;
+  const idat = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString("ascii", off + 4, off + 8);
+    const data = buf.subarray(off + 8, off + 8 + len);
+    if (type === "IHDR") ihdr = data;
+    else if (type === "IDAT") idat.push(data);
+    else if (type === "IEND") break;
+    off += 12 + len;
+  }
+  if (!ihdr) throw new Error("PNG has no IHDR");
+  const w = ihdr.readUInt32BE(0), h = ihdr.readUInt32BE(4);
+  const depth = ihdr[8], colorType = ihdr[9], interlace = ihdr[12];
+  const ch = CHANNELS[colorType];
+  if (depth !== 8 || !ch || interlace !== 0) throw new Error(`unsupported PNG (depth ${depth}, color type ${colorType}, interlace ${interlace})`);
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = w * ch;
+  const out = Buffer.alloc(w * h * 4);
+  let prev = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const filter = raw[y * (stride + 1)];
+    const line = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+    for (let x = 0; x < stride; x++) {
+      const a = x >= ch ? line[x - ch] : 0;
+      const b = prev[x];
+      const c = x >= ch ? prev[x - ch] : 0;
+      if (filter === 1) line[x] = (line[x] + a) & 0xff;
+      else if (filter === 2) line[x] = (line[x] + b) & 0xff;
+      else if (filter === 3) line[x] = (line[x] + ((a + b) >> 1)) & 0xff;
+      else if (filter === 4) line[x] = (line[x] + paeth(a, b, c)) & 0xff;
+      else if (filter !== 0) throw new Error(`bad PNG filter ${filter}`);
+    }
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, j = x * ch;
+      if (ch === 1) { out[i] = out[i + 1] = out[i + 2] = line[j]; out[i + 3] = 255; }
+      else if (ch === 2) { out[i] = out[i + 1] = out[i + 2] = line[j]; out[i + 3] = line[j + 1]; }
+      else { out[i] = line[j]; out[i + 1] = line[j + 1]; out[i + 2] = line[j + 2]; out[i + 3] = ch === 4 ? line[j + 3] : 255; }
+    }
+    prev = line;
+  }
+  return { width: w, height: h, data: out };
+}

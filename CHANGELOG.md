@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.1.0-beta.5 (2026-11-30)
+
+The skill now carries a designer's working knowledge, and checks it on the render.
+- `references/styles.md`: a style atlas of 47 genres (movements and print history, editorial and luxury, regional
+  traditions, digital eras, the contemporary web). Each entry gives the words people use for it, what it reads as, its
+  type with free Google Fonts stand-ins, grid, colour, image treatment, motion, who to study, query seeds, and the
+  costume to avoid. `style-match.mjs "<words>"` finds the entries for a request such as "a 90s rave flyer".
+- `references/craft.md`: typesetting values with the CSS for each (measure, leading, tracking, scale, `text-wrap`,
+  figures, optical sizes, punctuation), grid systems, colour by role and proportion in OKLCH, image art direction (shot
+  list, one ratio system, crops, one light), motion choreography, and the production pass.
+- `references/critique.md`: five tests (squint, thumbnail, grayscale, swap, five seconds), a scored crit rubric with
+  evidence per line, how to write critique like a creative director, and how to present the run.
+- `check-type.mjs`: reads the rendered line boxes and flags one-word last lines on headings, runts, measure,
+  leading, rag, capitals tracking, a flat or uneven type scale, small body text, too many families, and typewriter
+  punctuation. Exit 1 on a major finding.
+- `squint.mjs`: blurs a render, rings the three strongest focal zones, and warns when nothing dominates.
+- `build-case-study.mjs`: writes `case-study.html`, the run as a portfolio case study (brief, research wall,
+  directions, system specimens, before and after, decisions), with chapters only from files that exist.
+- SKILL.md, `verify.md` and `final-response.md` route to all of the above. Tests for each tool.
+
 ## 0.1.0-beta.4 (2026-11-30)
 
 Landing page rebuilt from scratch, same content. Warm paper with one rust accent and two dark bands (the trailer and

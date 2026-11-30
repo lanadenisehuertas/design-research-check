@@ -27,16 +27,16 @@ export function isLocalUrl(url) {
   return ["localhost", "127.0.0.1", "[::1]", "::1"].includes(host) || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(host) || host.endsWith(".localhost");
 }
 
-const script = (src) => `(() => { ${src}; return drcAudit(document, window); })()`;
+const script = (src, fn = "drcAudit") => `(() => { ${src}; return ${fn}(document, window); })()`;
 
-async function viaPlaywright(url, widths, height, browserSource) {
+async function viaPlaywright(url, widths, height, browserSource, fn) {
   const browser = await launchPlaywright();
   const pages = [];
   try {
     for (const w of widths) {
       const page = await browser.newPage({ viewport: { width: w, height } });
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
-      pages.push({ width: w, ...(await page.evaluate(script(browserSource))) });
+      pages.push({ width: w, ...(await page.evaluate(script(browserSource, fn))) });
       await page.close();
     }
   } finally {
@@ -45,14 +45,14 @@ async function viaPlaywright(url, widths, height, browserSource) {
   return pages;
 }
 
-async function viaCdp(url, widths, height, browserSource) {
+async function viaCdp(url, widths, height, browserSource, fn) {
   const pages = [];
   for (const w of widths) {
     const s = await openSession({ width: w, height, engine: "cdp" });
     try {
       await s.goto(url);
       await new Promise((r) => setTimeout(r, 300));
-      pages.push({ width: w, ...(await s.evaluate(script(browserSource))) });
+      pages.push({ width: w, ...(await s.evaluate(script(browserSource, fn))) });
     } finally {
       await s.close();
     }
@@ -60,7 +60,7 @@ async function viaCdp(url, widths, height, browserSource) {
   return pages;
 }
 
-async function viaCli(url, widths, height, browserSource) {
+async function viaCli(url, widths, height, browserSource, fn = "drcAudit") {
   const bin = findBrowser();
   if (!bin) throw new Error("no Chrome, Edge or Chromium found");
   const tmp = makeTempDir("drc-audit-");
@@ -75,7 +75,7 @@ async function viaCli(url, widths, height, browserSource) {
 const f = document.getElementById("f");
 f.addEventListener("load", () => setTimeout(() => {
   let r;
-  try { r = drcAudit(f.contentDocument, f.contentWindow); } catch (e) { r = { error: String(e && e.message || e) }; }
+  try { r = ${fn}(f.contentDocument, f.contentWindow); } catch (e) { r = { error: String(e && e.message || e) }; }
   document.getElementById("drc-result").textContent = JSON.stringify(r);
 }, 300));
 </script></body></html>`);
@@ -121,15 +121,17 @@ const RUNNERS = { playwright: viaPlaywright, cdp: viaCdp, cli: viaCli, static: v
 
 /**
  * Render `url` at each width and run the in-page checks, down the engine ladder. Throws (code DRC_NO_ENGINE) when
- * every engine failed. A static result has `complete: false` and its `limits`.
+ * every engine failed. A static result has `complete: false` and its `limits`. `browserFile` and `fn` run another
+ * in-page checker on the same ladder (check-type.mjs uses type-browser.js); `allowStatic: false` skips the static read.
  * @returns {Promise<{status: "ok", url, engine, fallbacks, complete, limits, widths, counts, passed, summary, pages}>}
  */
-export async function auditPage({ url, widths = DEFAULT_AUDIT_WIDTHS, height = 900 }) {
-  const browserSource = readFileSync(join(here, "audit-browser.js"), "utf8");
+export async function auditPage({ url, widths = DEFAULT_AUDIT_WIDTHS, height = 900, browserFile = "audit-browser.js", fn = "drcAudit", allowStatic = true }) {
+  const browserSource = readFileSync(join(here, browserFile), "utf8");
   const fallbacks = [];
   for (const engine of engineLadder()) {
+    if (engine === "static" && !allowStatic) continue;
     try {
-      const pages = await RUNNERS[engine](url, widths, height, browserSource);
+      const pages = await RUNNERS[engine](url, widths, height, browserSource, fn);
       const { counts, summary } = summarize(pages);
       const complete = engine !== "static";
       return { status: "ok", url, engine, fallbacks, complete, limits: complete ? [] : STATIC_AUDIT_LIMITS, widths, counts, passed: counts.critical === 0, summary, pages };
