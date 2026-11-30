@@ -6,6 +6,8 @@
 //   [data-reel="exit"]    from its top reaching the viewport top to its bottom leaving.
 //   [data-reel="view"]    from its top entering to its top at 30% of the viewport (or where it sits at the end).
 //   [data-reel="through"] from its top entering to its bottom leaving, for parallax.
+//   [data-reel="track"]   the share of it a line at 80% of the viewport has passed, for a rail that keeps pace with
+//                         the rows beside it.
 //   [data-reel="page"]    the whole document scroll.
 // Timed: [data-reel="enter"] plays once, over data-dur milliseconds (default 1000), when its top passes 90% of the
 // viewport. Its progress runs past 1 when staggered segments end later, so every segment finishes.
@@ -151,6 +153,7 @@ function target(r, now) {
     const from = Math.min(vh, atTop), to = Math.max(vh * 0.3, atEnd);
     return from <= to ? 1 : clamp((from - box.top) / (from - to));
   }
+  if (r.mode === "track") return clamp((vh * 0.8 - box.top) / Math.max(1, box.height));
   if (r.mode === "through") {
     const from = Math.min(vh, atTop), to = Math.max(-box.height, atEnd);
     return from <= to ? 0.5 : clamp((from - box.top) / (from - to));
