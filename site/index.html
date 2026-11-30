@@ -22,6 +22,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300&family=Fraunces:wght@600&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
+<!-- the genre plates: Google Fonts stand-ins, cut down to the letters they set -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Fraunces:ital,opsz,wght@1,9..144,300&family=Poiret+One&family=Shippori+Mincho&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%20.%2C%E2%80%94%E2%80%93%E9%9D%99%E3%81%8B&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
 <link rel="stylesheet" href="assets/site/site.css">
 <link rel="stylesheet" href="assets/copy/copy.css">
@@ -36,6 +38,8 @@
     <nav class="nav__links" aria-label="Main">
       <a href="#run">Proposals</a>
       <a href="#how">How it works</a>
+      <a href="#styles">Styles</a>
+      <a href="#craft">Craft</a>
       <a href="#use">How to use</a>
       <a href="#outputs">Outputs</a>
       <a href="#cost">Time</a>
@@ -52,6 +56,8 @@
         <p class="menu__label">A real run</p>
         <a href="#run">Before and after<span>One shop page, three directions</span></a>
         <a href="#how">Steps<span>Brief, research, proposals, build</span></a>
+        <a href="#styles">Styles<span>Forty-seven genres, by name</span></a>
+        <a href="#craft">Craft<span>Squint test, type check, crit</span></a>
         <a href="#outputs">Outputs<span>The files each run writes</span></a>
       </div>
       <div>
@@ -69,7 +75,7 @@
   <!-- 1. Hero: what it is, one action, and the proof in a frame you can step through -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero__body" data-reel="enter" data-dur="1100">
-      <h1 id="hero-h" data-split="0.06 | 0.1 0.8 xo y:110%>0%"><span class="sel">Design research</span> for coding agents</h1>
+      <h1 id="hero-h" data-split="0.06 | 0.1 0.8 xo y:110%>0%"><span class="sel">Design research</span> for <span class="nw">coding agents</span></h1>
       <div class="hero__side">
         <p class="hero__meta" data-k="0.3 1 xo o:0>1">Free beta · MIT · Claude Code, Codex, Cursor</p>
         <p class="hero__lead" data-k="0.35 1 xo y:16px>0px o:0>1">Show it a reference and it rebuilds it to measure, motion included. Or let it study real work and propose three directions.</p>
@@ -308,7 +314,132 @@
     </div>
   </section>
 
-  <!-- 5. How to use it: install, open, ask; and one example per mode -->
+  <!-- 5. Styles: a wall of genre plates drawn in CSS, and the index of every genre in the atlas -->
+  <section class="sec sec--dark styles" id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="head head--split" data-reel="enter">
+        <div>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Style atlas</p>
+          <h2 id="styles-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">Forty-seven genres, by name.</h2>
+        </div>
+        <p class="head__lede" data-k="0.25 1 xo o:0>1 y:12px>0px">Say “Swiss”, “quiet luxury” or “like a 90s rave flyer”. It looks the genre up, studies the people who defined it, and builds from its logic, not its costume.</p>
+      </div>
+      <ul class="plates" data-reel="enter" data-ks="0.04 | 0 0.9 xo y:24px>0px o:0>1">
+        <li class="pl pl--swiss"><div class="pl__art" aria-hidden="true"><span class="sw-n">47</span><i class="sw-rule"></i><span class="sw-t">Objective<br>information<br>on a visible grid</span><span class="sw-f">01–12</span></div><p class="pl__cap"><b>Swiss</b><span>1950s–70s</span></p><p class="pl__why">The grid is shown, not hidden. Type is the image.</p></li>
+        <li class="pl pl--bauhaus"><div class="pl__art" aria-hidden="true"><i class="bh-c"></i><i class="bh-s"></i><i class="bh-t"></i><span class="bh-w">form<br>follows</span></div><p class="pl__cap"><b>Bauhaus</b><span>1919–33</span></p><p class="pl__why">Primary shapes and colours as structure.</p></li>
+        <li class="pl pl--deco"><div class="pl__art" aria-hidden="true"><i class="dc-sun"></i><span class="dc-w">GRAND</span><span class="dc-s">EST. 1925</span></div><p class="pl__cap"><b>Art Deco</b><span>1920s–30s</span></p><p class="pl__why">Symmetry, sunbursts, tall thin capitals.</p></li>
+        <li class="pl pl--edit"><div class="pl__art" aria-hidden="true"><span class="ed-k">Issue 12 — Craft</span><span class="ed-h">The long <em>read</em></span><span class="ed-cols"><b>A</b></span></div><p class="pl__cap"><b>Editorial magazine</b><span>spread</span></p><p class="pl__why">Headline, deck, drop cap, columns, folios.</p></li>
+        <li class="pl pl--lux"><div class="pl__art" aria-hidden="true"><span class="lx-k">AUTUMN — WINTER</span><span class="lx-w">Noir</span><span class="lx-f">Collection 27</span></div><p class="pl__cap"><b>Luxury fashion</b><span>Didone</span></p><p class="pl__why">Enormous restraint. Tiny type, wide tracking.</p></li>
+        <li class="pl pl--jp"><div class="pl__art" aria-hidden="true"><span class="jp-v" lang="ja">静か</span><i class="jp-seal"></i><span class="jp-f">quiet, 2026</span></div><p class="pl__cap"><b>Japanese minimal</b><span>ma</span></p><p class="pl__why">Space as material. Vertical type, small exact details.</p></li>
+        <li class="pl pl--memphis"><div class="pl__art" aria-hidden="true"><svg class="mp-sq" viewBox="0 0 120 30"><path d="M2 15c10-16 18 16 28 0s18 16 28 0 18 16 28 0 18 16 28 0"/></svg><i class="mp-c"></i><i class="mp-t"></i><span class="mp-w">Shapes</span></div><p class="pl__cap"><b>Memphis</b><span>1981–88</span></p><p class="pl__why">Clashing pattern, pastel plus primary, black outline.</p></li>
+        <li class="pl pl--riso"><div class="pl__art" aria-hidden="true"><i class="rs-a"></i><i class="rs-b"></i><span class="rs-w" data-t="Overprint">Overprint</span></div><p class="pl__cap"><b>Risograph</b><span>two inks</span></p><p class="pl__why">Flat spot inks, overprint, slight misregistration.</p></li>
+        <li class="pl pl--y2k"><div class="pl__art" aria-hidden="true"><i class="yk-pill"></i><span class="yk-w">Y2K</span><span class="yk-f">v2.000 · online</span></div><p class="pl__cap"><b>Y2K and chrome</b><span>1998–2004</span></p><p class="pl__why">Liquid metal and translucent plastic, tech optimism.</p></li>
+        <li class="pl pl--acid"><div class="pl__art" aria-hidden="true"><i class="ac-x"></i><span class="ac-w">ACID</span><span class="ac-f">LINE UP 22—06 · ROOM 2 · 4AM</span></div><p class="pl__cap"><b>Acid and rave</b><span>flyer</span></p><p class="pl__why">Warped type, one acid colour, dense small print.</p></li>
+        <li class="pl pl--brut"><div class="pl__art" aria-hidden="true"><span class="br-h">Index of /work</span><span class="br-l"><u>2026</u> <u>2025</u> <u>about</u> <u>contact</u></span><span class="br-t"><i>name</i><i>size</i><i>a.html</i><i>4 KB</i></span></div><p class="pl__cap"><b>Brutalist web</b><span>raw</span></p><p class="pl__why">Exposed structure, default type, honest links.</p></li>
+        <li class="pl pl--neo"><div class="pl__art" aria-hidden="true"><span class="nb-card"><span class="nb-w">Ship it</span><span class="nb-b">Start free</span></span></div><p class="pl__cap"><b>Neo-brutalism</b><span>now</span></p><p class="pl__why">Thick outlines, hard shadows, flat saturated colour.</p></li>
+      </ul>
+      <p class="plates__note">Drawn in CSS for this page, with free stand-in fonts. Nothing here is copied from a designer’s work.</p>
+      <div class="atlas" data-reel="enter" data-k="0.1 1 xo y:24px>0px o:0>1">
+        <div class="atlas__index">
+          <h3 class="atlas__h">The index</h3>
+          <div class="atlas__cols">
+            <div><p>Print history</p><ol><li>Swiss</li><li>Bauhaus</li><li>Constructivism</li><li>Art Nouveau</li><li>Art Deco</li><li>Mid-century modern</li><li>Psychedelic 60s</li><li>Punk zine</li><li>New Wave and grunge</li><li>Memphis</li><li>Risograph</li></ol></div>
+            <div><p>Editorial and luxury</p><ol><li>Editorial magazine</li><li>Newspaper</li><li>Luxury fashion</li><li>Quiet luxury</li><li>The book</li><li>Dark academia</li></ol><p>Regional</p><ol><li>Japanese minimal</li><li>Scandinavian</li><li>Swiss-German technical</li></ol></div>
+            <div><p>Digital eras</p><ol><li>Web 1.0</li><li>Y2K and chrome</li><li>Frutiger Aero</li><li>Skeuomorphic</li><li>Vaporwave</li><li>Pixel and 8-bit</li><li>Terminal</li><li>Cyberpunk interface</li></ol></div>
+            <div><p>Contemporary web</p><ol><li>Brutalist web</li><li>Neo-brutalism</li><li>Bento grid</li><li>Dark product UI</li><li>Kinetic type</li><li>Acid and rave</li><li>Maximalist collage</li><li>Organic and wellness</li><li>Handmade and craft</li><li>Retro-futurism</li></ol></div>
+            <div><p>&nbsp;</p><ol><li>Americana and western</li><li>Blackletter and metal</li><li>Streetwear</li><li>Gaming and esports</li><li>Playful, for children</li><li>Data-dense finance</li><li>Architecture monograph</li><li>Scientific docs</li><li class="atlas__avoid">Corporate Memphis <span>named to avoid</span></li></ol></div>
+          </div>
+        </div>
+        <div class="atlas__foot">
+        <div class="atlas__fields">
+          <h3 class="atlas__h">Ten lines per genre</h3>
+          <dl>
+            <div><dt>Words</dt><dd>what people call it, so loose requests still find it</dd></div>
+            <div><dt>Reads as</dt><dd>the logic in one line</dd></div>
+            <div><dt>Type</dt><dd>roles, with free stand-in fonts</dd></div>
+            <div><dt>Grid</dt><dd>how the page is built</dd></div>
+            <div><dt>Colour</dt><dd>palette and proportion</dd></div>
+            <div><dt>Image</dt><dd>how pictures are made and cropped</dd></div>
+            <div><dt>Motion</dt><dd>what moves, if anything</dd></div>
+            <div><dt>Study</dt><dd>the designers and works to look at</dd></div>
+            <div><dt>Seeds</dt><dd>search queries for the galleries</dd></div>
+            <div><dt>Costume</dt><dd>the props that turn it into a parody</dd></div>
+          </dl>
+        </div>
+        <div class="term atlas__term" aria-label="An example of style-match">
+          <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>style-match <span>atlas</span></p>
+          <pre class="term__body" data-lenis-prevent><span class="c">$</span> <b>style-match "90s rave flyer"</b>
+<b>Acid graphics and rave</b>  <span class="m">matched: rave, flyer</span>
+<span class="m">Type</span>     wide or distorted display, mono for line-ups
+<span class="m">Colour</span>   black with acid green or chrome
+<span class="m">Motion</span>   warps on hover, never over 3 flashes a second
+<span class="m">Study</span>    club posters, techno label sleeves
+<span class="m">Seeds</span>    acid graphics poster, rave flyer typography
+<span class="r">Costume</span>  acid type on a page that handles money</pre>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Craft: the checks a senior designer runs before showing anyone -->
+  <section class="sec" id="craft" aria-labelledby="craft-h">
+    <div class="wrap">
+      <div class="head head--split" data-reel="enter">
+        <div>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">The finish</p>
+          <h2 id="craft-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">It looks at the work the way a senior designer does.</h2>
+        </div>
+        <p class="head__lede" data-k="0.25 1 xo o:0>1 y:12px>0px">A render that passes the audit can still read as a template. Three more checks happen before you see a proposal.</p>
+      </div>
+      <div class="craft" data-reel="enter" data-ks="0.08 | 0 0.9 xo y:28px>0px o:0>1">
+        <article class="craft__item craft__item--squint">
+          <p class="craft__n">squint.mjs</p>
+          <h3>The squint test</h3>
+          <p>Blurs the render and rings the three places the eye goes first. Red is first.</p>
+          <div class="squint">
+            <figure><img src="img/craft/squint-before.webp" width="720" height="380" loading="lazy" alt="The Before page blurred: one red ring on its small button, the rest of the purple band reads as one flat tone"><figcaption><b>Before</b> One small button leads. The page reads flat.</figcaption></figure>
+            <figure><img src="img/craft/squint-a.webp" width="720" height="380" loading="lazy" alt="Proposal A blurred: red and orange rings on the pale bag on the right of a dark photograph"><figcaption><b>A</b> The bag leads, as its card says it should.</figcaption></figure>
+          </div>
+        </article>
+        <article class="craft__item">
+          <p class="craft__n">check-type.mjs</p>
+          <h3>The type check</h3>
+          <p>Reads the set lines in a browser: widows, measure, leading, scale, tracking, punctuation, figures.</p>
+          <div class="term">
+            <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>this page <span>type</span></p>
+            <pre class="term__body" data-lenis-prevent><span class="c">$</span> <b>check-type --url index.html</b>
+<span class="r">major</span>  widow  h1  “agents” alone
+<span class="y">minor</span>  runt   p   one word left over
+<span class="m">390px</span>  body 15 · h1 48 · 3.2x
+<span class="m">1440 </span>  body 15 · h1 89 · 6x
+<span class="m">fonts</span>  Archivo, IBM Plex Mono
+
+<span class="g">✓</span> <b>Fixed</b> <span class="m">“coding agents” kept together</span></pre>
+          </div>
+          <p class="craft__foot">Run on this page before it shipped.</p>
+        </article>
+        <article class="craft__item">
+          <p class="craft__n">critique.md</p>
+          <h3>A crit with evidence</h3>
+          <p>Each proposal is scored 1 to 5, with a sentence that points at the render. The lowest line is what gets fixed.</p>
+          <ol class="rubric">
+            <li><b>Concept</b><span>one idea, built from a fact</span></li>
+            <li><b>Hierarchy</b><span>first, second, third read</span></li>
+            <li><b>Scale contrast</b><span>display against body</span></li>
+            <li><b>Tension</b><span>one deliberate break</span></li>
+            <li><b>Space</b><span>margins, groups</span></li>
+            <li><b>Type colour</b><span>texture, pairing, punctuation</span></li>
+            <li><b>Image direction</b><span>one light, one ratio system</span></li>
+            <li><b>Craft</b><span>alignment, states, finish</span></li>
+          </ol>
+          <p class="craft__foot">Then <code>case-study.html</code>: brief, research wall, directions, system, before and after, decisions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How to use it: install, open, ask; and one example per mode -->
   <section class="sec" id="use" aria-labelledby="use-h">
     <div class="wrap use">
       <div class="use__left">
@@ -475,7 +606,7 @@ src/promo.css:1 font    poppins              <span class="r">drift</span>
     <div class="wrap install">
       <div class="install__copy">
         <div class="head" data-reel="enter">
-          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Free beta · MIT · v0.1.0-beta.4</p>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Free beta · MIT · v0.1.0-beta.5</p>
           <h2 id="install-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">Install it in your agent.</h2>
         </div>
         <div data-reel="enter" data-k="0.1 1 xo y:24px>0px o:0>1"><div class="cp" data-copy><div class="cp__tabs" role="tablist" aria-label="Install for your agent"><button class="cp__tab" type="button" role="tab" id="i-t-claude" aria-controls="i-p-claude" aria-selected="true">Claude Code</button><button class="cp__tab" type="button" role="tab" id="i-t-codex" aria-controls="i-p-codex" aria-selected="false" tabindex="-1">Codex</button><button class="cp__tab" type="button" role="tab" id="i-t-cursor" aria-controls="i-p-cursor" aria-selected="false" tabindex="-1">Cursor</button><button class="cp__tab" type="button" role="tab" id="i-t-any" aria-controls="i-p-any" aria-selected="false" tabindex="-1">Any agent</button></div><div class="cp__panel" role="tabpanel" id="i-p-claude" aria-labelledby="i-t-claude"><pre class="cp__code cp__code--sh" data-lenis-prevent tabindex="0"><code><span class="cp__ln">claude plugin marketplace add lanadenisehuertas/design-research-check</span><span class="cp__ln">claude plugin install design-research-check@design-research-check-marketplace</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Claude Code text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Run in your terminal, then start Claude Code in your project.</p></div><div class="cp__panel" role="tabpanel" id="i-p-codex" aria-labelledby="i-t-codex" hidden><pre class="cp__code cp__code--sh" data-lenis-prevent tabindex="0"><code><span class="cp__ln">codex plugin marketplace add lanadenisehuertas/design-research-check</span><span class="cp__ln">codex plugin add design-research-check@design-research-check-marketplace</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Codex text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Run in your terminal. Codex starts it with <code>$design-research-check</code>.</p></div><div class="cp__panel" role="tabpanel" id="i-p-cursor" aria-labelledby="i-t-cursor" hidden><pre class="cp__code" data-lenis-prevent tabindex="0"><code><span class="cp__ln">https://github.com/lanadenisehuertas/design-research-check</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Cursor text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">In Cursor, open Customize, choose “From GitHub Repository” and paste the link.</p></div><div class="cp__panel" role="tabpanel" id="i-p-any" aria-labelledby="i-t-any" hidden><pre class="cp__code cp__code--prompt" data-lenis-prevent tabindex="0"><code><span class="cp__ln">Clone https://github.com/lanadenisehuertas/design-research-check, read adapters/standalone/operating-prompt.md in it, and follow that workflow on this project.</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Any agent text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Paste into the chat of any coding agent. It needs Node 20 and Chrome or Edge.</p></div></div></div>
@@ -499,10 +630,14 @@ src/promo.css:1 font    poppins              <span class="r">drift</span>
   <div class="wrap">
     <div class="foot__grid">
       <a class="nav__logo" href="#top">design-research-check</a>
-      <div class="foot__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li></ul></div>
+      <div class="foot__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li><li><a href="#styles">Styles</a></li><li><a href="#craft">Craft</a></li></ul></div>
       <div class="foot__col"><h3>Outputs</h3><ul><li><a href="#outputs">Run folder</a></li><li><a href="#sources">Sources</a></li></ul></div>
       <div class="foot__col"><h3>Use</h3><ul><li><a href="#use">How to use</a></li><li><a href="#cost">Time and usage</a></li><li><a href="#install">Install</a></li></ul></div>
       <div class="foot__col"><h3>Project</h3><ul><li><a href="https://github.com/lanadenisehuertas/design-research-check">Source code</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
+    </div>
+    <div class="colophon">
+      <p class="colophon__h">Colophon</p>
+      <p>Set in Archivo and IBM Plex Mono. Static HTML and CSS, no framework. The renders came out of a real run on a made-up roaster, Halden; the photographs are licensed stand-ins, listed on the <a href="samples/halden/credits.html">credits page</a>. The genre plates are drawn in CSS with free stand-in fonts. Checked with the plugin’s own <code>audit-ui</code> and <code>check-type</code> at 1440 and 390.</p>
     </div>
     <p class="foot__legal">&copy; 2026 design-research-check · <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/LICENSE">MIT licence</a> · Product names and logos are trademarks of their owners</p>
   </div>
