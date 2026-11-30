@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Landing: redesigned with the plugin's own research run, set in one genre from the atlas (Swiss-German technical).
+  - It replaces the dev-tool template look: numbered eyebrows, terminal windows, tab widgets, the canvas hero, and
+    cream with orange.
+  - The page went from 11 sections to 6 and from about 15,300px to about 7,300px at 1440.
+  - The run's figures are reconciled: 14 AI tells and 2 critical issues before; 41 references opened, 3 blocked;
+    proposals scored 80, 82 and 82.
+- `check-run.mjs`: the `<name>.compare.html` reports that `compare-ref.mjs` writes into `proposals/` no longer count as
+  proposals, so a run with measured anchors passes the gate.
+
 ## 0.1.0-beta.5 (2026-11-30)
 
 The skill now carries a designer's working knowledge, and checks it on the render.

@@ -299,7 +299,8 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     const spec = need("design-spec.md");
     if (spec && ledger) errors.push(...checkSpecCitations({ specText: spec, ledger }).errors.map((e) => `design-spec: ${e}`));
 
-    const props = existsSync(join(dir, "proposals")) ? readdirSync(join(dir, "proposals")).filter((f) => f.endsWith(".html")) : [];
+    // compare-ref.mjs writes <name>.compare.html next to the proposals; that report is not a proposal.
+    const props = existsSync(join(dir, "proposals")) ? readdirSync(join(dir, "proposals")).filter((f) => f.endsWith(".html") && !f.endsWith(".compare.html")) : [];
     if (props.length < 2) errors.push(`proposals/ has ${props.length} HTML proposals; needs two or three`);
     // Directions must differ in more than color: the same primary face in every proposal usually means one layout recolored.
     const faces = props.map((p) => findFonts(readFileSync(join(dir, "proposals", p), "utf8"))[0]?.family).filter(Boolean);

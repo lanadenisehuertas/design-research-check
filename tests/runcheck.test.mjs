@@ -169,3 +169,12 @@ test("art direction: each card names an anchor, and a measured anchor needs a pa
   writeFileSync(join(dir, "proposals", "a.compare.json"), JSON.stringify({ score: 74 }));
   assert.ok(!checkRun({ dir, mode: "research" }).errors.some((e) => /anchor/.test(e)));
 });
+
+test("a compare-ref report in proposals/ is not counted as a proposal", () => {
+  const dir = join(tmpDir(), "copy");
+  cpSync(example, dir, { recursive: true });
+  const before = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  writeFileSync(join(dir, "proposals", "a.compare.html"), "<!doctype html><title>a: match 80</title>");
+  const after = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  assert.deepEqual(after, before);
+});
