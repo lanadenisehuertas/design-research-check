@@ -8,11 +8,14 @@
 // write the same file at once; merge the shards with merge-shards.mjs. Refused fetches (401/403/429, bot checks) are recorded as blocked.
 // Nothing is marked inspected: open each saved image, then record what you saw with annotate-refs.mjs.
 // For live sites you want as full screenshots, use screenshot.mjs --out "$RUN/refs" --name <ID> instead.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { captureRef, pool } from "./lib/capture.mjs";
 import { PLATFORMS } from "./lib/ledger.mjs";
+import { installGuard } from "./lib/cleanup.mjs";
+import { safeName, writeOut } from "./lib/safety.mjs";
 
+installGuard({ code: 2 });
 const args = process.argv.slice(2);
 const opt = (n, d) => {
   const i = args.indexOf(`--${n}`);
@@ -20,7 +23,7 @@ const opt = (n, d) => {
 };
 const origin = opt("origin", "discovered");
 const ledgerOpt = opt("ledger");
-const concurrency = Number(opt("concurrency", "6")) || 6;
+const concurrency = Math.max(1, Math.min(16, Number(opt("concurrency", "6")) || 6));
 const [runDir, listFile] = args;
 if (!runDir || !listFile) {
   console.error("usage: capture-refs.mjs <RUN> <list.txt> [--ledger <file>] [--origin discovered|user_provided] [--concurrency 6]");
@@ -34,6 +37,10 @@ for (const [n, line] of readFileSync(listFile, "utf8").split(/\r?\n/).entries())
   const [id, url, platform] = t.split(/\s+/);
   if (!id || !/^https?:\/\//i.test(url ?? "")) {
     console.error(`${listFile}:${n + 1}: expected "<ID> <http(s) url> [platform]"`);
+    process.exit(2);
+  }
+  try { safeName(id, "reference id"); } catch (e) {
+    console.error(`${listFile}:${n + 1}: ${e.message}`);
     process.exit(2);
   }
   if (platform && !PLATFORMS.includes(platform)) {
@@ -60,7 +67,7 @@ for (const e of entries) {
     ledger.references[i] = old.evidence_type?.startsWith("visually_inspected") ? { ...e, ...old, local_image: e.local_image ?? old.local_image } : { ...old, ...e };
   } else ledger.references.push(e);
 }
-writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+writeOut(ledgerPath, JSON.stringify(ledger, null, 2));
 
 const by = (s) => entries.filter((e) => e.access_status === s).map((e) => e.id);
 console.log(JSON.stringify({

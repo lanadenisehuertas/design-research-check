@@ -1,127 +1,131 @@
 #!/usr/bin/env node
 // Usage: node screenshot.mjs --url <url-or-file-path> --out <dir> [--widths 1440,390] [--height 900] [--name page] [--no-audit]
-// Captures a page at each width. Uses Playwright if installed; otherwise the system Chrome or Edge in
-// headless mode. Narrow widths are captured through an iframe of exactly that width, because headless
-// Chrome/Edge windows have a minimum width and would otherwise lay the page out wider than requested;
-// the PNG is then cropped to the requested width.
+// Captures a page at each width, down the engine ladder of lib/engines.mjs: Playwright (full page), the system
+// Chrome/Edge over DevTools (full page), then its headless command line (first screen; narrow widths are captured
+// through an iframe of exactly that width, because headless windows have a minimum width, and cropped to it).
+// The static rung cannot draw a picture, so when no browser runs the JSON says so (exit 2) and the audit below still
+// runs statically. The JSON names the engine and each fallback with its reason. DRC_ENGINE forces one rung.
 // Local pages (file:, localhost, LAN) are also audited automatically at 1440, 768 and 390 (see lib/audit.mjs).
 // The result goes to <out>/<name>.audit.json and critical findings are printed, so defects that are easy to miss
 // by eye (low contrast, horizontal overflow, unlabeled fields) are caught at every render. --no-audit turns it off.
-// Remote pages (reference sites) are never audited.
-// Exit 0 = captured, 2 = unavailable or failed (JSON on stdout says why). Installs nothing.
-import { existsSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-import { join, resolve } from "node:path";
-import { tmpdir } from "node:os";
-import { pathToFileURL } from "node:url";
-import { createRequire } from "node:module";
-import { cropPng, readPngSize } from "./lib/png.mjs";
-import { auditPage, findBrowser, isLocalUrl, isMissingModule } from "./lib/audit.mjs";
+// Remote pages (reference sites) are never audited. Only http, https and file URLs or local paths are accepted, and
+// --name may hold letters, digits, dot, dash and underscore only.
+// Exit 0 = captured, 2 = unavailable, refused or failed (JSON on stdout says why). Installs nothing.
+import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { readPngSize } from "./lib/png.mjs";
+import { auditPage, isLocalUrl } from "./lib/audit.mjs";
+import { engineLadder, findBrowser, launchPlaywright, reasonOf, cliScreenshot, describeLadder } from "./lib/engines.mjs";
+import { openSession } from "./lib/session.mjs";
+import { installGuard } from "./lib/cleanup.mjs";
+import { toTarget, safeName, inside, ensureDir, writeOut } from "./lib/safety.mjs";
 
+const fail = (o) => { console.log(JSON.stringify(o)); process.exit(2); };
+installGuard({ code: 2, onError: (reason) => console.log(JSON.stringify({ status: "unavailable", reason })) });
 const args = process.argv.slice(2);
 const opt = (n, d) => {
   const i = args.indexOf(`--${n}`);
   return i >= 0 ? args[i + 1] : d;
 };
-let url = opt("url");
-const out = opt("out");
-if (!url || !out) {
+if (!opt("url") || !opt("out")) {
   console.error("usage: screenshot.mjs --url <url-or-file> --out <dir> [--widths 1440,390] [--height 900] [--name page] [--no-audit]");
   process.exit(2);
 }
-if (!/^[a-z]+:\/\//i.test(url)) url = pathToFileURL(resolve(url)).href;
-const widths = opt("widths", "1440,390").split(",").map(Number).filter(Boolean);
-const height = Number(opt("height", "900"));
-const name = opt("name", "page");
-mkdirSync(resolve(out), { recursive: true });
+let url, name;
+try { url = toTarget(opt("url")); name = safeName(opt("name", "page")); } catch (e) { fail({ status: "refused", reason: e.message }); }
+const out = resolve(opt("out"));
+const widths = opt("widths", "1440,390").split(",").map(Number).filter((w) => w >= 200 && w <= 4000);
+const height = Math.max(200, Math.min(4000, Number(opt("height", "900")) || 900));
+if (!widths.length) fail({ status: "refused", reason: "--widths needs numbers between 200 and 4000, such as 1440,390" });
+try { ensureDir(out); } catch (e) { fail({ status: "unavailable", reason: e.message }); }
+const fileFor = (w) => inside(out, `${name}-${w}.png`);
 
 async function viaPlaywright() {
-  // Resolve Playwright from the user's project first (where `npm i -D playwright` puts it), then from here.
-  let spec = "playwright";
-  try {
-    spec = pathToFileURL(createRequire(join(process.cwd(), "package.json")).resolve("playwright")).href;
-  } catch {}
-  const { chromium } = await import(spec);
-  const browser = await chromium.launch();
+  const browser = await launchPlaywright();
   const shots = [];
   try {
     for (const w of widths) {
       const page = await browser.newPage({ viewport: { width: w, height } });
       const errors = [];
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
-      const file = join(resolve(out), `${name}-${w}.png`);
-      await page.screenshot({ path: file, fullPage: true });
+      const file = fileFor(w);
+      writeOut(file, await page.screenshot({ fullPage: true }));
       shots.push({ width: w, file, console_errors: errors });
       await page.close();
     }
   } finally {
-    await browser.close();
+    await browser.close().catch(() => {});
   }
-  return { engine: "playwright", shots };
+  return shots;
 }
 
-function viaSystemBrowser() {
-  const bin = findBrowser();
-  if (!bin) throw new Error("no Playwright and no system Chrome/Edge found");
+async function viaCdp() {
   const shots = [];
-  const tmp = join(tmpdir(), `drc-shot-${process.pid}`);
-  mkdirSync(tmp, { recursive: true });
-  try {
-    for (const w of widths) {
-      const file = join(resolve(out), `${name}-${w}.png`);
-      let target = url;
-      let win = w;
-      if (w < 600) {
-        // Frame the page at exactly w px so its layout viewport is w, inside a window wide enough to exist.
-        win = 600;
-        const wrapper = join(tmp, `frame-${w}.html`);
-        writeFileSync(wrapper, `<!doctype html><html><body style="margin:0;background:#777"><iframe src="${url}" style="display:block;width:${w}px;height:${height}px;border:0;background:#fff"></iframe></body></html>`);
-        target = pathToFileURL(wrapper).href;
-      }
-      execFileSync(bin, ["--headless", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", `--window-size=${win},${height}`, `--screenshot=${file}`, target], { stdio: "ignore", timeout: 60000 });
-      if (!existsSync(file)) throw new Error(`browser produced no screenshot for width ${w}`);
-      if (win !== w) writeFileSync(file, cropPng(readFileSync(file), w));
-      const size = readPngSize(readFileSync(file));
-      shots.push({ width: w, file, size, note: w < 600 ? `rendered as a ${w}px iframe, cropped to ${w}px` : "viewport only, not full page" });
+  for (const w of widths) {
+    const s = await openSession({ width: w, height, engine: "cdp" });
+    try {
+      await s.goto(url);
+      await new Promise((r) => setTimeout(r, 500));
+      const file = fileFor(w);
+      writeOut(file, await s.screenshot({ fullPage: true }));
+      shots.push({ width: w, file, size: readPngSize(readFileSync(file)), note: "full page" });
+    } finally {
+      await s.close();
     }
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
   }
-  return { engine: `system browser: ${bin}`, shots };
+  return shots;
 }
+
+async function viaCli() {
+  const bin = findBrowser();
+  if (!bin) throw new Error("no Chrome, Edge or Chromium found");
+  const shots = [];
+  for (const w of widths) {
+    const { file, note } = await cliScreenshot(bin, url, fileFor(w), { width: w, height });
+    shots.push({ width: w, file, size: readPngSize(readFileSync(file)), note });
+  }
+  return shots;
+}
+
+const RUNNERS = { playwright: viaPlaywright, cdp: viaCdp, cli: viaCli };
 
 /** Audit local renders automatically. Never fails the capture: an audit problem is reported, not thrown. */
 async function autoAudit() {
   if (args.includes("--no-audit") || !isLocalUrl(url)) return null;
-  const file = join(resolve(out), `${name}.audit.json`);
+  const file = inside(out, `${name}.audit.json`);
   try {
     const full = await auditPage({ url });
-    writeFileSync(file, JSON.stringify(full, null, 2));
+    writeOut(file, JSON.stringify(full, null, 2));
     const critical = full.summary
       .filter((f) => f.severity === "critical")
       .map(({ id, message, selector, widths: w }) => ({ id, message, selector, widths: w }));
-    return { file, counts: full.counts, passed: full.passed, critical };
+    return { file, engine: full.engine, complete: full.complete, ...(full.limits.length ? { limits: full.limits } : {}), counts: full.counts, passed: full.passed, critical };
   } catch (e) {
     return { file: null, status: "unavailable", reason: String(e.message ?? e), next: "run audit-ui.mjs by hand, or check contrast and overflow by eye and say so" };
   }
 }
 
-try {
-  let result;
+const fallbacks = [];
+let result = null;
+const ladder = engineLadder(["playwright", "cdp", "cli", "static"]);
+for (const engine of ladder) {
+  if (engine === "static") { fallbacks.push({ engine, reason: "the static engine reads HTML and CSS but cannot draw a picture" }); break; }
   try {
-    result = await viaPlaywright();
+    result = { engine, shots: await RUNNERS[engine]() };
+    break;
   } catch (e) {
-    if (!isMissingModule(e)) throw e;
-    result = viaSystemBrowser();
+    if (e?.drcWrite) fail({ status: "unavailable", reason: e.message, fallbacks });
+    fallbacks.push({ engine, reason: reasonOf(e) });
   }
-  const audit = await autoAudit();
-  console.log(JSON.stringify({ status: "ok", url, ...result, ...(audit ? { audit } : {}) }, null, 2));
-  if (audit?.critical?.length) {
-    console.error(`AUDIT: ${audit.critical.length} critical finding(s) in ${audit.file}. Fix them before anyone sees this render:`);
-    for (const f of audit.critical) console.error(`  - ${f.id} at ${f.widths.join("/")}px: ${f.message}${f.selector ? ` (${f.selector})` : ""}`);
-  }
-} catch (e) {
-  console.log(JSON.stringify({ status: "unavailable", reason: String(e.message ?? e), next: "use the host's browser/screenshot tool, install Playwright, or ask the user for screenshots" }));
-  process.exit(2);
+}
+const audit = await autoAudit();
+console.error(describeLadder(result?.engine, fallbacks));
+if (!result) {
+  fail({ status: "unavailable", reason: `no engine could capture the page (${fallbacks.map((f) => `${f.engine}: ${f.reason}`).join("; ") || "no engine allowed"})`, engine: null, fallbacks, ...(audit ? { audit } : {}), next: "use the host's browser/screenshot tool, install Playwright, or ask the user for screenshots" });
+}
+console.log(JSON.stringify({ status: "ok", url, engine: result.engine, fallbacks, shots: result.shots, ...(audit ? { audit } : {}) }, null, 2));
+if (audit?.critical?.length) {
+  console.error(`AUDIT: ${audit.critical.length} critical finding(s) in ${audit.file}. Fix them before anyone sees this render:`);
+  for (const f of audit.critical) console.error(`  - ${f.id} at ${f.widths.join("/")}px: ${f.message}${f.selector ? ` (${f.selector})` : ""}`);
 }

@@ -1,6 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.4 (2026-11-30)
+
+Landing page rebuilt from scratch, same content. Warm paper with one rust accent and two dark bands (the trailer and
+install). The hero frame steps through the page before the run and the three proposals. The proposals have a compare
+slider with pins tied to their notes. How it works is a step line and a sources-to-ledger diagram. The modes and the
+run folder are tabs. Install blocks for Claude Code, Codex, Cursor and any other agent each have a Copy button.
+Smooth scrolling with Lenis. Nothing moves under reduced motion. Checked at 1440 and 390: no critical audit findings.
+
+Hardening: a fallback for every external dependency, and safer inputs and outputs.
+- Engine ladder for `inspect-ref`, `compare-ref`, `screenshot` and `audit-ui`: Playwright, then the system browser
+  over DevTools, then its headless command line (Node 20 and 21), then a static read of the HTML and CSS with no
+  browser. Each run names its engine, every fallback and its reason, and what it could not measure. `compare-ref`
+  skips and lists the checks a lower rung cannot run. `DRC_ENGINE` forces a rung; `DRC_BROWSER` picks the browser.
+- `inspect-ref` now sees scroll-driven motion that scripts write every frame (GSAP ScrollTrigger, Lenis, Framer):
+  elements whose transform or opacity change while scrolling are recorded as `ScrollDriven`.
+- Timeouts on every request and navigation, one retry for transient failures, never for 401/403/429 or bot checks.
+- Browsers are killed and temporary profiles removed on exit, Ctrl+C and errors; tests clean up their own folders
+  (runs used to leave hundreds of `drc-*` folders in the system temp folder). Live measurements no longer sit 45
+  seconds on a leftover timer before exiting.
+- Only http, https and file URLs are opened; `--name` and reference ids cannot hold paths; nothing is written outside
+  `--out`. Full disks and other write errors are reported in one plain line, without a stack trace.
 
 Match mode, the plugin's edge. Agents given a reference usually return something "inspired by" it. Match mode
 rebuilds what the reference shows, measured rather than guessed:

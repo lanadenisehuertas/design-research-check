@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,178 +16,103 @@
 <meta name="twitter:image" content="https://lanadenisehuertas.github.io/design-research-check/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#18191b">
+<meta name="theme-color" content="#f3f2ed">
 <link rel="canonical" href="https://lanadenisehuertas.github.io/design-research-check/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/layout/window.css">
-<style>
-:root {
-  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
-  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
-  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
-  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="assets/run/run.css">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300&family=Fraunces:wght@600&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+<link rel="stylesheet" href="assets/site/site.css">
 <link rel="stylesheet" href="assets/reel/reel.css">
-<link rel="stylesheet" href="assets/hero/hero.css">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,300&family=Antonio:wght@300&family=Fraunces:wght@600&family=Inter:wght@700&text=Aa&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/marquee-row/moment.js">
-<style>
-  /* page CSS: inside visuals only */
-    #outputs .panel { --p-h: 300px; }
-  #how .panel { --p-h: 520px; }
-  .cmd { font-family: var(--font-mono); font-size: 15px; line-height: 1.6; background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-5); margin: 0; overflow-x: auto; white-space: pre; }
-  .cmd { white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: 0; border-radius: 0; padding: 0; }
-  .install__hosts { margin-top: var(--s-6); }
-  #sources [data-moment] { margin-top: var(--s-7); }
-  .nav__logo { min-height: 44px; display: inline-flex; align-items: center; }
-  .footer__col a, .footer__legal a { display: inline-block; min-height: 24px; line-height: 24px; }
-  #install .panel, #cost .panel { --p-h: 520px; }
-  .depths { position: absolute; inset: 0; display: grid; align-content: center; gap: var(--s-5); padding: var(--s-7); font-size: 15px; background: var(--p-surface); }
-  .depths__row { display: grid; grid-template-columns: 88px 1fr 132px; gap: var(--s-4); align-items: center; }
-  .depths__track { position: relative; height: 12px; border-radius: 2px; background: color-mix(in srgb, var(--p-ink) 8%, transparent); }
-  .depths__track i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 30 * 100%); width: max(6px, calc((var(--b) - var(--a)) / 30 * 100%)); border: 1.5px solid var(--p-accent); border-radius: 2px; }
-  .depths i.is-measured { background: var(--p-accent); }
-  .depths__val { font-family: var(--font-mono); font-size: 13px; text-align: right; }
-  .depths__axis { display: flex; justify-content: space-between; margin-left: calc(88px + var(--s-4)); margin-right: calc(132px + var(--s-4)); font-family: var(--font-mono); font-size: 13px; color: var(--p-muted); }
-  .depths__key { display: flex; gap: var(--s-5); font-size: 13px; color: var(--p-muted); }
-  .depths__key i { display: inline-block; width: 16px; height: 10px; margin-right: var(--s-2); border: 1.5px solid var(--p-accent); border-radius: 2px; vertical-align: -1px; }
-  .cmd .muted { color: var(--p-muted); }
-  @media (max-width: 1023px) {
-    .ui-term__cwd { display: none; }
-    #how .panel { --p-h: 420px; }
-  }
-  @media (min-width: 640px) and (max-width: 1279px) {
-    .hero .d-row .num, .hero .d-tabs span:nth-child(3) { display: none; }
-    .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px; }
-    .hero .d-row:nth-child(n+3) { display: none; }
-    .hero .d-row:nth-child(6) small { color: #4d5257; }
-  }
-  @media (max-width: 639px) {
-    #outputs .panel { --p-h: 220px; }
-    #how .panel, #install .panel { --p-h: 236px; }
-    #cost .panel { --p-h: 300px; }
-    .cmd { font-size: 13px; padding: var(--s-4) 0; }
-    .depths { padding: var(--s-5); font-size: 14px; }
-    .depths__row { grid-template-columns: 64px 1fr 104px; gap: var(--s-3); }
-    .depths__axis { margin-left: calc(64px + var(--s-3)); margin-right: calc(104px + var(--s-3)); }
-    .ui-term__cwd { display: none; }
-    #how .rows > li, #install .rows > li { display: block; padding-block: var(--s-3); }
-    #how .rows__name, #install .rows__name { display: inline; margin-right: var(--s-2); }
-    #how .rows > li > p, #install .rows > li > p { display: inline; }
-    #how .section-head, #install .section-head { margin-bottom: var(--s-5); }
-    #install .install__hosts { margin-top: var(--s-4); }
-    #sources .rows > li { padding-block: var(--s-3); }
-    #sources .rows > li > p { display: none; }
-    #sources [data-moment] { margin-top: var(--s-5); }
-    .hero .d-row .num { display: none; }
-    .hero .d-row:nth-child(n+2) { display: none; }
-  }
-  @media (max-width: 359px) {
-    #how .panel, #install .panel, #cost .panel { --p-h: 168px; }
-    #install .install__hosts li:nth-child(3) { display: none; }
-    #how .section-head .muted, #install .section-head .muted, #cost .section-head p { display: none; }
-    .cmd { font-size: 12px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/copy/copy.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<!-- type: software
-     deal: hero collage, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark wordmark,
-           palette graphite-safety-orange (a terminal-dark ground; the orange is the colour of a failing check), type host, radius sharp
-     moments: marquee-row (the sources row, last row of #sources): the names of the places references come from, read in passing -->
-<header class="nav nav--centre">
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav" data-nav>
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top">design-research-check</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#run">Run <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">A real run</p>
-              <a href="#run">Before and after<span>One shop page, three directions</span></a>
-              <a href="#how">Steps<span>Brief, research, proposals, build</span></a>
-              <a href="#outputs">Outputs<span>The files each run writes</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Using it</p>
-              <a href="#cost">Time and usage<span>Measured and estimated by depth</span></a>
-              <a href="#install">Install<span>Claude Code, Codex, Cursor</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#outputs">Outputs</a></div>
-      <div class="nav__item"><a class="nav__link" href="#sources">Sources</a></div>
-      <div class="nav__item"><a class="nav__link" href="#cost">Usage</a></div>
+      <a href="#run">Proposals</a>
+      <a href="#how">How it works</a>
+      <a href="#use">How to use</a>
+      <a href="#outputs">Outputs</a>
+      <a href="#cost">Time</a>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a>
-      <a class="btn btn--primary" href="#install">Install the plugin</a>
+      <a class="nav__gh" href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a>
+      <a class="btn btn--dark btn--sm" href="#install">Install the plugin</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr-only">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
+  <div class="menu" id="menu" hidden data-lenis-prevent>
+    <div class="wrap menu__grid">
+      <div>
+        <p class="menu__label">A real run</p>
+        <a href="#run">Before and after<span>One shop page, three directions</span></a>
+        <a href="#how">Steps<span>Brief, research, proposals, build</span></a>
+        <a href="#outputs">Outputs<span>The files each run writes</span></a>
+      </div>
+      <div>
+        <p class="menu__label">Using it</p>
+        <a href="#use">How to use<span>Install, open your project, ask</span></a>
+        <a href="#cost">Time and usage<span>Measured and estimated by depth</span></a>
+        <a href="#install">Install<span>Claude Code, Codex, Cursor</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="progress" data-reel="page" aria-hidden="true"><i data-k="0 1 lin sx:0>1"></i></div>
 </header>
-<div class="page-progress" data-reel="page" aria-hidden="true"><i data-k="0 1 lin sx:0>1"></i></div>
+
 <main id="top">
-  <section class="hero hx" data-enter data-reel="exit" aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hx__grid">
-      <div class="hx__text" data-k="0 1 y:0px>-80px; 0.1 0.75 o:1>0">
-        <h1 id="hero-h">Design research for coding agents</h1>
-        <p class="hx__lead">Show it a reference and it rebuilds it to measure, motion included. Or let it study real work and propose three directions.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#trailer">Watch a run</a></div>
-        <ul class="hx__facts">
-          <li><b>41</b>references inspected</li>
-          <li><b>3</b>directions</li>
-          <li><b>14 <em>→ 0</em></b>AI tells</li>
-        </ul>
-      </div>
-      <div class="hx__stage" data-enter-media>
-        <div class="hx__before" data-k="0 1 y:0px>-60px">
-          <figure class="hx__shot" data-reel="enter" data-k="0 1.2 xo o:0>1 s:1.06>1"><img src="img/run/fold-before-720.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 639px) 82vw, (max-width: 1023px) 68vw, 44vw" width="720" height="380" alt="The default page an agent made on its own: a purple gradient hero, emoji icons and three equal cards">
-            <span class="hx__stamp" data-reel="enter" data-k="0.45 1.25 xo o:0>1 s:1.9>1 r:-24>0">AI tells<b>14</b></span></figure>
+  <!-- 1. Hero: what it is, one action, and the proof in a frame you can step through -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero__top" data-reel="enter" data-dur="1100">
+        <h1 id="hero-h" data-split="0.06 | 0 0.75 xo y:110%>0%">Design research for coding agents</h1>
+        <div class="hero__side">
+          <p class="hero__lead" data-k="0.35 1 xo y:16px>0px o:0>1">Show it a reference and it rebuilds it to measure, motion included. Or let it study real work and propose three directions.</p>
+          <div class="hero__actions" data-k="0.45 1.1 xo y:16px>0px o:0>1">
+            <a class="btn btn--dark" href="#install">Install the plugin<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--line" href="#trailer">Watch a run</a>
+          </div>
+          <p class="hero__meta" data-k="0.55 1.2 xo o:0>1">Free beta · MIT · Claude Code, Codex, Cursor</p>
         </div>
-        <a class="hx__card hx__card--a" href="samples/halden/a.html" aria-label="Open proposal A, The packshot, live" data-k="0 1 x:0px>-70px y:0px>-160px r:0>-5">
-          <figure class="hx__shot" data-reel="enter" data-k="0.62 1.7 xo x:45%>0% y:-34%>0% r:7>0 o:0>1"><img src="img/run/fold-a-720.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>A</i><span>The packshot</span></span></figure>
-        </a>
-        <a class="hx__card hx__card--b" href="samples/halden/b.html" aria-label="Open proposal B, The roast day, live" data-k="0 1 y:0px>-240px">
-          <figure class="hx__shot" data-reel="enter" data-k="0.74 1.7 xo y:-14%>0% s:0.94>1 o:0>1"><img src="img/run/fold-b-720.webp" srcset="img/run/fold-b-720.webp 720w, img/run/fold-b-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>B</i><span>The roast day</span></span></figure>
-        </a>
-        <a class="hx__card hx__card--c" href="samples/halden/c.html" aria-label="Open proposal C, The corner roastery, live" data-k="0 1 x:0px>90px y:0px>-190px r:0>6">
-          <figure class="hx__shot" data-reel="enter" data-k="0.86 1.8 xo x:-42%>0% y:-42%>0% r:-7>0 o:0>1"><img src="img/run/fold-c-720.webp" srcset="img/run/fold-c-720.webp 720w, img/run/fold-c-1440.webp 1440w" sizes="(max-width: 639px) 56vw, (max-width: 1023px) 46vw, 30vw" width="720" height="380" alt=""><span class="hx__chip"><i>C</i><span>The corner roastery</span></span></figure>
-        </a>
       </div>
-    </div></div>
+
+      <div class="hero__frame-wrap" data-reel="exit">
+        <div class="show" data-show data-reel="enter" data-k="0.2 1.4 xo y:64px>0px s:0.97>1 o:0>1">
+          <div class="show__bar">
+            <span class="show__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="show__url" data-show-url>halden / before</span>
+            <div class="show__ctl" role="group" aria-label="Show the page before the run, or one of the three proposals">
+              <button type="button" aria-pressed="true" data-show-to="0">Before</button>
+              <button type="button" aria-pressed="false" data-show-to="1">A</button>
+              <button type="button" aria-pressed="false" data-show-to="2">B</button>
+              <button type="button" aria-pressed="false" data-show-to="3">C</button>
+              <button type="button" class="show__play" aria-pressed="true" data-show-play aria-label="Pause the slideshow"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="p1" d="M3.5 2.5v7M8.5 2.5v7"/><path class="p2" d="M3.5 2.2v7.6L10 6z"/></svg></button>
+            </div>
+          </div>
+          <div class="show__view">
+            <figure class="show__slide is-on" data-slide data-url="halden / before" data-cap="What an agent made on its own"><img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1240px) 94vw, 1180px" width="1440" height="760" alt="The default page an agent made on its own: a purple gradient hero, emoji icons and three equal cards">
+              <ul class="show__tells" aria-label="AI tells found on it">
+                <li style="left:7%;top:16%">Purple gradient hero</li><li style="left:44%;top:31%">“Elevate your experience”</li><li style="left:66%;top:56%">Unlabelled email field</li><li style="left:9%;top:66%">Emoji icons</li><li style="left:47%;top:80%">Three equal cards</li>
+              </ul>
+            </figure>
+            <figure class="show__slide" data-slide data-url="halden / proposal a" data-cap="A · The packshot · built to Assembly Coffee, 82/100"><img src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1240px) 94vw, 1180px" width="1440" height="760" alt="Proposal A, the packshot: a light italic serif over a dark roastery photograph, with a cream Halden bag standing like a studio still" loading="lazy"></figure>
+            <figure class="show__slide" data-slide data-url="halden / proposal b" data-cap="B · The roast day · built to Escape Cafe, 82/100"><img src="img/run/fold-b-1440.webp" srcset="img/run/fold-b-720.webp 720w, img/run/fold-b-1440.webp 1440w" sizes="(max-width: 1240px) 94vw, 1180px" width="1440" height="760" alt="Proposal B, the roast day: Roasted Tuesday Shipped Wednesday in tall light capitals across a photograph of beans leaving the drum" loading="lazy"></figure>
+            <figure class="show__slide" data-slide data-url="halden / proposal c" data-cap="C · The corner roastery · built to Little Amps Coffee, 80/100"><img src="img/run/fold-c-1440.webp" srcset="img/run/fold-c-720.webp 720w, img/run/fold-c-1440.webp 1440w" sizes="(max-width: 1240px) 94vw, 1180px" width="1440" height="760" alt="Proposal C, the corner roastery: Halden Coffee in a soft heavy serif over a roastery photograph in a rounded frame on an apricot ground" loading="lazy"></figure>
+          </div>
+          <div class="show__foot">
+            <p class="show__cap" data-show-cap aria-live="polite">What an agent made on its own</p>
+            <p class="show__score"><span>AI-tell score</span><b data-show-score>14</b></p>
+          </div>
+          <span class="show__timer" aria-hidden="true"><i data-show-timer></i></span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="reel" id="trailer" data-reel="pin" aria-labelledby="reel-h">
@@ -251,340 +176,326 @@
     </div>
   </section>
 
-  <section class="section g2 ground-inverse run" id="run" aria-labelledby="run-h">
+  <!-- 3. The proposals, interactive -->
+  <section class="sec" id="run" aria-labelledby="run-h">
     <div class="wrap">
-      <div class="group run__one">
-        <div class="run__head">
-          <div><h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="run-h">One shop page, three proposals.</h2><p class="run__sub muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Drag across the page to compare.</p></div>
-          <div class="run__sticker" data-reel="enter" data-k="0.25 1.2 xo r:-28>0 s:1.45>1 o:0>1" aria-label="AI-tell score: 14 before, 0 after in all three proposals"><span>AI-tell score</span><b>14<i aria-hidden="true">→</i>0</b></div>
+      <div class="head head--split" data-reel="enter">
+        <div>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">A real run</p>
+          <h2 id="run-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">One shop page, three proposals.</h2>
         </div>
-        <div class="run__tabs" data-reel="enter" data-ks="0.07 | 0.1 1 xo y:28px>0px o:0>1" role="group" aria-label="Proposals">
-          <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The packshot<small>Newsreader, Hanken Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i><i style="background:#efe7da"></i></span></button>
-          <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The roast day<small>Antonio, Host Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span></button>
-          <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">The corner roastery<small>Fraunces, Inclusive Sans, DM Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span></button>
+        <div class="run__score" data-k="0.25 1.1 xo y:16px>0px o:0>1" aria-label="AI-tell score: 14 before, 0 after in all three proposals">
+          <span>AI-tell score</span><b>14</b><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M17 2l4 4-4 4"/></svg><b class="is-after">0</b>
         </div>
-        <div class="run__stage" id="run-stage" data-dir="a" data-view="compare">
-          <div class="run__viewer" data-reel="enter" data-k="0.1 1.3 xo y:72px>0px s:0.96>1 o:0>1">
-            <div class="run__views" role="group" aria-label="View">
+      </div>
+
+      <div class="run__tabs" role="group" aria-label="Proposals" data-reel="enter" data-ks="0.08 | 0 0.9 xo y:20px>0px o:0>1">
+        <button type="button" class="run__tab" aria-pressed="true" data-dir="a"><span class="run__letter">A</span><span class="run__name">The packshot<small>Newsreader, Hanken Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i><i style="background:#efe7da"></i></span></button>
+        <button type="button" class="run__tab" aria-pressed="false" data-dir="b"><span class="run__letter">B</span><span class="run__name">The roast day<small>Antonio, Host Grotesk</small></span><span class="run__chips" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span></button>
+        <button type="button" class="run__tab" aria-pressed="false" data-dir="c"><span class="run__letter">C</span><span class="run__name">The corner roastery<small>Fraunces, Inclusive Sans, DM Mono</small></span><span class="run__chips" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span></button>
+      </div>
+
+      <div class="run__stage" id="run-stage" data-dir="a" data-view="compare">
+        <div class="run__viewer" data-reel="enter" data-k="0.1 1.2 xo y:48px>0px o:0>1">
+          <div class="run__bar">
+            <p class="run__hint">Drag across the page to compare.</p>
+            <div class="seg" role="group" aria-label="View">
               <button type="button" class="run__view" aria-pressed="true" data-view="compare">Compare</button>
               <button type="button" class="run__view" aria-pressed="false" data-view="full">Whole page</button>
               <button type="button" class="run__view" aria-pressed="false" data-view="phone">Phone</button>
             </div>
-            <span class="run__mark run__mark--tl" aria-hidden="true"></span><span class="run__mark run__mark--br" aria-hidden="true"></span>
-            <figure class="cmp" style="--pos: 25%" data-view-panel="compare">
-              <img class="cmp__after" data-src="fold" src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Proposal A, the packshot: Roasted on Tuesday, posted on Wednesday in a light italic serif over a dark roastery photograph, with a cream Halden bag standing like a studio still">
-              <div class="cmp__before"><img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 880px" width="1440" height="760" alt="Before: a purple gradient hero reading Elevate Your Coffee Experience over three equal cards with emoji icons"></div>
-              <span class="cmp__tag cmp__tag--l">Before · score 14</span><span class="cmp__tag cmp__tag--r">After · score 0</span>
-              <span class="cmp__handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
-              <input class="cmp__range" type="range" min="0" max="100" value="25" aria-label="Reveal the page before the run (left) and after it (right)">
-              <div class="cmp__pins" data-pins></div>
-            </figure>
-            <div class="run__full" data-view-panel="full" hidden>
-              <div class="run__scroll"><span class="run__cap">Before</span><img src="img/run/full-before-900.webp" width="900" height="824" alt="The whole page before the run" loading="lazy"></div>
-              <div class="run__scroll run__scroll--after"><span class="run__cap">After</span><img data-src="full" src="img/run/full-a-900.webp" width="900" height="3085" alt="The whole of proposal A, top to bottom" loading="lazy"></div>
-            </div>
-            <div class="run__phones" data-view-panel="phone" hidden>
-              <div class="run__phone"><span class="run__cap">Before</span><div class="run__screen"><img src="img/run/phone-before.webp" width="390" height="1918" alt="The page before the run at phone width" loading="lazy"></div></div>
-              <div class="run__phone"><span class="run__cap">After</span><div class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6603" alt="Proposal A at phone width" loading="lazy"></div></div>
-            </div>
           </div>
-          <aside class="run__notes" data-reel="enter" data-ks="0.08 | 0.3 1.2 xo y:28px>0px o:0>1" aria-live="polite">
-            <p class="run__concept"><span class="t-label">Concept</span><b data-f="concept">Three coffees, three bags: each one shot like a studio still on the colour of its taste.</b></p>
-            <ol class="run__list" data-f="notes">
-              <li data-n="1"><b>A light italic serif,</b> 46px at weight 300, measured from the anchor. <span class="run__ref">R01</span></li>
-              <li data-n="2"><b>The bag as a packshot,</b> standing in a dark still life, Halden's own label. <span class="run__ref">R01</span> <span class="run__ref">M01</span></li>
-              <li data-n="3"><b>This week's coffees</b> stacked as a list, the next ones dimmed until they turn. <span class="run__ref">R01</span></li>
-              <li data-n="4"><b>A quiet nav:</b> 14px light sans over a 1px hairline. <span class="run__ref">R01</span></li>
-              <li data-n="5"><b>A thin top bar</b> with what is on the drum this week. <span class="run__ref">M01</span></li>
-            </ol>
-
-            <a class="btn btn--primary run__open" data-f="href" href="samples/halden/a.html">Open proposal A live<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          </aside>
+          <figure class="cmp" style="--pos: 30%" data-view-panel="compare">
+            <img class="cmp__after" data-src="fold" src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 760px" width="1440" height="760" alt="Proposal A, the packshot" loading="lazy">
+            <div class="cmp__before"><img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1023px) 92vw, 760px" width="1440" height="760" alt="Before: a purple gradient hero reading Elevate Your Coffee Experience over three equal cards with emoji icons" loading="lazy"></div>
+            <span class="cmp__tag cmp__tag--l">Before · 14</span><span class="cmp__tag cmp__tag--r">After · 0</span>
+            <span class="cmp__handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+            <input class="cmp__range" type="range" min="0" max="100" value="30" aria-label="Reveal the page before the run (left) and after it (right)">
+            <div class="cmp__pins" data-pins></div>
+          </figure>
+          <div class="run__full" data-view-panel="full" hidden>
+            <div data-lenis-prevent class="run__scroll"><span class="run__cap">Before</span><img src="img/run/full-before-900.webp" width="900" height="824" alt="The whole page before the run" loading="lazy"></div>
+            <div data-lenis-prevent class="run__scroll run__scroll--after"><span class="run__cap">After</span><img data-src="full" src="img/run/full-a-900.webp" width="900" height="3085" alt="The whole of proposal A, top to bottom" loading="lazy"></div>
+          </div>
+          <div class="run__phones" data-view-panel="phone" hidden>
+            <div class="run__phone"><span class="run__cap">Before</span><div data-lenis-prevent class="run__screen"><img src="img/run/phone-before.webp" width="390" height="1918" alt="The page before the run at phone width" loading="lazy"></div></div>
+            <div class="run__phone"><span class="run__cap">After</span><div data-lenis-prevent class="run__screen"><img data-src="phone" src="img/run/phone-a.webp" width="390" height="6603" alt="Proposal A at phone width" loading="lazy"></div></div>
+          </div>
         </div>
+        <aside class="run__notes" data-reel="enter" data-k="0.2 1.2 xo y:32px>0px o:0>1" aria-live="polite">
+          <p class="kicker">Concept</p>
+          <p class="run__concept" data-f="concept">Three coffees, three bags: each one shot like a studio still on the colour of its taste.</p>
+          <ol class="run__list" data-f="notes"></ol>
+          <a class="btn btn--dark run__open" data-f="href" href="samples/halden/a.html">Open proposal A live<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
+        </aside>
       </div>
-      <div class="group run__two">
-        <div class="run__head run__head--two">
-          <h3 class="run__h3" data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0">What changed</h3>
-          <p class="muted" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1"><code>detect-slop</code> and <code>audit-ui</code> at 1440, 768 and 390. <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">Art-direction cards</a>.</p>
+
+      <div class="changed">
+        <div class="head head--split head--small" data-reel="enter">
+          <h3 data-split="0.04 | 0 0.8 xo y:110%>0%">What changed</h3>
+          <p class="muted" data-k="0.2 1 xo o:0>1 y:12px>0px"><code>detect-slop</code> and <code>audit-ui</code> at 1440, 768 and 390. <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">Art-direction cards</a></p>
         </div>
-        <div class="spec-table" data-reel="enter" data-ks="0.055 | 0.05 0.95 xo y:20px>0px o:0>1" role="table" aria-label="Before and the three proposals compared">
-          <div class="spec-row spec-row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The packshot</span><span role="columnheader">B · The roast day</span><span role="columnheader">C · The corner roastery</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Type</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Inter,system-ui,sans-serif;font-weight:700">Aa</b>Inter only</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Newsreader,serif;font-style:italic;font-weight:300">Aa</b>Newsreader, Hanken Grotesk</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Antonio,sans-serif;font-weight:300">AA</b>Antonio, Host Grotesk</span>
-            <span role="cell"><b class="spec-aa" style="font-family:Fraunces,serif;font-weight:600">Aa</b>Fraunces, Inclusive Sans</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Colour</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:linear-gradient(135deg,#6366f1,#a855f7)"></i><i style="background:#fff"></i><i style="background:#1f2937"></i></span>Purple gradient on white</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i></span>Coffee brown, harbour slate, cream</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span>Off-white, ink, one brick red</span>
-            <span role="cell"><span class="spec-sw" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span>Cream, roast brown, lingonberry</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Built to</span>
-            <span role="cell">Nothing measured</span>
-            <span role="cell">Assembly Coffee, 82/100</span>
-            <span role="cell">Escape Cafe, 82/100</span>
-            <span role="cell">Little Amps Coffee, 80/100</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">AI-tell score</span>
-            <span role="cell"><span class="spec-bar" style="--v:14"><i></i></span>14</span>
-            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span>
-            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span>
-            <span role="cell"><span class="spec-bar" style="--v:0"><i></i></span>0</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Critical audit findings</span>
-            <span role="cell">2: an unlabelled email field, button text at 4.47:1</span>
-            <span role="cell">0 at three widths</span>
-            <span role="cell">0 at three widths</span>
-            <span role="cell">0 at three widths</span></div>
-          <div class="spec-row" role="row"><span role="rowheader">Live page</span>
-            <span role="cell">Not published</span>
-            <span role="cell"><a href="samples/halden/a.html">Open A</a></span>
-            <span role="cell"><a href="samples/halden/b.html">Open B</a></span>
-            <span role="cell"><a href="samples/halden/c.html">Open C</a></span></div>
+        <div class="spec" data-lenis-prevent>
+          <div class="spec__table" role="table" aria-label="Before and the three proposals compared" data-reel="enter" data-ks="0.05 | 0 0.8 xo y:16px>0px o:0>1">
+            <div class="spec__row spec__row--head" role="row"><span role="columnheader"></span><span role="columnheader">Before</span><span role="columnheader">A · The packshot</span><span role="columnheader">B · The roast day</span><span role="columnheader">C · The corner roastery</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">Type</span>
+              <span role="cell"><b class="spec__aa" style="font-family:Inter,system-ui,sans-serif;font-weight:700">Aa</b>Inter only</span>
+              <span role="cell"><b class="spec__aa" style="font-family:Newsreader,serif;font-style:italic;font-weight:300">Aa</b>Newsreader, Hanken Grotesk</span>
+              <span role="cell"><b class="spec__aa" style="font-family:Antonio,sans-serif;font-weight:300">AA</b>Antonio, Host Grotesk</span>
+              <span role="cell"><b class="spec__aa" style="font-family:Fraunces,serif;font-weight:600">Aa</b>Fraunces, Inclusive Sans</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">Colour</span>
+              <span role="cell"><span class="spec__sw" aria-hidden="true"><i style="background:linear-gradient(135deg,#6366f1,#a855f7)"></i><i style="background:#fff"></i><i style="background:#1f2937"></i></span>Purple gradient on white</span>
+              <span role="cell"><span class="spec__sw" aria-hidden="true"><i style="background:#16120f"></i><i style="background:#3b2318"></i><i style="background:#27333a"></i></span>Coffee brown, harbour slate, cream</span>
+              <span role="cell"><span class="spec__sw" aria-hidden="true"><i style="background:#f5f4f2"></i><i style="background:#151515"></i><i style="background:#b4442a"></i></span>Off-white, ink, one brick red</span>
+              <span role="cell"><span class="spec__sw" aria-hidden="true"><i style="background:#fdf7ee"></i><i style="background:#4a2a21"></i><i style="background:#a3233a"></i><i style="background:#f4c07c"></i></span>Cream, roast brown, lingonberry</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">Built to</span>
+              <span role="cell">Nothing measured</span>
+              <span role="cell">Assembly Coffee, 82/100</span>
+              <span role="cell">Escape Cafe, 82/100</span>
+              <span role="cell">Little Amps Coffee, 80/100</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">AI-tell score</span>
+              <span role="cell"><span class="spec__bar" style="--v:14"><i></i></span>14</span>
+              <span role="cell"><span class="spec__bar" style="--v:0"><i></i></span>0</span>
+              <span role="cell"><span class="spec__bar" style="--v:0"><i></i></span>0</span>
+              <span role="cell"><span class="spec__bar" style="--v:0"><i></i></span>0</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">Critical audit findings</span>
+              <span role="cell">2: an unlabelled email field, button text at 4.47:1</span>
+              <span role="cell">0 at three widths</span>
+              <span role="cell">0 at three widths</span>
+              <span role="cell">0 at three widths</span></div>
+            <div class="spec__row" role="row"><span role="rowheader">Live page</span>
+              <span role="cell">Not published</span>
+              <span role="cell"><a href="samples/halden/a.html">Open A</a></span>
+              <span role="cell"><a href="samples/halden/b.html">Open B</a></span>
+              <span role="cell"><a href="samples/halden/c.html">Open C</a></span></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-h">
+  <!-- 4. How a run works: four steps on one line, and where the references come from -->
+  <section class="sec sec--surface" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="grid grid--top fill" data-reel="through">
-        <div class="span-5 stack-4">
-          <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="how-h">How a run works.</h2>
-          </div>
-          <ol class="rows" data-reel="enter" data-ks="0.07 | 0.1 1 xo y:28px>0px o:0>1">
-            <li><span class="rows__name">1. Brief</span><p>Writes a fact sheet, a voice card and what must stay.</p></li>
-            <li><span class="rows__name">2. Research</span><p>Opens each reference and logs what it saw, with its link.</p></li>
-            <li><span class="rows__name">3. Proposals</span><p>Renders two or three directions at three widths.</p></li>
-            <li><span class="rows__name">4. Build and check</span><p>Builds your pick and audits every render.</p></li>
-          </ol>
-        </div>
-        <div class="span-6 start-7" data-k="0 1 lin y:40px>-40px">
-          <div class="panel" data-reel="enter" data-k="0.08 1.25 xo y:56px>0px s:0.965>1 o:0>1"><div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"References from Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards go into one reference ledger, which feeds the proposals.","sources":[{"label":"Pinterest","icon":"pinterest","sub":"Boards"},{"label":"Behance","icon":"behance","sub":"Case studies"},{"label":"Dribbble","icon":"dribbble","sub":"Shots"},{"label":"Cosmos","icon":"ui:image","sub":"Clusters"},{"label":"Live sites","icon":"ui:globe","sub":"Screenshots"},{"label":"Your boards","icon":"ui:folder","sub":"Saved images"}],"target":{"label":"Reference ledger","icon":"ui:database"},"then":{"label":"Proposals","icon":"ui:layers","meta":"A, B, C"}}</script></div></div>
-        </div>
+      <div class="head" data-reel="enter">
+        <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">The method</p>
+        <h2 id="how-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">How a run works.</h2>
       </div>
-    </div>
-  </section>
-
-  <section class="section g2 bg-ruled" id="outputs" aria-labelledby="outputs-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="outputs-h">What a run writes.</h2>
-        </div>
-        <div class="grid" data-reel="enter" data-ks="0.1 | 0.05 1.15 xo y:56px>0px o:0>1">
-          <article class="card card--row card--open span-6">
-            <h3>Audit report at 1440, 768 and 390</h3>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px" data-ui-loop>
-                <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                  <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">audit</span><span class="ui-spacer"></span></div>
-                  <div class="ui-term__screen" data-term-screen>
-                    <div class="ui-term__track" data-term-track>
-                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>audit-ui --url base/index.html</span></div>
-                      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>3 of 3 widths</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">critical input-label</span><span class="ui-term__n">input#email</span><span class="ui-term__t">all</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">critical contrast 4.47:1</span><span class="ui-term__n">a.btn</span><span class="ui-term__t">all</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">minor heading-skip h1 to h3</span><span class="ui-term__n">h3</span><span class="ui-term__t">all</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">minor target 120x43</span><span class="ui-term__n">button</span><span class="ui-term__t">390</span></div>
-                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Findings</span><span class="ui-term__val">9 critical, 4 minor</span></div>
-                      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Wrote</b><span class="ui-term__dim">base.audit.json</span></div>
-                      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
-                    </div>
-                  </div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>AI-tell scan: 14 before, 5 after</h3>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
-                <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                  <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">scan</span><span class="ui-spacer"></span></div>
-                  <div class="ui-term__screen" data-term-screen>
-                    <div class="ui-term__track" data-term-track>
-                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>detect-slop base</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">emoji-icon</span><span class="ui-term__n">4</span><span class="ui-term__t">high</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">filler-copy “Elevate Your…”</span><span class="ui-term__n">3</span><span class="ui-term__t">medium</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">pill-everything</span><span class="ui-term__n">3</span><span class="ui-term__t">low</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">purple-gradient</span><span class="ui-term__n">1</span><span class="ui-term__t">high</span></div>
-                      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">three-equal-cards</span><span class="ui-term__n">1</span><span class="ui-term__t">medium</span></div>
-                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Weighted</span><span class="ui-term__val">14</span><span class="ui-term__dim">after: 5, 5, 7</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
+      <div class="steps" data-reel="view">
+        <span class="steps__line" aria-hidden="true"><i data-k="0 1 lin sx:0>1"></i></span>
+        <ol class="steps__list" data-reel="enter" data-ks="0.1 | 0 0.9 xo y:28px>0px o:0>1">
+          <li><span class="steps__n">1</span><h3>Brief</h3><p>Writes a fact sheet, a voice card and what must stay.</p><code>brief.md</code></li>
+          <li><span class="steps__n">2</span><h3>Research</h3><p>Opens each reference and logs what it saw, with its link.</p><code>references.json</code></li>
+          <li><span class="steps__n">3</span><h3>Proposals</h3><p>Renders two or three directions at three widths.</p><code>proposals/</code></li>
+          <li><span class="steps__n">4</span><h3>Build and check</h3><p>Builds your pick and audits every render.</p><code>audit.json</code></li>
+        </ol>
       </div>
-      <div class="grid" data-reel="enter" data-ks="0.1 | 0.05 1.15 xo y:56px>0px o:0>1">
-        <article class="card card--row card--open span-6">
-          <h3>Reference ledger: 41 inspected</h3>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:540px;--ax:max(24px, 50% - 270px);--ay:32px;--ay-sm:16px">
-              <div class="ui ui-panel ui-code" data-ui="code">
-                <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">{}</i>references.json</span><span class="ui-spacer"></span><span class="ui-chip ui-chip--plain ui-code__chip">41 inspected</span></div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1">{ <span class="k">"id"</span>: <span class="s">"B01"</span>,</span>
-<span class="ui-code__ln" data-n="2">  <span class="k">"platform"</span>: <span class="s">"behance"</span>,</span>
-<span class="ui-code__ln" data-n="3">  <span class="k">"evidence"</span>: <span class="s">"inspected"</span>,</span>
-<span class="ui-code__ln is-mark" data-n="4">  <span class="k">"note"</span>: <span class="s">"serif labels"</span>,</span>
-<span class="ui-code__ln" data-n="5">  <span class="k">"use"</span>: <span class="s">"A, spec block"</span>,</span>
-<span class="ui-code__ln" data-n="6">  <span class="k">"avoid"</span>: <span class="s">"wax stamp"</span> }</span></code></pre>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>Design system kept between sessions</h3>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:32px;--ay-sm:16px">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">halden</span><span class="ui-meta">drift</span><span class="ui-spacer"></span></div>
-                <div class="ui-term__screen" data-term-screen>
-                  <div class="ui-term__track" data-term-track>
-                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/halden</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>check-system design-system.md .</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">tokens</span><span class="ui-term__n">4 colours, 2 fonts</span><span class="ui-term__t">2 files</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 colour</span><span class="ui-term__n">#6366f1</span><span class="ui-term__t">drift</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 colour</span><span class="ui-term__n">#a855f7</span><span class="ui-term__t">drift</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">src/promo.css:1 font</span><span class="ui-term__n">poppins</span><span class="ui-term__t">drift</span></div>
-                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Status</span><span class="ui-term__val">drift</span><span class="ui-term__dim">exit 1</span></div>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="sources" aria-labelledby="sources-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="sources-h">Design galleries for the look, libraries for the code.</h2>
-          </div>
-        </div>
-        <ul class="rows span-6 start-7" data-reel="enter" data-ks="0.055 | 0.1 1 xo y:28px>0px o:0>1">
-          <li><span class="rows__name">Aceternity UI</span><p>Hero and feature sections, bento grids, backgrounds.</p><span class="rows__value">Free components</span></li>
-          <li><span class="rows__name">ObsidianUI</span><p>Animated buttons, menus, galleries, text reveals.</p><span class="rows__value">MIT</span></li>
-          <li><span class="rows__name">BoardUI</span><p>Dashboards, data tables, charts and agent UI.</p><span class="rows__value">See its licence</span></li>
-          <li><span class="rows__name">transitions.dev</span><p>Modal, tab, toast and card transitions.</p><span class="rows__value">See its licence</span></li>
-          <li><span class="rows__name">HorizonX</span><p>Textures, shaders and mockups.</p><span class="rows__value">Paid, used only with your licence</span></li>
-          <li><span class="rows__name">Bencho</span><p>Small interactions: docks, toast stacks, loaders.</p><span class="rows__value">See its pricing</span></li>
+      <div class="flow" data-reel="enter" role="img" aria-label="References from Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards go into one reference ledger, which feeds the proposals.">
+        <ul class="flow__src" data-ks="0.06 | 0.1 0.9 xo x:-16px>0px o:0>1">
+          <li><img src="assets/icons/pinterest.svg" alt="" width="20" height="20"><b>Pinterest</b><span>Boards</span></li>
+          <li><img src="assets/icons/behance.svg" alt="" width="20" height="20"><b>Behance</b><span>Case studies</span></li>
+          <li><img src="assets/icons/dribbble.svg" alt="" width="20" height="20"><b>Dribbble</b><span>Shots</span></li>
+          <li><img src="assets/icons/ui-image.svg" alt="" width="20" height="20"><b>Cosmos</b><span>Clusters</span></li>
+          <li><img src="assets/icons/ui-globe.svg" alt="" width="20" height="20"><b>Live sites</b><span>Screenshots</span></li>
+          <li><img src="assets/icons/ui-folder.svg" alt="" width="20" height="20"><b>Your boards</b><span>Saved images</span></li>
         </ul>
-      </div>
-      <div data-moment="marquee-row" data-moment-opts='{"speed": 36}' data-moment-still="reduced">
-        <ul class="mo-mq__track"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Mobbin</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="cost" aria-labelledby="cost-h">
-    <div class="wrap">
-      <div class="grid grid--top fill" data-reel="through">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="cost-h">Time per run.</h2>
-            <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Say “quick” or “deep”. Usage bills at your agent’s normal rate.</p>
-          </div>
-          <p class="measure" data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">It never logs in or gets past a bot check. Blocked pages are logged as blocked.</p>
-        </div>
-        <div class="span-6 start-7" data-k="0 1 lin y:40px>-40px">
-          <div class="panel" data-reel="enter" data-k="0.08 1.25 xo y:56px>0px s:0.965>1 o:0>1">
-            <div class="depths" data-reel="enter" role="img" aria-label="Minutes per run by depth: audit 88 seconds measured at 29 cents, quick 8 to 12 minutes estimated, standard 10 to 20 minutes estimated, deep 15 to 30 minutes measured at 4 to 8 dollars">
-              <div class="depths__row"><span class="depths__name">Audit</span><span class="depths__track"><i class="is-measured" style="--a:0;--b:1.5" data-k="0.35 1.25 xo clip:100>0"></i></span><span class="depths__val">88 s · $0.29</span></div>
-              <div class="depths__row"><span class="depths__name">Quick</span><span class="depths__track"><i style="--a:8;--b:12" data-k="0.44 1.34 xo clip:100>0"></i></span><span class="depths__val">8–12 min</span></div>
-              <div class="depths__row"><span class="depths__name">Standard</span><span class="depths__track"><i style="--a:10;--b:20" data-k="0.53 1.43 xo clip:100>0"></i></span><span class="depths__val">10–20 min</span></div>
-              <div class="depths__row"><span class="depths__name">Deep</span><span class="depths__track"><i class="is-measured" style="--a:15;--b:30" data-k="0.62 1.52 xo clip:100>0"></i></span><span class="depths__val">15–30 min · $4–8</span></div>
-              <div class="depths__axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
-              <div class="depths__key" aria-hidden="true"><span><i class="is-measured"></i>Measured</span><span><i></i>Estimate</span></div>
-            </div>
-          </div>
-        </div>
+        <svg class="flow__wires" viewBox="0 0 120 304" preserveAspectRatio="none" aria-hidden="true" data-k="0.4 1.3 xo clip:100>0"><path d="M0 22 C60 22 60 152 120 152M0 74 C60 74 60 152 120 152M0 126 C60 126 60 152 120 152M0 178 C60 178 60 152 120 152M0 230 C60 230 60 152 120 152M0 282 C60 282 60 152 120 152"/></svg>
+        <div class="flow__node" data-k="0.7 1.4 xo s:0.92>1 o:0>1"><img src="assets/icons/ui-database.svg" alt="" width="22" height="22"><b>Reference ledger</b><span>Every reference, its link, what it gave</span></div>
+        <svg class="flow__wire" viewBox="0 0 80 10" preserveAspectRatio="none" aria-hidden="true" data-k="0.9 1.5 xo clip:100>0"><path d="M0 5h80"/></svg>
+        <div class="flow__node flow__node--out" data-k="1.0 1.6 xo s:0.92>1 o:0>1"><img src="assets/icons/ui-layers.svg" alt="" width="22" height="22"><b>Proposals</b><span>A, B, C</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="install" aria-labelledby="install-h">
+  <!-- 5. How to use it: install, open, ask; and one example per mode -->
+  <section class="sec" id="use" aria-labelledby="use-h">
+    <div class="wrap use">
+      <div class="use__left">
+        <div class="head" data-reel="enter">
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Three steps</p>
+          <h2 id="use-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">How to use it.</h2>
+          <p class="lead" data-k="0.25 1 xo y:12px>0px o:0>1">No settings. It reads what you ask and picks the mode.</p>
+        </div>
+        <ol class="use__steps" data-reel="enter" data-ks="0.1 | 0 0.9 xo y:24px>0px o:0>1">
+          <li><span class="use__n">1</span><div><h3>Install it for your agent</h3><p>Pick your agent, copy, paste. <a href="#install">All install options</a></p></div></li>
+          <li><span class="use__n">2</span><div><h3>Open your project in Claude Code</h3><p>Any stack: static HTML, React, Next.js, Vue, Svelte or Astro. An empty folder works too.</p></div></li>
+          <li><span class="use__n">3</span><div><h3>Ask in plain words</h3><p>Add “quick” or “deep” to set the depth, and “show me first” to pick a proposal before it edits anything.</p></div></li>
+        </ol>
+      </div>
+      <div class="modes" data-modes data-reel="enter" data-k="0.15 1.2 xo y:40px>0px o:0>1">
+        <div class="modes__tabs" role="tablist" aria-label="Modes">
+          <button type="button" role="tab" id="m-t-1" aria-controls="m-p-1" aria-selected="true">Match</button>
+          <button type="button" role="tab" id="m-t-2" aria-controls="m-p-2" aria-selected="false" tabindex="-1">Redesign</button>
+          <button type="button" role="tab" id="m-t-3" aria-controls="m-p-3" aria-selected="false" tabindex="-1">Research</button>
+          <button type="button" role="tab" id="m-t-4" aria-controls="m-p-4" aria-selected="false" tabindex="-1">Review</button>
+          <button type="button" role="tab" id="m-t-5" aria-controls="m-p-5" aria-selected="false" tabindex="-1">Audit</button>
+        </div>
+        <div class="modes__panel" role="tabpanel" id="m-p-1" aria-labelledby="m-t-1"><p class="modes__you">You</p><p class="modes__ask">Make our homepage look exactly like https://assemblycoffee.co.uk, motion included.</p><p class="modes__it">It</p><p class="modes__get">Measures the reference, rebuilds it with your words and photos, and scores the match at 1440 and 390.</p></div>
+        <div class="modes__panel" role="tabpanel" id="m-p-2" aria-labelledby="m-t-2" hidden><p class="modes__you">You</p><p class="modes__ask">Our landing page looks generic. Redesign it from real references.</p><p class="modes__it">It</p><p class="modes__get">Researches real work, renders three proposals, builds the one you pick and audits it.</p></div>
+        <div class="modes__panel" role="tabpanel" id="m-p-3" aria-labelledby="m-t-3" hidden><p class="modes__you">You</p><p class="modes__ask">Show me some options for a coffee shop homepage. References only, no code changes.</p><p class="modes__it">It</p><p class="modes__get">A reference board and rendered proposals. Your code is not touched.</p></div>
+        <div class="modes__panel" role="tabpanel" id="m-p-4" aria-labelledby="m-t-4" hidden><p class="modes__you">You</p><p class="modes__ask">Review our pricing page against how real products do it.</p><p class="modes__it">It</p><p class="modes__get">Findings, each tied to the references it comes from, with the fix.</p></div>
+        <div class="modes__panel" role="tabpanel" id="m-p-5" aria-labelledby="m-t-5" hidden><p class="modes__you">You</p><p class="modes__ask">Run a quick accessibility audit of the site.</p><p class="modes__it">It</p><p class="modes__get">Contrast, overflow, labels, tap targets and AI tells at three widths, in about 90 seconds.</p></div>
+        <p class="modes__more">Each run writes to its own folder: the brief, the references with links, the proposals and the audits. <a href="#outputs">See what it writes</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. What a run writes: the run folder, one file open at a time -->
+  <section class="sec sec--surface" id="outputs" aria-labelledby="outputs-h">
     <div class="wrap">
-      <div class="grid grid--top fill" data-reel="through">
-        <div class="span-6">
-          <div class="section-head">
-            <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="install-h">Install in Claude Code.</h2>
-          </div>
-          <pre class="cmd" data-reel="enter" data-k="0.15 1.2 xo clip:100>0; 0.15 0.6 xo o:0>1" aria-label="Claude Code install commands">claude plugin marketplace add lanadenisehuertas/design-research-check
-claude plugin install design-research-check@design-research-check-marketplace</pre>
-          <ul class="rows install__hosts" data-reel="enter" data-ks="0.07 | 0.1 1 xo y:28px>0px o:0>1">
-            <li><span class="rows__name">Codex</span><p>codex plugin marketplace add, then codex plugin add, with the same names.</p></li>
-            <li><span class="rows__name">Cursor</span><p>Customize, then “From GitHub Repository”.</p></li>
-            <li><span class="rows__name">Other agents</span><p>Paste the standalone prompt from the repo. Needs Node 20 and Chrome or Edge.</p></li>
-          </ul>
+      <div class="head" data-reel="enter">
+        <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">The run folder</p>
+        <h2 id="outputs-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">What a run writes.</h2>
+      </div>
+      <div class="files" data-files data-reel="enter" data-k="0.1 1.2 xo y:40px>0px o:0>1">
+        <div class="files__tree" role="tablist" aria-label="Files in the run folder" aria-orientation="vertical">
+          <p class="files__dir">halden/</p>
+          <button type="button" role="tab" id="f-t-1" aria-controls="f-p-1" aria-selected="true"><code>base.audit.json</code><span>Audit report at 1440, 768 and 390</span></button>
+          <button type="button" role="tab" id="f-t-2" aria-controls="f-p-2" aria-selected="false" tabindex="-1"><code>slop scan</code><span>AI-tell scan: 14 before, 5 after</span></button>
+          <button type="button" role="tab" id="f-t-3" aria-controls="f-p-3" aria-selected="false" tabindex="-1"><code>references.json</code><span>Reference ledger: 41 inspected</span></button>
+          <button type="button" role="tab" id="f-t-4" aria-controls="f-p-4" aria-selected="false" tabindex="-1"><code>design-system.md</code><span>Design system kept between sessions</span></button>
         </div>
-        <div class="span-6 start-7" data-k="0 1 lin y:40px>-40px">
-          <div class="panel" data-reel="enter" data-k="0.08 1.25 xo y:56px>0px s:0.965>1 o:0>1">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:32px;--ay-sm:16px">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">your-site</span><span class="ui-meta">claude</span><span class="ui-spacer"></span></div>
-                <div class="ui-term__screen" data-term-screen>
-                  <div class="ui-term__track" data-term-track>
-                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">&gt;</span><span class="ui-term__typed" data-term-cmd>make this look premium</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Mode</span><span class="ui-term__n">redesign</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Depth</span><span class="ui-term__n">deep, 15–30 min</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Wrote</span><span class="ui-term__n">brief.md</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Captured</span><span class="ui-term__n">24 references</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><span class="ui-term__path">Rendered</span><span class="ui-term__n">proposals a, b, c</span></div>
-                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Pick one</b><span class="ui-term__dim">board.html</span></div>
-                  </div>
-                </div>
-              </div>
-            </div></div>
+        <div class="files__view">
+          <div class="term" role="tabpanel" id="f-p-1" aria-labelledby="f-t-1">
+            <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>halden <span>audit</span></p>
+            <pre class="term__body" data-lenis-prevent><span class="c">~/halden $</span> <b>audit-ui --url base/index.html</b>
+<span class="m">3 of 3 widths</span>
+<span class="r">critical</span> input-label           input#email     all
+<span class="r">critical</span> contrast 4.47:1       a.btn           all
+<span class="y">minor</span>    heading-skip h1 to h3 h3              all
+<span class="y">minor</span>    target 120x43         button          390
+
+<span class="m">Findings</span>  <b>9 critical, 4 minor</b>
+<span class="g">✓</span> <b>Wrote</b> <span class="m">base.audit.json</span></pre>
+          </div>
+          <div class="term" role="tabpanel" id="f-p-2" aria-labelledby="f-t-2" hidden>
+            <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>halden <span>scan</span></p>
+            <pre class="term__body" data-lenis-prevent><span class="c">~/halden $</span> <b>detect-slop base</b>
+emoji-icon                   4   <span class="r">high</span>
+filler-copy “Elevate Your…”  3   <span class="y">medium</span>
+pill-everything              3   <span class="m">low</span>
+purple-gradient              1   <span class="r">high</span>
+three-equal-cards            1   <span class="y">medium</span>
+
+<span class="m">Weighted</span>  <b>14</b>  <span class="m">after: 5, 5, 7</span></pre>
+          </div>
+          <div class="term" role="tabpanel" id="f-p-3" aria-labelledby="f-t-3" hidden>
+            <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>references.json <span>41 inspected</span></p>
+            <pre class="term__body" data-lenis-prevent><span class="m">1</span>  { <span class="k">"id"</span>: <span class="s">"B01"</span>,
+<span class="m">2</span>    <span class="k">"platform"</span>: <span class="s">"behance"</span>,
+<span class="m">3</span>    <span class="k">"evidence"</span>: <span class="s">"inspected"</span>,
+<span class="hl"><span class="m">4</span>    <span class="k">"note"</span>: <span class="s">"serif labels"</span>,</span>
+<span class="m">5</span>    <span class="k">"use"</span>: <span class="s">"A, spec block"</span>,
+<span class="m">6</span>    <span class="k">"avoid"</span>: <span class="s">"wax stamp"</span> }</pre>
+          </div>
+          <div class="term" role="tabpanel" id="f-p-4" aria-labelledby="f-t-4" hidden>
+            <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>halden <span>drift</span></p>
+            <pre class="term__body" data-lenis-prevent><span class="c">~/halden $</span> <b>check-system design-system.md .</b>
+tokens                  4 colours, 2 fonts   2 files
+src/promo.css:1 colour  #6366f1              <span class="r">drift</span>
+src/promo.css:1 colour  #a855f7              <span class="r">drift</span>
+src/promo.css:1 font    poppins              <span class="r">drift</span>
+
+<span class="m">Status</span>  <b>drift</b>  <span class="m">exit 1</span></pre>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sources -->
+  <section class="sec" id="sources" aria-labelledby="sources-h">
+    <div class="wrap">
+      <div class="head head--split" data-reel="enter">
+        <div>
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Sources</p>
+          <h2 id="sources-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">Design galleries for the look, libraries for the code.</h2>
+        </div>
+      </div>
+      <ul class="libs" data-reel="enter" data-ks="0.06 | 0 0.9 xo y:24px>0px o:0>1">
+        <li><b>Aceternity UI</b><p>Hero and feature sections, bento grids, backgrounds.</p><span>Free components</span></li>
+        <li><b>ObsidianUI</b><p>Animated buttons, menus, galleries, text reveals.</p><span>MIT</span></li>
+        <li><b>BoardUI</b><p>Dashboards, data tables, charts and agent UI.</p><span>See its licence</span></li>
+        <li><b>transitions.dev</b><p>Modal, tab, toast and card transitions.</p><span>See its licence</span></li>
+        <li><b>HorizonX</b><p>Textures, shaders and mockups.</p><span>Paid, used only with your licence</span></li>
+        <li><b>Bencho</b><p>Small interactions: docks, toast stacks, loaders.</p><span>See its pricing</span></li>
+      </ul>
+    </div>
+    <div class="marquee" data-reel="through" aria-label="Where references come from">
+      <div class="marquee__drift" data-k="0 1 lin x:4%>-8%" data-km="0 1 lin x:8%>-16%">
+        <ul class="marquee__track"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Mobbin</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
+        <ul class="marquee__track" aria-hidden="true"><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Mobbin</li><li>Live sites</li><li>Your own boards</li><li>Aceternity UI</li><li>ObsidianUI</li><li>BoardUI</li><li>transitions.dev</li><li>HorizonX</li><li>Bencho</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Time per run -->
+  <section class="sec sec--surface" id="cost" aria-labelledby="cost-h">
+    <div class="wrap cost">
+      <div class="head" data-reel="enter">
+        <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Time and usage</p>
+        <h2 id="cost-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">Time per run.</h2>
+        <p class="lead" data-k="0.25 1 xo y:12px>0px o:0>1">Say “quick” or “deep”. Usage bills at your agent’s normal rate.</p>
+        <p class="note" data-k="0.35 1.1 xo y:12px>0px o:0>1">It never logs in or gets past a bot check. Blocked pages are logged as blocked.</p>
+      </div>
+      <div class="depths" data-reel="enter" role="img" aria-label="Minutes per run by depth: audit 88 seconds measured at 29 cents, quick 8 to 12 minutes estimated, standard 10 to 20 minutes estimated, deep 15 to 30 minutes measured at 4 to 8 dollars" data-k="0 1 xo y:32px>0px o:0>1">
+        <div class="depths__row"><span class="depths__name">Audit</span><span class="depths__track"><i class="is-measured" style="--a:0;--b:1.5" data-k="0.35 1.25 xo clip:100>0"></i></span><span class="depths__val">88 s · $0.29</span></div>
+        <div class="depths__row"><span class="depths__name">Quick</span><span class="depths__track"><i style="--a:8;--b:12" data-k="0.44 1.34 xo clip:100>0"></i></span><span class="depths__val">8–12 min</span></div>
+        <div class="depths__row"><span class="depths__name">Standard</span><span class="depths__track"><i style="--a:10;--b:20" data-k="0.53 1.43 xo clip:100>0"></i></span><span class="depths__val">10–20 min</span></div>
+        <div class="depths__row"><span class="depths__name">Deep</span><span class="depths__track"><i class="is-measured" style="--a:15;--b:30" data-k="0.62 1.52 xo clip:100>0"></i></span><span class="depths__val">15–30 min · $4–8</span></div>
+        <div class="depths__axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
+        <div class="depths__key" aria-hidden="true"><span><i class="is-measured"></i>Measured</span><span><i></i>Estimate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Install: the closing band -->
+  <section class="sec sec--dark" id="install" aria-labelledby="install-h" data-reel="view" data-k="0 1 out ix:3>0" data-km="0 1 out ix:3>0">
+    <div class="wrap install">
+      <div class="install__copy">
+        <div class="head" data-reel="enter">
+          <p class="kicker" data-k="0 0.8 xo o:0>1 y:12px>0px">Free beta · MIT · v0.1.0-beta.4</p>
+          <h2 id="install-h" data-split="0.04 | 0.05 0.85 xo y:110%>0%">Install it in your agent.</h2>
+        </div>
+        <div data-reel="enter" data-k="0.1 1 xo y:24px>0px o:0>1"><div class="cp" data-copy><div class="cp__tabs" role="tablist" aria-label="Install for your agent"><button class="cp__tab" type="button" role="tab" id="i-t-claude" aria-controls="i-p-claude" aria-selected="true">Claude Code</button><button class="cp__tab" type="button" role="tab" id="i-t-codex" aria-controls="i-p-codex" aria-selected="false" tabindex="-1">Codex</button><button class="cp__tab" type="button" role="tab" id="i-t-cursor" aria-controls="i-p-cursor" aria-selected="false" tabindex="-1">Cursor</button><button class="cp__tab" type="button" role="tab" id="i-t-any" aria-controls="i-p-any" aria-selected="false" tabindex="-1">Any agent</button></div><div class="cp__panel" role="tabpanel" id="i-p-claude" aria-labelledby="i-t-claude"><pre class="cp__code cp__code--sh" data-lenis-prevent tabindex="0"><code><span class="cp__ln">claude plugin marketplace add lanadenisehuertas/design-research-check</span><span class="cp__ln">claude plugin install design-research-check@design-research-check-marketplace</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Claude Code text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Run in your terminal, then start Claude Code in your project.</p></div><div class="cp__panel" role="tabpanel" id="i-p-codex" aria-labelledby="i-t-codex" hidden><pre class="cp__code cp__code--sh" data-lenis-prevent tabindex="0"><code><span class="cp__ln">codex plugin marketplace add lanadenisehuertas/design-research-check</span><span class="cp__ln">codex plugin add design-research-check@design-research-check-marketplace</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Codex text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Run in your terminal. Codex starts it with <code>$design-research-check</code>.</p></div><div class="cp__panel" role="tabpanel" id="i-p-cursor" aria-labelledby="i-t-cursor" hidden><pre class="cp__code" data-lenis-prevent tabindex="0"><code><span class="cp__ln">https://github.com/lanadenisehuertas/design-research-check</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Cursor text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">In Cursor, open Customize, choose “From GitHub Repository” and paste the link.</p></div><div class="cp__panel" role="tabpanel" id="i-p-any" aria-labelledby="i-t-any" hidden><pre class="cp__code cp__code--prompt" data-lenis-prevent tabindex="0"><code><span class="cp__ln">Clone https://github.com/lanadenisehuertas/design-research-check, read adapters/standalone/operating-prompt.md in it, and follow that workflow on this project.</span></code></pre><button class="cp__btn" type="button" data-copy-btn aria-label="Copy the Any agent text"><svg class="cp__copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="cp__ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span aria-live="polite">Copy</span></button><p class="cp__note">Paste into the chat of any coding agent. It needs Node 20 and Chrome or Edge.</p></div></div></div>
+      </div>
+      <div class="term term--demo" data-reel="enter" data-k="0.2 1.2 xo y:40px>0px o:0>1" aria-label="An example session">
+        <p class="term__head"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>your-site <span>claude</span></p>
+        <pre class="term__body" data-reel="enter" data-ks="0.12 | 0.3 0.9 xo o:0>1 y:6px>0px"><span><span class="c">&gt;</span> <b>make this look premium</b></span>
+<span><span class="m">Mode</span>       redesign</span>
+<span><span class="m">Depth</span>      deep, 15–30 min</span>
+<span><span class="m">Wrote</span>      brief.md</span>
+<span><span class="m">Captured</span>   24 references</span>
+<span><span class="m">Rendered</span>   proposals a, b, c</span>
+<span> </span>
+<span><span class="g">✓</span> <b>Pick one</b> <span class="m">board.html</span></span></pre>
       </div>
     </div>
   </section>
 </main>
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+
+<footer class="foot" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 data-reel="enter" data-split="0.035 | 0 0.9 xo y:115%>0% r:4>0" id="close-h">Install design-research-check</h2>
-        <p data-reel="enter" data-k="0.22 1.1 xo y:20px>0px o:0>1">Free beta · MIT · v0.1.0-beta.3</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" data-reel="enter" data-k="0.3 1.3 xo y:28px>0px o:0>1" href="#install">Install the plugin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="foot__cta">
+      <h2 id="close-h">Install <span class="nw">design-research-check</span></h2>
+      <a class="btn btn--light" href="#install">Install the plugin<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
     </div>
-    <div class="closing__links">
-      <div class="grid" data-reel="enter" data-ks="0.06 | 0.1 1.1 xo y:24px>0px o:0>1">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top">design-research-check</a>
-        </div>
-        <div class="span-2 footer__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Outputs</h3><ul><li><a href="#outputs">Run folder</a></li><li><a href="#sources">Sources</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Use</h3><ul><li><a href="#cost">Time and usage</a></li><li><a href="#install">Install</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/lanadenisehuertas/design-research-check">Source code</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 design-research-check &nbsp; <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/LICENSE">MIT licence</a> &nbsp; Product names and logos are trademarks of their owners</span>
-        <div class="socials"></div>
-      </div>
+    <div class="foot__grid">
+      <a class="nav__logo" href="#top">design-research-check</a>
+      <div class="foot__col"><h3>Run</h3><ul><li><a href="#run">Before and after</a></li><li><a href="#how">Steps</a></li></ul></div>
+      <div class="foot__col"><h3>Outputs</h3><ul><li><a href="#outputs">Run folder</a></li><li><a href="#sources">Sources</a></li></ul></div>
+      <div class="foot__col"><h3>Use</h3><ul><li><a href="#use">How to use</a></li><li><a href="#cost">Time and usage</a></li><li><a href="#install">Install</a></li></ul></div>
+      <div class="foot__col"><h3>Project</h3><ul><li><a href="https://github.com/lanadenisehuertas/design-research-check">Source code</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
     </div>
+    <p class="foot__legal">&copy; 2026 design-research-check · <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/LICENSE">MIT licence</a> · Product names and logos are trademarks of their owners</p>
   </div>
 </footer>
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="#install">Install the plugin</a>
-</nav>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+
+<script type="module" src="assets/site/site.js"></script>
 <script type="module" src="assets/run/run.js"></script>
+<script type="module" src="assets/copy/copy.js"></script>
+<script src="assets/vendor/lenis/lenis.min.js" defer></script>
+<script type="module" src="assets/reel/smooth.js"></script>
 <script type="module" src="assets/reel/reel.js"></script>
 </body>
 </html>

@@ -63,7 +63,7 @@ Check what you can actually do, not what you wish you could:
 - **web search**: a search tool.
 - **image capture**: you can save a reference image to disk. `node "$SKILL_DIR/scripts/save-image.mjs" <image-url> "$RUN/refs/R01"` works anywhere with network access.
 - **vision**: you can open a saved PNG/JPG/WebP (for example with the Read tool) and see it. Fetching a page as text is **not** vision.
-- **render**: you can screenshot a page. `node "$SKILL_DIR/scripts/screenshot.mjs" --url <url-or-file> --out <dir> --name <n>` uses Playwright or the system Chrome/Edge. It writes `<n>-<width>.png` for each width, so give a plain name like `home` and never put a width in it. For local pages it also audits the render at 1440, 768 and 390 and writes `<dir>/<n>.audit.json`, printing every critical finding (contrast, overflow, labels, alt text, zoom). **Fix every printed critical finding before anyone sees the render.** Your eyes miss these: live runs shipped 1.07:1 text and 463px of overflow that the agent had looked at.
+- **render**: you can screenshot a page. `node "$SKILL_DIR/scripts/screenshot.mjs" --url <url-or-file> --out <dir> --name <n>` walks the engine ladder (Playwright, then the system Chrome/Edge over DevTools, then its headless command line; page measurement also falls back to a static HTML/CSS read) and names the engine and each fallback it used: say so (`references/fallbacks.md`). It writes `<n>-<width>.png` for each width, so give a plain name like `home` and never put a width in it. For local pages it also audits the render at 1440, 768 and 390 and writes `<dir>/<n>.audit.json`, printing every critical finding (contrast, overflow, labels, alt text, zoom). **Fix every printed critical finding before anyone sees the render.** Your eyes miss these: live runs shipped 1.07:1 text and 463px of overflow that the agent had looked at.
 
 Ceiling: **A** = vision + image capture + render. **B** = vision on saved or user-supplied images, no render. **C** = no vision. Tell the user the ceiling, what is missing and the fallback in two or three lines, then continue. Offer to accept screenshots, but do not stop and wait for them. Details: `references/capabilities.md`.
 
@@ -845,6 +845,31 @@ Each missing capability has a stated fallback. Say which one you used and what i
 | no subagents | no parallel fan-out | run query families one after another; keep ledger shards per source anyway |
 
 Never convert a gap into a claim. "Not tested" and "not available" are valid results.
+
+## The engine ladder (scripts)
+
+`inspect-ref.mjs`, `compare-ref.mjs`, `screenshot.mjs` and `audit-ui.mjs` try four engines in order. Each one that fails is
+recorded with its reason; the script prints `engine: <name> (fell back past ...)` and writes `engine`, `fallbacks` and,
+for the lower rungs, `limits` into its JSON.
+
+| Rung | Needs | What it gives |
+|---|---|---|
+| `playwright` | Playwright and its Chromium | full live session: filmstrips, computed styles, every animation, full-page shots |
+| `cdp` | system Chrome, Edge or Chromium, Node 22+ | the same live session over DevTools |
+| `cli` | the same browser, any Node 20+ | first-screen screenshots (`--screenshot`) and the rendered DOM (`--dump-dom`), read with the static cascade; no filmstrips |
+| `static` | nothing | HTML and CSS read as text: families, sizes, weights, line height, colours, radii, shadows, gaps, grids, transitions, `@keyframes`, libraries in script src. No picture; sections, edges, picture cover and scroll motion are not measured |
+
+- `compare-ref.mjs` skips the checks a lower rung cannot run and lists them under `skipped`; the score counts only the
+  checks that ran. `audit-ui.mjs` on the static rung writes `complete: false` and the gate warns that contrast,
+  overflow and touch targets were not checked. `screenshot.mjs` cannot draw without a browser: it exits 2 and says so.
+- `inspect-ref.mjs` exits 2 only when even the static read fails (3 = blocked, 1 = bad usage or a write error).
+- `DRC_ENGINE=playwright|cdp|cli|static` forces one rung; `DRC_BROWSER=<path>` picks the browser, `DRC_BROWSER=none`
+  hides it. `DRC_DEBUG=1` adds stack traces to errors, which are otherwise one plain line.
+- Network: every request and navigation has a timeout; a dropped connection, a timeout or a 5xx is retried once after
+  a short backoff. 401, 403, 429 and bot checks are recorded `blocked`, never retried and never worked around.
+- Every browser started is killed, and every temporary profile removed, on exit, Ctrl+C, SIGTERM and uncaught errors.
+- Only http, https and file URLs or local paths are opened; `--name` and reference ids may hold letters, digits, dot,
+  dash and underscore only, and nothing is written outside `--out`.
 
 ---
 

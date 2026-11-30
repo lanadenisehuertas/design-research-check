@@ -8,10 +8,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { evidenceCeiling, pickPreviewPath, unavailableList } from "./lib/capabilities.mjs";
+import { findBrowser } from "./lib/engines.mjs";
 
 function has(cmd, args = ["--version"]) {
   try {
-    execFileSync(cmd, args, { stdio: "ignore" });
+    execFileSync(cmd, args, { stdio: "ignore", timeout: 10000, windowsHide: true });
     return true;
   } catch {
     return false;
@@ -31,20 +32,16 @@ async function hasPlaywright() {
   }
 }
 
-function systemBrowser() {
-  const c = process.platform === "win32"
-    ? ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"]
-    : process.platform === "darwin"
-      ? ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/Applications/Chromium.app/Contents/MacOS/Chromium"]
-      : ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/microsoft-edge"];
-  return c.find((p) => existsSync(p)) ?? null;
-}
+const systemBrowser = () => findBrowser() ?? null;
 
 const args = process.argv.slice(2);
 const i = args.indexOf("--declared");
 const declared = i >= 0 ? JSON.parse(readFileSync(args[i + 1], "utf8")) : {};
 
-const probed = { node: process.version, git: has("git"), playwright: await hasPlaywright(), system_browser: systemBrowser(), fetch: typeof fetch === "function" };
+const probed = { node: process.version, git: has("git"), playwright: await hasPlaywright(), system_browser: systemBrowser(), websocket: typeof WebSocket !== "undefined", fetch: typeof fetch === "function" };
+// The engine ladder the page scripts will walk (lib/engines.mjs): Playwright, the browser over DevTools (needs
+// Node 22+ WebSocket), its headless command line, then a static read of the HTML and CSS that always works.
+probed.engines = [probed.playwright && "playwright", probed.system_browser && probed.websocket && "cdp", probed.system_browser && "cli", "static"].filter(Boolean);
 // Playwright or a system Chrome/Edge is a render path (scripts/screenshot.mjs) even if the host has no screenshot tool.
 // Node's fetch is an image-capture path (scripts/save-image.mjs) when the machine has network access.
 const caps = {

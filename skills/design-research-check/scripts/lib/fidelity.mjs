@@ -31,14 +31,22 @@ const smooth = (m) => Boolean(m?.libraries && (m.libraries.lenis || m.libraries.
  * { spec, scrollAnimations } where spec is the page measurement.
  */
 export function compareWidth(ref, build, { colors = false } = {}) {
-  const checks = [];
-  const add = (area, what, refV, buildV, ok, tolerance) => checks.push({ area, what, ref: refV, build: buildV, ok: Boolean(ok), tolerance });
+  const checks = [], skipped = [];
   const R = ref.spec, B = build.spec;
+  // A side measured without a live session (spec.partial: the cli or static engine) cannot show sections, edges,
+  // picture cover or scroll motion, and what it did not see is not proof of absence: those checks are skipped, named.
+  const pR = Boolean(R?.partial), pB = Boolean(B?.partial);
+  const uR = pR && R.unseen !== false, uB = pB && B.unseen !== false; // absence is unknown only where scripts could add what was not seen
+  const add = (area, what, refV, buildV, ok, tolerance, { absentR = false, absentB = false, render = false } = {}) => {
+    if ((pR || pB) && render) { skipped.push({ area, what, why: "needs a live browser render" }); return; }
+    if ((uR && absentR) || (uB && absentB)) { skipped.push({ area, what, why: `not seen without a live browser on the ${uR && absentR ? "reference" : "build"}, whose scripts may add it; absence is not proof` }); return; }
+    checks.push({ area, what, ref: refV, build: buildV, ok: Boolean(ok), tolerance });
+  };
 
   for (const role of ["h1", "h2", "h3", "p", "button", "body"]) {
     const r = R.roles?.[role], b = B.roles?.[role];
     if (!r) continue;
-    if (!b) { add("type", `${role} exists`, "yes", "missing", false, "present"); continue; }
+    if (!b) { add("type", `${role} exists`, "yes", "missing", false, "present", { absentB: true }); continue; }
     add("type", `${role} size`, `${r.size}px`, `${b.size}px`, rel(r.size, b.size) <= 0.1, "within 10%");
     add("type", `${role} weight`, r.weight, b.weight, Math.abs(r.weight - b.weight) <= 100, "within 100");
     add("type", `${role} family`, r.family, b.family, norm(r.family) === norm(b.family), "same family");
@@ -54,36 +62,36 @@ export function compareWidth(ref, build, { colors = false } = {}) {
   for (const { value, weight } of (R.shape?.radii || []).slice(0, 3)) {
     if (weight < 2) continue;
     const near = bRadii.find((v) => Math.abs(v - value) <= 2);
-    add("shape", `radius ${value}px`, `${value}px`, near !== undefined ? `${near}px` : bRadii.join(", ") || "none", near !== undefined, "within 2px");
+    add("shape", `radius ${value}px`, `${value}px`, near !== undefined ? `${near}px` : bRadii.join(", ") || "none", near !== undefined, "within 2px", { absentB: !bRadii.length });
   }
-  add("shape", "shadows", (R.shape?.shadows || []).length ? "yes" : "no", (B.shape?.shadows || []).length ? "yes" : "no", Boolean((R.shape?.shadows || []).length) === Boolean((B.shape?.shadows || []).length), "same");
+  add("shape", "shadows", (R.shape?.shadows || []).length ? "yes" : "no", (B.shape?.shadows || []).length ? "yes" : "no", Boolean((R.shape?.shadows || []).length) === Boolean((B.shape?.shadows || []).length), "same", { absentR: !(R.shape?.shadows || []).length, absentB: !(B.shape?.shadows || []).length });
 
   const rs = R.layout?.sections || [], bs = B.layout?.sections || [];
-  add("layout", "section count", rs.length, bs.length, Math.abs(rs.length - bs.length) <= 1, "within 1");
+  add("layout", "section count", rs.length, bs.length, Math.abs(rs.length - bs.length) <= 1, "within 1", { render: true });
   const pad = (xs) => median(xs.map((s) => s.paddingTop + s.paddingBottom));
-  if (rs.length && bs.length) add("layout", "section padding (median)", `${pad(rs)}px`, `${pad(bs)}px`, rel(pad(rs) || 1, pad(bs) || 1) <= 0.2, "within 20%");
+  if ((rs.length && bs.length) || pR || pB) add("layout", "section padding (median)", `${pad(rs)}px`, `${pad(bs)}px`, rel(pad(rs) || 1, pad(bs) || 1) <= 0.2, "within 20%", { render: true });
   const rGap = R.layout?.gaps?.[0]?.value, bGaps = (B.layout?.gaps || []).map((g) => g.value);
-  if (rGap) { const near = bGaps.find((v) => rel(rGap, v) <= 0.2); add("layout", "main gap", `${rGap}px`, near !== undefined ? `${near}px` : bGaps.join(", ") || "none", near !== undefined, "within 20%"); }
+  if (rGap) { const near = bGaps.find((v) => rel(rGap, v) <= 0.2); add("layout", "main gap", `${rGap}px`, near !== undefined ? `${near}px` : bGaps.join(", ") || "none", near !== undefined, "within 20%", { absentB: !bGaps.length }); }
   const rC = R.layout?.containers?.[0]?.value, bC = B.layout?.containers?.[0]?.value;
   if (rC && bC) add("layout", "container width", `${rC}px`, `${bC}px`, rel(rC, bC) <= 0.06, "within 6%");
   const rE = R.layout?.edges?.[0]?.value, bE = B.layout?.edges?.[0]?.value;
-  if (rE !== undefined && bE !== undefined) add("layout", "main content edge", `${rE}px`, `${bE}px`, Math.abs(rE - bE) <= 16, "within 16px");
+  if ((rE !== undefined && bE !== undefined) || pR || pB) add("layout", "main content edge", `${rE}px`, `${bE}px`, Math.abs(rE - bE) <= 16, "within 16px", { render: true });
   const rG = R.layout?.grids?.[0]?.value, bG = (B.layout?.grids || []).map((g) => g.value);
-  if (rG) add("layout", "grid", rG, bG.includes(rG) ? rG : bG[0] || "none", bG.includes(rG), "same column count");
-  if (R.media && B.media) add("layout", "first-screen picture cover", R.media.firstScreenCover, B.media.firstScreenCover, Math.abs(R.media.firstScreenCover - B.media.firstScreenCover) <= 0.15, "within 0.15");
+  if (rG) add("layout", "grid", rG, bG.includes(rG) ? rG : bG[0] || "none", bG.includes(rG), "same column count", { absentB: !bG.length });
+  if ((R.media && B.media) || pR || pB) add("layout", "first-screen picture cover", R.media?.firstScreenCover, B.media?.firstScreenCover, Math.abs(R.media?.firstScreenCover - B.media?.firstScreenCover) <= 0.15, "within 0.15", { render: true });
 
   const rT = (R.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
   const bT = (B.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
-  add("motion", "hover and state transitions", rT.length ? "yes" : "no", bT.length ? "yes" : "no", Boolean(rT.length) === Boolean(bT.length), "same");
+  add("motion", "hover and state transitions", rT.length ? "yes" : "no", bT.length ? "yes" : "no", Boolean(rT.length) === Boolean(bT.length), "same", { absentR: !rT.length, absentB: !bT.length });
   if (rT.length && bT.length) {
     add("motion", "transition duration (median)", `${median(rT.map((t) => t.ms))}ms`, `${median(bT.map((t) => t.ms))}ms`, rel(median(rT.map((t) => t.ms)), median(bT.map((t) => t.ms))) <= 0.3, "within 30%");
     add("motion", "transition easing", rT[0].ease, bT[0].ease, bT.some((t) => sameEase(rT[0].ease, t.ease)), "same curve family");
   }
   const loadR = (R.motion?.running || []).length, loadB = (B.motion?.running || []).length;
-  add("motion", "entrance or running animation", loadR ? "yes" : "no", loadB ? "yes" : "no", Boolean(loadR) === Boolean(loadB), "same");
+  add("motion", "entrance or running animation", loadR ? "yes" : "no", loadB ? "yes" : "no", Boolean(loadR) === Boolean(loadB), "same", { absentR: !loadR, absentB: !loadB });
   const scrR = (ref.scrollAnimations || []).length, scrB = (build.scrollAnimations || []).length;
-  add("motion", "scroll-triggered animation", scrR ? `${scrR}` : "none", scrB ? `${scrB}` : "none", Boolean(scrR) === Boolean(scrB), "both or neither");
-  add("motion", "smooth (inertia) scrolling", smooth(R.motion) ? "yes" : "no", smooth(B.motion) ? "yes" : "no", smooth(R.motion) === smooth(B.motion), "same");
+  add("motion", "scroll-triggered animation", scrR ? `${scrR}` : "none", scrB ? `${scrB}` : "none", Boolean(scrR) === Boolean(scrB), "both or neither", { render: true });
+  add("motion", "smooth (inertia) scrolling", smooth(R.motion) ? "yes" : "no", smooth(B.motion) ? "yes" : "no", smooth(R.motion) === smooth(B.motion), "same", { absentR: !smooth(R.motion), absentB: !smooth(B.motion) });
 
   if (colors) {
     for (const [what, key] of [["main background", "background"], ["main text colour", "text"]]) {
@@ -93,7 +101,7 @@ export function compareWidth(ref, build, { colors = false } = {}) {
   }
 
   const passed = checks.filter((c) => c.ok).length;
-  return { score: checks.length ? Math.round((passed / checks.length) * 100) : 0, passed, total: checks.length, checks };
+  return { score: checks.length ? Math.round((passed / checks.length) * 100) : 0, passed, total: checks.length, checks, skipped };
 }
 
 /** Compare every width the reference was measured at. The overall score is the mean of the widths. */
@@ -101,7 +109,8 @@ export function compareInspections(ref, build, opts = {}) {
   const widths = {};
   for (const w of Object.keys(ref.widths || {})) if (build.widths?.[w]) widths[w] = compareWidth(ref.widths[w], build.widths[w], opts);
   const scores = Object.values(widths).map((x) => x.score);
-  return { score: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0, widths };
+  const engines = { reference: ref.engine ?? null, build: build.engine ?? null };
+  return { score: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0, engines, widths };
 }
 
 export const MATCH_THRESHOLD = 80;

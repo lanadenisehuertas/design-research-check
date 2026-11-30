@@ -1,15 +1,15 @@
 // Reference capture: download a public image, or read a page's og:image/twitter:image and download that, and
 // turn the result into a ledger entry. Used by save-image.mjs (one image) and capture-refs.mjs (a batch).
-// Plain fetch with an honest user agent. No cookies, no credentials, no retries on challenges, no proxy.
-// A 401/403/429/451 or a bot-check page is recorded as blocked, never worked around.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Plain fetch with an honest user agent (lib/net.mjs). No cookies, no credentials, no proxy. A timeout on every
+// request and one retry with backoff for a transient failure; a 401/403/429/451 or a bot-check page is recorded as
+// blocked, never retried and never worked around.
 import { dirname, extname, resolve } from "node:path";
+import { fetchWithRetry, USER_AGENT, BLOCKED_STATUS, CHALLENGE } from "./net.mjs";
+import { safeName, ensureDir, writeOut } from "./safety.mjs";
 
-export const USER_AGENT = "Mozilla/5.0 (compatible; design-research-check reference capture)";
+export { USER_AGENT };
 const EXT = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif", "image/svg+xml": ".svg" };
 const MAX_BYTES = 15 * 1024 * 1024;
-const BLOCKED_STATUS = new Set([401, 403, 407, 429, 451]);
-const CHALLENGE = /cf-chl|challenge-platform|just a moment\.\.\.|attention required|captcha|are you a robot|verify you are human|px-captcha|datadome/i;
 
 export function platformOf(url) {
   const h = new URL(url).hostname.toLowerCase();
@@ -29,19 +29,20 @@ export function platformOf(url) {
   return "other";
 }
 
-async function get(url, timeoutMs) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    return await fetch(url, { redirect: "follow", signal: ctrl.signal, headers: { "user-agent": USER_AGENT, accept: "text/html,image/*;q=0.9,*/*;q=0.5" } });
-  } finally {
-    clearTimeout(t);
-  }
+const get = (url, timeoutMs) => fetchWithRetry(url, { timeoutMs });
+
+/** Only http and https are ever fetched here: javascript:, data:, file: and the rest are refused. */
+function httpOnly(url) {
+  let u;
+  try { u = new URL(url); } catch { throw new Error(`not a valid URL: ${String(url).slice(0, 80)}`); }
+  if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error(`refused ${u.protocol} address: only http and https are fetched`);
+  if (u.username || u.password) throw new Error("refused a URL with a user name or password in it");
+  return u.href;
 }
 
 /** Save one image URL to outBase (extension added from the content type). Throws with a reason on failure. */
 export async function saveImage(url, outBase, { timeoutMs = 20000 } = {}) {
-  const res = await get(url, timeoutMs);
+  const res = await get(httpOnly(url), timeoutMs);
   const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
   if (!EXT[type]) throw new Error(`not an image (content-type "${type || "none"}")`);
@@ -50,8 +51,8 @@ export async function saveImage(url, outBase, { timeoutMs = 20000 } = {}) {
   if (buf.length > MAX_BYTES) throw new Error("image larger than 15 MB");
   let out = resolve(outBase);
   if (!extname(out)) out += EXT[type];
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, buf);
+  ensureDir(dirname(out));
+  writeOut(out, buf);
   return { file: out, bytes: buf.length, content_type: type, final_url: res.url };
 }
 
@@ -101,24 +102,24 @@ export async function captureRef({ id, url, runDir, platform, origin = "discover
     proposed_use: "none yet",
     avoid: "none yet",
   };
-  const outBase = resolve(runDir, "refs", id);
+  const outBase = resolve(runDir, "refs", safeName(id, "reference id"));
   const fail = (status, why) => Object.assign(entry, { access_status: status, evidence_type: "inaccessible", limitations: why, relevance: "not assessed: not accessible", proposed_use: "none", avoid: "n/a" });
   let res;
   try {
-    res = await get(url, timeoutMs);
+    res = await get(httpOnly(url), timeoutMs);
   } catch (e) {
-    return fail("inaccessible", `fetch failed: ${e.name === "AbortError" ? "timeout" : e.message}`);
+    return fail("inaccessible", `fetch failed: ${e.message}`);
   }
-  if (BLOCKED_STATUS.has(res.status)) return fail("blocked", `HTTP ${res.status}: the site refused an automated fetch. Not bypassed. Try the creator's own site or ask the user for a screenshot.`);
-  if (!res.ok) return fail("inaccessible", `HTTP ${res.status}`);
+  if (BLOCKED_STATUS.has(res.status)) return fail("blocked", `HTTP ${res.status}: the site refused an automated fetch. Not retried, not bypassed. Try the creator's own site or ask the user for a screenshot.`);
+  if (!res.ok) return fail("inaccessible", `HTTP ${res.status}${res.retried ? " after one retry" : ""}`);
   const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
 
   if (EXT[type]) {
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length === 0 || buf.length > MAX_BYTES) return fail("inaccessible", buf.length ? "image larger than 15 MB" : "empty image");
     const file = outBase + EXT[type];
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, buf);
+    ensureDir(dirname(file));
+    writeOut(file, buf);
     entry.local_image = `refs/${id}${EXT[type]}`;
     entry.limitations = "image captured, not yet inspected; the page around it (title, creator) was not read";
     return entry;

@@ -12,7 +12,8 @@
 //
 // An element's data-k lists segments separated by ";": "p0 p1 [out|xo|lin] prop:from>to ...". Props: x, y (any CSS
 // unit; % is of the element's own size), r (deg), s (scale), sx (horizontal scale, for progress lines: it also runs
-// under reduced motion), o (opacity), clip (percent hidden from the right). Eases: in-out cubic by default, out
+// under reduced motion), o (opacity), clip (percent hidden from the right), ix (a band's side inset, with rounded
+// corners while it is inset, for dark sections that open out to the full width). Eases: in-out cubic by default, out
 // (quart), xo (expo out, for entrances), lin. data-km replaces data-k under 640px. data-ks="step | segments" gives
 // each child element the segments, each one starting step later (data-ksm under 640px). data-split="step | segments"
 // splits a heading's words into masks and gives each word the segments. data-count="p0 p1 from to" writes a number;
@@ -22,7 +23,7 @@
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const small = matchMedia("(max-width: 639px)");
-const MOVES = new Set(["x", "y", "r", "s", "clip"]);
+const MOVES = new Set(["x", "y", "r", "s", "clip", "ix"]);
 const SET = ["translate", "rotate", "scale", "opacity", "visibility", "clipPath"]; // every style paint writes, and nothing else
 const EASE = {
   io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
@@ -32,6 +33,8 @@ const EASE = {
 };
 const clamp = (v, hi = 1) => (v < 0 ? 0 : v > hi ? hi : v);
 const FOLLOW = 0.12; // seconds for the shown progress to close most of the gap to the scroll
+const FOLLOW_SMOOTH = 0.05; // when Lenis already glides the scroll itself (html.lenis), follow it closely
+const root = document.documentElement;
 
 function parse(str) {
   const props = {};
@@ -166,6 +169,7 @@ function paint(r, p) {
     if (v.s || v.sx) st.scale = v.sx ? `${v.sx.n.toFixed(4)} 1` : `${v.s.n.toFixed(4)}`;
     if (v.o) { st.opacity = v.o.n.toFixed(3); st.visibility = v.o.n < 0.005 ? "hidden" : ""; }
     if (v.clip) st.clipPath = v.clip.n < 0.05 ? "" : `inset(-0.2em ${v.clip.n.toFixed(2)}% -0.2em 0)`;
+    if (v.ix) st.clipPath = v.ix.n < 0.05 ? "" : `inset(0 ${v.ix.n.toFixed(2)}${v.ix.u || "%"} round ${Math.min(32, v.ix.n * 12).toFixed(1)}px)`;
   }
   for (const c of r.counts) {
     const n = Math.round(c.a + (c.b - c.a) * clamp((p - c.p0) / (c.p1 - c.p0)));
@@ -183,7 +187,7 @@ function frame(now) {
   queued = false;
   const dt = last ? Math.min(0.1, (now - last) / 1000) : 1;
   last = now;
-  const k = 1 - Math.exp(-dt / FOLLOW);
+  const k = 1 - Math.exp(-dt / (root.classList.contains("lenis") ? FOLLOW_SMOOTH : FOLLOW));
   let busy = false;
   for (const r of reels) {
     const t = target(r, now);
@@ -213,4 +217,4 @@ reduce.addEventListener("change", () => {
   for (const r of reels) for (const { node } of r.items) for (const k of SET) node.style[k] = "";
   rebuild();
 });
-document.documentElement.classList.add("reel-on");
+root.classList.add("reel-on");

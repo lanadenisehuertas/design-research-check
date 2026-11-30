@@ -5,6 +5,9 @@
 // Does not send cookies or credentials, and does not bypass login walls.
 // For many references at once, use capture-refs.mjs: it also reads og:image from pages and writes ledger entries.
 import { saveImage } from "./lib/capture.mjs";
+import { installGuard } from "./lib/cleanup.mjs";
+
+installGuard({ code: 1, onError: (reason) => console.log(JSON.stringify({ status: "failed", reason })) });
 
 const [url, outArg] = process.argv.slice(2);
 if (!url || !outArg || !/^https?:\/\//i.test(url)) {

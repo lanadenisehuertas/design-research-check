@@ -210,6 +210,14 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     return t;
   };
 
+  // An audit or a measurement made without a browser (the static engine) checked only what needs no render.
+  for (const file of ["baseline", "proposals", "final"].flatMap((sub) => audits(dir, sub))) {
+    try {
+      const a = JSON.parse(readFileSync(join(dir, file), "utf8"));
+      if (a.complete === false) warnings.push(`${file} was audited without a browser (engine ${a.engine}): contrast, overflow and touch targets were not checked; check them by eye and say so`);
+    } catch {}
+  }
+
   if (mode === "match") return checkMatch({ dir, noRender, errors, warnings, need });
 
   // audit: fast path with no web research. Needs the rendered baseline, both scans and a written report.

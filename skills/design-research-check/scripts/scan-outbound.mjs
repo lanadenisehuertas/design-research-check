@@ -4,6 +4,9 @@
 // Exit 1 if any marker appears in the queries file, i.e. would leave the machine.
 import { readFileSync } from "node:fs";
 import { scanOutbound } from "./lib/sanitize.mjs";
+import { installGuard } from "./lib/cleanup.mjs";
+
+installGuard({ code: 2 });
 
 const [file, ...markers] = process.argv.slice(2);
 if (!file) {

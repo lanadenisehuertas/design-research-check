@@ -1,79 +1,125 @@
-// A live page session for measuring a page in a real browser: navigate, run a script in the page, scroll, take
-// screenshots. Engines: Playwright if installed; otherwise the system Chrome or Edge over the DevTools protocol
-// (needs Node 22+, which has a global WebSocket). The browser runs headless in a throwaway profile, with its own
-// honest user agent, and never signs in: a page that answers with a login wall or a bot check is reported blocked.
-import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+// A live page session for measuring a page in a real browser: navigate, run one of our own scripts in the page,
+// scroll, take screenshots. Two engines (the first two rungs of the ladder in lib/engines.mjs): Playwright if it is
+// installed with its browser; otherwise the system Chrome, Edge or Chromium over the DevTools protocol (needs the
+// global WebSocket of Node 22+). The browser runs headless in a throwaway profile that is always removed, with its
+// own honest user agent, and never signs in: a login wall or a bot check is reported blocked.
+// Only scripts that ship with the plugin are evaluated in the page; nothing the page says is ever evaluated.
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
-import { findBrowser } from "./audit.mjs";
+import { findBrowser, launchPlaywright } from "./engines.mjs";
+import { makeTempDir, removeDir, spawnTracked, killTree } from "./cleanup.mjs";
+import { BLOCK_TITLE } from "./net.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const BLOCK_TITLE = /just a moment|attention required|access denied|verify you are human|are you a robot|captcha|sign in|log in/i;
+const NAV_TIMEOUT = 45000;
 
 async function playwrightSession({ width, height }) {
-  let spec = "playwright";
-  try { spec = pathToFileURL(createRequire(join(process.cwd(), "package.json")).resolve("playwright")).href; } catch {}
-  const { chromium } = await import(spec);
-  const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
-  const page = await context.newPage();
-  let status = 0;
-  return {
-    engine: "playwright",
-    async goto(url) { const res = await page.goto(url, { waitUntil: "load", timeout: 45000 }); status = res ? res.status() : 0; return status; },
-    evaluate: (expr) => page.evaluate(expr),
-    screenshot: ({ fullPage = false } = {}) => page.screenshot({ type: "png", fullPage }),
-    async scrollTo(y) { await page.evaluate((v) => window.scrollTo(0, v), y); },
-    close: () => browser.close(),
-  };
+  const browser = await launchPlaywright();
+  try {
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(30000);
+    return {
+      engine: "playwright",
+      async goto(url) { const res = await page.goto(url, { waitUntil: "load", timeout: NAV_TIMEOUT }); return res ? res.status() : 0; },
+      evaluate: (expr) => page.evaluate(expr),
+      screenshot: ({ fullPage = false } = {}) => page.screenshot({ type: "png", fullPage }),
+      async scrollTo(y) { await page.evaluate((v) => window.scrollTo(0, v), y); },
+      close: () => browser.close().catch(() => {}),
+    };
+  } catch (e) {
+    await browser.close().catch(() => {});
+    throw e;
+  }
 }
 
 async function cdpSession({ width, height }) {
-  if (typeof WebSocket === "undefined") throw new Error("measuring a live page needs Playwright or Node 22+ (for its built-in WebSocket)");
+  if (typeof WebSocket === "undefined") throw new Error(`Node ${process.version} has no built-in WebSocket (Node 22+ does)`);
   const bin = findBrowser();
   if (!bin) throw new Error("no Chrome, Edge or Chromium found");
-  const profile = mkdtempSync(join(tmpdir(), "drc-session-"));
-  const proc = spawn(bin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
-    "--remote-debugging-port=0", `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"], { stdio: "ignore" });
+  const profile = makeTempDir("drc-session-");
+  const proc = spawnTracked(bin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio",
+    "--remote-debugging-port=0", `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"]);
+  let ws;
+  const abort = async (why) => {
+    try { ws?.close(); } catch {}
+    killTree(proc);
+    await removeDir(profile);
+    throw new Error(why);
+  };
+  let spawnError = null;
+  proc.once("error", (e) => { spawnError = e; });
   const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  if (!existsSync(portFile)) { proc.kill(); throw new Error("the browser did not open its DevTools port"); }
+  for (let i = 0; i < 150 && !existsSync(portFile) && !spawnError && proc.exitCode === null; i++) await sleep(100);
+  if (spawnError) await abort(`could not start the browser: ${spawnError.message}`);
+  if (!existsSync(portFile)) await abort("the browser did not open its DevTools port");
   const port = readFileSync(portFile, "utf8").split("\n")[0].trim();
   let target;
   for (let i = 0; i < 50 && !target; i++) {
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "page"); } catch {}
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(2000) })).json()).find((t) => t.type === "page"); } catch {}
     if (!target) await sleep(100);
   }
-  if (!target) { proc.kill(); throw new Error("no page target in the browser"); }
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = () => rej(new Error("could not connect to the browser")); });
-  let id = 0;
+  if (!target) await abort("no page target in the browser");
+  if (!/^ws:\/\/(127\.0\.0\.1|localhost|\[::1\]):\d+\//.test(String(target.webSocketDebuggerUrl))) await abort("the DevTools address is not on this machine");
+  ws = new WebSocket(target.webSocketDebuggerUrl);
+  const opened = await Promise.race([
+    new Promise((res) => { ws.onopen = () => res(true); ws.onerror = () => res(false); }),
+    sleep(10000).then(() => false),
+  ]);
+  if (!opened) await abort("could not connect to the browser");
+  let id = 0, closed = false;
   const pending = new Map(), waiters = [];
   ws.onmessage = (m) => {
-    const msg = JSON.parse(typeof m.data === "string" ? m.data : m.data.toString());
-    if (msg.id && pending.has(msg.id)) { const p = pending.get(msg.id); pending.delete(msg.id); msg.error ? p.rej(new Error(msg.error.message)) : p.res(msg.result); }
+    let msg;
+    try { msg = JSON.parse(typeof m.data === "string" ? m.data : m.data.toString()); } catch { return; }
+    if (msg.id && pending.has(msg.id)) { const p = pending.get(msg.id); pending.delete(msg.id); clearTimeout(p.timer); msg.error ? p.rej(new Error(msg.error.message)) : p.res(msg.result); }
     else if (msg.method) for (const w of waiters.slice()) if (w.method === msg.method && w.test(msg.params)) { waiters.splice(waiters.indexOf(w), 1); w.res(msg.params); }
   };
-  const send = (method, params = {}) => new Promise((res, rej) => { const n = ++id; pending.set(n, { res, rej }); ws.send(JSON.stringify({ id: n, method, params })); });
-  const once = (method, test = () => true, ms = 45000) => new Promise((res, rej) => {
-    const w = { method, test, res }; waiters.push(w);
-    setTimeout(() => { const i = waiters.indexOf(w); if (i >= 0) { waiters.splice(i, 1); rej(new Error(`timed out waiting for ${method}`)); } }, ms);
+  ws.onclose = () => { closed = true; for (const p of pending.values()) { clearTimeout(p.timer); p.rej(new Error("the browser closed the connection")); } pending.clear(); };
+  const send = (method, params = {}, ms = 30000) => new Promise((res, rej) => {
+    if (closed) { rej(new Error("the browser closed the connection")); return; }
+    const n = ++id;
+    const timer = setTimeout(() => { pending.delete(n); rej(new Error(`the browser did not answer ${method} within ${ms / 1000} s`)); }, ms);
+    pending.set(n, { res, rej, timer });
+    ws.send(JSON.stringify({ id: n, method, params }));
   });
-  await send("Page.enable");
-  await send("Network.enable");
-  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 });
-  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  const once = (method, test = () => true, ms = NAV_TIMEOUT) => new Promise((res, rej) => {
+    // The timer is cleared on success and never keeps the process alive after the work is done.
+    const timer = setTimeout(() => { const i = waiters.indexOf(w); if (i >= 0) { waiters.splice(i, 1); rej(new Error(`timed out waiting for ${method}`)); } }, ms);
+    timer.unref?.();
+    const w = { method, test, res: (v) => { clearTimeout(timer); res(v); } };
+    waiters.push(w);
+  });
+  const close = async () => {
+    const exited = new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
+    if (!closed) send("Browser.close", {}, 1500).catch(() => {}); // the browser closes before it can answer, so never wait for the reply
+    await Promise.race([exited, sleep(1500)]);
+    try { ws.close(); } catch {}
+    await Promise.race([exited, sleep(3000)]);
+    killTree(proc);
+    await removeDir(profile); // retries while Windows keeps the profile locked for a moment
+  };
+  try {
+    await send("Page.enable");
+    await send("Network.enable");
+    await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 });
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  } catch (e) {
+    await close();
+    throw e;
+  }
   return {
-    engine: "system-browser",
+    engine: "cdp",
     async goto(url) {
       const doc = once("Network.responseReceived", (p) => p.type === "Document");
       const loaded = once("Page.loadEventFired");
-      await send("Page.navigate", { url });
-      const res = await doc.catch(() => null);
+      const nav = await send("Page.navigate", { url }, NAV_TIMEOUT);
+      if (nav?.errorText) { doc.catch(() => {}); loaded.catch(() => {}); throw new Error(`navigation failed: ${nav.errorText}`); }
+      // A file: page fires no Document response, so once the page has loaded, wait only briefly for one.
+      let res = null;
+      doc.then((r) => { res = r; }, () => {});
       await loaded.catch(() => {});
+      for (let i = 0; i < 5 && !res; i++) await sleep(100);
       return res ? res.response.status : 0;
     },
     async evaluate(expr) {
@@ -88,31 +134,36 @@ async function cdpSession({ width, height }) {
       const clip = { x: 0, y: 0, width: Math.ceil(c.width), height: Math.min(Math.ceil(c.height), 16000), scale: 1 };
       return Buffer.from((await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true })).data, "base64");
     },
-    async scrollTo(y) { await send("Runtime.evaluate", { expression: `window.scrollTo(0, ${Math.round(y)})` }); },
-    async close() {
-      const exited = new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
-      send("Browser.close").catch(() => {}); // the browser closes before it can answer, so never wait for the reply
-      await Promise.race([exited, sleep(1500)]);
-      try { ws.close(); } catch {}
-      await Promise.race([exited, sleep(3000)]);
-      proc.kill();
-      for (let i = 0; i < 10; i++) { // Windows keeps the profile locked for a moment after the browser exits
-        try { rmSync(profile, { recursive: true, force: true }); break; } catch { await sleep(300); }
-      }
-    },
+    async scrollTo(y) { await send("Runtime.evaluate", { expression: `window.scrollTo(0, ${Math.round(Number(y) || 0)})` }); },
+    close,
   };
 }
 
-/** Opens a session at a viewport size. Playwright first, then the system browser. */
-export async function openSession({ width = 1440, height = 900 } = {}) {
-  try { return await playwrightSession({ width, height }); }
-  catch (e) { if (!/Cannot find|ERR_MODULE_NOT_FOUND/.test(String(e?.message ?? e))) throw e; }
+/**
+ * Opens a live session at a viewport size with one engine ("playwright" or "cdp"), or, without one, Playwright
+ * first and then the system browser. Throws with a one-line reason when the engine cannot run.
+ */
+export async function openSession({ width = 1440, height = 900, engine } = {}) {
+  if (engine === "playwright") return playwrightSession({ width, height });
+  if (engine === "cdp") return cdpSession({ width, height });
+  try { return await playwrightSession({ width, height }); } catch {}
   return cdpSession({ width, height });
 }
 
 /** True when a loaded page is a login wall, a bot check or an error page rather than the work itself. */
 export function looksBlocked({ status, title }) {
   return status === 401 || status === 403 || status === 429 || status >= 500 || BLOCK_TITLE.test(title || "");
+}
+
+/** Navigates with one retry after a short backoff for a transient failure (network error, timeout, 5xx). Never retries 401/403/429. */
+export async function gotoWithRetry(session, url, { backoffMs = 1500 } = {}) {
+  let status;
+  try { status = await session.goto(url); } catch (e) {
+    await sleep(backoffMs);
+    return { status: await session.goto(url), retried: true, firstError: String(e.message ?? e) };
+  }
+  if (status >= 500) { await sleep(backoffMs); return { status: await session.goto(url), retried: true }; }
+  return { status, retried: false };
 }
 
 export { sleep };

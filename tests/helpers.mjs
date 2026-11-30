@@ -1,10 +1,19 @@
 // FIXTURE helpers. Everything built here is test data, not real research.
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-export function tmpDir() {
-  return mkdtempSync(join(tmpdir(), "drc-test-"));
+// Every folder made here is removed when the test file finishes (node --test runs each file in its own process),
+// pass or fail, so test runs leave nothing in the system temp folder.
+const made = new Set();
+process.on("exit", () => {
+  for (const d of made) try { rmSync(d, { recursive: true, force: true }); } catch {}
+});
+
+export function tmpDir(prefix = "drc-test-") {
+  const d = mkdtempSync(join(tmpdir(), prefix));
+  made.add(d);
+  return d;
 }
 
 export function makeRef(overrides = {}) {
