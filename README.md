@@ -29,6 +29,14 @@ Your words, photographs, logo and brand colours stay yours. It never copies a re
 Most agents know one look. This skill carries the knowledge a senior designer brings to a brief, and checks it on the render:
 
 - **47 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
+
+Six of the genres, each a full page the skill researched, built and checked for an invented client, with credited public-domain or Creative Commons photographs:
+
+| | | |
+|---|---|---|
+| [![Swiss exhibition page for Halle 9](site/assets/atlas/swiss-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/swiss/)<br>**Swiss · Halle 9** | [![Acid rave club night page, Signal 04](site/assets/atlas/acid-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/acid/)<br>**Acid rave · Signal 04** | [![Art Deco bar page, The Meridian](site/assets/atlas/deco-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/deco/)<br>**Art Deco · The Meridian** |
+| [![Editorial magazine feature opener, Tideline](site/assets/atlas/editorial-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/editorial/)<br>**Editorial · Tideline** | [![Japanese minimal pottery page, Mori Kobo](site/assets/atlas/japanese-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/japanese/)<br>**Japanese minimal · Mori Kōbō** | [![Luxury fashion exhibition page, Maison Arlet](site/assets/atlas/luxury-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/luxury/)<br>**Luxury fashion · Maison Arlet** |
+
 - **Typesetting, measured.** `check-type` reads the rendered lines: one-word last lines on headings, measure over 75 characters, cramped leading, a flat type scale, straight quotes, double hyphens, untracked capitals, proportional figures in tables.
 - **The squint test.** `squint` blurs the render and rings the three places the eye goes first. If the strongest pull is a decoration instead of the product or the headline, the hierarchy is wrong, and the run says so.
 - **A crit, not a pat on the back.** Every proposal is scored on concept, hierarchy, scale contrast, tension, space, typographic colour, image direction and craft, with evidence for each score.
@@ -185,7 +193,7 @@ node skills/design-research-check/scripts/build-standalone.mjs
 
 `examples/skincare-fixture/` is a complete example run built from fixture data, not real research.
 
-`site/` is the landing page: static HTML, no build step. `site/samples/halden/` holds the three live proposals; their photographs are Wikimedia Commons stand-ins credited in `credits.html`. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
+`site/` is the landing page: static HTML, no build step. `site/samples/halden/` holds the three live proposals; their photographs are Wikimedia Commons stand-ins credited in `credits.html`. `site/samples/atlas/` holds the six genre pages; each credits its photographs on the page and in `credits.md`. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
 
 ## License
 

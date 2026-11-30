@@ -20,6 +20,10 @@ The skill now carries a designer's working knowledge, and checks it on the rende
   directions, system specimens, before and after, decisions), with chapters only from files that exist.
 - SKILL.md, `verify.md` and `final-response.md` route to all of the above. Tests for each tool.
 
+Landing: the style atlas section shows six full genre pages the skill built (Swiss, acid rave, Art Deco, editorial
+magazine, Japanese minimal, luxury fashion), each for an invented client with credited public-domain or Creative
+Commons photographs, in `site/samples/atlas/`. Each shot links to its page.
+
 ## 0.1.0-beta.4 (2026-11-30)
 
 Landing page rebuilt from scratch, same content. Warm paper with one rust accent and two dark bands (the trailer and
