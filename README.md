@@ -74,13 +74,13 @@ Other hosts (Codex, Cursor, any agent) are covered in [Install](#install).
 | You say | What happens | Time | Changes your code |
 |---|---|---|---|
 | "check this page for accessibility and UI problems" | **Audit.** Renders the page, scans it, writes a ranked list of problems with file and line. No web research. | about 2 min | no |
-| "quick redesign, this looks AI-made" | **Quick redesign.** Smaller research round (5 to 8 references studied), two proposals, then builds your pick. | about 10 min (estimate) | yes |
-| "make this look premium" | **Full redesign.** Deep research (15 to 20 references studied), three proposals, then builds your pick. | 15 to 30 min | yes |
-| "show me inspiration, don't change anything" | **Research only.** References, a board and proposals. | 15 to 30 min | no |
+| "make this look premium" | **Redesign (quick, the default).** 5 to 8 references studied, two proposals in a live preview, then builds your pick. No subagents. | about 10 min (estimate) | yes |
+| "make this look premium, go deep" | **Deep redesign.** 15 to 20 references studied, three proposals, then builds your pick. | 15 to 30 min | yes |
+| "show me inspiration, don't change anything" | **Research only.** References, a board and proposals. | about 10 min (quick) | no |
 
-Add "let me pick first" to any redesign and it stops after the proposals and waits for you.
+Add "let me pick first" to any redesign and it stops after the proposals and waits for you. Name a theme ("copy from 90s rave flyers") and theme lock builds each proposal to a reference of that theme.
 
-The agent says the expected time before it starts. A full run uses roughly $4 to $8 of usage.
+The agent says the expected time before it starts. Runs are lean by default ([`references/lean.md`](skills/design-research-check/references/lean.md)): contact sheets instead of one image at a time, short proposals, no subagents at quick. A deep run uses roughly $4 to $8 of usage.
 
 ## What you get
 
@@ -111,6 +111,8 @@ After a redesign it also leaves two things in your project root:
 ## Where references come from
 
 - **For the look:** Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards.
+- **For the theme:** about 90 niche sources in [`data/sources.json`](skills/design-research-check/data/sources.json): curated galleries, print and record-sleeve archives, regional galleries from Japan, Korea and China, type-in-use sites, motion and 3D showcases, and CC0 asset libraries. `find-sources.mjs "<theme>"` picks the ones for your theme.
+- **For 3D and premium motion:** eight ready recipes in [`library/`](skills/design-research-check/library/) (product turntable, scroll camera path, Blender frame-sequence scrub, model-viewer with hotspots, CSS 3D package, scroll reveal, material shader, extruded type). Each has a still state for phones and reduced motion. See [`references/3d-motion.md`](skills/design-research-check/references/3d-motion.md).
 - **For how parts are built and move:** [Aceternity UI](https://ui.aceternity.com/), [ObsidianUI](https://www.obsidianui.dev/), [BoardUI](https://www.boardui.com/), [transitions.dev](https://transitions.dev/), [HorizonX](https://horizonx.so/) and [Bencho](https://bencho.dev/). Components are restyled to your design system. Paid assets are used only with a licence you own. Details in [`references/component-sources.md`](skills/design-research-check/references/component-sources.md).
 
 ## What the agent can see
@@ -158,6 +160,9 @@ Node 20 or later, no dependencies, in `skills/design-research-check/scripts/`. T
 | `check-type` | Check the rendered typesetting: widows, measure, leading, scale, tracking, punctuation, figures |
 | `squint` | Blur a render and ring the three strongest focal zones |
 | `build-case-study` | Turn a finished run into a portfolio case study page |
+| `find-sources` | Rank the niche sources and motion recipes for a theme, with ready `site:` queries |
+| `contact-sheet` | Put many references or renders on one image, so the agent looks once instead of nine times |
+| `preview` | Live local preview of the proposals at desktop and phone size; your pick goes to `choice.json` |
 
 Also: `new-run`, `save-image`, `merge-shards`, `validate-ledger`, `check-claims`, `scan-outbound`, `build-board`, `build-compare`, `detect-capabilities`, `build-standalone`.
 

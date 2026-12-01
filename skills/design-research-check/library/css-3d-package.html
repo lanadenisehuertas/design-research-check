@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D package</title>
+<!-- design-research-check library recipe: css-3d-package (MIT). No WebGL, no library.
+     The product's box in real 3D (CSS preserve-3d), each face carrying information: name on the front, the spec
+     on the side, the date on top. Scrolling turns it (native scroll-driven animation); browsers without
+     animation-timeline get buttons that turn it. Use for coffee, tea, cosmetics, books, games, anything sold in a
+     box or a bag. Copy the file. CONFIG: the --w/--h/--d sizes, the colour tokens and the faces; nothing else. Still state: an oblique view that shows
+     three faces, which is also what reduced motion gets. -->
+<style>
+  :root { --ground: #e2ebe5; --ink: #1b1a17; --muted: #5d5850; --box: #a63a22; --side: #86301c; --top: #b8452c; --label: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+  .pack { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; min-height: 100svh; padding: 0 clamp(16px, 5vw, 80px); }
+  .pack h1 { font: 500 clamp(2.4rem, 5.6vw, 4.8rem)/.95 Georgia, serif; margin: 0 0 16px; }
+  .pack p { color: var(--muted); max-width: 34ch; }
+  .scene { perspective: 1400px; display: grid; place-items: center; min-height: 70svh; }
+  .box { --w: 220px; --h: 320px; --d: 120px; width: var(--w); height: var(--h); position: relative; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(-32deg); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .face { position: absolute; display: grid; align-content: space-between; padding: 18px; color: var(--label); font: 600 13px/1.3 system-ui, sans-serif; backface-visibility: hidden; }
+  .face b { font: 500 30px/1 Georgia, serif; }
+  .front, .back { width: var(--w); height: var(--h); background: var(--box); }
+  .left, .right { width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); background: var(--side); }
+  .top, .bottom { width: var(--w); height: var(--d); top: calc((var(--h) - var(--d)) / 2); background: var(--top); }
+  .front  { transform: translateZ(calc(var(--d) / 2)); }
+  .back   { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+  .right  { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+  .left   { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+  .top    { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+  .bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+  .shadow { position: absolute; width: calc(var(--w) * 1.1); height: 40px; bottom: -70px; left: -5%; background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent); transform: rotateX(90deg); }
+  .turn { display: flex; gap: 8px; margin-top: 24px; }
+  .turn button { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 10px 14px; font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+  .turn button:focus-visible { outline: 3px solid var(--box); outline-offset: 2px; }
+  /* Scroll turns the box where the browser supports it; the buttons are then not needed. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .box { animation: spin linear both; animation-timeline: view(); animation-range: entry 10% exit 90%; transition: none; }
+      .turn { display: none; }
+      /* Mid-range is the oblique still view, so a box already on screen at load shows three faces. */
+      @keyframes spin { from { transform: rotateX(-14deg) rotateY(-212deg); } to { transform: rotateX(-14deg) rotateY(148deg); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .box { transition: none; } }
+  @media (max-width: 760px) { .pack { grid-template-columns: 1fr; padding-top: 48px; } .box { --w: 170px; --h: 250px; --d: 92px; } }
+</style>
+</head>
+<body>
+<main class="pack">
+  <section>
+    <h1>Replace with a fact: roasted Tuesday, shipped Wednesday</h1>
+    <p>Every face of the bag says something true. Turn it.</p>
+    <div class="turn" aria-label="Turn the box">
+      <button type="button" data-y="-32">Front</button>
+      <button type="button" data-y="-122">Side</button>
+      <button type="button" data-y="148">Back</button>
+    </div>
+  </section>
+  <div class="scene">
+    <div class="box" role="img" aria-label="The 250 g box: front shows the name, the side the origin, the back the roast date">
+      <div class="face front"><span>No. 7</span><b>Huila<br>Washed</b><span>250 g</span></div>
+      <div class="face back"><span>Roasted</span><b>24.11</b><span>Best by 24.01</span></div>
+      <div class="face right"><span>Origin</span><span>Colombia, 1,850 m</span></div>
+      <div class="face left"><span>Notes</span><span>Panela, red apple</span></div>
+      <div class="face top"><span>Open here</span></div>
+      <div class="face bottom"></div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+</main>
+<script>
+  const box = document.querySelector(".box");
+  document.querySelectorAll(".turn button").forEach((b) => b.addEventListener("click", () => { box.style.transform = `rotateX(-14deg) rotateY(${b.dataset.y}deg)`; }));
+</script>
+</body>
+</html>

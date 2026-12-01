@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll camera</title>
+<!-- design-research-check library recipe: 3d-scroll-camera (MIT).
+     A pinned scene where scrolling moves the camera along a path, like a Blender camera on a Follow Path
+     constraint: the reader walks through the place, the product or the building, and three captions land at fixed
+     points. Use it for architecture, venues, hardware exploded views, a production line. Copy the file and edit
+     CONFIG, the scene() function and the captions. Load a Blender scene with CONFIG.model (glTF, baked lighting
+     keeps it cheap). Still state: without WebGL, script or with reduced motion the captions read as a normal list
+     beside the poster image; nothing is hidden waiting for a script. -->
+<style>
+  :root { --ground: #dcdfde; --ink: #161616; --muted: #57544e; --accent: #1f4d3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+  .intro, .after { padding: clamp(32px, 8vw, 120px) clamp(16px, 6vw, 96px); max-width: 1100px; }
+  .intro h1 { font: 500 clamp(2.4rem, 6vw, 5rem)/.95 Georgia, serif; letter-spacing: -.02em; margin: 0; }
+  .walk { position: relative; }
+  .poster { width: 100%; height: 60svh; object-fit: cover; display: block; background: #c4c9c8; }
+  .captions { list-style: none; margin: 0; padding: 24px clamp(16px, 6vw, 96px); display: grid; gap: 24px; }
+  .captions b { display: block; font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .captions p { margin: 0; max-width: 34ch; font: 400 clamp(1.3rem, 2.4vw, 1.9rem)/1.2 Georgia, serif; }
+  /* Pinned mode, switched on by the script only when WebGL runs and motion is allowed. */
+  .walk.pinned { height: 400svh; }
+  .walk.pinned .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .walk.pinned canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .walk.pinned .poster { display: none; }
+  .walk.pinned .captions { position: absolute; left: 0; bottom: 0; padding-bottom: clamp(24px, 6vh, 64px); }
+  .walk.pinned .captions li { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .walk.pinned .captions li.on { opacity: 1; transform: none; }
+  .walk canvas { display: none; }
+  @media (prefers-reduced-motion: reduce) { .walk.pinned .captions li { transition: none; } }
+</style>
+</head>
+<body>
+<header class="intro"><h1>Twelve rooms, one corridor of light</h1></header>
+<section class="walk" aria-label="Walk through the building">
+  <div class="sticky">
+    <img class="poster" alt="The corridor, looking north" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23cfc9bd'/%3E%3Cpath d='M40 90 L70 40 L90 40 L120 90Z' fill='%23b9b2a4'/%3E%3C/svg%3E">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="captions">
+      <li><b>01 Entrance</b><p>Replace with a fact: the door faces north, 4.2 m high.</p></li>
+      <li><b>02 Corridor</b><p>Light falls through twelve slots, one per room.</p></li>
+      <li><b>03 Hall</b><p>The hall seats 180; the stage is the old loading bay.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="after"><p>The page continues here.</p></section>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const CONFIG = {
+  model: "",                                    // a Blender scene as .glb; empty = the procedural corridor
+  path: [[0, 1.6, 14], [0, 1.6, 6], [1.2, 1.8, -2], [0, 2.4, -10]],   // camera positions (x, y, z), start to end
+  look: [[0, 1.5, 0], [0, 1.6, -6], [0, 1.6, -12], [0, 1.2, -20]],    // what the camera looks at, same count
+  captionsAt: [0.05, 0.4, 0.75],                // scroll progress (0 to 1) where each caption takes over
+  fog: "#dcdfde",
+  maxDpr: 1.75,
+};
+
+const walk = document.querySelector(".walk");
+const canvas = walk.querySelector("canvas");
+const items = [...walk.querySelectorAll(".captions li")];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let renderer = null;
+if (!reduce) { try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch { /* list stays */ } }
+
+if (renderer) {
+  walk.classList.add("pinned");
+  renderer.setPixelRatio(Math.min(devicePixelRatio, CONFIG.maxDpr));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(CONFIG.fog);
+  scene.fog = new THREE.Fog(CONFIG.fog, 8, 34);                     // depth falloff, like Blender mist
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+
+  const sun = new THREE.DirectionalLight(0xfff3e0, 2.2);
+  sun.position.set(6, 12, 2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 50 });
+  scene.add(sun);
+
+  function corridor() {
+    const g = new THREE.Group();
+    const stone = new THREE.MeshStandardMaterial({ color: "#cdd2d1", roughness: 0.9 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 60), stone);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    g.add(floor);
+    for (let i = 0; i < 12; i++) {                                  // twelve wall piers: slots of light between them
+      for (const side of [-1, 1]) {
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(0.6, 5, 1.4), stone);
+        pier.position.set(side * 3, 2.5, 10 - i * 2.6);
+        pier.castShadow = pier.receiveShadow = true;
+        g.add(pier);
+      }
+    }
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(7, 0.3, 36), stone);
+    roof.position.set(0, 5.15, -5);
+    roof.castShadow = true;
+    g.add(roof);
+    return g;
+  }
+  if (CONFIG.model) new GLTFLoader().load(CONFIG.model, (m) => { scene.add(m.scene); draw(); }, undefined, () => { scene.add(corridor()); draw(); });
+  else scene.add(corridor());
+
+  const toV = (a) => a.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  const posCurve = new THREE.CatmullRomCurve3(toV(CONFIG.path));
+  const lookCurve = new THREE.CatmullRomCurve3(toV(CONFIG.look));
+  const ease = (t) => t * t * (3 - 2 * t);                          // smoothstep: no lurch at start and end
+
+  let progress = 0, shown = 0;
+  function draw() {
+    const t = ease(progress);
+    camera.position.copy(posCurve.getPoint(t));
+    camera.lookAt(lookCurve.getPoint(t));
+    renderer.render(scene, camera);
+  }
+  function onScroll() {
+    const r = walk.getBoundingClientRect();
+    progress = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const idx = CONFIG.captionsAt.reduce((n, at, i) => (progress >= at ? i : n), 0);
+    if (idx !== shown || !items[idx].classList.contains("on")) { items.forEach((li, i) => li.classList.toggle("on", i === idx)); shown = idx; }
+    draw();
+  }
+  function resize() {
+    const s = walk.querySelector(".sticky");
+    renderer.setSize(s.clientWidth, s.clientHeight, false);
+    camera.aspect = s.clientWidth / s.clientHeight;
+    camera.updateProjectionMatrix();
+    onScroll();
+  }
+  let queued = false;
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
+  addEventListener("resize", resize);
+  resize();
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 // notes.json maps reference IDs to fields:
 //   { "B03": { "inspection_note": "what you actually saw", "relevance": "...", "proposed_use": "...", "avoid": "...",
 //              "elements": [{ "category": "type", "observation": "...", "confidence": "observed" }],
-//              "curated": true, "title": "...", "creator": "...", "live_page": false } }
+//              "curated": true, "title": "...", "creator": "...", "live_page": false, "themes": ["acid-rave"] } }
 // An entry with a non-empty inspection_note and a saved local_image becomes visually_inspected_image
 // (or visually_inspected_live_page with "live_page": true). Blocked or inaccessible entries cannot be upgraded.
 // Validates the ledger afterwards. Exit 0 = valid, 1 = ledger errors, 2 = bad usage.
@@ -23,7 +23,7 @@ if (!runDir || !notesFile) {
 const ledgerPath = ledgerOpt ?? join(runDir, "references.json");
 const ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
 const notes = JSON.parse(readFileSync(notesFile, "utf8"));
-const FIELDS = ["inspection_note", "relevance", "proposed_use", "avoid", "limitations", "elements", "observations", "curated", "title", "creator", "original_url"];
+const FIELDS = ["inspection_note", "relevance", "proposed_use", "avoid", "limitations", "elements", "observations", "curated", "title", "creator", "original_url", "themes"];
 
 const problems = [];
 const upgraded = [];

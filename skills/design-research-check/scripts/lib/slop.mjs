@@ -28,9 +28,27 @@ export const TELLS = [
   { id: "three-equal-cards", severity: "low", what: "row of three identical cards", re: /grid-template-columns:\s*repeat\(\s*3\s*,\s*1fr\s*\)|\bgrid-cols-3\b/i },
   { id: "pill-everything", severity: "low", what: "pill-shaped buttons and inputs by default", re: /border-radius:\s*(999|9999)px|\brounded-full\b/i },
   { id: "effect-component", severity: "medium", what: "decorative effect component (spotlight, beams, meteors, sparkles, aurora, 3D tilt card, shimmer text)", re: /<(Spotlight|BackgroundBeams\w*|Meteors|Sparkles\w*|AuroraBackground|BackgroundGradientAnimation|ShootingStars|StarsBackground|WavyBackground|LampContainer|GlowingEffect|BorderBeam|ShineBorder|Particles|CardContainer|TextGenerateEffect|ShimmerButton|AnimatedGradientText)\b/ },
+  // Tells from the 2026 anti-slop write-ups (Paralect "Signs of AI slop", Kosta Canatselis "Spot the Slop",
+  // yuki-uix "I asked AI to fix my UI 20 times", UX Collective "How to de-slopify"); see references/anti-slop.md.
+  { id: "side-stripe", severity: "medium", what: "coloured stripe on one side of a card (keep side stripes for status only)", re: /border-left:\s*([3-9]|1\d)px\s+solid|\bborder-l-(4|8)\b/i },
+  { id: "generic-headline", severity: "medium", what: "headline any rival could sign (\"Scale without limits\", \"Your all-in-one platform\", \"Build the future of\", \"Welcome to\")", re: /\b(scale without limits|your all[- ]in[- ]one|build the future of|the future of [\w-]+ is here|welcome to (the|our)\b|reimagin(e|ed|ing) (the|how)\b|work smarter,? not harder|from idea to (launch|reality|production)|built for (the )?modern)\b/i },
+  { id: "fake-badge", severity: "medium", what: "status badge with no status behind it (NEW, BETA, LIVE, AI, HOT)", re: /class=["'][^"']*\b(badge|pill|chip|tag)\b[^"']*["'][^>]*>\s*(new|beta|live|hot|ai|ai[- ]powered)\s*</i },
+  { id: "initials-avatar", severity: "medium", what: "initials in a coloured circle where a real photo or logo belongs", re: /class=["'][^"']*\bavatar\b[^"']*["'][^>]*>\s*[A-Z]{1,2}\s*</ },
+  { id: "mono-labels", severity: "low", what: "monospace on buttons, labels or tags (keep mono for code, table figures and copyable text)", re: /<(button|label)\b[^>]*\bfont-mono\b|class=["'][^"']*\b(badge|tag|chip|btn|button|label)\b[^"']*\bfont-mono\b/i },
+  { id: "spelled-number", severity: "low", what: "number spelled as a word in a heading (\"Three simple steps\"); write digits", re: /<h[1-6][^>]*>\s*(two|three|four|five|six|seven|eight|nine|ten) (simple |easy |quick |powerful )?(steps|ways|reasons|things|features|tips|benefits)\b/i },
+  { id: "decorative-loop", severity: "medium", what: "looping decorative motion (pulse, bounce, ping, blink, marquee) that cannot be paused", re: /\banimate-(pulse|bounce|ping)\b|<marquee\b|animation:[^;\n]*\b(pulse|bounce|blink|ping|float|glow)\w*\b[^;\n]*\binfinite\b|animation:[^;\n]*\binfinite\b[^;\n]*\b(pulse|bounce|blink|ping|float|glow)\w*\b/i },
+  { id: "gradient-tokens", severity: "low", what: "colours named for decoration (--gradient-start, --gradient-end) instead of meaning", re: /--(gradient-(start|end|from|to|1|2)|color-gradient[\w-]*)\s*:/i },
+  { id: "background-grid", severity: "low", what: "faint background grid pattern behind the page", re: /\bbg-grid(-\w+)?\b|background(-image)?:[^;\n]*linear-gradient\([^;\n]*\b1px\b[^;\n]*\)\s*,\s*linear-gradient\([^;\n]*\b1px\b/i },
+  { id: "italic-accent-word", severity: "low", what: "one headline word in coloured italic serif beside a bold sans", re: /<h1[^>]*>[^<]{2,}<(em|i)\b|<h1[^>]*>[^<]{2,}<span[^>]*class=["'][^"']*\b(italic|font-serif|accent)\b/i },
+  { id: "eyebrow-everywhere", severity: "low", what: "small all-caps eyebrow label over every section heading", re: null },
+  { id: "default-blues", severity: "medium", what: "three or more near-identical default blues and no single brand primary", re: null },
   { id: "default-font-only", severity: "medium", what: "only a default sans (Inter, Roboto, Arial, system-ui)", re: null },
   { id: "centered-hero", severity: "low", what: "centered hero block", re: null },
 ];
+
+const EYEBROW = /class=["'][^"']*\b(eyebrow|kicker|overline|pre-?title|section-label)\b|class=["'][^"']*\buppercase\b[^"']*\btracking-(wide|wider|widest|\[)/i;
+// Tailwind's default blues, sky and indigo: three or more of them in one codebase means no brand primary was chosen.
+const DEFAULT_BLUES = new Set(["#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#0ea5e9", "#38bdf8", "#0284c7", "#1e40af"]);
 
 function walk(p, out) {
   const st = statSync(p);
@@ -53,7 +71,7 @@ export function scanSlop(paths, { root = process.cwd() } = {}) {
   const tells = [];
   const families = new Set();
   let heroCentered = null;
-  const vars = new Map(), fontDecls = [];
+  const vars = new Map(), fontDecls = [], eyebrows = [], blues = new Map();
   for (const file of files) {
     const rel = relative(root, file).replace(/\\/g, "/");
     const lines = readFileSync(file, "utf8").split(/\r?\n/);
@@ -64,6 +82,8 @@ export function scanSlop(paths, { root = process.cwd() } = {}) {
       }
       for (const m of text.matchAll(/(--[\w-]+)\s*:\s*([^;}\n]+)/g)) vars.set(m[1], m[2]);
       for (const m of text.matchAll(/font-family:\s*([^;}\n]+)/gi)) fontDecls.push(m[1]);
+      if (EYEBROW.test(text)) eyebrows.push({ file: rel, line: i + 1, text: text.trim().slice(0, 160) });
+      for (const m of text.matchAll(/#[0-9a-f]{6}\b/gi)) if (DEFAULT_BLUES.has(m[0].toLowerCase()) && !blues.has(m[0].toLowerCase())) blues.set(m[0].toLowerCase(), { file: rel, line: i + 1 });
       if (/hero[^{]*\{/i.test(text)) inHeroRule = true;
       if (inHeroRule && /text-align:\s*center/i.test(text) && !heroCentered) heroCentered = { file: rel, line: i + 1, text: text.trim() };
       if (/class(Name)?=["'][^"']*\bhero\b[^"']*\btext-center\b|\btext-center\b[^"']*\bhero\b/.test(text) && !heroCentered) heroCentered = { file: rel, line: i + 1, text: text.trim().slice(0, 160) };
@@ -78,6 +98,12 @@ export function scanSlop(paths, { root = process.cwd() } = {}) {
     tells.push({ id: "default-font-only", severity: "medium", what: "only a default sans (Inter, Roboto, Arial, system-ui)", file: "(all styles)", line: 0, text: real.join(", ") });
   }
   if (heroCentered) tells.push({ id: "centered-hero", severity: "low", what: "centered hero block", ...heroCentered });
+  // One eyebrow is a label; one over every section is a template.
+  if (eyebrows.length >= 3) tells.push({ id: "eyebrow-everywhere", severity: "low", what: `small all-caps eyebrow label over every section heading (${eyebrows.length} found)`, ...eyebrows[0] });
+  if (blues.size >= 3) {
+    const [first] = blues.values();
+    tells.push({ id: "default-blues", severity: "medium", what: "three or more near-identical default blues and no single brand primary", ...first, text: [...blues.keys()].join(", ") });
+  }
 
   const counts = {};
   for (const t of tells) counts[t.id] = (counts[t.id] || 0) + 1;

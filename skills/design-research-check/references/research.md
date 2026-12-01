@@ -39,7 +39,7 @@ Write the planned matrix to `queries.md`, run `scan-outbound.mjs` on it with the
 | standard | ~20-30 | ~10-15 | 6-9 |
 | deep (default for `redesign` and `research`) | ~30-50 | ~15-20 | 8-12 |
 
-Effort targets, not quotas and not permission to invent evidence. A minimal prompt never lowers the tier. If you fall short, list the gaps under `Gaps:` in `queries.md`. `check-run.mjs` requires either the inspected target or documented gaps.
+Effort targets, not quotas and not permission to invent evidence. The tier comes from step 0 (quick unless the request asks for more). If you fall short, list the gaps under `Gaps:` in `queries.md`. `check-run.mjs` requires either the inspected target or documented gaps.
 
 ## Follow to the source
 Trace reposts to the original creator, case study or live product. Prefer attributable original work.

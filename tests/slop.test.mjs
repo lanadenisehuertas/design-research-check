@@ -157,3 +157,36 @@ test("fonts set through CSS custom properties are resolved before the default-fo
   assert.ok(scanSlop([dir], { root: dir }).tells.some((t) => t.id === "default-font-only"), "Inter behind a variable is still a default");
   rmSync(dir, { recursive: true, force: true });
 });
+
+test("scanSlop finds the 2026 anti-slop tells (stripes, badges, eyebrows, default blues, loops)", () => {
+  const html = `<!doctype html><html><body>
+<section><p class="eyebrow">Features</p><h1>Scale without limits <em>today</em></h1></section>
+<section><p class="eyebrow">Pricing</p><h2>Three simple steps</h2><span class="badge">NEW</span></section>
+<section><p class="eyebrow">Team</p><div class="avatar">JD</div><button class="btn font-mono">RUN_NOW</button></section>
+</body></html>`;
+  const css = `:root { --gradient-start: #2563eb; --gradient-end: #3b82f6; --link: #60a5fa; }
+.card { border-left: 4px solid #2563eb; }
+.dot { animation: pulse 2s ease-in-out infinite; }
+body { background-image: linear-gradient(#222 1px, transparent 1px), linear-gradient(90deg, #222 1px, transparent 1px); }`;
+  const dir = fixture({ "index.html": html, "styles.css": css });
+  try {
+    const r = scanSlop([dir], { root: dir });
+    for (const id of ["side-stripe", "generic-headline", "fake-badge", "initials-avatar", "mono-labels", "spelled-number", "decorative-loop", "gradient-tokens", "background-grid", "italic-accent-word", "eyebrow-everywhere", "default-blues"]) {
+      assert.ok(r.counts[id] > 0, `expected ${id}, got ${JSON.stringify(r.counts)}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the new tells stay quiet on a loader spin, one eyebrow and a brand blue", () => {
+  const html = `<!doctype html><html><body><p class="eyebrow">Issue 12</p><h1>Roasted every Tuesday</h1><h2>3 origins this month</h2></body></html>`;
+  const css = `:root { --brand-primary: #2563eb; } .loader { animation: spin 1s linear infinite; } .status { border-left: 1px solid #ccc; }`;
+  const dir = fixture({ "index.html": html, "styles.css": css });
+  try {
+    const r = scanSlop([dir], { root: dir });
+    assert.deepEqual(r.counts, {});
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

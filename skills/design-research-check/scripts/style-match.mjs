@@ -6,8 +6,7 @@
 // costume to avoid. Use the top entry as the structure and, at most, the second as detail (references/styles.md).
 // No match: say so, and build a new entry from inspected references in the run's brief.md.
 // Exit 0 = at least one match, 1 = no match, 2 = bad usage.
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { matchStyles } from "./lib/styles.mjs";
 
 const args = process.argv.slice(2);
 const top = Number(args[args.indexOf("--top") + 1]) || 3;
@@ -16,28 +15,7 @@ if (!query.trim()) {
   console.error('usage: style-match.mjs "<the user\'s words about the look>" [--top 3] [--json]');
   process.exit(2);
 }
-const md = readFileSync(fileURLToPath(new URL("../references/styles.md", import.meta.url)), "utf8").replace(/\r\n/g, "\n");
-const norm = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
-const q = norm(query);
-
-export function parseStyles(text) {
-  return text.split(/^### /m).slice(1).map((block) => {
-    const title = block.split("\n")[0].trim();
-    const words = (block.match(/^- \*\*Words:\*\* (.+)$/m)?.[1] || "").split(",").map((w) => w.trim()).filter(Boolean);
-    const body = block.split(/\n(?=## |---)/)[0].trim();
-    return { title, words, body };
-  });
-}
-
-const scored = parseStyles(md).map((e) => {
-  let score = 0;
-  const hits = [];
-  for (const w of e.words) {
-    if (q.includes(norm(w))) { score += 2 * w.split(/\s+/).length; hits.push(w); }
-  }
-  for (const t of norm(e.title.replace(/\(.*?\)/g, "")).trim().split(" ")) if (t.length > 3 && q.includes(` ${t} `) && !hits.includes(t)) { score += 1; hits.push(t); }
-  return { ...e, score, hits };
-}).filter((e) => e.score > 0).sort((a, b) => b.score - a.score).slice(0, top);
+const scored = matchStyles(query, { top });
 
 if (args.includes("--json")) console.log(JSON.stringify(scored.map(({ body, ...e }) => e)));
 else if (!scored.length) console.log(`No genre in references/styles.md matches "${query}". Build a new entry from at least three inspected works, in the same format, in brief.md.`);

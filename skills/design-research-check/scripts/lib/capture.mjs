@@ -6,6 +6,7 @@
 import { dirname, extname, resolve } from "node:path";
 import { fetchWithRetry, USER_AGENT, BLOCKED_STATUS, CHALLENGE } from "./net.mjs";
 import { safeName, ensureDir, writeOut } from "./safety.mjs";
+import { NICHE_SOURCES } from "./ledger.mjs";
 
 export { USER_AGENT };
 const EXT = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "image/gif": ".gif", "image/avif": ".avif", "image/svg+xml": ".svg" };
@@ -26,7 +27,13 @@ export function platformOf(url) {
   if (/(^|\.)transitions\.dev$/.test(h)) return "transitions";
   if (/(^|\.)horizonx\.so$/.test(h)) return "horizonx";
   if (/(^|\.)bencho\.dev$/.test(h)) return "bencho";
-  return "other";
+  // Niche sources by theme (data/sources.json). A host with a path ("webflow.com/made-in-webflow") matches that path only.
+  const path = `${h.replace(/^www\./, "")}${new URL(url).pathname.toLowerCase()}`;
+  const niche = NICHE_SOURCES.find((s) => {
+    const [host] = s.host.split("/");
+    return (h === host || h.endsWith(`.${host}`)) && (`${path}/`.startsWith(`${s.host}/`) || !s.host.includes("/"));
+  });
+  return niche ? niche.id : "other";
 }
 
 const get = (url, timeoutMs) => fetchWithRetry(url, { timeoutMs });

@@ -25,7 +25,7 @@
       "required": ["id", "platform", "source_url", "title", "creator", "accessed_at", "access_status", "evidence_type", "origin", "relevance", "limitations", "proposed_use", "avoid"],
       "properties": {
         "id": { "type": "string" },
-        "platform": { "enum": ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "user", "other"] },
+        "platform": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "pinterest, behance, dribbble, cosmos, collectui, wallofportfolios, mobbin, the component libraries, user, other, or a source id from data/sources.json" },
         "source_url": { "type": "string" },
         "original_url": { "type": ["string", "null"] },
         "title": { "type": "string" },
@@ -42,6 +42,7 @@
         "relevance": { "type": "string" },
         "limitations": { "type": "string" },
         "proposed_use": { "type": "string" },
+        "themes": { "type": "array", "items": { "type": "string" }, "description": "theme ids this work belongs to (theme lock: new-run --theme)" },
         "avoid": { "type": "string" }
       }
     }

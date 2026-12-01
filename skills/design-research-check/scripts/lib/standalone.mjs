@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ORDER = [
-  "modes", "match", "capabilities", "brief", "baseline", "product-patterns", "research", "fanout", "component-sources", "ledger", "elements",
-  "synthesis", "styles", "art-direction", "craft", "proposals", "implement", "verify", "critique", "providers", "fallbacks",
+  "lean", "modes", "match", "capabilities", "brief", "baseline", "product-patterns", "research", "fanout", "component-sources", "ledger", "elements",
+  "synthesis", "styles", "anti-slop", "art-direction", "craft", "3d-motion", "proposals", "implement", "verify", "critique", "providers", "fallbacks",
   "final-response",
 ];
 

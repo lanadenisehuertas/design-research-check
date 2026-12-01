@@ -12,9 +12,9 @@
 5. No project to edit: `research`.
 
 ## Depth
-`redesign` and `research`: `deep`. `review`: `standard`. `audit` and component-only scope: `quick`. A minimal prompt never lowers the depth; the words "quick", "fast" or "cheaper" do ("deep" or "thorough" wins if both appear). `resolveDepth` in `scripts/lib/modes.mjs` implements this.
+Lean by default (`references/lean.md`): `redesign`, `research`, `audit` and component-only scope: `quick`. `review` and `match`: `standard`. The word "standard" raises to `standard`; "deep", "thorough" or "in depth" raise to `deep` and win over "quick". Earlier versions defaulted to `deep`, and one run could spend a whole usage window. `resolveDepth` in `scripts/lib/modes.mjs` implements this.
 
-Say the expected cost before starting: audit about 2 minutes (measured 88 s, $0.29); quick about 8 to 12 minutes (estimate); deep 15 to 30 minutes and $4 to $8 (measured). Quick keeps every gate but lowers the targets: 5 to 8 inspected references, two proposals, one correction cycle.
+Say the expected cost before starting: audit about 2 minutes (measured 88 s, $0.29); quick about 8 to 12 minutes and a small share of a usage window (estimate); deep 15 to 30 minutes and $4 to $8 (measured). Quick keeps every gate but lowers the targets: 5 to 8 inspected references, two proposals, no subagents, contact sheets, one correction cycle.
 
 ## Gates (enforced by scripts/lib/modes.mjs and check-run.mjs)
 - `research`, `review` and `audit` never enter the implement phase and never edit application files. Writing inside the run folder is allowed.

@@ -1,6 +1,40 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.6 (2026-12-01)
+
+Lean by default, niche sources, theme lock, a live preview, anti-slop rules and a 3D and motion library.
+- **Usage budget** (`references/lean.md`). One run could spend a whole usage window. Now:
+  - The default depth is `quick` for every mode except review and match (`standard`). "standard", "deep" or
+    "thorough" in the request raise it.
+  - No subagents at quick. At most two at standard. One per source only at deep, all on the cheapest capable model.
+    Subagent replies are capped at 120 words.
+  - References and renders are looked at as contact sheets (`contact-sheet.mjs`, nine images per look) instead of one
+    image at a time.
+  - Page URLs go straight to `capture-refs.mjs`; the web-fetch tool is used only when a capture finds no image.
+  - Proposals are the first screen plus two sections at quick and standard; only the pick is built in full.
+  - SKILL.md is rewritten in terse form (27 KB to 20 KB, 150 to 127 lines).
+  - Output style is adapted from Caveman (Julius Brussee, Apache-2.0) and the code ladder from Ponytail (Dietrich
+    Gebert, MIT). Neither is required. The savings are not measured yet.
+- **Anti-slop rules** (`references/anti-slop.md`), drawn from five articles on AI defaults in UI. They apply at
+  every depth. `detect-slop.mjs` has 12 new tells: side stripes, generic headlines, fake badges, initials avatars,
+  mono labels, spelled numbers, decorative loops, gradient tokens, background grids, italic accent words, eyebrow
+  labels on every section, and Tailwind default blues.
+- **Niche sources** (`data/sources.json`): about 90 galleries, print and record archives, regional galleries
+  (Japan, Korea, China), type, motion, 3D and asset sources, each tagged by theme. `find-sources.mjs "<theme>"`
+  ranks them for a theme and prints ready `site:` queries. Their ids are ledger platforms, and `capture-refs`
+  detects them from the URL.
+- **Theme lock**: `new-run.mjs --theme <slug>` writes `run.json`. The gate then needs three inspected
+  references tagged with the theme, an anchor of that theme for every proposal, and an anchor score of 80 (the match
+  bar) instead of 70. Elements are copied from works of the searched theme, not averaged.
+- **Live preview** (`preview.mjs`): a local server with a keyed URL. It shows every proposal live at desktop and
+  phone size side by side, reloads when files change, and writes the user's pick and note to `RUN/choice.json`.
+- **3D and premium motion library** (`library/`, `references/3d-motion.md`): eight self-contained MIT recipes.
+  - Product turntable with PBR glass, metal or ceramic. Scroll-driven camera path. Image-sequence scrub for Blender
+    renders. model-viewer with hotspots and AR. CSS 3D package. CSS scroll reveal. WebGL material shader. Extruded
+    3D type.
+  - Each has a CONFIG block, a still state for no WebGL, no script and reduced motion, and pauses off screen.
+  - `find-sources.mjs` names the recipe for the theme, and one proposal uses it as its signature.
+  - The reference covers the Blender to glTF and frame-sequence pipeline.
 
 - Landing: redesigned with the plugin's own research run, set in one genre from the atlas (Swiss-German technical).
   - It replaces the dev-tool template look: numbered eyebrows, terminal windows, tab widgets, the canvas hero, and
