@@ -190,3 +190,26 @@ test("the new tells stay quiet on a loader spin, one eyebrow and a brand blue", 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("scanSlop finds the motion and craft tells from the ui-skills catalogue, and stays quiet on the safe forms", () => {
+  const css = `.a { transition: all .3s; }
+.b { transition: opacity .3s ease-in; }
+.c { transition: width .3s ease-out; }
+.d { transform: scale(0); will-change: transform; }
+.e { min-height: 100vh; font-weight: 200; }`;
+  const quiet = `.a { transition: opacity .2s ease-out, transform .2s ease-out; }
+.b { transition-timing-function: ease-in-out; }
+.c { min-height: 100dvh; font-weight: 400; will-change: auto; transform: scale(.95); }`;
+  const dir = fixture({ "a.css": css });
+  const dir2 = fixture({ "a.css": quiet });
+  try {
+    const r = scanSlop([dir], { root: dir });
+    for (const id of ["transition-all", "ease-in-ui", "layout-animation", "scale-from-zero", "standing-will-change", "full-height-vh", "thin-weight"]) {
+      assert.ok(r.counts[id] > 0, `expected ${id}, got ${JSON.stringify(r.counts)}`);
+    }
+    assert.deepEqual(scanSlop([dir2], { root: dir2 }).counts, {});
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir2, { recursive: true, force: true });
+  }
+});

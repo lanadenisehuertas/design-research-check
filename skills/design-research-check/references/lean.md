@@ -6,6 +6,20 @@ small budget without dropping a gate. They apply at every depth. Output style is
 Brussee, Apache-2.0; terse output, payload verbatim); code minimalism from Ponytail (Dietrich Gebert, MIT; the
 decision ladder, never cut safety or accessibility). Neither is required: if they are installed, they stack.
 
+## Budget meter (hard cap)
+`new-run.mjs` writes `RUN/budget.json` with a cap in estimated tokens: quick 150k, standard 350k, deep 900k (override:
+`DRC_BUDGET_TOKENS`, or `budget.mjs RUN cap <n>`). The Claude Code hook (`hooks/hooks.json`, `meter-hook.mjs`) adds every
+tool call by itself: text at 1 token per 4 characters, an image look 1,600, model output 5x, a subagent 20,000.
+- 70 %: narrow. Finish research, go to proposals, no new sources, no single-image looks.
+- 90 %: wrap up. Build the pick, run the gate once, write the final response.
+- 100 %: stop. The hook denies subagents, web fetches, browser tools and image looks; present what exists, say the
+  budget ended the run, and say `--depth standard` or `deep` buys more. A subagent at `quick` asks the user first.
+- `check-run.mjs` passing marks the run done and prints the total; the meter then goes quiet. `DRC_BUDGET=off` disables it.
+- No hooks (Codex, Cursor): run `budget.mjs RUN status` at every phase change and after each image look
+  (`budget.mjs RUN spend look 1600`); exit 3 = wrap up, exit 4 = stop.
+The numbers are estimates and the caps are conservative defaults, not measured against any plan: read the total at the
+end of a run (`budget.mjs RUN status`) and raise or lower the cap to fit.
+
 ## Budget per depth
 | Depth | Default for | Subagents | Image looks (target) | Proposals | Correction cycles |
 |---|---|---|---|---|---|
@@ -45,8 +59,9 @@ decision ladder, never cut safety or accessibility). Neither is required: if the
 
 ## Subagents
 - Off at `quick`. A subagent starts cold and reloads context: one costs about as much as a quick run's research.
-- When used, give the cheapest capable model (Claude Code: `model: "haiku"` or `"sonnet"`), the filled brief from
-  `fanout.md` and nothing else. They return IDs and three lines, never image descriptions in bulk.
+- When used, route by job (`references/models.md`, `route.mjs`): scouts on Haiku low, mechanical work on Sonnet medium,
+  anything visual on Opus 5.5 high or higher, never lower. Give the filled brief from `fanout.md` and nothing else.
+  Scouts return IDs and stop; they never describe images.
 
 ## Stop rules
 - Gate passes: stop. Do not polish past the gate unless the user asks.

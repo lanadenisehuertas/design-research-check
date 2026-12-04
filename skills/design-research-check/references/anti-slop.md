@@ -10,6 +10,8 @@ designs"; Coding Nexus, "10 skills that kill AI slop" (Medium). The last two ref
 their points that showed in search snippets are folded in (precise prompts over "fix it", rebuild a full site from a
 system rather than patch it, design system first).
 
+Motion, type and craft numbers (easing, durations, line height, removal test): `references/ui-skills.md`.
+
 ## Colour
 - No purple-to-blue gradients on backgrounds, buttons, headlines or accents. No gradient text. **[scan]**
 - Dark pages: no glow behind the hero, no neon card edges, no faint background grid. **[scan]**

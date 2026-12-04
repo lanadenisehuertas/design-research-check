@@ -1,6 +1,6 @@
 # 3D and premium motion
 
-`library/` holds eight self-contained recipes (MIT), each tested in headless Chrome. They give a page one premium
+`library/` holds ten self-contained recipes (MIT), each tested in headless Chrome. They give a page one premium
 moment that looks rendered, not templated. `find-sources.mjs "<theme>"` prints the best one or two for the theme;
 every run considers one, and proposal A or B uses it as its signature unless the art direction says why not.
 
@@ -14,6 +14,8 @@ every run considers one, and proposal A or B uses it as its signature unless the
 | `css-scroll-reveal` | CSS | quiet premium: editorial, luxury, Japanese minimal, architecture (the default) |
 | `webgl-shader-surface` | WebGL | one material band: brushed metal, liquid chrome, grain light (tech, gaming, music) |
 | `3d-extruded-type` | three.js | a short name or number as a lit solid: gaming, esports, events, launches |
+| `css-3d-card-wall` | CSS | a portfolio, studio or launch: real work pinned at depth, easing toward the pointer |
+| `svg-illustrated-scene` | SVG | an illustrated brand: a hand-drawn scene in depth layers, the line drawn on by scroll |
 
 ## How to use one
 1. `cp "$SKILL_DIR/library/<recipe>.html" "$RUN/proposals/<x>.html"` (or into the app). Edit only CONFIG, the copy and
@@ -33,6 +35,8 @@ every run considers one, and proposal A or B uses it as its signature unless the
   Bake lighting into textures for scenes; keep 1K to 2K textures (KTX2 if the stack supports it).
 - Frame sequences: PNG at 1600 px, 24 or 30 fps, 90 to 150 frames, then WebP at quality about 72 (40 to 90 KB each).
 - Poster: render one frame of the same angle. It is the still state and the first paint.
+
+Material, retina, texture and scroll-world numbers: `references/ui-skills.md` (3D and scroll worlds).
 
 ## Rules (the gate and the slop scan hold them)
 - One signature moment per page. A recipe is the signature, never a background on every section.

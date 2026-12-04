@@ -1,5 +1,42 @@
 # Changelog
 
+## Unreleased
+
+- **Landing page redesigned again** (dark product cinema, run `20261203-1813-landing-loud`): one near-black field, the
+  Halden before and after in a framed window with the drag line as the first screen, two-tone sentence headlines,
+  ruled ledger columns, FIG line drawings for the method, a genre cell grid, and an install window with Claude Code,
+  Codex and Cursor tabs. Built from Pinterest portfolio pins and live product sites. A second, deep run
+  (`20261204-1115-landing-improve`) measured the reference sites and rebuilt the page to one of them: Inter at
+  64/48/20/15, a 1344px container, pill button, 120ms colour transitions. It now scores 98/100 against that reference
+  (48 before).
+- **Fix:** `check-run` counted only R, P, B, D, C, W and U reference IDs in `synthesis.md`, so live-site (`L01`) and
+  other prefixes never counted toward a direction's three inspected works. It now reads any one- or two-letter prefix.
+
+- **High-end, experimental and illustrative genres** (`references/styles.md`, now 54 genres). Seven new entries: 3D portfolio and
+  WebGL showcase, immersive scroll world, avant-garde and experimental typography, illustrative editorial and hand-drawn,
+  soft 3D and clay illustration, photomontage and cut-paper collage, generative and creative-coding art. Each has type,
+  grid, colour, image, motion, who to study, search seeds and the costume to avoid. Two new library recipes
+  (`css-3d-card-wall`, `svg-illustrated-scene`), routed by `find-sources`. A range rule in `proposals.md`: an open brief gets
+  at least one expressive proposal, not three versions of minimal, and `art-direction.md` now says to match the anchor's
+  energy instead of defaulting to quiet.
+- **Model and effort by job** (`references/models.md`, `scripts/route.mjs`, `scripts/lib/models.mjs`, `agents/`). Visual and
+  design work (opening images, notes, synthesis, spec, art direction, proposals, copy, critique, building the look) is
+  Opus 5.5 at high effort or higher, never lower; the hero or 3D moment and match rebuilds get xhigh. Scouts
+  (`drc-scout`, Haiku low) only list URLs and stop after capture; mechanical fixes go to `drc-checker` (Sonnet medium);
+  `drc-designer` (Opus high) takes the visual pass when the session is not Opus 5.5 high. A test fails if a visual job is
+  routed below the floor. A plugin cannot set the session model, so the skill tells the user once.
+- **Usage meter and hard stop** (`budget.json`, `hooks/hooks.json`, `scripts/meter-hook.mjs`, `scripts/budget.mjs`). Every
+  run gets a cap in estimated tokens (quick 150k, standard 350k, deep 900k). A Claude Code hook meters each tool call,
+  tells the model to narrow at 70 %, wrap up at 90 % and stop at 100 %, and at 100 % denies subagents, web fetches,
+  browser tools and image looks. A subagent at `quick` asks first. The gate passing ends the metering. Hosts without
+  hooks use `budget.mjs`. Estimates, not measured against a plan.
+- **UI Skills catalogue folded in** (`references/ui-skills.md`). Read ui-skills.com (871 skills, 17 topics) and distilled
+  the craft rules with numbers: the removal test, evidence and P0 to P3 priority, type metrics, easing and duration
+  tokens, Three.js metal, retina, texture and scroll-world rules. Listed as a source (`uiskills`). Credits in the file.
+- **Seven new scan tells** in `detect-slop.mjs`: `transition: all`, ease-in on UI, layout-property transitions,
+  `scale(0)` entrances, standing `will-change`, `100vh` or `h-screen`, thin weights. All low severity.
+- ui-skills.com has no public submit form (sign-in, then a GitHub repo is indexed); nothing was uploaded.
+
 ## 0.1.0-beta.6 (2026-12-01)
 
 Lean by default, niche sources, theme lock, a live preview, anti-slop rules and a 3D and motion library.

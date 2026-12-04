@@ -28,7 +28,7 @@ Your words, photographs, logo and brand colours stay yours. It never copies a re
 
 Most agents know one look. This skill carries the knowledge a senior designer brings to a brief, and checks it on the render:
 
-- **47 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
+- **54 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, 3D portfolio and WebGL showcase, avant-garde type, illustrative editorial, soft 3D clay, photomontage, generative art, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
 
 Six of the genres, each a full page the skill researched, built and checked for an invented client, with credited public-domain or Creative Commons photographs:
 
@@ -111,8 +111,11 @@ After a redesign it also leaves two things in your project root:
 ## Where references come from
 
 - **For the look:** Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards.
+- **Models by job:** visual and design work runs on Opus 5.5 at high effort or higher; scouts on Haiku, mechanical fixes on Sonnet, scripts on no model. Table in [`references/models.md`](skills/design-research-check/references/models.md); `route.mjs <job>` prints it.
+- **Usage cap:** every run is metered against a token cap by depth (quick 150k, standard 350k, deep 900k, estimated) and stops itself at 100 %. See [`references/lean.md`](skills/design-research-check/references/lean.md#budget-meter-hard-cap).
+- **For craft rules:** [`references/ui-skills.md`](skills/design-research-check/references/ui-skills.md) distils the UI Skills catalogue ([ui-skills.com](https://www.ui-skills.com/)): removal test, type metrics, motion tokens, 3D material and scroll-world numbers.
 - **For the theme:** about 90 niche sources in [`data/sources.json`](skills/design-research-check/data/sources.json): curated galleries, print and record-sleeve archives, regional galleries from Japan, Korea and China, type-in-use sites, motion and 3D showcases, and CC0 asset libraries. `find-sources.mjs "<theme>"` picks the ones for your theme.
-- **For 3D and premium motion:** eight ready recipes in [`library/`](skills/design-research-check/library/) (product turntable, scroll camera path, Blender frame-sequence scrub, model-viewer with hotspots, CSS 3D package, scroll reveal, material shader, extruded type). Each has a still state for phones and reduced motion. See [`references/3d-motion.md`](skills/design-research-check/references/3d-motion.md).
+- **For 3D and premium motion:** ten ready recipes in [`library/`](skills/design-research-check/library/) (product turntable, scroll camera path, Blender frame-sequence scrub, model-viewer with hotspots, CSS 3D package, scroll reveal, material shader, extruded type). Each has a still state for phones and reduced motion. See [`references/3d-motion.md`](skills/design-research-check/references/3d-motion.md).
 - **For how parts are built and move:** [Aceternity UI](https://ui.aceternity.com/), [ObsidianUI](https://www.obsidianui.dev/), [BoardUI](https://www.boardui.com/), [transitions.dev](https://transitions.dev/), [HorizonX](https://horizonx.so/) and [Bencho](https://bencho.dev/). Components are restyled to your design system. Paid assets are used only with a licence you own. Details in [`references/component-sources.md`](skills/design-research-check/references/component-sources.md).
 
 ## What the agent can see

@@ -308,7 +308,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
       const byId = new Map(ledger.references.map((r) => [r.id, r]));
       for (const s of sections) {
         const title = s.split("\n")[0].trim();
-        const ids = [...new Set(s.match(/\b[RPBDCWU]\d+[\w-]*\b/g) ?? [])];
+        const ids = [...new Set(s.match(/\b[A-Z]{1,2}\d+[\w-]*\b/g) ?? [])];
         const works = new Set(
           ids.map((id) => byId.get(id))
             .filter((r) => r && r.evidence_type?.startsWith("visually_inspected"))
