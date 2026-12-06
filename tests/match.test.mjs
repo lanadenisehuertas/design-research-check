@@ -143,6 +143,9 @@ function run(script, args) {
 const live = tmpDir();
 const probe = run("inspect-ref.mjs", ["--url", join(FIX, "ref.html"), "--out", live, "--name", "R01", "--widths", "1440", "--scroll-steps", "1"]);
 const NO_BROWSER = probe.code === 2;
+// Consent hiding, the fixed-hero check and colour parsing run in a live session (Playwright or Chrome over DevTools,
+// which needs the WebSocket built into Node 22+). The static cli fallback cannot see them.
+const NO_SESSION = NO_BROWSER || / engine: cli /.test(` ${probe.out}`);
 
 test("inspect-ref measures type roles, radii, transitions and the entrance animation", { skip: NO_BROWSER && "no drivable browser" }, () => {
   assert.equal(probe.code, 0, probe.out);
@@ -155,7 +158,7 @@ test("inspect-ref measures type roles, radii, transitions and the entrance anima
   assert.ok(existsSync(join(live, "R01-1440.png")));
 });
 
-test("inspect-ref hides consent banners without clicking them, keeps a fixed hero, and writes plain hex colours", { skip: NO_BROWSER && "no drivable browser" }, () => {
+test("inspect-ref hides consent banners without clicking them, keeps a fixed hero, and writes plain hex colours", { skip: NO_SESSION && "no live browser session (cli engine only)" }, () => {
   const r = run("inspect-ref.mjs", ["--url", join(FIX, "messy.html"), "--out", live, "--name", "MX", "--widths", "1440", "--scroll-steps", "1"]);
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /consent banners hidden, not accepted/);
