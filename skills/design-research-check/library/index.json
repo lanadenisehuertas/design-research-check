@@ -1,0 +1,311 @@
+{
+  "_about": "3D and premium motion recipes. find-sources.mjs suggests the best one for the theme, so every run considers one. Each file is self-contained HTML (MIT): copy it into proposals/ or the app, edit only its CONFIG block and copy, keep its still state. Weight: css = no library; webgl = three.js r170 from a pinned CDN or plain WebGL; component = model-viewer.",
+  "recipes": [
+    {
+      "id": "3d-product-turntable",
+      "file": "3d-product-turntable.html",
+      "weight": "webgl",
+      "what": "Studio-lit PBR product on a turntable (ceramic, metal or glass), drag and arrow keys to turn; loads a Blender .glb",
+      "tags": [
+        "product",
+        "shop",
+        "packshot",
+        "bottle",
+        "cosmetics",
+        "beauty",
+        "perfume",
+        "skincare",
+        "drink",
+        "wine",
+        "spirits",
+        "ceramic",
+        "ceramics",
+        "pottery",
+        "craft",
+        "hardware",
+        "gadget",
+        "watch",
+        "jewelry",
+        "luxury",
+        "premium",
+        "3d"
+      ],
+      "avoid": [
+        "brutalist",
+        "web 1.0",
+        "zine"
+      ]
+    },
+    {
+      "id": "3d-scroll-camera",
+      "file": "3d-scroll-camera.html",
+      "weight": "webgl",
+      "what": "Pinned scene where scroll moves the camera along a path with captions at fixed points (Blender Follow Path)",
+      "tags": [
+        "architecture",
+        "venue",
+        "hotel",
+        "museum",
+        "gallery",
+        "real estate",
+        "interior",
+        "factory",
+        "hardware",
+        "exploded view",
+        "tour",
+        "monograph",
+        "3d"
+      ],
+      "avoid": [
+        "zine",
+        "children"
+      ]
+    },
+    {
+      "id": "image-sequence-scrub",
+      "file": "image-sequence-scrub.html",
+      "weight": "css",
+      "what": "Scroll plays a rendered frame sequence on a canvas (product-launch style), full Cycles quality, no WebGL cost",
+      "tags": [
+        "product",
+        "launch",
+        "hardware",
+        "gadget",
+        "watch",
+        "automotive",
+        "car",
+        "phone",
+        "device",
+        "headphones",
+        "premium",
+        "luxury",
+        "3d",
+        "assembly"
+      ],
+      "avoid": []
+    },
+    {
+      "id": "model-viewer-hotspots",
+      "file": "model-viewer-hotspots.html",
+      "weight": "component",
+      "what": "Turnable glTF product with AR and hotspots that carry the spec",
+      "tags": [
+        "shop",
+        "furniture",
+        "chair",
+        "lamp",
+        "footwear",
+        "sneaker",
+        "hardware",
+        "product",
+        "ecommerce",
+        "ar",
+        "3d"
+      ],
+      "avoid": []
+    },
+    {
+      "id": "css-3d-package",
+      "file": "css-3d-package.html",
+      "weight": "css",
+      "what": "The product's box in CSS 3D, every face carrying information, turned by scroll (buttons as fallback)",
+      "tags": [
+        "packaging",
+        "coffee",
+        "tea",
+        "chocolate",
+        "cosmetics",
+        "book",
+        "game",
+        "box",
+        "bag",
+        "shop",
+        "food",
+        "playful",
+        "risograph",
+        "neo-brutalism"
+      ],
+      "avoid": []
+    },
+    {
+      "id": "css-scroll-reveal",
+      "file": "css-scroll-reveal.html",
+      "weight": "css",
+      "what": "Hero type settles while the photograph opens from a slot to full bleed; reading-progress line (native CSS)",
+      "tags": [
+        "editorial",
+        "magazine",
+        "luxury",
+        "quiet luxury",
+        "fashion",
+        "japanese",
+        "minimal",
+        "architecture",
+        "monograph",
+        "portfolio",
+        "studio",
+        "photography",
+        "hotel",
+        "restaurant",
+        "book",
+        "scandinavian",
+        "swiss"
+      ],
+      "avoid": []
+    },
+    {
+      "id": "webgl-shader-surface",
+      "file": "webgl-shader-surface.html",
+      "weight": "webgl",
+      "what": "Procedural material surface (brushed metal, liquid chrome, grain light) as the one signature band",
+      "tags": [
+        "tech",
+        "hardware",
+        "gaming",
+        "music",
+        "automotive",
+        "y2k",
+        "chrome",
+        "cyberpunk",
+        "acid",
+        "rave",
+        "developer",
+        "dark product ui",
+        "fui"
+      ],
+      "avoid": [
+        "quiet luxury",
+        "japanese",
+        "editorial",
+        "children",
+        "organic",
+        "wellness"
+      ]
+    },
+    {
+      "id": "3d-extruded-type",
+      "file": "3d-extruded-type.html",
+      "weight": "webgl",
+      "what": "A short word or number as a lit, bevelled solid; the camera eases round it on scroll",
+      "tags": [
+        "gaming",
+        "esports",
+        "music",
+        "event",
+        "festival",
+        "launch",
+        "streetwear",
+        "y2k",
+        "chrome",
+        "kinetic",
+        "sports",
+        "metal",
+        "rave"
+      ],
+      "avoid": [
+        "quiet luxury",
+        "japanese",
+        "editorial",
+        "wellness",
+        "children"
+      ]
+    },
+    {
+      "id": "css-3d-card-wall",
+      "file": "css-3d-card-wall.html",
+      "weight": "css",
+      "what": "A wall of real work pinned at different depths; it eases toward the pointer and each card lifts on hover or focus (portfolio, studio, launch)",
+      "tags": [
+        "portfolio",
+        "studio",
+        "agency",
+        "creative",
+        "showcase",
+        "gallery",
+        "work",
+        "case study",
+        "awwwards",
+        "3d",
+        "high end",
+        "avant garde",
+        "experimental",
+        "photography",
+        "design",
+        "illustration",
+        "launch"
+      ],
+      "avoid": [
+        "quiet luxury",
+        "japanese",
+        "children",
+        "web 1.0"
+      ]
+    },
+    {
+      "id": "svg-illustrated-scene",
+      "file": "svg-illustrated-scene.html",
+      "weight": "css",
+      "what": "One hand-drawn scene in four SVG depth layers; scroll drifts the layers and draws the line on",
+      "tags": [
+        "illustrated",
+        "illustration",
+        "storybook",
+        "children",
+        "kids",
+        "food",
+        "travel",
+        "wellness",
+        "publishing",
+        "book",
+        "craft",
+        "handmade",
+        "editorial",
+        "hand drawn",
+        "whimsical",
+        "gouache",
+        "cafe",
+        "bakery"
+      ],
+      "avoid": [
+        "brutalist",
+        "cyberpunk",
+        "terminal",
+        "data-dense finance"
+      ]
+    },
+    {
+      "id": "scroll-story-diagram",
+      "file": "scroll-story-diagram.html",
+      "weight": "css",
+      "what": "Pinned how-it-works section: a step list beside an isometric CSS 3D plane that builds piece by piece as you scroll; step buttons, arrow keys and drag do the same without scrolling",
+      "tags": [
+        "process",
+        "explainer",
+        "how it works",
+        "steps",
+        "workflow",
+        "pipeline",
+        "saas",
+        "developer tool",
+        "software",
+        "ai",
+        "api",
+        "platform",
+        "scroll",
+        "3d",
+        "diagram",
+        "interactive",
+        "isometric"
+      ],
+      "avoid": [
+        "zine",
+        "brutalist",
+        "web 1.0",
+        "children",
+        "restaurant",
+        "fashion"
+      ]
+    }
+  ],
+  "default": "css-scroll-reveal"
+}

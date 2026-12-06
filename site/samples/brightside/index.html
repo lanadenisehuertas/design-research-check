@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="design-research-check:kind" content="app-screen">
+<title>Brightside · Overview</title>
+<meta name="description" content="A design sample: the overview screen of Brightside, a community solar co-op's dashboard. Built by design-research-check to the measurements of a live analytics dashboard.">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root {
+    --bg: #101217;
+    --panel: #181b22;
+    --panel-2: #20242d;
+    --line: #2a2f3a;
+    --text: #eef0f4;
+    --text-2: #a3a9b6;
+    --sun: #f5b83d;
+    --sun-soft: rgba(245, 184, 61, .16);
+    --up: #4ccf8d;
+    --down: #ff7a6b;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--sans); }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+  .wrap { width: min(100% - 48px, 1120px); margin-inline: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+  html[data-state="default"] [data-when]:not([data-when~="default"]), html[data-state="offline"] [data-when]:not([data-when~="offline"]), html[data-state="night"] [data-when]:not([data-when~="night"]),
+  html[data-state="offline"] [data-unless~="offline"], html[data-state="night"] [data-unless~="night"] { display: none !important; }
+
+  /* Top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 19.2px; font-weight: 600; text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  .bar nav { display: flex; gap: 4px; font-size: 16px; }
+  .bar nav a { padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--text-2); transition: background-color 150ms cubic-bezier(.4, 0, .2, 1), color 150ms cubic-bezier(.4, 0, .2, 1); }
+  .bar nav a:hover { color: var(--text); background: var(--panel-2); }
+  .bar nav a[aria-current] { color: var(--text); background: var(--panel); }
+  .me { width: 32px; height: 32px; border-radius: 50%; background: #3b3f4b; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+  /* Site row */
+  .sub { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 16px; flex-wrap: wrap; }
+  .sub h1 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--text-2); font-size: 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 0 rgba(76, 207, 141, .5); animation: pulse 2s cubic-bezier(.4, 0, .2, 1) infinite; }
+  html[data-state="night"] .dot { background: #6b7280; animation: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(76, 207, 141, 0); } 100% { box-shadow: 0 0 0 0 rgba(76, 207, 141, 0); } }
+  .range { display: flex; gap: 8px; align-items: center; }
+  .seg { display: flex; background: var(--panel); border-radius: 6px; padding: 3px; }
+  .seg button { border: 0; background: none; padding: 6px 12px; border-radius: 4px; font-size: 14px; color: var(--text-2); cursor: pointer; transition: background-color 150ms cubic-bezier(.4, 0, .2, 1), color 150ms cubic-bezier(.4, 0, .2, 1); }
+  .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: none; border-radius: 6px; padding: 7px 12px; font-size: 14px; cursor: pointer; text-decoration: none; transition: border-color 150ms cubic-bezier(.4, 0, .2, 1); }
+  .btn-ghost:hover { border-color: #4a5160; }
+
+  /* Alert */
+  .alert { display: flex; gap: 14px; align-items: flex-start; background: rgba(255, 122, 107, .1); border: 1px solid rgba(255, 122, 107, .35); border-radius: 6px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; }
+  .alert b { display: block; font-size: 16px; }
+  .alert p { color: #f3c4be; }
+  .alert .btn-ghost { margin-left: auto; white-space: nowrap; border-color: rgba(255, 122, 107, .5); }
+  .note-night { display: flex; gap: 12px; align-items: center; background: var(--panel); border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; color: var(--text-2); }
+
+  /* Metric tabs and chart */
+  .card { background: var(--panel); border-radius: 6px; }
+  .tabs { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px; gap: 0; }
+  .tab { text-align: left; border: 0; background: none; padding: 10px 14px 12px; border-radius: 6px; cursor: pointer; position: relative; transition: background-color 150ms cubic-bezier(.4, 0, .2, 1); }
+  .tab + .tab::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
+  .tab:hover { background: var(--panel-2); }
+  .tab[aria-selected="true"] { background: var(--panel-2); }
+  .tab[aria-selected="true"]::before, .tab[aria-selected="true"] + .tab::before { display: none; }
+  .tab small { display: block; font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+  .tab[aria-selected="true"] small { color: var(--text); }
+  .tab span { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; font-size: 19.2px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab i { font-style: normal; font-size: 13px; font-weight: 600; }
+  .tab i.up { color: var(--up); } .tab i.down { color: var(--down); }
+  .chart { position: relative; padding: 4px 24px 18px; }
+  .chart svg { display: block; width: 100%; height: 340px; overflow: visible; }
+  .chart .axis text { fill: var(--text-2); font-size: 12px; font-family: var(--sans); }
+  .chart .grid line { stroke: var(--line); }
+  .tip { position: absolute; pointer-events: none; background: #0b0c10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 14px; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity 150ms cubic-bezier(.4, 0, .2, 1); }
+  .tip b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; }
+
+  /* Panels */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+  .panel { padding: 20px 20px 16px; }
+  .panel h2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .panel h2 span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 6px 8px; margin-bottom: 4px; font-size: 16px; }
+  .rows li::before { content: ""; position: absolute; inset: 0; width: var(--w); background: var(--panel-2); border-radius: 4px; z-index: 0; }
+  .rows li > * { position: relative; z-index: 1; }
+  .rows .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .rows .who em { font-style: normal; font-size: 13px; color: var(--text-2); }
+  .state { width: 8px; height: 8px; border-radius: 50%; background: var(--up); flex: none; }
+  .state--off { background: var(--down); }
+  .rows b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .split { display: flex; height: 10px; border-radius: 4px; overflow: hidden; margin: 6px 0 16px; }
+  .split i { display: block; }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; }
+  .legend li { display: flex; justify-content: space-between; gap: 16px; }
+  .legend li span:first-child { display: flex; align-items: center; gap: 10px; }
+  .legend li span:first-child::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+
+  .share { padding: 128px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
+  .share h2 { font-size: 36px; line-height: 1.11; font-weight: 800; letter-spacing: -.025em; max-width: 14em; }
+  .share h2 span { color: var(--sun); }
+  .share .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .share .facts p { font-size: 19.2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .share .facts small { display: block; font-size: 14px; font-weight: 400; color: var(--text-2); }
+  .share .btn-ghost { margin-top: 24px; }
+  .foot { padding: 64px 0 64px; color: var(--text-2); font-size: 14px; }
+  .foot p { max-width: 72ch; }
+
+  @media (max-width: 900px) {
+    .bar nav { display: none; }
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+    .tab + .tab::before { display: none; }
+    .chart { padding: 4px 8px 14px; }
+    .chart svg { height: 240px; }
+    .two { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    .alert { flex-wrap: wrap; }
+    .alert .btn-ghost { margin-left: 0; }
+    .share { grid-template-columns: 1fr; padding-top: 72px; }
+    .share h2 { font-size: 28px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { width: min(100% - 24px, 1120px); }
+    .seg button { padding: 6px 9px; }
+    .rows .who { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
+    .rows .who em { flex-basis: 100%; padding-left: 18px; }
+    .rows li:has(.state) .who em { padding-left: 18px; }
+    .rows li:not(:has(.state)) .who em { padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="2.4" stroke-linecap="round"><path d="M14 2v3M14 23v3M2 14h3M23 14h3M5.5 5.5l2.1 2.1M20.4 20.4l2.1 2.1M5.5 22.5l2.1-2.1M20.4 7.6l2.1-2.1"/></g></svg>Brightside</a>
+  <nav aria-label="Main"><a href="./" aria-current="page">Overview</a><a href="#sites">Sites</a><a href="#where">Members</a><a href="#where">Payouts</a></nav>
+  <span class="me" aria-label="Signed in as Amira Rahman">AR</span>
+</header>
+
+<main class="wrap">
+  <div class="sub">
+    <h1>Leeds Community Solar <span class="live"><span class="dot" aria-hidden="true"></span><span data-unless="night offline">4 of 4 sites generating</span><span data-when="offline">3 of 4 sites generating</span><span data-when="night">After sunset, nothing generating</span></span></h1>
+    <div class="range">
+      <div class="seg" role="group" aria-label="Time range"><button type="button" data-range="1" aria-pressed="false">Today</button><button type="button" data-range="7" aria-pressed="false">7 days</button><button type="button" data-range="28" aria-pressed="true">28 days</button></div>
+      <a class="btn-ghost" href="#where">Export CSV</a>
+    </div>
+  </div>
+
+  <div class="alert" role="alert" data-when="offline">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#ff7a6b" stroke-width="1.6"/><path d="M9 4.5v5.5M9 12.5v1" stroke="#ff7a6b" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div><b>Kirkstall Bowling Club stopped at 11:42</b><p>The inverter reports a grid fault. Today it would have made about 38 kWh, worth £5.70 to members. Our installer is booked for tomorrow morning.</p></div>
+    <a class="btn-ghost" href="#sites">See the site</a>
+  </div>
+  <p class="note-night" data-when="night">The sun set at 15:52. The figures below are for the day just gone; generation starts again at about 08:20.</p>
+
+  <section class="card" aria-label="Totals and chart">
+    <div class="tabs" role="tablist" aria-label="Measure">
+      <button class="tab" role="tab" aria-selected="true" data-k="gen"><small>Generated</small><span><b data-v="gen">41.2 MWh</b><i class="up">↑ 12%</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-k="used"><small>Used on site</small><span><b data-v="used">27.9 MWh</b><i class="up">↑ 9%</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-k="exp"><small>Exported</small><span><b data-v="exp">13.3 MWh</b><i class="up">↑ 18%</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-k="earn"><small>Earned</small><span><b data-v="earn">£6,180</b><i class="up">↑ 11%</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-k="co2"><small>CO₂ avoided</small><span><b data-v="co2">8.4 t</b><i class="up">↑ 12%</i></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-k="peak"><small>Peak</small><span><b data-v="peak">212 kW</b><i class="down">↓ 4%</i></span></button>
+    </div>
+    <div class="chart" data-chart>
+      <svg data-svg role="img" aria-label="Line chart of the selected measure over the selected range"></svg>
+      <div class="tip" data-tip aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card panel" id="sites" aria-labelledby="sites-h">
+      <h2 id="sites-h">Sites <span>Generated, 28 days</span></h2>
+      <ul class="rows">
+        <li style="--w: 100%"><span class="who"><i class="state"></i>Roundhay Primary School <em>roof, 96 kW</em></span><b>15.8 MWh</b></li>
+        <li style="--w: 78%"><span class="who"><i class="state"></i>Meanwood Leisure Centre <em>roof, 74 kW</em></span><b>12.3 MWh</b></li>
+        <li style="--w: 52%"><span class="who"><i class="state"></i>Chapel Allerton Library <em>roof, 50 kW</em></span><b>8.2 MWh</b></li>
+        <li style="--w: 31%"><span class="who"><i class="state" data-unless="offline"></i><i class="state state--off" data-when="offline"></i>Kirkstall Bowling Club <em data-unless="offline">car port, 30 kW</em><em data-when="offline">offline since 11:42</em></span><b>4.9 MWh</b></li>
+      </ul>
+    </section>
+    <section class="card panel" id="where" aria-labelledby="where-h">
+      <h2 id="where-h">Where the power went <span>28 days</span></h2>
+      <div class="split" role="img" aria-label="68% used on site, 32% exported"><i style="width: 68%; background: #f5b83d"></i><i style="width: 32%; background: #6b7fd6"></i></div>
+      <ul class="legend">
+        <li style="--c: #f5b83d"><span>Used in the buildings</span><b class="num">27.9 MWh · 68%</b></li>
+        <li style="--c: #6b7fd6"><span>Sold to the grid</span><b class="num">13.3 MWh · 32%</b></li>
+      </ul>
+      <h2 style="margin-top: 22px">Members <span>412 members, £50 shares</span></h2>
+      <ul class="rows">
+        <li style="--w: 100%"><span class="who">Paid out this year</span><b>£14,920</b></li>
+        <li style="--w: 64%"><span class="who">Next payout, 31 March</span><b>£9,600 est.</b></li>
+        <li style="--w: 22%"><span class="who">Community fund, for the four buildings</span><b>£3,270</b></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="share" aria-labelledby="share-h">
+    <div>
+      <h2 id="share-h">Your six shares made <span>£41.20</span> this year, and 1.9 MWh of it was yours.</h2>
+      <a class="btn-ghost" href="#where">Download your statement</a>
+    </div>
+    <div class="facts">
+      <p>£300<small>invested, 6 shares at £50</small></p>
+      <p>£23.70<small>paid to you, 30 September</small></p>
+      <p>£17.50<small>due 31 March, estimated</small></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>A design sample made by design-research-check, built to the measured type, spacing and motion of a live analytics dashboard. Brightside and its figures are invented; the four buildings are real places in Leeds with no solar installation implied. The chart data is generated in the page.</p>
+</footer>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  // Deterministic data: a winter-to-spring sun curve with cloudy days, per site total 254 kW.
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const days = Array.from({ length: 28 }, (_, i) => { const d = new Date(2026, 10, 9 + i); const cloud = .35 + rnd() * .75; return { d, gen: Math.round((1100 + i * 18) * cloud) }; });
+  const hours = Array.from({ length: 24 }, (_, h) => { const s = Math.max(0, Math.sin(((h - 8) / 8) * Math.PI)); return { h, gen: Math.round(s * 160 * (.85 + rnd() * .3)) }; });
+  const m = {
+    gen: { f: (v) => v.gen, u: (v) => `${v.toLocaleString("en-GB")} kWh` },
+    used: { f: (v) => Math.round(v.gen * .68), u: (v) => `${v.toLocaleString("en-GB")} kWh` },
+    exp: { f: (v) => Math.round(v.gen * .32), u: (v) => `${v.toLocaleString("en-GB")} kWh` },
+    earn: { f: (v) => Math.round(v.gen * .15), u: (v) => `£${v.toLocaleString("en-GB")}` },
+    co2: { f: (v) => Math.round(v.gen * .204), u: (v) => `${v.toLocaleString("en-GB")} kg` },
+    peak: { f: (v) => Math.round(v.gen / 6.2), u: (v) => `${v} kW` },
+  };
+  let key = "gen", range = 28;
+  const svg = document.querySelector("[data-svg]"), tip = document.querySelector("[data-tip]"), box = document.querySelector("[data-chart]");
+  const fmtD = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const draw = () => {
+    const night = html.dataset.state === "night";
+    const src = range === 1 ? hours : days.slice(-range);
+    const W = svg.clientWidth || 1000, H = svg.clientHeight || 340, L = 48, B = 26, T = 10;
+    const vals = src.map((x) => m[key].f(x)), max = Math.max(...vals) * 1.15 || 1;
+    const step = Math.pow(10, Math.floor(Math.log10(max / 4))), tick = Math.ceil(max / 4 / step) * step;
+    const x = (i) => L + (i / (src.length - 1)) * (W - L - 8), y = (v) => T + (1 - v / (tick * 4)) * (H - T - B);
+    const pts = vals.map((v, i) => [x(i), y(v)]);
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("");
+    const labelEvery = range === 1 ? 4 : range === 7 ? 1 : 5;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity=".28"/><stop offset="1" stop-color="#f5b83d" stop-opacity="0"/></linearGradient></defs>
+      <g class="grid">${[0, 1, 2, 3, 4].map((k) => `<line x1="${L}" x2="${W}" y1="${y(k * tick)}" y2="${y(k * tick)}"/>`).join("")}</g>
+      <g class="axis">${[0, 1, 2, 3, 4].map((k) => `<text x="${L - 10}" y="${y(k * tick) + 4}" text-anchor="end">${k * tick >= 1000 ? (k * tick / 1000) + "k" : k * tick}</text>`).join("")}
+      ${src.map((s, i) => i % labelEvery ? "" : `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${range === 1 ? String(s.h).padStart(2, "0") + ":00" : fmtD(s.d)}</text>`).join("")}</g>
+      <path d="${line}L${x(src.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#fill)"/>
+      <path d="${line}" fill="none" stroke="#f5b83d" stroke-width="2" stroke-linejoin="round"/>
+      ${night && range === 1 ? `<rect x="${x(16)}" y="${T}" width="${x(23) - x(16)}" height="${H - T - B}" fill="#000" opacity=".25"/>` : ""}
+      <line data-cross y1="${T}" y2="${H - B}" stroke="#a3a9b6" stroke-dasharray="3 4" opacity="0"/><circle data-pt r="5" fill="#f5b83d" stroke="#101217" stroke-width="2" opacity="0"/>`;
+    const cross = svg.querySelector("[data-cross]"), pt = svg.querySelector("[data-pt]");
+    svg.onpointermove = (e) => {
+      const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(src.length - 1, Math.round(((px - L) / (W - L - 8)) * (src.length - 1))));
+      cross.setAttribute("x1", pts[i][0]); cross.setAttribute("x2", pts[i][0]); cross.setAttribute("opacity", 1);
+      pt.setAttribute("cx", pts[i][0]); pt.setAttribute("cy", pts[i][1]); pt.setAttribute("opacity", 1);
+      tip.innerHTML = `${range === 1 ? String(src[i].h).padStart(2, "0") + ":00 today" : fmtD(src[i].d)}<b>${m[key].u(vals[i])}</b>`;
+      tip.style.left = `${(pts[i][0] / W) * r.width + 24}px`; tip.style.top = `${(pts[i][1] / H) * r.height + 4}px`; tip.classList.add("on");
+    };
+    svg.onpointerleave = () => { tip.classList.remove("on"); cross.setAttribute("opacity", 0); pt.setAttribute("opacity", 0); };
+  };
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((o) => o.setAttribute("aria-selected", String(o === t))); key = t.dataset.k; draw();
+  }));
+  const tabs = [...document.querySelectorAll(".tab")];
+  tabs.forEach((t, i) => t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } }));
+  document.querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-range]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); range = +b.dataset.range; draw();
+  }));
+  new ResizeObserver(draw).observe(svg);
+  new MutationObserver(draw).observe(html, { attributes: true, attributeFilter: ["data-state"] });
+  draw();
+})();
+</script>
+<script type="application/json" id="xray-spec">
+{
+  "name": "Brightside, overview",
+  "bodySel": ".rows li",
+  "brief": "The overview screen of a community solar co-op. A member checks what the panels made, where the power went and whether a site is down.",
+  "grid": [
+    {
+      "min": 0,
+      "cols": 4,
+      "margin": 24,
+      "gutter": 16,
+      "label": "4 columns, 24px margin, 16px gutter"
+    },
+    {
+      "min": 901,
+      "cols": 2,
+      "margin": 24,
+      "max": 1120,
+      "gutter": 32,
+      "label": "2 columns over 1120px, 32px gutter"
+    }
+  ],
+  "anchor": {
+    "name": "Plausible",
+    "url": "https://plausible.io/plausible.io",
+    "what": "an analytics product's public live dashboard",
+    "score": 70,
+    "passed": 54,
+    "total": 77
+  },
+  "states": [
+    {
+      "id": "default",
+      "label": "All four sites generating"
+    },
+    {
+      "id": "offline",
+      "label": "One site offline"
+    },
+    {
+      "id": "night",
+      "label": "After sunset"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "sel": ".tab",
+      "say": "Six totals as tabs over one chart; choosing a total redraws the chart, as in the anchor.",
+      "show": [
+        "font-size"
+      ],
+      "refs": [
+        "Plausible"
+      ]
+    },
+    {
+      "id": "D2",
+      "sel": ".tab span",
+      "say": "Totals at 19.2px, weight 600, in tabular figures, with the change beside them as an arrow and a number.",
+      "check": {
+        "font-size": "19.2px",
+        "font-variant-numeric": "tabular-nums"
+      },
+      "refs": [
+        "Plausible"
+      ]
+    },
+    {
+      "id": "D3",
+      "sel": ".card",
+      "say": "Panels on a 6px radius, one surface step above the page; no borders, no shadows.",
+      "check": {
+        "border-radius": "6px"
+      },
+      "refs": [
+        "Plausible"
+      ]
+    },
+    {
+      "id": "D4",
+      "sel": ".rows li",
+      "say": "Ranked lists carry their own bar behind the row, so the order is readable without a second chart.",
+      "show": [
+        "font-size"
+      ],
+      "refs": [
+        "Plausible"
+      ]
+    },
+    {
+      "id": "D5",
+      "sel": ".alert",
+      "state": "offline",
+      "say": "A site that stops gets one line at the top: which, since when, what it costs members, and what happens next.",
+      "check": {
+        "border-radius": "6px"
+      },
+      "refs": [
+        "Plausible"
+      ]
+    },
+    {
+      "id": "D6",
+      "sel": ".note-night",
+      "state": "night",
+      "say": "After sunset the screen says so and when generation resumes, instead of showing a flat zero.",
+      "show": [
+        "color"
+      ],
+      "refs": []
+    },
+    {
+      "id": "D7",
+      "sel": ".chart svg",
+      "say": "One accent, the sun's amber, for the measured line only; everything else is greys.",
+      "show": [
+        "height"
+      ],
+      "refs": [
+        "Plausible"
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "name": "Plausible, live dashboard (measured anchor)",
+      "url": "https://plausible.io/plausible.io",
+      "took": "totals as tabs over one chart, ranked lists with bars, 6px radii, 150ms transitions"
+    },
+    {
+      "name": "shadcn/ui, dashboard example (measured)",
+      "url": "https://ui.shadcn.com/examples/dashboard",
+      "took": "counter-example: four equal stat cards with adjectives under the numbers"
+    }
+  ],
+  "credits": "No photographs. The chart data is generated in the page."
+}
+</script>
+<script src="../../assets/xray/xray.js" defer></script>
+</body>
+</html>

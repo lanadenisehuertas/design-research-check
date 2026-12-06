@@ -169,3 +169,35 @@ test("art direction: each card names an anchor, and a measured anchor needs a pa
   writeFileSync(join(dir, "proposals", "a.compare.json"), JSON.stringify({ score: 74 }));
   assert.ok(!checkRun({ dir, mode: "research" }).errors.some((e) => /anchor/.test(e)));
 });
+
+test("a compare-ref report in proposals/ is not counted as a proposal", () => {
+  const dir = join(tmpDir(), "copy");
+  cpSync(example, dir, { recursive: true });
+  const before = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  writeFileSync(join(dir, "proposals", "a.compare.html"), "<!doctype html><title>a: match 80</title>");
+  const after = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  assert.deepEqual(after, before);
+});
+
+test("theme lock: needs 3 inspected theme works and theme-tagged anchors; untagged runs are unaffected", () => {
+  const dir = tmpDir();
+  cpSync(example, dir, { recursive: true });
+  assert.deepEqual(checkRun({ dir, mode: "research", depth: "deep" }).errors, [], "no run.json: no theme lock");
+  writeFileSync(join(dir, "run.json"), JSON.stringify({ theme: "herbarium" }));
+  let errors = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  assert.ok(errors.some((e) => /theme lock "herbarium": 0 inspected/.test(e)), errors.join("\n"));
+  assert.ok(errors.some((e) => /anchor R01 is not tagged with the run's theme/.test(e)));
+  const ledger = JSON.parse(readFileSync(join(dir, "references.json"), "utf8"));
+  for (const r of ledger.references) if (r.evidence_type?.startsWith("visually_inspected")) r.themes = ["Herbarium"];
+  writeFileSync(join(dir, "references.json"), JSON.stringify(ledger, null, 2));
+  errors = checkRun({ dir, mode: "research", depth: "deep" }).errors;
+  assert.ok(!errors.some((e) => /theme/.test(e)), errors.join("\n"));
+});
+
+test("createRun writes run.json with the theme as a slug", () => {
+  const out = tmpDir();
+  const r = createRun({ out, slug: "t", mode: "research", theme: "Acid Rave!" });
+  const meta = JSON.parse(readFileSync(join(r.dir, "run.json"), "utf8"));
+  assert.equal(meta.theme, "acid-rave");
+  assert.equal(meta.depth, "quick", "lean default");
+});

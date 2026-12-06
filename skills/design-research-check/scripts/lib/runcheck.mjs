@@ -70,6 +70,19 @@ function stillTemplate(text) {
   return /\[assumed\|stated\] \.\.\.|\| P1 \| \| \| \||\| 1 \| pinterest \| mood\/composition \| \| \| \||- \*\*D1\*\*\s+\[refs: \]|### Direction A:\s*\n### Direction B:|- Concept: <one sentence|\| <reference element> \|/.test(text);
 }
 
+/** A reference belongs to the theme when its "themes" list names it (case and spacing ignored). */
+export function hasTheme(ref, theme) {
+  const n = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return Array.isArray(ref?.themes) && ref.themes.some((t) => n(t) === n(theme));
+}
+
+/** RUN/run.json, written by new-run.mjs: { id, mode, depth, ceiling, theme }. Older runs have none. */
+export function readRunMeta(dir) {
+  try { return JSON.parse(readFileSync(join(dir, "run.json"), "utf8")); } catch { return {}; }
+}
+
+export const THEME_MIN_INSPECTED = 3;
+
 const AD_FIELDS = ["Concept", "Anchor", "Graphic device", "Type", "Colour", "Images", "Composition", "Signature", "Refs", "Critique"];
 // A proposal carries the user's words, photographs and colours, so it is held to a lower fidelity bar than a match run.
 export const ANCHOR_THRESHOLD = 70;
@@ -82,7 +95,9 @@ const ADJECTIVES = /^(?:(?:clean|modern|minimal|minimalist|premium|elegant|bold|
  * proposals/<x>.compare.json at or above ANCHOR_THRESHOLD; proposals imagined from scratch read as AI-made.
  * @returns {{errors: string[], warnings: string[]}}
  */
-export function checkArtDirection({ text, proposals, ledger, dir = null }) {
+export function checkArtDirection({ text, proposals, ledger, dir = null, theme = null }) {
+  // Theme lock (new-run --theme): each anchor is a work of the searched theme, and is matched at the match-mode bar.
+  const threshold = theme ? MATCH_THRESHOLD : ANCHOR_THRESHOLD;
   const errors = [];
   const warnings = [];
   const cards = new Map();
@@ -115,6 +130,7 @@ export function checkArtDirection({ text, proposals, ledger, dir = null }) {
     const anchor = (field("Anchor") ?? "").match(/\b[A-Z]{1,2}\d{1,3}[a-z]?\b/)?.[0];
     if (field("Anchor") !== null && !anchor) errors.push(`art-direction card ${key.toUpperCase()}: the anchor names no reference ID; build each proposal to one real, shipped reference`);
     else if (anchor && ledger && !byId.has(anchor)) errors.push(`art-direction card ${key.toUpperCase()}: anchor ${anchor} is not in references.json`);
+    else if (anchor && theme && !hasTheme(byId.get(anchor), theme)) errors.push(`art-direction card ${key.toUpperCase()}: anchor ${anchor} is not tagged with the run's theme "${theme}"; theme lock builds each proposal to a work of that theme (add "themes" in annotate-refs notes, or pick a theme work)`);
     else if (anchor && dir) {
       const inspection = [anchor, anchor.toLowerCase()].map((id) => join(dir, "refs", `${id}.inspect.json`)).find((f) => existsSync(f));
       const base = p.replace(/\.html$/, "");
@@ -124,7 +140,7 @@ export function checkArtDirection({ text, proposals, ledger, dir = null }) {
       else {
         let c = null;
         try { c = JSON.parse(readFileSync(compareFile, "utf8")); } catch { errors.push(`proposals/${base}.compare.json is not valid JSON`); }
-        if (c && typeof c.score === "number" && c.score < ANCHOR_THRESHOLD) errors.push(`proposal ${base} scores ${c.score} against its anchor ${anchor} (needs ${ANCHOR_THRESHOLD}); rebuild the type scale, spacing, grid and motion to the measurements`);
+        if (c && typeof c.score === "number" && c.score < threshold) errors.push(`proposal ${base} scores ${c.score} against its anchor ${anchor} (needs ${threshold}${theme ? ", theme lock" : ""}); rebuild the type scale, spacing, grid and motion to the measurements`);
       }
     }
   }
@@ -233,6 +249,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     return { errors, warnings };
   }
 
+  const theme = readRunMeta(dir).theme || null;
   // Brief with an assumptions block.
   const { waivers, errors: waiverErrors } = readWaivers(dir);
   errors.push(...waiverErrors);
@@ -276,6 +293,10 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
       else errors.push(`${msg}: inspect more or document the gaps in queries.md`);
     }
     if (v.counts.unique === 0) errors.push("ledger has no references: research did not happen");
+    if (theme) {
+      const tagged = ledger.references.filter((r) => r.evidence_type?.startsWith("visually_inspected") && hasTheme(r, theme));
+      if (tagged.length < THEME_MIN_INSPECTED) errors.push(`theme lock "${theme}": ${tagged.length} inspected references are tagged with the theme; needs at least ${THEME_MIN_INSPECTED}, so elements are copied from that theme and not from a general average`);
+    }
   }
   if (!existsSync(join(dir, "board.html"))) errors.push("missing board.html (run build-board.mjs)");
 
@@ -287,7 +308,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
       const byId = new Map(ledger.references.map((r) => [r.id, r]));
       for (const s of sections) {
         const title = s.split("\n")[0].trim();
-        const ids = [...new Set(s.match(/\b[RPBDCWU]\d+[\w-]*\b/g) ?? [])];
+        const ids = [...new Set(s.match(/\b[A-Z]{1,2}\d+[\w-]*\b/g) ?? [])];
         const works = new Set(
           ids.map((id) => byId.get(id))
             .filter((r) => r && r.evidence_type?.startsWith("visually_inspected"))
@@ -299,7 +320,8 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     const spec = need("design-spec.md");
     if (spec && ledger) errors.push(...checkSpecCitations({ specText: spec, ledger }).errors.map((e) => `design-spec: ${e}`));
 
-    const props = existsSync(join(dir, "proposals")) ? readdirSync(join(dir, "proposals")).filter((f) => f.endsWith(".html")) : [];
+    // compare-ref.mjs writes <name>.compare.html next to the proposals; that report is not a proposal.
+    const props = existsSync(join(dir, "proposals")) ? readdirSync(join(dir, "proposals")).filter((f) => f.endsWith(".html") && !f.endsWith(".compare.html")) : [];
     if (props.length < 2) errors.push(`proposals/ has ${props.length} HTML proposals; needs two or three`);
     // Directions must differ in more than color: the same primary face in every proposal usually means one layout recolored.
     const faces = props.map((p) => findFonts(readFileSync(join(dir, "proposals", p), "utf8"))[0]?.family).filter(Boolean);
@@ -307,7 +329,7 @@ export function checkRun({ dir, mode, depth = "deep", noRender = false }) {
     // The graphic designer's pass: a concept, a made device and a critique per proposal, before and after rendering.
     const ad = props.length ? need("art-direction.md") : null;
     if (ad) {
-      const r = checkArtDirection({ text: ad, proposals: props, ledger, dir });
+      const r = checkArtDirection({ text: ad, proposals: props, ledger, dir, theme });
       errors.push(...r.errors);
       warnings.push(...r.warnings);
     }

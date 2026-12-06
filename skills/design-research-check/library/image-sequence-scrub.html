@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image sequence scrub</title>
+<!-- design-research-check library recipe: image-sequence-scrub (MIT).
+     The product-launch technique: render the animation in Blender (or Cinema 4D, or film it), export it as numbered
+     frames, and let scroll play them on a canvas. Full Cycles quality, any material, no WebGL cost on the page.
+     Blender: Output Properties > PNG, 1600 px wide, 24 or 30 fps, 90 to 150 frames; then convert to WebP
+     (`cwebp -q 72 0001.png -o 0001.webp` per frame, 40 to 90 KB each). Mobile loads every second frame.
+     Copy the file, set CONFIG.frames and CONFIG.count. Without frames it draws a stand-in so the recipe still
+     runs. Still state: the first frame (or poster) shows with no script and with reduced motion. -->
+<style>
+  :root { --ground: #0f0f0f; --ink: #f2efe8; --muted: #a39f96; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+  .scrub { position: relative; height: 320svh; }
+  .scrub .sticky { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+  .scrub h2 { font: 500 clamp(2rem, 5vw, 4.2rem)/1.06 Georgia, serif; margin: 0; padding: clamp(16px, 5vw, 80px); }
+  .scrub canvas, .scrub .poster { width: 100%; height: 100svh; object-fit: contain; display: block; }
+  .scrub .poster { position: absolute; right: 0; top: 0; width: 66.6%; }
+  .scrub.live .poster { display: none; }
+  .scrub:not(.live) { height: auto; }
+  .scrub:not(.live) .sticky { position: static; }
+  .scrub:not(.live) canvas { display: none; }
+  .after { padding: 80px clamp(16px, 6vw, 96px); color: var(--muted); }
+  @media (max-width: 760px) { .scrub .sticky { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .scrub .poster { width: 100%; position: static; } }
+</style>
+</head>
+<body>
+<section class="scrub" aria-label="The watch, assembled part by part">
+  <div class="sticky">
+    <h2>214 parts, assembled by one hand</h2>
+    <canvas role="img" aria-label="The watch assembling as you scroll"></canvas>
+    <img class="poster" alt="The assembled watch" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='50' fill='none' stroke='%23f2efe8' stroke-width='6'/%3E%3C/svg%3E">
+  </div>
+</section>
+<section class="after"><p>The page continues here.</p></section>
+
+<script>
+(() => {
+  const CONFIG = {
+    frames: "frames/{n}.webp",   // {n} becomes the zero-padded frame number
+    count: 120,
+    pad: 4,                      // 0001.webp
+    mobileStep: 2,               // phones load every second frame
+  };
+  const section = document.querySelector(".scrub");
+  const canvas = section.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // poster stays
+  section.classList.add("live");
+
+  const step = matchMedia("(max-width: 760px)").matches ? CONFIG.mobileStep : 1;
+  const indices = Array.from({ length: Math.ceil(CONFIG.count / step) }, (_, i) => 1 + i * step);
+  const frames = new Array(indices.length);
+  let missing = 0, current = -1;
+
+  const urlFor = (n) => CONFIG.frames.replace("{n}", String(n).padStart(CONFIG.pad, "0"));
+  function load(i) {
+    return new Promise((done) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => { frames[i] = img; done(); };
+      img.onerror = () => { missing++; done(); };
+      img.src = urlFor(indices[i]);
+    });
+  }
+
+  // Stand-in when no frames exist: a ring closing, so the recipe runs before the render is ready.
+  function standIn(i) {
+    const t = Math.max(0.04, i / (indices.length - 1));
+    const { width: w, height: h } = canvas;
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = Math.max(4, w * 0.012);
+    ctx.strokeStyle = "rgba(242, 239, 232, .18)";
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#f2efe8";
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.28, -Math.PI / 2, -Math.PI / 2 + t * Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function draw(i) {
+    if (i === current) return;
+    current = i;
+    let j = i;
+    while (j >= 0 && !frames[j]) j--;                          // nearest loaded frame at or before i
+    if (j < 0) return standIn(i);
+    const img = frames[j];
+    const { width: w, height: h } = canvas;
+    const s = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, (w - img.naturalWidth * s) / 2, (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+  }
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    current = -1;
+    onScroll();
+  }
+  function onScroll() {
+    const r = section.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    draw(Math.round(p * (indices.length - 1)));
+  }
+
+  // First frame first, then the rest in order, a few at a time.
+  load(0).then(async () => {
+    resize();
+    for (let i = 1; i < indices.length; i += 6) await Promise.all(indices.slice(i, i + 6).map((_, k) => load(i + k)));
+    current = -1;
+    onScroll();
+  });
+  let queued = false;
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } }, { passive: true });
+  addEventListener("resize", resize);
+})();
+</script>
+</body>
+</html>

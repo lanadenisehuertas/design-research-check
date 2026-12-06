@@ -102,8 +102,12 @@ async function cdpSession({ width, height }) {
   try {
     await send("Page.enable");
     await send("Network.enable");
-    await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 });
-    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    // mobile: false, as Playwright's default viewport. Mobile emulation zooms an overflowing page out to fit its
+    // content, so a 390 px render came back wider than 390 and the audit could never see horizontal overflow.
+    await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+    // Light, as Playwright's default: otherwise a machine in dark mode leaks into the render (system colours such as
+    // a button's default text turned white on a white page) and the same page audits differently per machine.
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }, { name: "prefers-color-scheme", value: "light" }] });
   } catch (e) {
     await close();
     throw e;
@@ -148,6 +152,30 @@ export async function openSession({ width = 1440, height = 900, engine } = {}) {
   if (engine === "cdp") return cdpSession({ width, height });
   try { return await playwrightSession({ width, height }); } catch {}
   return cdpSession({ width, height });
+}
+
+/**
+ * In-page script: scroll from top to bottom one viewport at a time (150 ms a step, at most 40 steps or 12 s), wait up
+ * to 3 s for images to finish, then return to the top and wait 300 ms. Content revealed by IntersectionObserver and
+ * loading="lazy" pictures below the fold are then painted in a full-page capture instead of blank. Run it after any
+ * first-screen shot or entrance filmstrip, so those still show the true first paint. Resolves { steps, ms, pendingImages }.
+ */
+export const SCROLL_THROUGH = `(async () => {
+  const t0 = performance.now(), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const step = Math.max(200, innerHeight); let steps = 0, y = 0;
+  while (steps < 40 && performance.now() - t0 < 12000 && y + innerHeight < document.documentElement.scrollHeight) {
+    y += step; scrollTo(0, y); steps++; await wait(150);
+  }
+  let pending = 0;
+  const until = performance.now() + 3000;
+  while (performance.now() < until) { pending = Array.from(document.images).filter((i) => !i.complete).length; if (!pending) break; await wait(150); }
+  scrollTo(0, 0); await wait(300);
+  return { steps, ms: Math.round(performance.now() - t0), pendingImages: pending };
+})()`;
+
+/** Runs SCROLL_THROUGH with a session's or Playwright page's evaluate(). Never throws: a page that breaks it is captured as it is. */
+export async function scrollThrough(evaluate) {
+  try { return (await evaluate(SCROLL_THROUGH)) || null; } catch { return null; }
 }
 
 /** True when a loaded page is a login wall, a bot check or an error page rather than the work itself. */

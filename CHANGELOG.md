@@ -1,5 +1,156 @@
 # Changelog
 
+## Unreleased
+
+- **Four new samples, each built to a measured live site** (run `20261207-0132-samples-regen`). The X-ray samples
+  are now Casa Graça (a hotel, built to The Hoxton, 88/100), Brine (a magazine issue page, built to Apartamento,
+  82/100), Hinge (a product page, built to Ember, 82/100) and Brightside (a solar co-op dashboard in three
+  states, built to Plausible, 70/100). For each, `inspect-ref` measured the anchor and `compare-ref` scored the
+  build, with licensed fonts replaced by declared stand-ins. Each has a working part made for its business: a live
+  booking total, a 3D cover that turns under the pointer, an arm diagram that recalculates the light, a chart that
+  redraws per measure. 0 critical and 0 major audit findings at 1440, 768 and 390. The X-ray read-out shows the anchor
+  and its score; the landing hero and README use the new pages. Photographs are Unsplash images credited on each page.
+- **Plugin fixes found by running every script.** Phone renders on the system-browser path no longer zoom out an
+  overflowing page, so overflow is reported. Audit summaries list each failing element, not one row per check. Text
+  over a photograph is no longer reported as white on white. Full-page screenshots scroll through first, so lazy and
+  scroll-revealed content is not blank. Dribbble's bot check is recorded as blocked. `inspect-ref` no longer hides a
+  fixed video hero as a popup, hides consent banners without clicking them, waits for the first screen to settle,
+  and stops with a message after `--timeout` (default 180 s). Colours such as `oklch()` are parsed into `#rrggbb`.
+  `compare-ref` adds `--font "<reference>=<build>"` for declared stand-in fonts and prints units on radii and gaps.
+
+- **Samples you can check, not only look at** (run `20261206-2308-samples-trust`). Designers do not trust AI output
+  on looks alone: in a published study, a quarter of the design reasons generative UI tools give are not in what they
+  built. So the landing's style atlas, a 3D deck of screenshots, is now a live X-ray. Four sample pages load in a
+  frame at 1440 or 390; turning on Grid, Type or Decisions makes the page measure itself, and the read-out lists each
+  decision with the value measured from the element it names (for example "on-grid column 7", "size vs body 16.1x",
+  "font-variant-numeric tabular-nums"), the type styles found, every colour pair with its contrast, and the
+  references each decision came from. Only the decisions' wording and the reference list are written by hand.
+  The same X-ray (`site/assets/xray/xray.js`) works on each sample opened on its own.
+- **A product-screen sample.** Quire's billing settings, built to seven shipped billing screens found on Mobbin
+  (Typeform, Grain, Mural, Attio, Teachable, Zapier, and Krea as a counter-example), in four states: a normal month,
+  one member over the seats, a declined card and a trial with no invoices. 0 critical and 0 major findings at 1440,
+  768 and 390.
+- **The audit no longer calls an in-app screen a flat first screen.** A page with a persistent side navigation, or
+  `<meta name="design-research-check:kind" content="app-screen">`, is judged as a tool, not as a hero.
+- The depth selector's thumb and time bar animate with `clip-path` instead of width and left.
+
+- **Landing page: the run, drawn** (run `20261206-2019-landing-scroll-story`). Warm paper, Instrument Sans, and one
+  story: a pinned two-column section where an isometric plane builds the five steps of a run as you scroll (the page,
+  the references, the measurement, three proposals, the checked build). Step buttons, arrow keys and a drag on the
+  drawing do the same without scrolling; reduced motion and no-script show the finished drawing. Hero of the plugin's
+  real renders at depth, drag-line before and after, a scroll-lit style atlas, a depth chooser and an install band.
+  The before and after now has a tab row for all three proposals (the old page could only show A), a one-time
+  line sweep, and an A, B, C autoplay that stops at the first touch. The before and after frame scrolls: scrolling
+  inside it moves the before page and the chosen proposal through their whole length together, with a position meter.
+  The story drawing leans toward the pointer and lifts the piece under it. The story settles on a step (proximity
+  scroll snap) and shows a step counter. The depth section sits on its own band: a sliding selector, a time bar on a
+  0 to 30 minute scale, reference dots that fill in a wave, and the proposal pages each depth renders. Hero cards stay
+  inside the first screen.
+  Measured against the old page: monospace share 36 % to 0 %, text under 13px 18 % to 0 %, body 15 to 18px, 0 critical
+  and 0 major findings at 1440, 768 and 390. Built to S08 (compare score 72); a dark alternative scored 84 against its
+  anchor and lost the blind critique.
+- **Fidelity now scores composition, not only tokens.** `compare-ref` adds page length, words per screen, monospace
+  share and small-text share, treats any radius of 500px or more as a pill, and says in its output that a fidelity
+  score is not a quality score (an earlier landing scored 98/100 against its reference and still read as a template).
+- **New page-texture checks in `check-type`:** `page-mono-heavy`, `page-small-text`, `page-too-many-sections`,
+  `page-stat-strip`, `page-edge-flush` (text touching the viewport edge) and `page-window-chrome` (fake traffic-light
+  window bars): the developer-tool template tells the old checks missed.
+- **`inspect-ref --ledger`** writes the ledger entry for a measured live site (or a blocked one), so live sites need
+  no hand-written ledger script.
+- **`check-system`** no longer reports a token used at lower opacity (`#12121229` in a shadow) as colour drift.
+- **New library recipe `scroll-story-diagram`** (CSS only): the pinned step-by-step isometric story, with CONFIG,
+  drag and keys, and a still state. `SKILL.md` step 7 requires a scroll story to build, not swap, with a `### Beats`
+  table in the spec; step 8 asks for a blind critique by a subagent. `references/3d-motion.md` gains a Scroll story
+  section.
+
+- **Landing page redesigned again** (dark product cinema, run `20261203-1813-landing-loud`): one near-black field, the
+  Halden before and after in a framed window with the drag line as the first screen, two-tone sentence headlines,
+  ruled ledger columns, FIG line drawings for the method, a genre cell grid, and an install window with Claude Code,
+  Codex and Cursor tabs. Built from Pinterest portfolio pins and live product sites. A second, deep run
+  (`20261204-1115-landing-improve`) measured the reference sites and rebuilt the page to one of them: Inter at
+  64/48/20/15, a 1344px container, pill button, 120ms colour transitions. It now scores 98/100 against that reference
+  (48 before).
+- **Fix:** `check-run` counted only R, P, B, D, C, W and U reference IDs in `synthesis.md`, so live-site (`L01`) and
+  other prefixes never counted toward a direction's three inspected works. It now reads any one- or two-letter prefix.
+
+- **High-end, experimental and illustrative genres** (`references/styles.md`, now 54 genres). Seven new entries: 3D portfolio and
+  WebGL showcase, immersive scroll world, avant-garde and experimental typography, illustrative editorial and hand-drawn,
+  soft 3D and clay illustration, photomontage and cut-paper collage, generative and creative-coding art. Each has type,
+  grid, colour, image, motion, who to study, search seeds and the costume to avoid. Two new library recipes
+  (`css-3d-card-wall`, `svg-illustrated-scene`), routed by `find-sources`. A range rule in `proposals.md`: an open brief gets
+  at least one expressive proposal, not three versions of minimal, and `art-direction.md` now says to match the anchor's
+  energy instead of defaulting to quiet.
+- **Model and effort by job** (`references/models.md`, `scripts/route.mjs`, `scripts/lib/models.mjs`, `agents/`). Visual and
+  design work (opening images, notes, synthesis, spec, art direction, proposals, copy, critique, building the look) is
+  Opus 5.5 at high effort or higher, never lower; the hero or 3D moment and match rebuilds get xhigh. Scouts
+  (`drc-scout`, Haiku low) only list URLs and stop after capture; mechanical fixes go to `drc-checker` (Sonnet medium);
+  `drc-designer` (Opus high) takes the visual pass when the session is not Opus 5.5 high. A test fails if a visual job is
+  routed below the floor. A plugin cannot set the session model, so the skill tells the user once.
+- **Usage meter and hard stop** (`budget.json`, `hooks/hooks.json`, `scripts/meter-hook.mjs`, `scripts/budget.mjs`). Every
+  run gets a cap in estimated tokens (quick 150k, standard 350k, deep 900k). A Claude Code hook meters each tool call,
+  tells the model to narrow at 70 %, wrap up at 90 % and stop at 100 %, and at 100 % denies subagents, web fetches,
+  browser tools and image looks. A subagent at `quick` asks first. The gate passing ends the metering. Hosts without
+  hooks use `budget.mjs`. Estimates, not measured against a plan.
+- **UI Skills catalogue folded in** (`references/ui-skills.md`). Read ui-skills.com (871 skills, 17 topics) and distilled
+  the craft rules with numbers: the removal test, evidence and P0 to P3 priority, type metrics, easing and duration
+  tokens, Three.js metal, retina, texture and scroll-world rules. Listed as a source (`uiskills`). Credits in the file.
+- **Seven new scan tells** in `detect-slop.mjs`: `transition: all`, ease-in on UI, layout-property transitions,
+  `scale(0)` entrances, standing `will-change`, `100vh` or `h-screen`, thin weights. All low severity.
+- ui-skills.com has no public submit form (sign-in, then a GitHub repo is indexed); nothing was uploaded.
+- **Smoke-test fixes.** The system-browser render at 390px used mobile emulation, which zoomed an overflowing page out to fit, so phone overflow was never reported and the shot came back wider than 390px; it now renders like Playwright (`mobile: false`, light colour scheme).
+- The audit summary listed one row per check, so three low-contrast texts printed as one (the first); it now lists one row per element.
+- Text placed over a sibling photo is no longer reported as white on white: the audit looks at what is painted under it and notes `text-over-picture` (minor) instead.
+- `screenshot.mjs` scrolls through the page once before a full-page capture, so lazy pictures and scroll-revealed blocks are painted, not blank (`scroll_through` in the JSON).
+- `capture-refs.mjs` records an AWS WAF or Cloudflare challenge sent only in headers (Dribbble answers 202 with an empty body) as blocked, not as "no og:image".
+- `inspect-ref.mjs`: cookie and consent banners are hidden with CSS and never clicked (`consentHidden`); a fixed hero layer is no longer hidden as a popup (the Vipp hero came out blank); the first screen is given time to settle; oklch() and other colours become plain `#rrggbb` (was `#000011e`); picture cover can no longer exceed 1; `--timeout` (default 180 s) stops a hung page with the step it was on; a new `--ledger` shard gets the run's id and ceiling, and cites the widest shot.
+- `compare-ref.mjs --font "<reference family>=<build family>"` (repeatable) declares a free stand-in for a licensed face; the check passes as "stand-in declared" and the pair is listed under `substitutions`. Radii and gaps print with units, and pills are checked once.
+- `validate-ledger.mjs` checks a shard in `RUN/refs/` against the run folder, so its images are found.
+
+## 0.1.0-beta.6 (2026-12-01)
+
+Lean by default, niche sources, theme lock, a live preview, anti-slop rules and a 3D and motion library.
+- **Usage budget** (`references/lean.md`). One run could spend a whole usage window. Now:
+  - The default depth is `quick` for every mode except review and match (`standard`). "standard", "deep" or
+    "thorough" in the request raise it.
+  - No subagents at quick. At most two at standard. One per source only at deep, all on the cheapest capable model.
+    Subagent replies are capped at 120 words.
+  - References and renders are looked at as contact sheets (`contact-sheet.mjs`, nine images per look) instead of one
+    image at a time.
+  - Page URLs go straight to `capture-refs.mjs`; the web-fetch tool is used only when a capture finds no image.
+  - Proposals are the first screen plus two sections at quick and standard; only the pick is built in full.
+  - SKILL.md is rewritten in terse form (27 KB to 20 KB, 150 to 127 lines).
+  - Output style is adapted from Caveman (Julius Brussee, Apache-2.0) and the code ladder from Ponytail (Dietrich
+    Gebert, MIT). Neither is required. The savings are not measured yet.
+- **Anti-slop rules** (`references/anti-slop.md`), drawn from five articles on AI defaults in UI. They apply at
+  every depth. `detect-slop.mjs` has 12 new tells: side stripes, generic headlines, fake badges, initials avatars,
+  mono labels, spelled numbers, decorative loops, gradient tokens, background grids, italic accent words, eyebrow
+  labels on every section, and Tailwind default blues.
+- **Niche sources** (`data/sources.json`): about 90 galleries, print and record archives, regional galleries
+  (Japan, Korea, China), type, motion, 3D and asset sources, each tagged by theme. `find-sources.mjs "<theme>"`
+  ranks them for a theme and prints ready `site:` queries. Their ids are ledger platforms, and `capture-refs`
+  detects them from the URL.
+- **Theme lock**: `new-run.mjs --theme <slug>` writes `run.json`. The gate then needs three inspected
+  references tagged with the theme, an anchor of that theme for every proposal, and an anchor score of 80 (the match
+  bar) instead of 70. Elements are copied from works of the searched theme, not averaged.
+- **Live preview** (`preview.mjs`): a local server with a keyed URL. It shows every proposal live at desktop and
+  phone size side by side, reloads when files change, and writes the user's pick and note to `RUN/choice.json`.
+- **3D and premium motion library** (`library/`, `references/3d-motion.md`): eight self-contained MIT recipes.
+  - Product turntable with PBR glass, metal or ceramic. Scroll-driven camera path. Image-sequence scrub for Blender
+    renders. model-viewer with hotspots and AR. CSS 3D package. CSS scroll reveal. WebGL material shader. Extruded
+    3D type.
+  - Each has a CONFIG block, a still state for no WebGL, no script and reduced motion, and pauses off screen.
+  - `find-sources.mjs` names the recipe for the theme, and one proposal uses it as its signature.
+  - The reference covers the Blender to glTF and frame-sequence pipeline.
+
+- Landing: redesigned with the plugin's own research run, set in one genre from the atlas (Swiss-German technical).
+  - It replaces the dev-tool template look: numbered eyebrows, terminal windows, tab widgets, the canvas hero, and
+    cream with orange.
+  - The page went from 11 sections to 6 and from about 15,300px to about 7,300px at 1440.
+  - The run's figures are reconciled: 14 AI tells and 2 critical issues before; 41 references opened, 3 blocked;
+    proposals scored 80, 82 and 82.
+- `check-run.mjs`: the `<name>.compare.html` reports that `compare-ref.mjs` writes into `proposals/` no longer count as
+  proposals, so a run with measured anchors passes the gate.
+
 ## 0.1.0-beta.5 (2026-11-30)
 
 The skill now carries a designer's working knowledge, and checks it on the render.

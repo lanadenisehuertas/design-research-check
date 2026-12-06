@@ -32,19 +32,24 @@ const RE_DEEP = /\b(deep|thorough(ly)?|in[- ]depth|exhaustive|full research)\b/i
 /** Rough wall-clock and usage per depth, from live runs (deep, audit) or estimated (quick, standard). Say it up front. */
 export const ESTIMATES = {
   audit: "about 2 minutes, well under a dollar (measured: 88 s, $0.29)",
-  quick: "about 8 to 12 minutes, roughly a third of a deep run (estimate)",
+  quick: "about 8 to 12 minutes, a small share of a usage window: no subagents, contact sheets (estimate)",
   standard: "about 10 to 20 minutes (estimate)",
   deep: "15 to 30 minutes, $4 to $8 of usage (measured)",
 };
 
-/** Depth for a mode: "deep" for research and redesign unless the request asks for quick; never lowered by a short prompt. */
+const RE_STANDARD = /\b(standard|more research|more references)\b/i;
+
+/**
+ * Depth for a mode. Lean by default (references/lean.md): "quick" unless the request asks for "standard" or "deep";
+ * match and review need measurements, so they start at "standard". "deep" or "thorough" wins over "quick".
+ */
 export function resolveDepth({ mode, request = "", flags = {} } = {}) {
   if (flags.depth) return flags.depth;
   if (mode === "audit") return "quick";
   if (RE_DEEP.test(request)) return "deep";
   if (RE_QUICK.test(request)) return "quick";
-  if (mode === "match") return "standard";
-  return mode === "review" ? "standard" : "deep";
+  if (RE_STANDARD.test(request) || mode === "match" || mode === "review") return "standard";
+  return "quick";
 }
 
 const RE_WAIT = /\b(wait for|let me (pick|choose|decide)|preview[- ]first|before you (implement|change|touch)|show me .* first)\b/i;

@@ -13,7 +13,9 @@ Two or three high-fidelity directions, each using the user's actual brand and re
 - Typography, palette, layout, imagery and representative components.
 - Why it fits the brief and its main tradeoff.
 
-Vary composition, hierarchy, density or art direction, not only accent colors. For a small component task, scale the proposals to the component and its states.
+Vary composition, hierarchy, density or art direction, not only accent colors.
+
+**Range rule.** Three proposals are not three versions of minimal. When the brief is open ("premium", "modern", "make it better", "not boring"), at least one proposal comes from the high-end, experimental and illustrative genres in `styles.md` (3D portfolio, immersive scroll world, avant-garde type, illustrative editorial, soft 3D, photomontage, generative) and uses a `library/` recipe or a drawn or rendered image as its signature. A quiet proposal is fine as one of the set, never as all of them. A pinned genre in the brief wins over this rule. For a small component task, scale the proposals to the component and its states.
 
 ## How to render
 Preferred: self-contained HTML/CSS pages in `proposals/` (`a.html`, `b.html`, `c.html`), rendered with `screenshot.mjs --url "$RUN/proposals/a.html" --out "$RUN/proposals" --name a` at 1440 and 390, plus an optional comparison page based on `templates/proposals.html`. Look at every render and fix broken layouts before showing them.

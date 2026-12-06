@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compareWidth, compareInspections, sameEase, parseTransition, MATCH_THRESHOLD } from "../skills/design-research-check/scripts/lib/fidelity.mjs";
+import { compareWidth, compareInspections, sameEase, parseTransition, parseFontMap, MATCH_THRESHOLD } from "../skills/design-research-check/scripts/lib/fidelity.mjs";
 import { checkMatchSpec, checkRun } from "../skills/design-research-check/scripts/lib/runcheck.mjs";
 import { resolveMode } from "../skills/design-research-check/scripts/lib/modes.mjs";
 import { createRun } from "../skills/design-research-check/scripts/lib/run.mjs";
@@ -53,6 +53,20 @@ test("the overall score averages the widths", () => {
   const r = compareInspections({ widths: { 1440: spec(), 390: spec() } }, { widths: { 1440: spec(), 390: spec({ roles: { body: roles.body } }) } });
   assert.equal(r.widths[1440].score, 100);
   assert.ok(r.score < 100 && r.score > 0);
+});
+
+test("a declared font stand-in passes the family check as a substitution, and only that pair", () => {
+  const ref = spec({ roles: { ...roles, h1: { ...roles.h1, family: "futura-pt" }, p: { ...roles.p, family: "GT America Extended Regular" } } });
+  const build = spec({ roles: { ...roles, h1: { ...roles.h1, family: "Jost" }, p: { ...roles.p, family: "Inter" } } });
+  const fonts = parseFontMap(["Futura PT=jost", "GT America Extended Regular=Archivo"]);
+  const r = compareInspections({ widths: { 1440: ref } }, { widths: { 1440: build } }, { fonts });
+  const h1 = r.widths[1440].checks.find((c) => c.what === "h1 family");
+  assert.equal(h1.ok, true);
+  assert.equal(h1.tolerance, "stand-in declared");
+  assert.match(h1.build, /Jost \(stand-in\)/);
+  assert.equal(r.widths[1440].checks.find((c) => c.what === "p family").ok, false, "Inter is not the declared stand-in for GT America");
+  assert.deepEqual(r.substitutions.map((s) => [s.reference, s.build, s.applied, s.roles.join()]), [["Futura PT", "jost", true, "h1"], ["GT America Extended Regular", "Archivo", false, ""]]);
+  assert.throws(() => parseFontMap(["Futura PT"]), /reference family>=<build family/);
 });
 
 test("easings compare by curve family", () => {
@@ -129,6 +143,9 @@ function run(script, args) {
 const live = tmpDir();
 const probe = run("inspect-ref.mjs", ["--url", join(FIX, "ref.html"), "--out", live, "--name", "R01", "--widths", "1440", "--scroll-steps", "1"]);
 const NO_BROWSER = probe.code === 2;
+// Consent hiding, the fixed-hero check and colour parsing run in a live session (Playwright or Chrome over DevTools,
+// which needs the WebSocket built into Node 22+). The static cli fallback cannot see them.
+const NO_SESSION = NO_BROWSER || / engine: cli /.test(` ${probe.out}`);
 
 test("inspect-ref measures type roles, radii, transitions and the entrance animation", { skip: NO_BROWSER && "no drivable browser" }, () => {
   assert.equal(probe.code, 0, probe.out);
@@ -139,6 +156,27 @@ test("inspect-ref measures type roles, radii, transitions and the entrance anima
   assert.ok(s.shape.radii.some((r) => r.value === 12));
   assert.ok(s.motion.transitions.some((t) => /transform 240ms/.test(t.value)));
   assert.ok(existsSync(join(live, "R01-1440.png")));
+});
+
+test("inspect-ref hides consent banners without clicking them, keeps a fixed hero, and writes plain hex colours", { skip: NO_SESSION && "no live browser session (cli engine only)" }, () => {
+  const r = run("inspect-ref.mjs", ["--url", join(FIX, "messy.html"), "--out", live, "--name", "MX", "--widths", "1440", "--scroll-steps", "1"]);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /consent banners hidden, not accepted/);
+  const x = JSON.parse(readFileSync(join(live, "MX.inspect.json"), "utf8")).widths[1440];
+  assert.ok(x.consentHidden >= 2, String(x.consentHidden));
+  assert.equal(x.spec.page.title, "FIXTURE messy reference", "nothing in a consent banner was clicked");
+  assert.equal(x.spec.roles.body.family, "Arial", "the banner's Georgia text is not the page's body type");
+  assert.ok(x.spec.media.firstScreenCover >= 0.9 && x.spec.media.firstScreenCover <= 1, "the fixed hero picture stays, counted once");
+  for (const c of [...x.spec.color.text, ...x.spec.color.background]) assert.match(c.value, /^#[0-9a-f]{6}$/, "oklch() becomes #rrggbb");
+});
+
+test("inspect-ref stops at its time limit with the step it was on", { skip: NO_BROWSER && "no drivable browser" }, () => {
+  const t0 = Date.now();
+  const r = run("inspect-ref.mjs", ["--url", join(FIX, "ref.html"), "--out", live, "--name", "TO", "--widths", "1440", "--timeout", "10", "--scroll-steps", "20"]);
+  if (r.code === 0) return; // a fast machine finished inside ten seconds: nothing to time out
+  assert.equal(r.code, 2, r.out);
+  assert.match(r.out, /timed out after 10 s at step: \d+px: /);
+  assert.ok(Date.now() - t0 < 40000);
 });
 
 test("compare-ref passes a faithful build and names what an off build misses", { skip: NO_BROWSER && "no drivable browser" }, () => {

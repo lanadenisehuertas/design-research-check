@@ -2,6 +2,8 @@
 // Zero dependencies. Pure functions; the only I/O is an existsSync check for local images.
 import { existsSync, statSync } from "node:fs";
 import { extname, isAbsolute, relative, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"]);
 
@@ -16,7 +18,9 @@ function checkLocalImage(tag, localImage, baseDir) {
   return [];
 }
 
-export const PLATFORMS = ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "mobbin", "user", "other"];
+/** Niche sources by theme (data/sources.json): each id is also a platform, so the ledger names where a work came from. */
+export const NICHE_SOURCES = JSON.parse(readFileSync(fileURLToPath(new URL("../../data/sources.json", import.meta.url)), "utf8")).sources;
+export const PLATFORMS = ["pinterest", "behance", "dribbble", "cosmos", "collectui", "wallofportfolios", "aceternity", "obsidianui", "boardui", "transitions", "horizonx", "bencho", "mobbin", "user", "other", ...NICHE_SOURCES.map((s) => s.id)];
 export const ACCESS_STATUS = ["ok", "partial", "blocked", "inaccessible"];
 export const EVIDENCE_TYPES = [
   "visually_inspected_image",

@@ -28,14 +28,15 @@ Your words, photographs, logo and brand colours stay yours. It never copies a re
 
 Most agents know one look. This skill carries the knowledge a senior designer brings to a brief, and checks it on the render:
 
-- **47 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
+- **54 genres, by name.** Swiss, Bauhaus, Constructivism, Art Deco, Memphis, risograph, 3D portfolio and WebGL showcase, avant-garde type, illustrative editorial, soft 3D clay, photomontage, generative art, editorial magazine, quiet luxury, Japanese minimal, Y2K, Frutiger Aero, vaporwave, brutalist, neo-brutalist, acid rave, dark academia, data-dense terminal and more. Say "like a 90s rave flyer" and `style-match` finds the entry: what the genre is really about, the grid, the type (with free stand-ins), the colour logic, the image treatment, the motion, who to study and what to search. Each entry also names the costume, the props that make a page look like a parody of the style.
 
-Six of the genres, each a full page the skill researched, built and checked for an invented client, with credited public-domain or Creative Commons photographs:
+Four sample pages the skill built, each to the measurements of a real site it opened in a browser, live with an **X-ray**. For each one, `inspect-ref` measured the anchor site (type scale, spacing, radii, layout, motion), the page was built to those numbers with its own content, and `compare-ref` scored the result against them. Open a page and press X-ray (bottom right): it draws the column grid, labels every text block with its font, size and line height, shows contrast on hover, and checks each design decision against the element it names. The numbers are read from the page in your browser, not written up afterwards. The clients are invented; the photographs are credited Unsplash images.
 
-| | | |
-|---|---|---|
-| [![Swiss exhibition page for Halle 9](site/assets/atlas/swiss-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/swiss/)<br>**Swiss · Halle 9** | [![Acid rave club night page, Signal 04](site/assets/atlas/acid-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/acid/)<br>**Acid rave · Signal 04** | [![Art Deco bar page, The Meridian](site/assets/atlas/deco-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/deco/)<br>**Art Deco · The Meridian** |
-| [![Editorial magazine feature opener, Tideline](site/assets/atlas/editorial-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/editorial/)<br>**Editorial · Tideline** | [![Japanese minimal pottery page, Mori Kobo](site/assets/atlas/japanese-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/japanese/)<br>**Japanese minimal · Mori Kōbō** | [![Luxury fashion exhibition page, Maison Arlet](site/assets/atlas/luxury-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/atlas/luxury/)<br>**Luxury fashion · Maison Arlet** |
+| | | | |
+|---|---|---|---|
+| [![Casa Graça, a hotel home page: a Lisbon street photograph with a booking bar over its lower edge](site/assets/samples/casa-graca-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/casa-graca/)<br>**Casa Graça** · hotel, built to The Hoxton, 88/100 | [![Brine, a magazine issue page: a vermilion field with a 3D cover of issue 9](site/assets/samples/brine-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/brine/)<br>**Brine** · magazine issue, built to Apartamento, 82/100 | [![Hinge, a product page: an orange desk lamp on grey with a serif headline](site/assets/samples/hinge-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/hinge/)<br>**Hinge** · product page, built to Ember, 82/100 | [![Brightside, a dark dashboard for a community solar co-op](site/assets/samples/brightside-720.webp)](https://lanadenisehuertas.github.io/design-research-check/samples/brightside/)<br>**Brightside** · dashboard, three states, built to Plausible, 70/100 |
+
+Scores are out of 100 against the anchor's measured numbers, with free stand-ins for its licensed fonts; the threshold is 70. Each sample also has a working part made for its business: a live booking total, a cover that turns under the pointer, an arm diagram that recalculates the light, a chart that redraws per measure.
 
 - **Typesetting, measured.** `check-type` reads the rendered lines: one-word last lines on headings, measure over 75 characters, cramped leading, a flat type scale, straight quotes, double hyphens, untracked capitals, proportional figures in tables.
 - **The squint test.** `squint` blurs the render and rings the three places the eye goes first. If the strongest pull is a decoration instead of the product or the headline, the hierarchy is wrong, and the run says so.
@@ -74,13 +75,13 @@ Other hosts (Codex, Cursor, any agent) are covered in [Install](#install).
 | You say | What happens | Time | Changes your code |
 |---|---|---|---|
 | "check this page for accessibility and UI problems" | **Audit.** Renders the page, scans it, writes a ranked list of problems with file and line. No web research. | about 2 min | no |
-| "quick redesign, this looks AI-made" | **Quick redesign.** Smaller research round (5 to 8 references studied), two proposals, then builds your pick. | about 10 min (estimate) | yes |
-| "make this look premium" | **Full redesign.** Deep research (15 to 20 references studied), three proposals, then builds your pick. | 15 to 30 min | yes |
-| "show me inspiration, don't change anything" | **Research only.** References, a board and proposals. | 15 to 30 min | no |
+| "make this look premium" | **Redesign (quick, the default).** 5 to 8 references studied, two proposals in a live preview, then builds your pick. No subagents. | about 10 min (estimate) | yes |
+| "make this look premium, go deep" | **Deep redesign.** 15 to 20 references studied, three proposals, then builds your pick. | 15 to 30 min | yes |
+| "show me inspiration, don't change anything" | **Research only.** References, a board and proposals. | about 10 min (quick) | no |
 
-Add "let me pick first" to any redesign and it stops after the proposals and waits for you.
+Add "let me pick first" to any redesign and it stops after the proposals and waits for you. Name a theme ("copy from 90s rave flyers") and theme lock builds each proposal to a reference of that theme.
 
-The agent says the expected time before it starts. A full run uses roughly $4 to $8 of usage.
+The agent says the expected time before it starts. Runs are lean by default ([`references/lean.md`](skills/design-research-check/references/lean.md)): contact sheets instead of one image at a time, short proposals, no subagents at quick. A deep run uses roughly $4 to $8 of usage.
 
 ## What you get
 
@@ -111,6 +112,11 @@ After a redesign it also leaves two things in your project root:
 ## Where references come from
 
 - **For the look:** Pinterest, Behance, Dribbble, Cosmos, live sites and your own boards.
+- **Models by job:** visual and design work runs on Opus 5.5 at high effort or higher; scouts on Haiku, mechanical fixes on Sonnet, scripts on no model. Table in [`references/models.md`](skills/design-research-check/references/models.md); `route.mjs <job>` prints it.
+- **Usage cap:** every run is metered against a token cap by depth (quick 150k, standard 350k, deep 900k, estimated) and stops itself at 100 %. See [`references/lean.md`](skills/design-research-check/references/lean.md#budget-meter-hard-cap).
+- **For craft rules:** [`references/ui-skills.md`](skills/design-research-check/references/ui-skills.md) distils the UI Skills catalogue ([ui-skills.com](https://www.ui-skills.com/)): removal test, type metrics, motion tokens, 3D material and scroll-world numbers.
+- **For the theme:** about 90 niche sources in [`data/sources.json`](skills/design-research-check/data/sources.json): curated galleries, print and record-sleeve archives, regional galleries from Japan, Korea and China, type-in-use sites, motion and 3D showcases, and CC0 asset libraries. `find-sources.mjs "<theme>"` picks the ones for your theme.
+- **For 3D and premium motion:** ten ready recipes in [`library/`](skills/design-research-check/library/) (product turntable, scroll camera path, Blender frame-sequence scrub, model-viewer with hotspots, CSS 3D package, scroll reveal, material shader, extruded type). Each has a still state for phones and reduced motion. See [`references/3d-motion.md`](skills/design-research-check/references/3d-motion.md).
 - **For how parts are built and move:** [Aceternity UI](https://ui.aceternity.com/), [ObsidianUI](https://www.obsidianui.dev/), [BoardUI](https://www.boardui.com/), [transitions.dev](https://transitions.dev/), [HorizonX](https://horizonx.so/) and [Bencho](https://bencho.dev/). Components are restyled to your design system. Paid assets are used only with a licence you own. Details in [`references/component-sources.md`](skills/design-research-check/references/component-sources.md).
 
 ## What the agent can see
@@ -158,6 +164,9 @@ Node 20 or later, no dependencies, in `skills/design-research-check/scripts/`. T
 | `check-type` | Check the rendered typesetting: widows, measure, leading, scale, tracking, punctuation, figures |
 | `squint` | Blur a render and ring the three strongest focal zones |
 | `build-case-study` | Turn a finished run into a portfolio case study page |
+| `find-sources` | Rank the niche sources and motion recipes for a theme, with ready `site:` queries |
+| `contact-sheet` | Put many references or renders on one image, so the agent looks once instead of nine times |
+| `preview` | Live local preview of the proposals at desktop and phone size; your pick goes to `choice.json` |
 
 Also: `new-run`, `save-image`, `merge-shards`, `validate-ledger`, `check-claims`, `scan-outbound`, `build-board`, `build-compare`, `detect-capabilities`, `build-standalone`.
 
@@ -193,7 +202,7 @@ node skills/design-research-check/scripts/build-standalone.mjs
 
 `examples/skincare-fixture/` is a complete example run built from fixture data, not real research.
 
-`site/` is the landing page: static HTML, no build step. `site/samples/halden/` holds the three live proposals; their photographs are Wikimedia Commons stand-ins credited in `credits.html`. `site/samples/atlas/` holds the six genre pages; each credits its photographs on the page and in `credits.md`. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
+`site/` is the landing page: static HTML, no build step. `site/samples/halden/` holds the three live proposals; their photographs are Wikimedia Commons stand-ins credited in `credits.html`. `site/samples/casa-graca/`, `brine/`, `hinge/` and `brightside/` are the four X-ray samples; each credits its photographs on the page. `site/samples/atlas/` and `site/samples/product/quire/` hold the earlier samples, no longer linked from the landing page. `site/assets/xray/xray.js` is the X-ray the sample pages load; it is this repository's own code, under its MIT licence. The files in `site/assets/` come from a separate design kit and are not covered by this repository's MIT licence (see `site/assets/NOTICE.md`).
 
 ## License
 

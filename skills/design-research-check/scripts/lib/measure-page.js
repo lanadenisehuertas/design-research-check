@@ -7,7 +7,20 @@
   const cs = (e) => getComputedStyle(e);
   const shown = (e) => { const r = e.getBoundingClientRect(); const s = cs(e); return r.width > 2 && r.height > 2 && s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.05; };
   const sel = (e) => { if (!e || !e.tagName) return ""; const t = e.tagName.toLowerCase(); if (e.id) return `${t}#${e.id}`; const c = String(e.getAttribute("class") || "").trim().split(/\s+/).filter(Boolean).slice(0, 2); return t + (c.length ? "." + c.join(".") : ""); };
-  const hex = (c) => { const m = String(c).match(/[\d.]+/g); if (!m || (m[3] !== undefined && Number(m[3]) < 0.1)) return null; return "#" + m.slice(0, 3).map((v) => Math.round(Number(v)).toString(16).padStart(2, "0")).join(""); };
+  // Any computed colour to #rrggbb, or null when (nearly) transparent. rgb()/rgba() and color(srgb ...) are read
+  // directly; oklch(), lab(), color-mix() and the rest are drawn on a 1x1 canvas and read back as sRGB. Reading the
+  // numbers of oklch(0.1 0.02 286) as r, g, b once gave "#000011e".
+  let ink = null;
+  const viaCanvas = (c) => { try { ink = ink || document.createElement("canvas").getContext("2d", { willReadFrequently: true }); ink.canvas.width = ink.canvas.height = 1; ink.clearRect(0, 0, 1, 1); ink.fillStyle = "#010203"; ink.fillStyle = c; if (ink.fillStyle === "#010203") return null; ink.fillRect(0, 0, 1, 1); const d = ink.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; } catch (e) { return null; } };
+  const hex = (c) => {
+    const s = String(c || "").trim(); let v = null, m;
+    const alpha = (a) => (a === undefined ? 1 : a.endsWith("%") ? parseFloat(a) / 100 : Number(a));
+    if ((m = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i))) v = [+m[1], +m[2], +m[3], alpha(m[4])];
+    else if ((m = s.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/i))) v = [m[1] * 255, m[2] * 255, m[3] * 255, alpha(m[4])];
+    else if (s && s !== "none" && s !== "transparent") v = viaCanvas(s);
+    if (!v || !(v[3] >= 0.1)) return null;
+    return "#" + v.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
+  };
   const top = (map, n) => Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, n).map(([value, weight]) => ({ value, weight: Math.round(weight) }));
   const bump = (map, k, w = 1) => map.set(k, (map.get(k) || 0) + w);
   const family = (f) => String(f).split(",")[0].replace(/["']/g, "").trim();
@@ -102,15 +115,32 @@
 
   // Pictures in the first screen and how much of it they cover.
   let firstScreenMedia = 0, mediaCount = 0;
-  for (const e of vis) if (/^(img|video|canvas|picture)$/i.test(e.tagName)) { const r = e.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { mediaCount++; firstScreenMedia += Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)); } }
+  // A <picture> and the <img> inside it are one picture: count the img only, or the cover came out over 1 (1.56).
+  for (const e of vis) if (/^(img|video|canvas|picture)$/i.test(e.tagName) && !(/^picture$/i.test(e.tagName) && e.querySelector("img, video"))) { const r = e.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { mediaCount++; firstScreenMedia += Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)); } }
+
+  // Composition: how much text there is per screen and how much of it is monospace or small. A page can match a
+  // reference's type scale exactly and still be three times as dense, set mostly in tiny mono labels.
+  let chars = 0, mono = 0, small = 0, words = 0;
+  for (const e of textEls) {
+    if (e.closest("pre, code, footer")) continue;
+    const own = Array.from(e.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").trim();
+    if (!own) continue;
+    const s = cs(e), n = own.length;
+    chars += n; words += own.split(/\s+/).length;
+    if (/mono|courier|consolas|menlo/i.test(s.fontFamily)) mono += n;
+    if (parseFloat(s.fontSize) < 13) small += n;
+  }
+  const pageH = document.documentElement.scrollHeight;
+  const text = { chars, words, monoShare: chars ? Math.round((mono / chars) * 100) / 100 : 0, smallShare: chars ? Math.round((small / chars) * 100) / 100 : 0, screens: Math.round((pageH / vh) * 10) / 10, wordsPerScreen: Math.round(words / Math.max(1, pageH / vh)) };
 
   return {
+    text,
     page: { width: vw, height: document.documentElement.scrollHeight, title: document.title.slice(0, 80), background: htmlBg },
     type, roles,
     color: { text: top(textC, 8), background: top(bgC, 8), border: top(borderC, 5) },
     shape: { radii: top(radii, 6), shadows: top(shadows, 5) },
     layout: { sections, gaps: top(gaps, 6), containers: top(containers, 4), grids: top(grids, 5), edges: top(edges, 6) },
     motion: { running: anims.slice(0, 60), transitions: top(transitions, 12), libraries, reducedMotionRule: reducedRule },
-    media: { firstScreen: mediaCount, firstScreenCover: Math.round((firstScreenMedia / (vw * vh)) * 100) / 100, canvases: document.querySelectorAll("canvas").length, videos: document.querySelectorAll("video").length },
+    media: { firstScreen: mediaCount, firstScreenCover: Math.min(1, Math.round((firstScreenMedia / (vw * vh)) * 100) / 100), canvases: document.querySelectorAll("canvas").length, videos: document.querySelectorAll("video").length },
   };
 }

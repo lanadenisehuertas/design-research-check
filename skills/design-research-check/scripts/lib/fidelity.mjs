@@ -24,13 +24,30 @@ export function sameEase(a, b) {
   return Boolean(ax && by && ax.every((v, i) => Math.abs(v - by[i]) <= 0.15));
 }
 
+/** Font family names compared loosely for stand-in pairs: case, spaces, hyphens and underscores ignored. */
+const fontKey = (f) => String(f || "").toLowerCase().replace(/["']/g, "").replace(/[\s_-]+/g, "");
+
+/**
+ * Parses --font values, "<reference family>=<build family>", into pairs. Throws on a value without both sides.
+ * A pair says the build sets a free stand-in where the reference uses a licensed face; it is reported, never hidden.
+ */
+export function parseFontMap(values = []) {
+  return values.map((v) => {
+    const i = String(v).indexOf("=");
+    const ref = i > 0 ? String(v).slice(0, i).trim() : "", build = i > 0 ? String(v).slice(i + 1).trim() : "";
+    if (!ref || !build) throw new Error(`--font needs "<reference family>=<build family>", got "${v}"`);
+    return { reference: ref, build };
+  });
+}
+
 const smooth = (m) => Boolean(m?.libraries && (m.libraries.lenis || m.libraries.locomotive || m.libraries.smoothScrollCss));
 
 /**
  * Compare one width. `ref` and `build` are the per-width objects of two .inspect.json files:
  * { spec, scrollAnimations } where spec is the page measurement.
  */
-export function compareWidth(ref, build, { colors = false } = {}) {
+export function compareWidth(ref, build, { colors = false, fonts = [] } = {}) {
+  const standIn = (r, b) => fonts.find((p) => fontKey(p.reference) === fontKey(r) && fontKey(p.build) === fontKey(b));
   const checks = [], skipped = [];
   const R = ref.spec, B = build.spec;
   // A side measured without a live session (spec.partial: the cli or static engine) cannot show sections, edges,
@@ -49,7 +66,9 @@ export function compareWidth(ref, build, { colors = false } = {}) {
     if (!b) { add("type", `${role} exists`, "yes", "missing", false, "present", { absentB: true }); continue; }
     add("type", `${role} size`, `${r.size}px`, `${b.size}px`, rel(r.size, b.size) <= 0.1, "within 10%");
     add("type", `${role} weight`, r.weight, b.weight, Math.abs(r.weight - b.weight) <= 100, "within 100");
-    add("type", `${role} family`, r.family, b.family, norm(r.family) === norm(b.family), "same family");
+    const sub = norm(r.family) !== norm(b.family) && standIn(r.family, b.family);
+    if (sub) checks.push({ area: "type", what: `${role} family`, ref: r.family, build: `${b.family} (stand-in)`, ok: true, tolerance: "stand-in declared", substitution: { reference: r.family, build: b.family } });
+    else add("type", `${role} family`, r.family, b.family, norm(r.family) === norm(b.family), "same family");
     if (r.lineHeight && b.lineHeight) add("type", `${role} line height`, r.lineHeight.toFixed(2), b.lineHeight.toFixed(2), Math.abs(r.lineHeight - b.lineHeight) <= 0.12, "within 0.12");
     if (r.letterSpacing !== undefined && b.letterSpacing !== undefined && role !== "body") add("type", `${role} letter spacing`, `${r.letterSpacing.toFixed(3)}em`, `${b.letterSpacing.toFixed(3)}em`, Math.abs(r.letterSpacing - b.letterSpacing) <= 0.02, "within 0.02em");
   }
@@ -59,10 +78,13 @@ export function compareWidth(ref, build, { colors = false } = {}) {
   }
 
   const bRadii = (B.shape?.radii || []).map((x) => x.value);
+  let pillChecked = false;
   for (const { value, weight } of (R.shape?.radii || []).slice(0, 3)) {
     if (weight < 2) continue;
-    const near = bRadii.find((v) => Math.abs(v - value) <= 2);
-    add("shape", `radius ${value}px`, `${value}px`, near !== undefined ? `${near}px` : bRadii.join(", ") || "none", near !== undefined, "within 2px", { absentB: !bRadii.length });
+    if (value >= 500) { if (pillChecked) continue; pillChecked = true; } // 1000px and 33554400px are the same pill: one check
+    // Any radius of 500px or more draws a pill: 999px, 9999px and Tailwind's calc(infinity * 1px) (33554400px) are one shape.
+    const near = bRadii.find((v) => Math.abs(v - value) <= 2 || (value >= 500 && v >= 500));
+    add("shape", `radius ${value >= 500 ? "pill" : value + "px"}`, value >= 500 ? "pill" : `${value}px`, near !== undefined ? (near >= 500 ? "pill" : `${near}px`) : bRadii.map((v) => (v >= 500 ? "pill" : `${v}px`)).join(", ") || "none", near !== undefined, "within 2px", { absentB: !bRadii.length });
   }
   add("shape", "shadows", (R.shape?.shadows || []).length ? "yes" : "no", (B.shape?.shadows || []).length ? "yes" : "no", Boolean((R.shape?.shadows || []).length) === Boolean((B.shape?.shadows || []).length), "same", { absentR: !(R.shape?.shadows || []).length, absentB: !(B.shape?.shadows || []).length });
 
@@ -71,7 +93,7 @@ export function compareWidth(ref, build, { colors = false } = {}) {
   const pad = (xs) => median(xs.map((s) => s.paddingTop + s.paddingBottom));
   if ((rs.length && bs.length) || pR || pB) add("layout", "section padding (median)", `${pad(rs)}px`, `${pad(bs)}px`, rel(pad(rs) || 1, pad(bs) || 1) <= 0.2, "within 20%", { render: true });
   const rGap = R.layout?.gaps?.[0]?.value, bGaps = (B.layout?.gaps || []).map((g) => g.value);
-  if (rGap) { const near = bGaps.find((v) => rel(rGap, v) <= 0.2); add("layout", "main gap", `${rGap}px`, near !== undefined ? `${near}px` : bGaps.join(", ") || "none", near !== undefined, "within 20%", { absentB: !bGaps.length }); }
+  if (rGap) { const near = bGaps.find((v) => rel(rGap, v) <= 0.2); add("layout", "main gap", `${rGap}px`, near !== undefined ? `${near}px` : bGaps.map((v) => `${v}px`).join(", ") || "none", near !== undefined, "within 20%", { absentB: !bGaps.length }); }
   const rC = R.layout?.containers?.[0]?.value, bC = B.layout?.containers?.[0]?.value;
   if (rC && bC) add("layout", "container width", `${rC}px`, `${bC}px`, rel(rC, bC) <= 0.06, "within 6%");
   const rE = R.layout?.edges?.[0]?.value, bE = B.layout?.edges?.[0]?.value;
@@ -79,6 +101,16 @@ export function compareWidth(ref, build, { colors = false } = {}) {
   const rG = R.layout?.grids?.[0]?.value, bG = (B.layout?.grids || []).map((g) => g.value);
   if (rG) add("layout", "grid", rG, bG.includes(rG) ? rG : bG[0] || "none", bG.includes(rG), "same column count", { absentB: !bG.length });
   if ((R.media && B.media) || pR || pB) add("layout", "first-screen picture cover", R.media?.firstScreenCover, B.media?.firstScreenCover, Math.abs(R.media?.firstScreenCover - B.media?.firstScreenCover) <= 0.15, "within 0.15", { render: true });
+
+  // Composition: density and texture. Without these a page can copy every token of a reference and still read as a
+  // template: three times the words per screen, most of them in small monospace labels.
+  const tR = R.text, tB = B.text;
+  if (tR && tB) {
+    add("composition", "page length", `${tR.screens} screens`, `${tB.screens} screens`, rel(tR.screens || 1, tB.screens || 1) <= 0.35, "within 35%", { render: true });
+    add("composition", "words per screen", tR.wordsPerScreen, tB.wordsPerScreen, rel(tR.wordsPerScreen || 1, tB.wordsPerScreen || 1) <= 0.4, "within 40%", { render: true });
+    add("composition", "monospace share of text", `${Math.round(tR.monoShare * 100)}%`, `${Math.round(tB.monoShare * 100)}%`, Math.abs(tR.monoShare - tB.monoShare) <= 0.15, "within 15 points");
+    add("composition", "text under 13px", `${Math.round(tR.smallShare * 100)}%`, `${Math.round(tB.smallShare * 100)}%`, Math.abs(tR.smallShare - tB.smallShare) <= 0.15, "within 15 points");
+  }
 
   const rT = (R.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
   const bT = (B.motion?.transitions || []).map((t) => parseTransition(t.value)).filter(Boolean);
@@ -110,7 +142,13 @@ export function compareInspections(ref, build, opts = {}) {
   for (const w of Object.keys(ref.widths || {})) if (build.widths?.[w]) widths[w] = compareWidth(ref.widths[w], build.widths[w], opts);
   const scores = Object.values(widths).map((x) => x.score);
   const engines = { reference: ref.engine ?? null, build: build.engine ?? null };
-  return { score: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0, engines, widths };
+  const note = "A fidelity score measures how closely the numbers match the reference. It is not a quality score: put the two renders side by side and look, and have someone who did not build it critique it.";
+  // Every declared stand-in, with the roles and widths it was applied to: a substituted family is not an exact match.
+  const substitutions = (opts.fonts || []).map((p) => {
+    const hits = Object.entries(widths).flatMap(([w, x]) => x.checks.filter((c) => c.substitution && fontKey(c.substitution.reference) === fontKey(p.reference) && fontKey(c.substitution.build) === fontKey(p.build)).map((c) => ({ w: Number(w), role: c.what.replace(/ family$/, "") })));
+    return { reference: p.reference, build: p.build, roles: [...new Set(hits.map((h) => h.role))], widths: [...new Set(hits.map((h) => h.w))], applied: hits.length > 0 };
+  });
+  return { score: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0, engines, widths, substitutions, note };
 }
 
 export const MATCH_THRESHOLD = 80;

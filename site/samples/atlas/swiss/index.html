@@ -238,6 +238,124 @@
     footer .f1, footer .f2, footer .f3, footer .f4 { grid-column: 1 / -1; }
   }
 </style>
+<script type="application/json" id="xray-spec">
+{
+ "name": "Halle 9, Concrete Living",
+ "bodySel": ".lede p",
+ "brief": "An exhibition site for a museum of architecture: tickets, programme and the estates on show.",
+ "grid": [
+  {
+   "min": 0,
+   "cols": 4,
+   "margin": 20,
+   "gutter": 12
+  },
+  {
+   "min": 1000,
+   "cols": 12,
+   "margin": 40,
+   "gutter": 20
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "sel": "h1 .t1",
+   "say": "One grotesk in three weights. The title is set at 16 times the 17px body, in the bold.",
+   "check": {
+    "ratio-to-body": 16,
+    "font-weight": "700"
+   },
+   "min": 1000,
+   "refs": [
+    "Müller-Brockmann, Grid Systems"
+   ]
+  },
+  {
+   "id": "D2",
+   "sel": ".meta.m3",
+   "say": "Every line of the meta row starts on a column line (1, 4, 7, 10), never on a centre.",
+   "check": {
+    "on-grid": "column 7"
+   },
+   "min": 1000,
+   "refs": [
+    "S AM Basel",
+    "Museum für Gestaltung Zürich"
+   ]
+  },
+  {
+   "id": "D3",
+   "sel": ".photo",
+   "say": "The photograph is the one break: it leaves the grid and runs off the right edge.",
+   "check": {
+    "bleed-right": "yes"
+   },
+   "min": 1000,
+   "refs": [
+    "IKEA Museum (counter-example)"
+   ]
+  },
+  {
+   "id": "D4",
+   "sel": ".hero .btn",
+   "say": "One red, used for one thing: the ticket.",
+   "check": {
+    "background-color": "#d8261c"
+   },
+   "refs": [
+    "S AM Basel"
+   ]
+  },
+  {
+   "id": "D5",
+   "sel": ".facts dd",
+   "say": "Counts, dates and prices in tabular figures.",
+   "check": {
+    "font-variant-numeric": "tabular-nums"
+   },
+   "refs": [
+    "S AM Basel"
+   ]
+  },
+  {
+   "id": "D6",
+   "sel": ".lede p",
+   "say": "Running text at 17 on 25.5, flush left.",
+   "check": {
+    "font-size": "17px",
+    "line-height": "25.5px",
+    "text-align": "left"
+   },
+   "refs": [
+    "Museum für Gestaltung Zürich"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "name": "S AM Swiss Architecture Museum",
+   "url": "https://www.sam-basel.org",
+   "took": "nav on the page columns, hours and prices as tables, one signal red"
+  },
+  {
+   "name": "Museum für Gestaltung Zürich",
+   "url": "https://museum-gestaltung.ch",
+   "took": "one rule under the header, dates as small grotesk lines"
+  },
+  {
+   "name": "IKEA Museum hero, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/9106b15a-0086-4cfc-a085-66d514b20408",
+   "took": "counter-example: a title centred over a full-bleed photo"
+  },
+  {
+   "name": "Josef Müller-Brockmann, Grid Systems in Graphic Design",
+   "url": "https://en.wikipedia.org/wiki/Josef_M%C3%BCller-Brockmann",
+   "took": "flush left, one family, black and white plus one colour"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -390,5 +508,6 @@
   </div>
 </footer>
 
+<script src="../../../assets/xray/xray.js" defer></script>
 </body>
 </html>

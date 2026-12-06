@@ -288,6 +288,133 @@
     .cols { padding-top: 40px; }
   }
 </style>
+<script type="application/json" id="xray-spec">
+{
+ "name": "Tideline, The River That Moved Its Town",
+ "brief": "The opening spread of a long magazine feature on the web.",
+ "grid": [
+  {
+   "min": 0,
+   "cols": 4,
+   "margin": 20,
+   "gutter": 16
+  },
+  {
+   "min": 1000,
+   "cols": 12,
+   "margin": 64,
+   "gutter": 24
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "sel": "h1 .on-photo",
+   "say": "The headline is split across the photograph’s edge: the first line in paper on the photo, the second in ink on the page.",
+   "check": {
+    "color": "#f7f3ec"
+   },
+   "refs": [
+    "The New Yorker, feature opener"
+   ]
+  },
+  {
+   "id": "D2",
+   "sel": "h1 > span:nth-child(2)",
+   "say": "Hierarchy from size and italics, not boxes: the headline is more than 7 times the body.",
+   "check": {
+    "ratio-to-body": 7.5,
+    "color": "#1d1a16"
+   },
+   "min": 1000,
+   "refs": [
+    "Kinfolk, Studio Visit"
+   ]
+  },
+  {
+   "id": "D3",
+   "sel": ".deck",
+   "say": "The deck is the headline’s serif in italic, not a sans subtitle.",
+   "check": {
+    "font-family": "Newsreader",
+    "font-style": "italic"
+   },
+   "refs": [
+    "Kinfolk, Studio Visit"
+   ]
+  },
+  {
+   "id": "D4",
+   "sel": ".kicker",
+   "say": "The one accent colour lives in the kicker and the drop cap only.",
+   "check": {
+    "color": "#7b5a2f"
+   },
+   "refs": [
+    "The New Yorker, section index"
+   ]
+  },
+  {
+   "id": "D5",
+   "sel": ".body-col",
+   "say": "The story starts on column 8, to the right of the standfirst.",
+   "check": {
+    "on-grid": "column 8"
+   },
+   "min": 1000,
+   "refs": [
+    "Kinfolk, Studio Visit"
+   ]
+  },
+  {
+   "id": "D6",
+   "sel": ".spread",
+   "say": "The second photograph runs the full width, edge to edge.",
+   "check": {
+    "bleed-left": "yes",
+    "bleed-right": "yes"
+   },
+   "refs": [
+    "The New Yorker, feature opener"
+   ]
+  },
+  {
+   "id": "D7",
+   "sel": ".dropcap",
+   "say": "Body at 19 on 29.5, with oldstyle figures.",
+   "check": {
+    "font-size": "19px",
+    "font-variant-numeric": "oldstyle-nums proportional-nums"
+   },
+   "refs": [
+    "Kinfolk, Studio Visit"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "name": "The New Yorker, feature opener, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/7b8ee3c6-6b9d-4058-a654-295734f0233a",
+   "took": "one aerial carries the opener; type over the image stays short"
+  },
+  {
+   "name": "Kinfolk, Studio Visit, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/1557474b-af5b-48e0-b8d3-541af616713b",
+   "took": "hierarchy from size and italics; tiny folio"
+  },
+  {
+   "name": "The New Yorker, section index, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/29df74de-a58b-43c5-aec5-3367dfb88e47",
+   "took": "the accent only in the kicker"
+  },
+  {
+   "name": "IKEA article header, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/53a34728-f3c4-46e0-81b5-2daf235a5dc5",
+   "took": "counter-example: rounded image card over a blog-size sans headline"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -365,5 +492,6 @@
   <p class="pg">Tideline 14 &nbsp;·&nbsp; 34–41</p>
 </footer>
 
+<script src="../../../assets/xray/xray.js" defer></script>
 </body>
 </html>

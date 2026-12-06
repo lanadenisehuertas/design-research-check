@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model with hotspots</title>
+<!-- design-research-check library recipe: model-viewer-hotspots (MIT; model-viewer itself is Apache-2.0).
+     A real product model the buyer can turn, zoom and place in their room (AR on phones), with hotspots that
+     carry the spec: the 3D view is the spec sheet, not decoration. Best for furniture, hardware, footwear, bottles.
+     Needs the client's own .glb (Blender: File > Export > glTF 2.0, compressed; under 3 MB) and a poster render
+     of the same angle. The demo model is model-viewer's public sample; replace it. Copy the file, edit src,
+     poster, camera-orbit and the hotspots (data-position and data-normal come from model-viewer's editor at
+     modelviewer.dev/editor). Still state: the poster shows until the model loads, and stays without script. -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --ground: #e9edf0; --ink: #1a1a1a; --muted: #5e5b55; --accent: #24456b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+  .product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(100svh, 860px); }
+  model-viewer { width: 100%; height: 100%; min-height: 60svh; --poster-color: transparent; background: #dbe2e8; }
+  .copy { padding: clamp(24px, 5vw, 72px); align-self: center; }
+  .copy h1 { font: 500 clamp(2.2rem, 4.6vw, 4rem)/1 Georgia, serif; margin: 0 0 16px; }
+  .copy dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 24px 0; font-variant-numeric: tabular-nums; }
+  .copy dt { color: var(--muted); }
+  .copy dd { margin: 0; }
+  .hotspot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; padding: 0; }
+  .hotspot:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .hotspot > span { display: none; position: absolute; left: 34px; top: -4px; width: max-content; max-width: 220px; background: var(--ink); color: #fff; padding: 8px 10px; font: 400 14px/1.35 system-ui, sans-serif; text-align: left; }
+  .hotspot:hover > span, .hotspot:focus > span { display: block; }
+  .ar { position: absolute; bottom: 16px; left: 16px; background: var(--ink); color: #fff; border: 0; padding: 12px 18px; font: 600 15px/1 system-ui, sans-serif; }
+  @media (max-width: 760px) { .product { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="product">
+  <!-- CONFIG: src (the .glb), poster, alt, camera-orbit, rotation-per-second, and each hotspot's data-position,
+       data-normal and text. Everything else stays. -->
+  <model-viewer
+    src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+    poster="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 160 160%27%3E%3Cellipse cx=%2780%27 cy=%27146%27 rx=%2736%27 ry=%275%27 fill=%27%23000%27 opacity=%27.15%27/%3E%3Crect x=%2758%27 y=%2730%27 width=%2744%27 height=%27112%27 rx=%276%27 fill=%27%23b6c1cb%27/%3E%3C/svg%3E"
+    alt="The product, turnable 3D model"
+    camera-controls touch-action="pan-y"
+    auto-rotate auto-rotate-delay="4000" rotation-per-second="12deg"
+    interaction-prompt="none"
+    camera-orbit="30deg 75deg auto"
+    shadow-intensity="0.9" shadow-softness="0.8"
+    environment-image="neutral" exposure="1"
+    ar ar-modes="webxr scene-viewer quick-look">
+    <button class="hotspot" slot="hotspot-1" data-position="0 1.75 0.35" data-normal="0 0 1" aria-label="Spec 1: visor">1<span>Replace with a spec: gold-coated visor, 0.2 mm.</span></button>
+    <button class="hotspot" slot="hotspot-2" data-position="-0.45 1.1 0.2" data-normal="-1 0 0" aria-label="Spec 2: arm">2<span>Replace with a spec: 14 layers, 6 kg.</span></button>
+    <button class="ar" slot="ar-button">See it in your room</button>
+  </model-viewer>
+  <section class="copy">
+    <h1>Replace with the product's one true claim</h1>
+    <dl>
+      <dt>Height</dt><dd>1.82 m</dd>
+      <dt>Weight</dt><dd>127 kg</dd>
+      <dt>Layers</dt><dd>14</dd>
+    </dl>
+  </section>
+</main>
+<script>
+  // Reduced motion: stop the idle spin; the model can still be turned by hand.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector("model-viewer").removeAttribute("auto-rotate");
+</script>
+</body>
+</html>

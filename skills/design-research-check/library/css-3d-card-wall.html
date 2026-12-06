@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D card wall</title>
+<!-- design-research-check library recipe: css-3d-card-wall (MIT). No WebGL, no library.
+     A wall of the studio's real work pinned in 3D space: each piece sits at its own depth (translateZ) and angle, the
+     whole wall eases toward the pointer (lerped, never snapped), and each card lifts on hover or focus. Use for a
+     portfolio, agency, studio, gallery or launch page where the work is the hero. Copy the file. CONFIG: the colour
+     tokens, the PIECES list in the script (title, year, image, link) and the --z/--rot/--x/--y of each card; nothing
+     else. Still state: the wall as drawn, flat in the same arrangement, which is also what reduced motion and touch
+     devices get. Every card is a real link with a visible focus ring. -->
+<style>
+  :root { --ground: #0d0d10; --ink: #f4f1ea; --muted: #a6a39b; --accent: #ff4a1c; --card: #1a1a1f; --line: #2c2c33; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; overflow-x: hidden; }
+  .stage { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding: 0 clamp(16px, 5vw, 80px); }
+  .stage h1 { font: 800 clamp(2.8rem, 7vw, 6.4rem)/.92 system-ui, sans-serif; letter-spacing: -.03em; margin: 0 0 20px; }
+  .stage h1 em { font-style: normal; color: var(--accent); }
+  .stage p { color: var(--muted); max-width: 32ch; margin: 0; }
+  .wall { position: relative; height: min(78svh, 760px); perspective: 1600px; }
+  .wall-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: auto; }
+  .piece { position: absolute; left: var(--x); top: var(--y); width: var(--w, 46%); margin: 0; background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); transform: translateZ(var(--z, 0px)) rotate(var(--rot, 0deg)); transition: transform 320ms cubic-bezier(.23,1,.32,1), box-shadow 320ms cubic-bezier(.23,1,.32,1); }
+  .piece a { display: block; color: inherit; text-decoration: none; }
+  .piece img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
+  .piece figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; font: 500 13px/1.3 ui-monospace, monospace; }
+  .piece:hover, .piece:focus-within { transform: translateZ(calc(var(--z, 0px) + 60px)) rotate(0deg); box-shadow: 0 50px 80px -24px rgba(0,0,0,.8); }
+  .piece a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 32px; }
+    .wall { height: auto; perspective: none; display: grid; gap: 16px; }
+    .wall-in { position: static; transform: none; display: grid; gap: 16px; }
+    .piece { position: static; width: 100%; transform: none; }
+  }
+  /* CONFIG: pointer tilt and depth only run where there is a fine pointer and motion is allowed. */
+  @media (prefers-reduced-motion: reduce) {
+    .wall-in { transform: none !important; }
+    .piece { transition: none; }
+    .piece:hover, .piece:focus-within { transform: translateZ(var(--z, 0px)) rotate(var(--rot, 0deg)); }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div>
+    <h1>Work you can <em>walk around.</em></h1>
+    <p>Four projects, each shown as an object at its own depth. Move the pointer; open one.</p>
+  </div>
+  <div class="wall" id="wall">
+    <div class="wall-in" id="wallIn"></div>
+  </div>
+</main>
+<script>
+  // CONFIG: the work. image = a real render or screenshot (replace the placeholder), link = the case study.
+  const ph = (t, c) => "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720"><rect width="960" height="720" fill="#1a1a1f"/><text x="48" y="660" fill="' + c + '" font-family="sans-serif" font-size="64" font-weight="700">' + t + "</text></svg>");
+  const PIECES = [
+    { title: "Project one", year: "2026", image: ph("Project one", "#f4f1ea"), link: "#one", x: "2%",  y: "4%",  w: "48%", z: 20,  rot: -4 },
+    { title: "Project two", year: "2025", image: ph("Project two", "#ff4a1c"), link: "#two", x: "46%", y: "14%", w: "50%", z: 70,  rot: 3 },
+    { title: "Project three", year: "2025", image: ph("Project three", "#f4f1ea"), link: "#three", x: "8%", y: "46%", w: "52%", z: 110, rot: -2 },
+    { title: "Project four", year: "2024", image: ph("Project four", "#ff4a1c"), link: "#four", x: "52%", y: "58%", w: "42%", z: 40,  rot: 5 }
+  ];
+  const root = document.getElementById("wallIn");
+  for (const p of PIECES) {
+    const f = document.createElement("figure");
+    f.className = "piece";
+    f.style.cssText = `--x:${p.x};--y:${p.y};--w:${p.w};--z:${p.z}px;--rot:${p.rot}deg`;
+    f.innerHTML = `<a href="${p.link}"><img src="${p.image}" alt="${p.title}, ${p.year}" loading="lazy"><figcaption><span>${p.title}</span><span>${p.year}</span></figcaption></a>`;
+    root.appendChild(f);
+  }
+  // Pointer tilt: lerped toward the target each frame, only while the pointer is over the page; stops when settled.
+  const fine = matchMedia("(pointer: fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine && !calm) {
+    const wall = document.getElementById("wall");
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const MAX = 9; // degrees
+    const tick = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      root.style.setProperty("--rx", cy.toFixed(2) + "deg");
+      root.style.setProperty("--ry", cx.toFixed(2) + "deg");
+      if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) raf = requestAnimationFrame(tick); else raf = 0;
+    };
+    addEventListener("pointermove", (e) => {
+      const r = wall.getBoundingClientRect();
+      tx = ((e.clientX - (r.left + r.width / 2)) / innerWidth) * 2 * MAX;
+      ty = -((e.clientY - (r.top + r.height / 2)) / innerHeight) * 2 * MAX;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

@@ -57,9 +57,9 @@ step, and the gate already warns when every proposal shares a primary font.
 
 The finish a designer adds without being asked (the hairline under the nav, the way a price sits beside a button, the
 hover on a product tile, the pace of a reveal) is copied from the anchor and its relatives, measured, not invented.
-Real sites are quieter than an agent's idea of "designed": small type, few devices, one strong picture per screen.
+Match the anchor's energy. A quiet anchor sets small type, few devices and one strong picture per screen; an expressive anchor (a 3D portfolio, an avant-garde or illustrated site) earns its scale, depth and drawn images. Measure which one you have; do not default to quiet.
 
-These read as AI-made in a sample of agent proposals, and a page that uses any of them needs a reason in the card:
+These read as AI-made in a sample of agent proposals, and a page that uses any of them needs a reason in the card (the illustrative and collage genres in `styles.md` make drawn and cut-paper images their structure, and carry the reason):
 - rubber stamps, badges with text on a circle path, perforated or torn ticket edges, rotated stickers;
 - giant numerals (01, 02, 03) as section decoration; outline type for "the quiet word" in a stack;
 - every picture in a circle or an arch; cartoon or cut-paper drawings standing in for the product;

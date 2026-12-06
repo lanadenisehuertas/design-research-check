@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hinge · A desk lamp with two joints and nothing to tighten</title>
+<meta name="description" content="A design sample: the product page of Hinge, a desk lamp. Built by design-research-check to the measurements of a live product site.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,50&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --mist: #eceef0;
+    --grey: #b4b8bd;
+    --ink: #17191b;
+    --ink-2: #565a5f;
+    --line: #d7dadd;
+    --orange: #e0601b;
+    --orange-deep: #b84a0d;
+    --night: #141517;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Figtree", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  button { color: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 var(--sans); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font: 500 64px/1.03 var(--serif); font-variation-settings: "SOFT" 50; letter-spacing: -.01em; }
+  h3 { font: 500 22px/1.12 var(--serif); font-variation-settings: "SOFT" 50; }
+  :focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 3px; }
+  .wrap { width: min(100% - 80px, 1400px); margin-inline: auto; }
+  .measure { max-width: 34em; color: var(--ink-2); }
+
+  .strip { background: var(--ink); color: #ffffff; text-align: center; font: 600 14px/1 var(--sans); letter-spacing: .04em; padding: 13px 16px; }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+  .top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 96px; }
+  .logo { font: 600 34px/1 var(--serif); color: var(--orange-deep); text-decoration: none; letter-spacing: -.02em; }
+  .top nav { display: flex; gap: 30px; font-size: 18px; line-height: 1.8; }
+  .top nav a, .tools a { text-decoration: none; transition: color 180ms ease; }
+  .top nav a:hover, .tools a:hover { color: var(--orange-deep); }
+  .tools { justify-self: end; display: flex; gap: 22px; font-size: 18px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--orange-deep); color: #ffffff; font: 600 17px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background-color 180ms ease, transform 180ms ease; }
+  .btn:hover { background: #9c3e09; }
+  .btn:active { transform: scale(.98); }
+  .link { font-weight: 600; font-size: 17px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  /* Hero: the product, big, on its own grey. */
+  .hero { position: relative; height: min(860px, calc(100vh - 136px)); min-height: 680px; background: linear-gradient(180deg, #9ea3a8 0%, #b3b7bb 55%, #c8cbcf 100%); overflow: hidden; }
+  .hero img { position: absolute; left: max(0px, calc(50% - 760px)); bottom: 0; height: 108%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 99%); mask-image: linear-gradient(90deg, #000 72%, transparent 99%); }
+  .hero .wrap { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+  .hero__text { grid-column: 8 / span 5; }
+  .hero__kicker { font: 600 15px/1.3 var(--sans); letter-spacing: .073em; text-transform: uppercase; margin-bottom: 22px; }
+  .hero h1 { margin-bottom: 22px; }
+  .hero p { margin-bottom: 30px; color: #24272a; }
+  .hero .row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+  .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .js .hero img { animation: in-lamp 1400ms cubic-bezier(.2, 0, 0, 1) both; }
+  .js .hero__text { animation: in-text 900ms 200ms cubic-bezier(.2, 0, 0, 1) both; }
+  @keyframes in-lamp { from { transform: scale(1.05) translateY(12px); } }
+  @keyframes in-text { from { transform: translateY(18px); opacity: 0; } }
+
+  .say { margin: 136px 0; }
+  .say p { font: 400 40px/1.25 var(--serif); font-variation-settings: "SOFT" 50; max-width: 26em; letter-spacing: -.005em; }
+  .say p span { color: var(--ink-2); }
+
+  /* Set it once: the diagram you can move. */
+  .set { background: var(--mist); padding: 120px 0; }
+  .set .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: center; }
+  .set__text { grid-column: 1 / span 4; }
+  .set__text h2 { margin-bottom: 22px; }
+  .set__fig { grid-column: 6 / span 7; background: var(--paper); border-radius: 50px; padding: 36px 40px 30px; box-shadow: 0 4px 8px rgba(0, 0, 0, .06); }
+  .set svg { display: block; width: 100%; height: auto; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; margin-top: 18px; }
+  .controls label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+  .controls output { font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--orange-deep); height: 28px; }
+  .readout { display: flex; gap: 40px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .readout div { font-size: 15px; color: var(--ink-2); }
+  .readout b { display: block; font: 500 36px/1.1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+
+  /* The light */
+  .light { background: var(--night); color: #e9e9e6; padding: 120px 0; }
+  .light .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: center; }
+  .light__pic { grid-column: 1 / span 6; position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: url(img/lamp.webp) 70% 11% / 260% no-repeat; }
+  .light__pic::after { content: ""; position: absolute; inset: 0; background: var(--tint, #ffd9a8); mix-blend-mode: multiply; opacity: .55; transition: background-color 180ms ease; }
+  .light__text { grid-column: 8 / span 5; }
+  .light h2 { color: #ffffff; margin-bottom: 22px; }
+  .light .measure { color: #b9bab6; }
+  .temp { margin-top: 30px; }
+  .temp label { display: grid; gap: 8px; font-size: 15px; font-weight: 600; color: #ffffff; }
+  .temp output { font: 500 36px/1.1 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+  .temp small { display: block; margin-top: 6px; font-size: 15px; color: #b9bab6; min-height: 1.5em; }
+  .temp input { accent-color: #f39a5c; }
+  .scale { display: flex; justify-content: space-between; font-size: 13px; color: #8f908c; font-variant-numeric: tabular-nums; }
+
+  /* Details: three crops of the same lamp. */
+  .details { margin: 120px 0; }
+  .details h2 { max-width: 14em; margin-bottom: 56px; }
+  .crops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .crop { aspect-ratio: 4 / 5; border-radius: 8px; background-image: url(img/lamp.webp); background-size: 300%; background-color: var(--grey); transition: background-size 600ms cubic-bezier(.2, 0, 0, 1); }
+  .crop:hover { background-size: 330%; }
+  .crop--joint { background-position: 30% 6%; }
+  .crop--shade { background-position: 72% 12%; }
+  .crop--switch { background-position: 32% 92%; }
+  .crops h3 { margin: 22px 0 8px; }
+  .crops p { color: var(--ink-2); font-size: 17px; }
+
+  /* Specs */
+  .specs { margin: 0 0 120px; }
+  .specs .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; }
+  .specs h2 { grid-column: 1 / span 4; }
+  .specs dl { grid-column: 6 / span 7; margin: 0; border-top: 1px solid var(--ink); }
+  .specs dl div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .specs dt { color: var(--ink-2); }
+  .specs dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  /* Questions */
+  .faq { background: var(--mist); padding: 120px 0; }
+  .faq .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; }
+  .faq h2 { grid-column: 1 / span 4; }
+  .faq .list { grid-column: 6 / span 7; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; cursor: pointer; list-style: none; font: 500 22px/1.12 var(--serif); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--sans); font-weight: 400; transition: transform 180ms ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 22px; color: var(--ink-2); max-width: 40em; }
+
+  /* Buy */
+  .buy { margin: 120px 0; }
+  .buy .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: center; }
+  .buy__pic { grid-column: 1 / span 6; aspect-ratio: 1; border-radius: 50px; background: url(img/lamp.webp) 30% 60% / 125% no-repeat var(--grey); }
+  .buy__text { grid-column: 8 / span 5; }
+  .buy__text h2 { margin-bottom: 18px; }
+  .buy ul { list-style: none; margin: 26px 0 30px; padding: 0; border-top: 1px solid var(--line); }
+  .buy li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .buy li span:last-child { color: var(--ink-2); text-align: right; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--ink); border-radius: 999px; height: 56px; }
+  .qty button { width: 48px; height: 100%; border: 0; background: none; font-size: 22px; cursor: pointer; border-radius: 999px; }
+  .qty output { min-width: 28px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .buy .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .added { margin-top: 14px; font-size: 15px; color: var(--ink-2); min-height: 1.5em; }
+
+  .foot { background: var(--ink); color: #c9cbcd; padding: 72px 0 48px; font-size: 15px; }
+  .foot .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; }
+  .foot .logo { grid-column: 1 / span 3; color: #f08a4c; }
+  .foot .col { grid-column: span 3; line-height: 1.8; }
+  .foot .note { grid-column: 1 / -1; margin-top: 48px; padding-top: 20px; border-top: 1px solid #33363a; color: #9a9da1; }
+
+  @media (max-width: 1000px) {
+    h1, h2 { font-size: 44px; }
+    .top nav { display: none; }
+    .top .wrap { grid-template-columns: 1fr auto; height: 72px; }
+    .hero { height: auto; min-height: 0; padding: 0 0 48px; }
+    .hero img { position: relative; left: auto; height: auto; width: 100%; max-width: 100%; }
+    .hero .wrap { display: block; }
+    .hero__text { padding-top: 32px; }
+    .say { margin: 88px 0; }
+    .say p { font-size: 28px; }
+    .set, .light, .faq { padding: 88px 0; }
+    .details, .buy { margin: 88px 0; }
+    .specs { margin-bottom: 88px; }
+    .set__text, .set__fig, .light__pic, .light__text, .specs h2, .specs dl, .faq h2, .faq .list, .buy__pic, .buy__text { grid-column: 1 / -1; }
+    .set__fig { padding: 24px 20px; border-radius: 28px; }
+    .controls { grid-template-columns: 1fr; }
+    .crops { grid-template-columns: 1fr; }
+    .crop { aspect-ratio: 3 / 2; }
+    .foot .col, .foot .logo { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: min(100% - 40px, 1400px); }
+    h1, h2 { font-size: 38px; }
+    .readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .readout div { font-size: 13px; }
+    .readout b, .temp output { font-size: 26px; white-space: nowrap; }
+    .specs dl div { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="strip">Free delivery in the UK and EU · 60 nights to try it at home</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./">hinge</a>
+    <nav aria-label="Main"><a href="#set">How it moves</a><a href="#light">The light</a><a href="#specs">Specs</a><a href="#faq">Questions</a></nav>
+    <div class="tools"><a href="#faq">Help</a><a href="#buy" data-cart>Bag (0)</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <img src="img/lamp.webp" width="2400" height="2400" alt="An orange desk lamp with two black joints and a round shade, lit, on a dark plinth against a grey wall" fetchpriority="high">
+    <div class="wrap">
+      <div class="hero__text">
+        <p class="hero__kicker">Hinge desk lamp</p>
+        <h1 id="h1">Two joints, nothing to tighten</h1>
+        <p>Move the arm and it stays where you leave it. A ring of light in the shade throws an even circle on the desk with no bright spot in the middle.</p>
+        <div class="row"><a class="btn" href="#buy">Buy Hinge, <span class="price">£189</span></a><a class="link" href="#set">See how it moves</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="say" aria-label="Why it exists">
+    <div class="wrap"><p>Most desk lamps hold their angle with springs or a knob you have to loosen. <span>Hinge uses two friction joints, set at the factory to hold the shade's weight and no more, so one hand moves it and it doesn't drift.</span></p></div>
+  </section>
+
+  <section class="set" id="set" aria-labelledby="set-h">
+    <div class="wrap">
+      <div class="set__text">
+        <h2 id="set-h">Set it once</h2>
+        <p class="measure">Move the two arms and watch where the light lands. The lower arm sets the reach, the upper arm sets the height; the shade stays level on its own.</p>
+      </div>
+      <figure class="set__fig" aria-labelledby="set-cap">
+        <svg viewBox="0 0 640 380" role="img" aria-labelledby="set-cap" data-svg>
+          <defs>
+            <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd49a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd49a" stop-opacity=".15"/></linearGradient>
+          </defs>
+          <line x1="20" y1="340" x2="620" y2="340" stroke="#17191b" stroke-width="2"/>
+          <polygon data-cone fill="url(#cone)"/>
+          <ellipse data-pool fill="#ffc27a" opacity=".55"/>
+          <g stroke="#e0601b" stroke-width="12" stroke-linecap="round" fill="none">
+            <line data-post/>
+            <line data-low/>
+            <line data-up/>
+          </g>
+          <path d="M70 340a50 14 0 0 1 100 0z" fill="#e0601b"/>
+          <circle data-j1 r="11" fill="#17191b"/>
+          <circle data-j2 r="11" fill="#17191b"/>
+          <path data-shade fill="#e0601b"/>
+          <g font-family="Figtree, sans-serif" font-size="13" fill="#565a5f">
+            <line data-reach-line stroke="#565a5f" stroke-dasharray="3 4"/>
+            <text data-reach-label></text>
+          </g>
+        </svg>
+        <figcaption id="set-cap" class="controls">
+          <label>Lower arm <output data-o1>35°</output><input type="range" min="5" max="60" value="35" data-a1 aria-label="Lower arm angle from upright"></label>
+          <label>Upper arm <output data-o2>70°</output><input type="range" min="40" max="115" value="70" data-a2 aria-label="Upper arm angle from upright"></label>
+        </figcaption>
+        <div class="readout" aria-live="polite">
+          <div><b data-reach>52 cm</b>reach from the base</div>
+          <div><b data-height>38 cm</b>shade above the desk</div>
+          <div><b data-pool-d>53 cm</b>circle of light</div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="light" id="light" aria-labelledby="light-h">
+    <div class="wrap">
+      <div class="light__pic" role="img" aria-label="The lit shade, close up, tinted to the chosen colour of light" data-tintpic></div>
+      <div class="light__text">
+        <h2 id="light-h">Warm at night, cool at noon</h2>
+        <p class="measure">Slide your thumb along the base to change the colour of the light, from a 2,700 K evening glow to 5,000 K for close work. It remembers where you left it.</p>
+        <div class="temp">
+          <label>Colour of the light <output data-k>2,700 K</output><input type="range" min="2700" max="5000" step="100" value="2700" data-temp aria-describedby="temp-note"></label>
+          <div class="scale" aria-hidden="true"><span>2,700 K</span><span>3,500 K</span><span>5,000 K</span></div>
+          <small id="temp-note" data-note>Candle-warm, for reading late</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="details" aria-labelledby="det-h">
+    <div class="wrap">
+      <h2 id="det-h">Three parts that do the work</h2>
+      <div class="crops">
+        <article><div class="crop crop--joint" role="img" aria-label="Close up of the upper joint: a black cap on the orange arm"></div><h3>The joints</h3><p>Steel on brass, with a felt washer. Set at the factory, checked at 10,000 moves.</p></article>
+        <article><div class="crop crop--shade" role="img" aria-label="Close up of the shade: a ring of light inside an orange dome"></div><h3>The shade</h3><p>A ring of 48 LEDs behind a frosted lens, so the light has no hot spot and no glare at eye level.</p></article>
+        <article><div class="crop crop--switch" role="img" aria-label="Close up of the base with its small white slider switch"></div><h3>The base</h3><p>2.1 kg of cast iron, so the arm can reach 60 cm without tipping. The slider is the only control.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs" id="specs" aria-labelledby="specs-h">
+    <div class="wrap">
+      <h2 id="specs-h">Specs</h2>
+      <dl>
+        <div><dt>Reach</dt><dd>Up to 60 cm from the centre of the base</dd></div>
+        <div><dt>Height</dt><dd>18 to 72 cm, shade to desk</dd></div>
+        <div><dt>Light</dt><dd>650 lumens, 2,700 to 5,000 K, CRI 95</dd></div>
+        <div><dt>Power</dt><dd>9 W, USB-C, 2 m braided cable with plug</dd></div>
+        <div><dt>Weight</dt><dd>3.4 kg, of which the base is 2.1 kg</dd></div>
+        <div><dt>Materials</dt><dd>Powder-coated aluminium, cast iron, brass</dd></div>
+        <div><dt>Guarantee</dt><dd>5 years; joints and LEDs replaceable by post</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <div class="list">
+        <details open><summary>Will the joints loosen over time?</summary><p>They wear in, not out: the felt washers settle in the first weeks. If a joint ever drifts, we post you a new one and a key; it takes two minutes to swap.</p></details>
+        <details><summary>Can I clamp it to the desk instead?</summary><p>Yes. A desk clamp replaces the base and costs £35. It holds desks from 12 to 50 mm thick.</p></details>
+        <details><summary>Is the light good for long work?</summary><p>The LEDs don't flicker at any brightness, and the colour rendering index is 95, so paper, skin and paint look the colour they are.</p></details>
+        <details><summary>What if it doesn't suit my desk?</summary><p>Send it back within 60 nights for a full refund. We collect it, in the box or not.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="buy" id="buy" aria-labelledby="buy-h">
+    <div class="wrap">
+      <div class="buy__pic" role="img" aria-label="The lamp's base and lower arm on the dark plinth"></div>
+      <div class="buy__text">
+        <h2 id="buy-h">Hinge, in orange</h2>
+        <p class="measure">One colour for now: the orange it was drawn in.</p>
+        <ul>
+          <li><span>Price</span><span class="price">£189</span></li>
+          <li><span>Delivery</span><span>Free, in 2 to 4 working days</span></li>
+          <li><span>Trial</span><span>60 nights, collected free if it goes back</span></li>
+        </ul>
+        <div class="row">
+          <div class="qty" role="group" aria-label="Quantity"><button type="button" data-minus aria-label="One fewer">−</button><output data-qty>1</output><button type="button" data-plus aria-label="One more">+</button></div>
+          <button class="btn" type="button" data-add>Add to bag, <span class="price" data-sum>£189</span></button>
+        </div>
+        <p class="added" role="status" aria-live="polite" data-added></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="logo">hinge</span>
+    <div class="col">Help and returns<br>Parts and repairs<br>Trade orders</div>
+    <div class="col">Studio, workshops<br>and stockists<br>Press</div>
+    <div class="col">hello@hinge.example<br>Mon to Fri, 9:00–17:00</div>
+    <p class="note">A design sample made by design-research-check, built to the measured type scale, spacing and motion of a live product site. Hinge and its specifications are invented. The lamp is a 3D render by Aashish Chandra on Unsplash; every picture on this page is a crop of that one image.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const svg = $("[data-svg]"), at = (sel) => svg.querySelector(sel), set = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+  const S = 4.6, base = { x: 120, y: 340 }, POST = 18, LOW = 40, UP = 38, HALF = 22 * Math.PI / 180;
+  const draw = () => {
+    const a1 = +$("[data-a1]").value, a2 = +$("[data-a2]").value, r = Math.PI / 180;
+    const j1 = { x: base.x, y: base.y - POST * S };
+    const j2 = { x: j1.x + Math.sin(a1 * r) * LOW * S, y: j1.y - Math.cos(a1 * r) * LOW * S };
+    const end = { x: j2.x + Math.sin(a2 * r) * UP * S, y: j2.y - Math.cos(a2 * r) * UP * S };
+    const sh = { x: end.x, y: end.y + 14 };
+    set(at("[data-post]"), { x1: base.x, y1: base.y - 8, x2: j1.x, y2: j1.y });
+    set(at("[data-low]"), { x1: j1.x, y1: j1.y, x2: j2.x, y2: j2.y });
+    set(at("[data-up]"), { x1: j2.x, y1: j2.y, x2: end.x, y2: end.y });
+    set(at("[data-j1]"), { cx: j1.x, cy: j1.y }); set(at("[data-j2]"), { cx: j2.x, cy: j2.y });
+    at("[data-shade]").setAttribute("d", `M${sh.x - 46} ${sh.y}a46 22 0 0 1 92 0z`);
+    const h = Math.max(0, base.y - sh.y), w = Math.tan(HALF) * h;
+    set(at("[data-cone]"), { points: `${sh.x - 40},${sh.y} ${sh.x + 40},${sh.y} ${sh.x + 40 + w},${base.y} ${sh.x - 40 - w},${base.y}` });
+    set(at("[data-pool]"), { cx: sh.x, cy: base.y, rx: 40 + w, ry: 6 });
+    set(at("[data-reach-line]"), { x1: base.x, y1: 362, x2: sh.x, y2: 362 });
+    const reach = Math.round((sh.x - base.x) / S), height = Math.round(h / S), pool = Math.round((80 + 2 * w) / S);
+    const lbl = at("[data-reach-label]"); lbl.textContent = `${reach} cm`; set(lbl, { x: (base.x + sh.x) / 2 - 16, y: 378 });
+    $("[data-o1]").textContent = `${a1}°`; $("[data-o2]").textContent = `${a2}°`;
+    $("[data-reach]").textContent = `${reach} cm`; $("[data-height]").textContent = `${height} cm`; $("[data-pool-d]").textContent = `${pool} cm`;
+  };
+  $("[data-a1]").addEventListener("input", draw); $("[data-a2]").addEventListener("input", draw); draw();
+
+  const tint = (k) => { const t = (k - 2700) / 2300; const mix = (a, b) => Math.round(a + (b - a) * t); return `rgb(${mix(255, 214)}, ${mix(205, 232)}, ${mix(150, 255)})`; };
+  const notes = [[3000, "Candle-warm, for reading late"], [3800, "Soft white, for the evening desk"], [4500, "Neutral, for most work"], [5001, "Daylight, for drawing and close work"]];
+  const temp = () => { const k = +$("[data-temp]").value; $("[data-k]").textContent = `${k.toLocaleString("en-GB")} K`; $("[data-tintpic]").style.setProperty("--tint", tint(k)); $("[data-note]").textContent = notes.find(([m]) => k < m)[1]; };
+  $("[data-temp]").addEventListener("input", temp); temp();
+
+  let q = 1, inBag = 0;
+  const qty = () => { $("[data-qty]").textContent = q; $("[data-sum]").textContent = `£${189 * q}`; };
+  $("[data-minus]").addEventListener("click", () => { q = Math.max(1, q - 1); qty(); });
+  $("[data-plus]").addEventListener("click", () => { q = Math.min(9, q + 1); qty(); });
+  $("[data-add]").addEventListener("click", () => { inBag += q; $("[data-cart]").textContent = `Bag (${inBag})`; $("[data-added]").textContent = `${q} Hinge lamp${q > 1 ? "s" : ""} added. Bag total £${189 * inBag}.`; });
+})();
+</script>
+<script type="application/json" id="xray-spec">
+{
+  "name": "Hinge, product page",
+  "bodySel": ".hero p",
+  "brief": "The product page of a desk lamp. A buyer sees the lamp, learns how it moves and what light it gives, checks the specs and buys.",
+  "grid": [
+    {
+      "min": 0,
+      "cols": 4,
+      "margin": 20,
+      "gutter": 16,
+      "label": "4 columns, 20px margin, 16px gutter"
+    },
+    {
+      "min": 601,
+      "cols": 12,
+      "margin": 40,
+      "max": 1400,
+      "gutter": 32,
+      "label": "12 columns over 1400px, 32px gutter"
+    }
+  ],
+  "anchor": {
+    "name": "Ember",
+    "url": "https://ember.com",
+    "what": "a product company's home page",
+    "score": 82,
+    "passed": 82,
+    "total": 100,
+    "stand": "Fraunces for Larken, Figtree for Euclid Circular A"
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "sel": "#h1",
+      "say": "A soft serif at 64px, line height 1.03, over a geometric sans at 18px: the anchor's pair, with Fraunces and Figtree standing in.",
+      "check": {
+        "font-size": "64px"
+      },
+      "min": 1001,
+      "refs": [
+        "Ember"
+      ]
+    },
+    {
+      "id": "D2",
+      "sel": ".hero .btn",
+      "say": "One orange, taken from the lamp, darkened until white text passes 4.5:1.",
+      "check": {
+        "background-color": "#b84a0d"
+      },
+      "refs": [
+        "Ember"
+      ]
+    },
+    {
+      "id": "D3",
+      "sel": ".set__fig",
+      "say": "The signature is a working diagram: move either arm and the reach, height and circle of light are recalculated.",
+      "check": {
+        "border-radius": "50px"
+      },
+      "refs": [
+        "Ember"
+      ]
+    },
+    {
+      "id": "D4",
+      "sel": ".crop",
+      "say": "One product, one image: every detail picture is a crop of the same render, so the lamp never changes between pictures.",
+      "show": [
+        "background-size"
+      ],
+      "refs": []
+    },
+    {
+      "id": "D5",
+      "sel": ".specs dd",
+      "say": "Specs as a ruled list in tabular figures; no icons, no cards.",
+      "check": {
+        "font-variant-numeric": "tabular-nums"
+      },
+      "refs": [
+        "Vitsœ"
+      ]
+    },
+    {
+      "id": "D6",
+      "sel": ".btn",
+      "say": "Buttons are 999px pills with a 180ms colour change, the anchor's timing.",
+      "check": {
+        "border-radius": "999px",
+        "transition-duration": "0.18s, 0.18s"
+      },
+      "refs": [
+        "Ember"
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "name": "Ember, home page (measured anchor)",
+      "url": "https://ember.com",
+      "took": "serif display over a geometric sans, the product full-bleed, orange pills, 180ms ease"
+    },
+    {
+      "name": "Vitsœ, home page (measured)",
+      "url": "https://www.vitsoe.com",
+      "took": "specs and reasons in plain lists, no decoration"
+    },
+    {
+      "name": "Teenage Engineering, home page (measured)",
+      "url": "https://teenage.engineering",
+      "took": "the object on a flat grey, lit like a packshot"
+    }
+  ],
+  "credits": "The lamp is a 3D render by Aashish Chandra on Unsplash; every picture on the page is a crop of it. The diagram is drawn in the page."
+}
+</script>
+<script src="../../assets/xray/xray.js" defer></script>
+</body>
+</html>
