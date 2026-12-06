@@ -2,6 +2,67 @@
 
 ## Unreleased
 
+- **Four new samples, each built to a measured live site** (run `20261207-0132-samples-regen`). The X-ray samples
+  are now Casa Graça (a hotel, built to The Hoxton, 88/100), Brine (a magazine issue page, built to Apartamento,
+  82/100), Hinge (a product page, built to Ember, 82/100) and Brightside (a solar co-op dashboard in three
+  states, built to Plausible, 70/100). For each, `inspect-ref` measured the anchor and `compare-ref` scored the
+  build, with licensed fonts replaced by declared stand-ins. Each has a working part made for its business: a live
+  booking total, a 3D cover that turns under the pointer, an arm diagram that recalculates the light, a chart that
+  redraws per measure. 0 critical and 0 major audit findings at 1440, 768 and 390. The X-ray read-out shows the anchor
+  and its score; the landing hero and README use the new pages. Photographs are Unsplash images credited on each page.
+- **Plugin fixes found by running every script.** Phone renders on the system-browser path no longer zoom out an
+  overflowing page, so overflow is reported. Audit summaries list each failing element, not one row per check. Text
+  over a photograph is no longer reported as white on white. Full-page screenshots scroll through first, so lazy and
+  scroll-revealed content is not blank. Dribbble's bot check is recorded as blocked. `inspect-ref` no longer hides a
+  fixed video hero as a popup, hides consent banners without clicking them, waits for the first screen to settle,
+  and stops with a message after `--timeout` (default 180 s). Colours such as `oklch()` are parsed into `#rrggbb`.
+  `compare-ref` adds `--font "<reference>=<build>"` for declared stand-in fonts and prints units on radii and gaps.
+
+- **Samples you can check, not only look at** (run `20261206-2308-samples-trust`). Designers do not trust AI output
+  on looks alone: in a published study, a quarter of the design reasons generative UI tools give are not in what they
+  built. So the landing's style atlas, a 3D deck of screenshots, is now a live X-ray. Four sample pages load in a
+  frame at 1440 or 390; turning on Grid, Type or Decisions makes the page measure itself, and the read-out lists each
+  decision with the value measured from the element it names (for example "on-grid column 7", "size vs body 16.1x",
+  "font-variant-numeric tabular-nums"), the type styles found, every colour pair with its contrast, and the
+  references each decision came from. Only the decisions' wording and the reference list are written by hand.
+  The same X-ray (`site/assets/xray/xray.js`) works on each sample opened on its own.
+- **A product-screen sample.** Quire's billing settings, built to seven shipped billing screens found on Mobbin
+  (Typeform, Grain, Mural, Attio, Teachable, Zapier, and Krea as a counter-example), in four states: a normal month,
+  one member over the seats, a declined card and a trial with no invoices. 0 critical and 0 major findings at 1440,
+  768 and 390.
+- **The audit no longer calls an in-app screen a flat first screen.** A page with a persistent side navigation, or
+  `<meta name="design-research-check:kind" content="app-screen">`, is judged as a tool, not as a hero.
+- The depth selector's thumb and time bar animate with `clip-path` instead of width and left.
+
+- **Landing page: the run, drawn** (run `20261206-2019-landing-scroll-story`). Warm paper, Instrument Sans, and one
+  story: a pinned two-column section where an isometric plane builds the five steps of a run as you scroll (the page,
+  the references, the measurement, three proposals, the checked build). Step buttons, arrow keys and a drag on the
+  drawing do the same without scrolling; reduced motion and no-script show the finished drawing. Hero of the plugin's
+  real renders at depth, drag-line before and after, a scroll-lit style atlas, a depth chooser and an install band.
+  The before and after now has a tab row for all three proposals (the old page could only show A), a one-time
+  line sweep, and an A, B, C autoplay that stops at the first touch. The before and after frame scrolls: scrolling
+  inside it moves the before page and the chosen proposal through their whole length together, with a position meter.
+  The story drawing leans toward the pointer and lifts the piece under it. The story settles on a step (proximity
+  scroll snap) and shows a step counter. The depth section sits on its own band: a sliding selector, a time bar on a
+  0 to 30 minute scale, reference dots that fill in a wave, and the proposal pages each depth renders. Hero cards stay
+  inside the first screen.
+  Measured against the old page: monospace share 36 % to 0 %, text under 13px 18 % to 0 %, body 15 to 18px, 0 critical
+  and 0 major findings at 1440, 768 and 390. Built to S08 (compare score 72); a dark alternative scored 84 against its
+  anchor and lost the blind critique.
+- **Fidelity now scores composition, not only tokens.** `compare-ref` adds page length, words per screen, monospace
+  share and small-text share, treats any radius of 500px or more as a pill, and says in its output that a fidelity
+  score is not a quality score (an earlier landing scored 98/100 against its reference and still read as a template).
+- **New page-texture checks in `check-type`:** `page-mono-heavy`, `page-small-text`, `page-too-many-sections`,
+  `page-stat-strip`, `page-edge-flush` (text touching the viewport edge) and `page-window-chrome` (fake traffic-light
+  window bars): the developer-tool template tells the old checks missed.
+- **`inspect-ref --ledger`** writes the ledger entry for a measured live site (or a blocked one), so live sites need
+  no hand-written ledger script.
+- **`check-system`** no longer reports a token used at lower opacity (`#12121229` in a shadow) as colour drift.
+- **New library recipe `scroll-story-diagram`** (CSS only): the pinned step-by-step isometric story, with CONFIG,
+  drag and keys, and a still state. `SKILL.md` step 7 requires a scroll story to build, not swap, with a `### Beats`
+  table in the spec; step 8 asks for a blind critique by a subagent. `references/3d-motion.md` gains a Scroll story
+  section.
+
 - **Landing page redesigned again** (dark product cinema, run `20261203-1813-landing-loud`): one near-black field, the
   Halden before and after in a framed window with the drag line as the first screen, two-tone sentence headlines,
   ruled ledger columns, FIG line drawings for the method, a genre cell grid, and an install window with Claude Code,
@@ -36,6 +97,14 @@
 - **Seven new scan tells** in `detect-slop.mjs`: `transition: all`, ease-in on UI, layout-property transitions,
   `scale(0)` entrances, standing `will-change`, `100vh` or `h-screen`, thin weights. All low severity.
 - ui-skills.com has no public submit form (sign-in, then a GitHub repo is indexed); nothing was uploaded.
+- **Smoke-test fixes.** The system-browser render at 390px used mobile emulation, which zoomed an overflowing page out to fit, so phone overflow was never reported and the shot came back wider than 390px; it now renders like Playwright (`mobile: false`, light colour scheme).
+- The audit summary listed one row per check, so three low-contrast texts printed as one (the first); it now lists one row per element.
+- Text placed over a sibling photo is no longer reported as white on white: the audit looks at what is painted under it and notes `text-over-picture` (minor) instead.
+- `screenshot.mjs` scrolls through the page once before a full-page capture, so lazy pictures and scroll-revealed blocks are painted, not blank (`scroll_through` in the JSON).
+- `capture-refs.mjs` records an AWS WAF or Cloudflare challenge sent only in headers (Dribbble answers 202 with an empty body) as blocked, not as "no og:image".
+- `inspect-ref.mjs`: cookie and consent banners are hidden with CSS and never clicked (`consentHidden`); a fixed hero layer is no longer hidden as a popup (the Vipp hero came out blank); the first screen is given time to settle; oklch() and other colours become plain `#rrggbb` (was `#000011e`); picture cover can no longer exceed 1; `--timeout` (default 180 s) stops a hung page with the step it was on; a new `--ledger` shard gets the run's id and ceiling, and cites the widest shot.
+- `compare-ref.mjs --font "<reference family>=<build family>"` (repeatable) declares a free stand-in for a licensed face; the check passes as "stand-in declared" and the pair is listed under `substitutions`. Radii and gaps print with units, and pills are checked once.
+- `validate-ledger.mjs` checks a shard in `RUN/refs/` against the run folder, so its images are found.
 
 ## 0.1.0-beta.6 (2026-12-01)
 

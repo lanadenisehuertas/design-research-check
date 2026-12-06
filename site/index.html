@@ -16,402 +16,337 @@
 <meta name="twitter:image" content="https://lanadenisehuertas.github.io/design-research-check/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f3f2ef">
 <link rel="canonical" href="https://lanadenisehuertas.github.io/design-research-check/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"design-research-check","url":"https://lanadenisehuertas.github.io/design-research-check/","description":"Free, open-source plugin for Claude Code, Codex and Cursor. Your coding agent researches real design references on Pinterest, Behance, Dribbble and Cosmos, renders directions, builds the one you pick and audits every render in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0-beta.6","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://lanadenisehuertas.github.io/design-research-check/share.jpg","author":{"@type":"Person","name":"Lana","url":"https://github.com/lanadenisehuertas"}},{"@type":"SoftwareSourceCode","name":"design-research-check","codeRepository":"https://github.com/lanadenisehuertas/design-research-check","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT"}]}</script>
 <script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Fragment+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="shell">
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#main">design-research-check</a>
-    <nav aria-label="Main"><ul><li><a href="#run">Run</a></li><li><a href="#method">Method</a></li><li><a href="#atlas">Atlas</a></li><li><a href="#time">Cost</a></li><li><a href="#install">Install</a></li></ul></nav>
-    <div class="top-meta"><span class="mono">v0.1.0-beta.6</span><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></div>
-  </header>
-</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="9" width="12" height="12" rx="3" fill="#121212"/><rect x="9" y="1" width="12" height="12" rx="3" fill="none" stroke="#121212" stroke-width="2"/><circle cx="15" cy="7" r="2.5" fill="#ff5b1f"/></svg>design-research-check</a>
+    <nav aria-label="Main"><ul><li><a href="#story">How it works</a></li><li><a href="#run">Before and after</a></li><li><a href="#atlas">Samples</a></li><li><a href="#depth">Cost</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></li></ul></nav>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</header>
 
 <main id="main">
-<div class="blk">
-  <!-- Hero: the line, and the run itself in a window -->
-  <section class="hero wrap" aria-labelledby="hero-h">
-    <h1 class="disp" id="hero-h">Design research for coding agents, <span class="m">done before the code.</span></h1>
-    <div class="hero-row">
-      <div class="hero-copy">
-        <div>
-          <p class="lead">A free plugin for <b>Claude Code, Codex and Cursor</b>. Before your agent designs a page, it opens real references and logs each one, renders two or three proposals, builds the one you pick and checks the render at 1440, 768 and 390.</p>
-          <p class="actions"><a class="btn" href="#install">Install the plugin</a><a href="https://github.com/lanadenisehuertas/design-research-check">Source on GitHub</a></p>
-          <p class="note mono">Free · MIT · runs inside your agent</p>
-        </div>
-        <dl class="spec">
-          <dt>Run</dt><dd>Halden, a made-up roaster</dd>
-          <dt>Sources</dt><dd>41 opened, 3 blocked, 0 forced</dd>
-          <dt>Before</dt><dd><span class="f">14</span> AI tells, <span class="f">2</span> critical</dd>
-          <dt>After</dt><dd>82, 82 and 80 out of 100</dd>
-        </dl>
-      </div>
 
-      <div class="stage-wrap">
-        <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <figure class="win compare" data-compare>
-          <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>halden / before ⟷ proposal-a</span><span>drag</span></div>
-          <div class="stage">
-            <img src="img/run/fold-a-1440.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 1100px) 94vw, 62vw" width="1440" height="760" alt="After, proposal A, the packshot: a light italic serif headline over a dark photograph of roasted beans, with a pale coffee bag on the right">
+  <!-- Hero: the line, among the pages a run produces -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="drift" aria-hidden="true">
+      <figure style="--x:5%;--y:10%;--w:200px;--z:30px;--r:-4deg;--lift:300px"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><figcaption>Casa Graça, 88/100</figcaption></figure>
+      <figure style="--x:7%;--y:62%;--w:210px;--z:0px;--r:3deg;--lift:420px"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""><figcaption>Proposal A, 82/100</figcaption></figure>
+      <figure style="--x:79%;--y:9%;--w:170px;--z:-40px;--r:5deg;--lift:220px"><img src="assets/samples/brine-720.webp" width="720" height="540" alt=""></figure>
+      <figure style="--x:72%;--y:63%;--w:200px;--z:30px;--r:-3deg;--lift:380px"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""><figcaption>Proposal B, 82/100</figcaption></figure>
+      <figure style="--x:83%;--y:39%;--w:150px;--z:60px;--r:-6deg;--lift:460px"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt=""></figure>
+      <figure style="--x:14%;--y:37%;--w:150px;--z:-80px;--r:3deg;--lift:200px"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt=""></figure>
+      <figure style="--x:22%;--y:4%;--w:130px;--z:-140px;--r:2deg;--lift:160px"><img src="assets/samples/casa-graca-tiles-720.webp" width="720" height="540" alt=""></figure>
+      <figure style="--x:67%;--y:4%;--w:130px;--z:-110px;--r:-2deg;--lift:180px"><img src="assets/samples/hinge-720.webp" width="720" height="540" alt=""></figure>
+      <figure style="--x:44%;--y:82%;--w:190px;--z:-40px;--r:2deg;--lift:260px"><img src="img/run/fold-c-720.webp" width="720" height="380" alt=""></figure>
+    </div>
+    <div class="hero-in">
+      <h1 id="hero-h">Design research for coding agents, done before the code.</h1>
+      <p class="lead">Before your agent designs a page, it opens real references, measures them, shows you directions and checks every render.</p>
+      <p class="actions"><a class="btn" href="#install">Install the plugin</a><a class="btn ghost" href="#story">See a run, step by step</a></p>
+      <p class="for">Free and MIT. For Claude Code, Codex and Cursor.</p>
+    </div>
+  </section>
+
+  <!-- Story: one run in five steps, a drawing that builds as you scroll -->
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="wrap sec-head">
+      <h2 class="h2" id="story-h">One run, in five steps. <span class="m">Scroll, pick a step, or drag the drawing to turn it.</span></h2>
+      <p>Every part of the drawing comes from one real run, on Halden, a made-up coffee roaster.</p>
+    </div>
+    <div class="track" style="--n:5" data-story>
+      <div class="pin wrap">
+        <ol class="steps" aria-label="Steps of a run">
+          <li class="step on"><button type="button" aria-pressed="true" data-step="0"><span class="num">1</span><span class="t">Read the page</span></button>
+            <div class="body"><div><p>It screenshots your page at three widths and scans the code for the defaults that make a page look AI-made.</p><span class="fact"><b>14</b> tells found, <b>2</b> critical</span></div></div></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="1"><span class="num">2</span><span class="t">Open real references</span></button>
+            <div class="body"><div><p>Pinterest, Behance, Dribbble, Cosmos and live sites. Each one is saved, looked at and logged with its link.</p><span class="fact">41 opened, 3 blocked, 0 forced</span></div></div></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="2"><span class="num">3</span><span class="t">Measure what works</span></button>
+            <div class="body"><div><p>A real browser measures the type scale, grid, spacing, radii and every animation of the sites it will build to.</p><span class="fact">Sizes, weights, gaps and timings, in pixels and milliseconds</span></div></div></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="3"><span class="num">4</span><span class="t">Show you directions</span></button>
+            <div class="body"><div><p>Two or three proposals, each built to one measured site and scored against it. You pick, or it recommends one.</p><span class="fact">A 82, B 82, C 80 out of 100</span></div></div></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="4"><span class="num">5</span><span class="t">Build it and check it</span></button>
+            <div class="body"><div><p>It builds the pick into your code and audits every render for contrast, overflow, labels, focus and touch targets.</p><span class="fact"><b>2</b> critical before, 0 after, at all three widths</span></div></div></li>
+        </ol>
+
+        <div class="stage" tabindex="0" role="group" aria-roledescription="drawing" aria-label="Drawing of the run. Arrow keys turn it.">
+          <div class="cam" aria-hidden="true">
+            <div class="world">
+              <div class="plane"></div>
+
+              <!-- 1: the page the agent made alone, and its tells -->
+              <div class="pc page before" data-s="-1" data-o="4.1"><img src="img/run/full-before-900.webp" width="900" height="824" alt=""></div>
+              <div class="pc pin-flag" data-s="0" data-d="0" data-o="2" style="left:170px;top:170px;--h:150px"><i class="stick"></i><i class="dot"></i><span class="bill"><span class="tag hot">Purple gradient</span></span></div>
+              <div class="pc pin-flag" data-s="0" data-d=".08" data-o="2" style="left:440px;top:250px;--h:30px"><i class="stick"></i><i class="dot"></i><span class="bill"><span class="tag hot">Stock headline</span></span></div>
+              <div class="pc pin-flag" data-s="0" data-d=".16" data-o="2" style="left:250px;top:300px;--h:170px"><i class="stick"></i><i class="dot"></i><span class="bill"><span class="tag hot">Pill button</span></span></div>
+              <div class="pc pin-flag" data-s="0" data-d=".24" data-o="2" style="left:170px;top:390px;--h:40px"><i class="stick"></i><i class="dot"></i><span class="bill"><span class="tag hot">Three equal cards</span></span></div>
+              <div class="pc pin-flag" data-s="0" data-d=".32" data-o="2" style="left:420px;top:400px;--h:110px"><i class="stick"></i><i class="dot"></i><span class="bill"><span class="tag hot">Emoji icons</span></span></div>
+
+              <!-- 2: references arrive from the sources -->
+              <div class="pc src" data-s="1" data-d="0" style="left:20px;top:22px;--dx:-160px;--dy:-120px"><svg viewBox="0 0 88 66"><rect x="0" y="0" width="40" height="66" rx="3" fill="#e8e6e1"/><rect x="46" y="0" width="42" height="30" rx="3" fill="#121212"/><rect x="46" y="36" width="42" height="30" rx="3" fill="#e8e6e1"/></svg><span class="bill" style="--h:22px"><span class="tag">Pinterest</span></span></div>
+              <div class="pc src" data-s="1" data-d=".08" style="left:150px;top:22px;--dx:0px;--dy:-200px"><svg viewBox="0 0 88 66"><rect x="0" y="0" width="88" height="40" rx="3" fill="#121212"/><rect x="0" y="46" width="50" height="6" rx="2" fill="#121212"/><rect x="0" y="56" width="34" height="6" rx="2" fill="#d9d6cf"/></svg><span class="bill" style="--h:22px"><span class="tag">Behance</span></span></div>
+              <div class="pc src" data-s="1" data-d=".16" style="left:280px;top:22px;--dx:60px;--dy:-200px"><svg viewBox="0 0 88 66"><rect x="0" y="0" width="88" height="66" rx="3" fill="#e8e6e1"/><circle cx="44" cy="30" r="18" fill="#ff5b1f"/><rect x="20" y="54" width="48" height="5" rx="2" fill="#121212"/></svg><span class="bill" style="--h:22px"><span class="tag">Dribbble</span></span></div>
+              <div class="pc src" data-s="1" data-d=".24" style="left:410px;top:22px;--dx:200px;--dy:-120px"><svg viewBox="0 0 88 66"><rect x="0" y="0" width="26" height="30" rx="3" fill="#121212"/><rect x="31" y="0" width="26" height="40" rx="3" fill="#d9d6cf"/><rect x="62" y="0" width="26" height="24" rx="3" fill="#e8e6e1"/><rect x="0" y="36" width="26" height="30" rx="3" fill="#e8e6e1"/><rect x="62" y="30" width="26" height="36" rx="3" fill="#121212"/></svg><span class="bill" style="--h:22px"><span class="tag">Cosmos</span></span></div>
+              <div class="pc src" data-s="1" data-d=".32" style="left:20px;top:170px;--dx:-220px;--dy:0px"><svg viewBox="0 0 88 66"><rect x="0" y="0" width="88" height="10" rx="2" fill="#121212"/><rect x="0" y="16" width="60" height="8" rx="2" fill="#121212"/><rect x="0" y="30" width="88" height="36" rx="3" fill="#e8e6e1"/></svg><span class="bill" style="--h:22px"><span class="tag">Live sites</span></span></div>
+              <div class="pc src blocked" data-s="1" data-d=".4" style="left:20px;top:310px;--dx:-220px;--dy:60px"><svg viewBox="0 0 88 66"><path d="M30 26h28v22H30z M36 26v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#8b8882" stroke-width="2.5"/></svg><span class="bill" style="--h:22px"><span class="tag">Blocked: logged, not forced</span></span></div>
+
+              <!-- 3: one reference is measured -->
+              <div class="pc measure" data-s="2" data-d="0" data-o="3" style="left:150px;top:20px">
+                <svg viewBox="0 0 150 120"><rect x="0" y="0" width="150" height="120" rx="8" fill="#fff" stroke="#121212" stroke-width="1.5"/><g stroke="#ff5b1f" stroke-width="1"><line x1="12" y1="8" x2="12" y2="112"/><line x1="44" y1="8" x2="44" y2="112"/><line x1="76" y1="8" x2="76" y2="112"/><line x1="108" y1="8" x2="108" y2="112"/><line x1="138" y1="8" x2="138" y2="112"/></g><g fill="#121212"><rect x="14" y="16" width="96" height="16" rx="2"/><rect x="14" y="40" width="70" height="10" rx="2"/><rect x="14" y="58" width="48" height="6" rx="2"/><rect x="14" y="72" width="110" height="4" rx="2" fill="#8b8882"/><rect x="14" y="80" width="100" height="4" rx="2" fill="#8b8882"/><rect x="14" y="94" width="40" height="12" rx="6"/></g></svg>
+                <span class="bill" style="--h:40px"><span class="tag dark">72 / 48 / 26 / 20 px · 400 ms</span></span>
+              </div>
+
+              <!-- 4: three proposals stack over the page -->
+              <div class="pc prop" data-s="3" data-d="0" data-o="4" style="left:150px;top:180px;--z:110px"><img src="img/run/fold-c-720.webp" width="720" height="380" alt=""><span class="bill" style="--h:0px"><span class="tag">C · 80</span></span></div>
+              <div class="pc prop" data-s="3" data-d=".12" data-o="4" style="left:165px;top:195px;--z:190px"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""><span class="bill" style="--h:0px"><span class="tag">B · 82</span></span></div>
+              <div class="pc prop" data-s="3" data-d=".24" data-o="4" style="left:180px;top:210px;--z:270px"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""><span class="bill" style="--h:0px"><span class="tag hot">A · 82, picked</span></span></div>
+
+              <!-- 5: the pick is built and every width is checked -->
+              <div class="pc page after" data-s="4" data-d="0"><img src="img/run/full-a-900.webp" width="900" height="824" alt=""></div>
+              <div class="pc check" data-s="4" data-d=".2" style="left:170px;top:470px"><span class="bill" style="--h:30px"><span class="tag dark">1440 · 0 critical</span></span></div>
+              <div class="pc check" data-s="4" data-d=".3" style="left:300px;top:470px"><span class="bill" style="--h:30px"><span class="tag dark">768 · 0 critical</span></span></div>
+              <div class="pc check" data-s="4" data-d=".4" style="left:430px;top:470px"><span class="bill" style="--h:30px"><span class="tag dark">390 · 0 critical</span></span></div>
+            </div>
+          </div>
+          <div class="stage-ui"><span><b data-scount>Step 1 of 5</b> · scroll to build, drag to turn</span><button type="button" data-reset hidden>Reset view</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before and after -->
+  <section class="sec" id="run" aria-labelledby="run-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="run-h">Drag the line. <span class="m">Same brief, same agent. On the right, it did the research first. Pick any of its three proposals.</span></h2>
+      </div>
+      <div class="opts" role="tablist" aria-label="Pick the proposal to compare with the before page" hidden>
+        <button type="button" role="tab" aria-selected="true" data-o="0"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""><span><b>A</b> The packshot<small>Newsreader and Hanken Grotesk · 82/100</small></span><i class="bar" aria-hidden="true"><i></i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-o="1"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy"><span><b>B</b> The roast day<small>Antonio and Host Grotesk · 82/100</small></span><i class="bar" aria-hidden="true"><i></i></i></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-o="2"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy"><span><b>C</b> The corner roastery<small>Fraunces and Inclusive Sans · 80/100</small></span><i class="bar" aria-hidden="true"><i></i></i></button>
+      </div>
+      <figure class="compare" data-compare role="tabpanel" aria-live="polite">
+        <div class="cmp" tabindex="0" aria-label="Both pages, full length. Scroll inside to read them; drag the line to compare.">
+          <div class="frame">
+            <div class="lay aft on" data-o="0"><img src="img/run/long-a-1200.webp" width="1200" height="4114" alt="After, proposal A, the packshot, full page: a light italic serif headline over a dark photograph of roasted beans and a pale coffee bag, then the roast list, the coffees and the story of the roastery"></div>
+            <div class="lay aft" data-o="1"><img src="img/run/long-b-1200.webp" width="1200" height="5564" alt="After, proposal B, the roast day, full page: Roasted Tuesday, Shipped Wednesday in tall light capitals over beans leaving the drum, then this week's lots, three bags and a dark photo band" loading="lazy"></div>
+            <div class="lay aft" data-o="2"><img src="img/run/long-c-1200.webp" width="1200" height="3390" alt="After, proposal C, the corner roastery, full page: a soft heavy serif over a roastery photograph in a rounded frame, then the coffees and a visit block" loading="lazy"></div>
             <div class="top-img">
-              <img src="img/run/fold-before-1440.webp" srcset="img/run/fold-before-720.webp 720w, img/run/fold-before-1440.webp 1440w" sizes="(max-width: 1100px) 94vw, 62vw" width="1440" height="760" alt="Before: a purple gradient hero with a stock coffee headline, a white pill button and three equal cards with emoji icons">
+              <div class="lay before"><img src="img/run/long-before-1200.webp" width="1200" height="1098" alt="Before, full page: a purple gradient hero with a stock coffee headline and a white pill button, three equal cards with emoji icons, a newsletter box and a footer"></div>
               <span class="stamp t1" aria-hidden="true">Purple gradient</span>
               <span class="stamp t2" aria-hidden="true">Stock headline</span>
               <span class="stamp t3" aria-hidden="true">Pill button</span>
               <span class="stamp t4" aria-hidden="true">Three equal cards</span>
               <span class="stamp t5" aria-hidden="true">Emoji icons</span>
             </div>
+            <span class="side l" aria-hidden="true">Before</span><span class="side r" aria-hidden="true" data-side>Proposal A</span>
             <span class="cut" aria-hidden="true"></span>
             <span class="knob" aria-hidden="true">&harr;</span>
-            <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal the before page on the left and proposal A on the right">
+            <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal the before page on the left and the proposal on the right">
+            <span class="ring" aria-hidden="true"></span>
+            <span class="hint" aria-hidden="true">Scroll inside to see the whole page</span>
+            <span class="meter" aria-hidden="true"><i></i></span>
           </div>
-          <figcaption class="win-foot">
-            <div><b>Before</b> · the agent on its own · <span class="f">14 tells, 2 critical</span> · Inter only</div>
-            <div><b>A · The packshot</b> · built to Assembly Coffee · 82/100 · 0 critical</div>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <ul class="ledger" aria-label="One run, measured">
-      <li><span class="n">41</span><p>references opened, each logged with its link</p></li>
-      <li><span class="n">3</span><p>blocked by a login or a bot check, logged and left alone</p></li>
-      <li><span class="n">0</span><p>forced past a login, a paywall or a bot check</p></li>
-      <li><span class="n"><span class="f">2</span><span class="ar">→</span>0</span><p>critical issues, before and after, at all three widths</p></li>
-    </ul>
-    <p class="ledger-note mono">The Halden run, a made-up roaster in Majorna. Every figure is read from the run folder.</p>
-  </section>
-
-</div>
-<div class="blk">
-  <!-- One run: the three proposals -->
-  <section class="sec wrap" id="run" aria-labelledby="run-h">
-    <p class="label"><b>One run</b><span>Halden, a made-up roaster in Majorna</span></p>
-    <div class="sec-head">
-      <h2 class="h2" id="run-h">Three proposals. <span class="m">Each built to one measured roaster site and scored out of 100 against it.</span></h2>
-      <p class="aside">80 passes. The agent names the site it built to, measures it, and shows its work.</p>
-    </div>
-    <div class="props">
-      <figure class="prop">
-        <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>proposals/a.html</span><span>1440</span></div>
-          <img src="img/run/fold-a-720.webp" srcset="img/run/fold-a-720.webp 720w, img/run/fold-a-1440.webp 1440w" sizes="(max-width: 760px) 92vw, 32vw" width="720" height="380" alt="Proposal A, the packshot: a light italic serif headline over a dark photograph of roasted beans"></div>
-        <figcaption>
-          <div class="prop-h"><h3>A · The packshot</h3><span class="score">82/100</span></div>
-          <dl class="spec"><dt>Built to</dt><dd>Assembly Coffee</dd><dt>Critical</dt><dd>0 at three widths</dd><dt>Type</dt><dd>Newsreader, Hanken Grotesk</dd><dt>Colour</dt><dd>Coffee brown, harbour slate, cream</dd></dl>
-          <a class="open" href="samples/halden/a.html">Open A live</a>
+          <div class="tall" aria-hidden="true"></div>
+        </div>
+        <figcaption class="cmp-cap">
+          <div><b>Before.</b> <span class="f">14 tells, 2 critical</span>, one default font.</div>
+          <div data-cap><b>Proposal A, the packshot.</b> Built to a measured roaster site, 82/100. <a href="samples/halden/a.html">Open A live</a></div>
         </figcaption>
       </figure>
-      <figure class="prop">
-        <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>proposals/b.html</span><span>1440</span></div>
-          <img src="img/run/fold-b-720.webp" srcset="img/run/fold-b-720.webp 720w, img/run/fold-b-1440.webp 1440w" sizes="(max-width: 760px) 92vw, 32vw" width="720" height="380" alt="Proposal B, the roast day: tall light capitals across a photograph of beans leaving the drum"></div>
-        <figcaption>
-          <div class="prop-h"><h3>B · The roast day</h3><span class="score">82/100</span></div>
-          <dl class="spec"><dt>Built to</dt><dd>Escape Cafe</dd><dt>Critical</dt><dd>0 at three widths</dd><dt>Type</dt><dd>Antonio, Host Grotesk</dd><dt>Colour</dt><dd>Off-white, ink, one brick red</dd></dl>
-          <a class="open" href="samples/halden/b.html">Open B live</a>
-        </figcaption>
-      </figure>
-      <figure class="prop">
-        <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>proposals/c.html</span><span>1440</span></div>
-          <img src="img/run/fold-c-720.webp" srcset="img/run/fold-c-720.webp 720w, img/run/fold-c-1440.webp 1440w" sizes="(max-width: 760px) 92vw, 32vw" width="720" height="380" alt="Proposal C, the corner roastery: a soft heavy serif over a roastery photograph in a rounded frame"></div>
-        <figcaption>
-          <div class="prop-h"><h3>C · The corner roastery</h3><span class="score">80/100</span></div>
-          <dl class="spec"><dt>Built to</dt><dd>Little Amps Coffee</dd><dt>Critical</dt><dd>0 at three widths</dd><dt>Type</dt><dd>Fraunces, Inclusive Sans</dd><dt>Colour</dt><dd>Cream, roast brown, lingonberry</dd></dl>
-          <a class="open" href="samples/halden/c.html">Open C live</a>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="run-note">
-      <p>The before page is what the agent made with no research: 14 AI tells, an unlabelled email field and button text at 4.47:1, at all three widths.</p>
-      <p><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/site/samples/halden/art-direction.md">Read the art-direction cards</a></p>
+      <ul class="props">
+        <li><a href="samples/halden/a.html"><img src="img/run/fold-a-720.webp" width="720" height="380" alt="Proposal A, the packshot: a light italic serif headline over a dark photograph of roasted beans" loading="lazy"><p><b>A, the packshot.</b> Newsreader and Hanken Grotesk. Open it live.</p></a></li>
+        <li><a href="samples/halden/b.html"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="Proposal B, the roast day: tall light capitals across a photograph of beans leaving the drum" loading="lazy"><p><b>B, the roast day.</b> Antonio and Host Grotesk. Open it live.</p></a></li>
+        <li><a href="samples/halden/c.html"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="Proposal C, the corner roastery: a soft heavy serif over a roastery photograph in a rounded frame" loading="lazy"><p><b>C, the corner roastery.</b> Fraunces and Inclusive Sans. Open it live.</p></a></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Method -->
-  <section class="sec wrap" id="method" aria-labelledby="method-h">
-    <p class="label"><b>Method</b><span>Each run writes to its own folder</span></p>
-    <div class="sec-head">
-      <h2 class="h2" id="method-h">4 steps. <span class="m">Every render audited at 1440, 768 and 390.</span></h2>
-      <p class="aside">An open brief gets at least one expressive proposal. Blocked sources are logged, never forced.</p>
-    </div>
-    <ol class="figs">
-      <li><span class="fig-n mono">FIG 0.1</span><svg viewBox="0 0 240 170" role="img" aria-label="An isometric sheet of paper with four lines of text, the last line marked"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M40,80 L120,34 L200,80 L120,126 Z"/><path d="M40,80 V88 L120,134 L200,88 V80 M120,126 V134"/><path d="M65.6,83.7 L124,50.1"/><path d="M77.6,90.6 L124,63.9"/><path d="M89.6,97.5 L144,66.2"/><path class="f" d="M101.6,104.4 L136,84.6"/></g></svg><h3>Brief</h3><p>Writes a fact sheet, a voice card and what must stay.</p><code>brief.md</code></li>
-      <li><span class="fig-n mono">FIG 0.2</span><svg viewBox="0 0 240 170" role="img" aria-label="Nine reference plates on a board; one lifted and marked as chosen, one crossed out as blocked"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><g class="mu"><path d="M40,80 L120,34 L200,80 L120,126 Z"/><path d="M40,80 V86 L120,132 L200,86 V80 M120,126 V132"/></g><path d="M51.2,80 L70.4,69 L89.6,80 L70.4,91 Z"/><path d="M76,65.7 L95.2,54.7 L114.4,65.7 L95.2,76.8 Z"/><path d="M100.8,51.5 L120,40.4 L139.2,51.5 L120,62.5 Z"/><path d="M76,94.3 L95.2,83.2 L114.4,94.3 L95.2,105.3 Z"/><path d="M100.8,80 L120,69 L139.2,80 L120,91 Z"/><path class="f" d="M125.6,55.7 L144.8,44.7 L164,55.7 L144.8,66.8 Z"/><path class="mu" d="M100.8,108.5 L120,97.5 L139.2,108.5 L120,119.6 Z"/><path class="mu" d="M100.8,108.5 L139.2,108.5 M120,97.5 L120,119.6"/><path d="M125.6,94.3 L144.8,83.2 L164,94.3 L144.8,105.3 Z"/><path d="M150.4,80 L169.6,69 L188.8,80 L169.6,91 Z"/></g></svg><h3>Research</h3><p>Opens each reference and logs what it saw, with its link.</p><code>references.json</code></li>
-      <li><span class="fig-n mono">FIG 0.3</span><svg viewBox="0 0 240 190" role="img" aria-label="Three proposal sheets stacked above each other, the top one marked as picked"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(24 -14) scale(.8)"><path class="f" d="M40,80 L120,34 L200,80 L120,126 Z"/><path class="f" d="M40,80 V86 L120,132 L200,86 V80 M120,126 V132"/></g><g transform="translate(24 22) scale(.8)"><path d="M40,80 L120,34 L200,80 L120,126 Z"/><path d="M40,80 V86 L120,132 L200,86 V80 M120,126 V132"/></g><g transform="translate(24 58) scale(.8)"><path d="M40,80 L120,34 L200,80 L120,126 Z"/><path d="M40,80 V86 L120,132 L200,86 V80 M120,126 V132"/></g></g></svg><h3>Proposals</h3><p>Renders two or three directions at three widths.</p><code>proposals/</code></li>
-      <li><span class="fig-n mono">FIG 0.4</span><svg viewBox="0 0 240 170" role="img" aria-label="A plate with three nested frames for the widths 1440, 768 and 390"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><g class="mu"><path d="M40,80 L120,34 L200,80 L120,126 Z"/><path d="M40,80 V88 L120,134 L200,88 V80 M120,126 V134"/></g><path d="M56,80 L120,43.2 L184,80 L120,116.8 Z"/><path d="M56,80 L89.6,60.7 L131.2,84.6 L97.6,103.9 Z"/><path class="f" d="M56,80 L72,70.8 L92.8,82.8 L76.8,92 Z"/></g></svg><h3>Build and check</h3><p>Builds your pick and audits every render.</p><code>audit.json</code></li>
-    </ol>
-    <div class="lists">
-      <div>
-        <h3>Sources</h3>
-        <ul><li>Your links and boards</li><li>Pinterest</li><li>Behance</li><li>Dribbble</li><li>Cosmos</li><li>Live sites</li></ul>
+  <!-- Atlas: name a look, see the page -->
+  <section class="sec xr-sec" id="atlas" aria-labelledby="atlas-h">
+    <div class="wrap">
+      <div class="sec-head xr-head">
+        <h2 class="h2" id="atlas-h">Don’t take the samples on trust. <span class="m">X-ray them.</span></h2>
+        <p>Four pages the plugin built, each to the measurements of a real site it opened in a browser. They run live in the frame, not as screenshots. Turn on the grid, the type or the decisions and the page measures itself: every number on the right is read from the page in your browser now, beside its score against the site it was built to.</p>
       </div>
-      <div>
-        <h3>Checks</h3>
-        <ul><li>Audit at 1440, 768 and 390</li><li>Type check</li><li>Squint test</li><li>Critique</li><li>Completion gate</li></ul>
+
+      <div class="xr-tabs" role="tablist" aria-label="Samples" data-xr-tabs>
+        <button type="button" role="tab" aria-selected="true" aria-controls="xr-panel" id="xr-t0" data-src="samples/casa-graca/"><b>Casa Graça</b><span>Hotel, Lisbon</span><small>Archivo</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t1" data-src="samples/brine/" tabindex="-1"><b>Brine</b><span>Magazine issue page</span><small>Jost, Instrument Serif</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t2" data-src="samples/hinge/" tabindex="-1"><b>Hinge</b><span>Product page</span><small>Fraunces, Figtree</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t3" data-src="samples/brightside/" tabindex="-1"><b>Brightside</b><span>Dashboard, three states</span><small>System UI</small></button>
       </div>
-      <div class="modes">
-        <h3>Modes</h3>
-        <dl>
-          <dt>Redesign</dt><dd>Researches real work, renders proposals, builds the one you pick and audits it.</dd>
-          <dt>Research</dt><dd>A reference board and rendered proposals. Your code is not touched.</dd>
-          <dt>Match</dt><dd>Rebuilds a reference to measure, scored out of 100.</dd>
-          <dt>Review</dt><dd>Findings, each tied to the references it comes from, with the fix.</dd>
-          <dt>Audit</dt><dd>Contrast, overflow, labels, tap targets and AI tells at three widths.</dd>
-        </dl>
+
+      <div class="xr" id="xr-panel" role="tabpanel" aria-labelledby="xr-t0" data-xr>
+        <div class="xr-stage">
+          <div class="xr-bar" role="toolbar" aria-label="X-ray controls">
+            <div class="xr-seg" role="radiogroup" aria-label="Width">
+              <button type="button" role="radio" aria-checked="true" data-w="1440">Desktop <span class="m">1440</span></button>
+              <button type="button" role="radio" aria-checked="false" data-w="390">Phone <span class="m">390</span></button>
+            </div>
+            <div class="xr-tog">
+              <button type="button" aria-pressed="false" data-x="grid">Grid</button>
+              <button type="button" aria-pressed="false" data-x="type">Type</button>
+              <button type="button" aria-pressed="true" data-x="decisions">Decisions</button>
+            </div>
+            <label class="xr-state" hidden><span>State</span><select data-state></select></label>
+          </div>
+          <div class="xr-view" data-view>
+            <iframe title="Sample page: Casa Graça hotel" src="samples/casa-graca/" loading="lazy" data-frame></iframe>
+          </div>
+          <p class="xr-foot"><span data-hint>Scroll inside the frame to read the whole page. With an x-ray on, point at any text to read its font, size and contrast.</span> <a href="samples/casa-graca/" data-open>Open it on its own</a></p>
+        </div>
+
+        <div class="xr-read" aria-live="polite" data-read>
+          <p class="xr-brief" data-brief>A fourteen-room hotel in Lisbon above a tile workshop.</p>
+          <div class="xr-block xr-anchor" data-anchor hidden>
+            <h3>Built to a live site <span class="m" data-anchor-score></span></h3>
+            <p><a data-anchor-link rel="noopener" target="_blank" href="#"></a><span data-anchor-what></span>, opened in a browser and measured: type scale, spacing, radii, layout and motion. The sample is scored against those numbers.</p>
+            <p class="xr-anchor-note" data-anchor-note></p>
+          </div>
+          <div class="xr-block">
+            <h3>Decisions, checked against the page <span class="m" data-dscore></span></h3>
+            <ol class="xr-dec" data-dec><li class="xr-wait">Open the frame to check them.</li></ol>
+          </div>
+          <div class="xr-block">
+            <h3>Type, measured <span class="m" data-tsum></span></h3>
+            <table class="xr-type" data-type><caption class="sr">Type styles found on the page</caption><tbody><tr><td>Waiting for the page</td></tr></tbody></table>
+          </div>
+          <div class="xr-block">
+            <h3>Colour pairs <span class="m" data-csum></span></h3>
+            <ul class="xr-col" data-col></ul>
+          </div>
+          <div class="xr-block">
+            <h3>Studied</h3>
+            <ul class="xr-refs" data-refs></ul>
+            <p class="xr-credits" data-credits></p>
+          </div>
+        </div>
       </div>
+
+      <details class="xr-more">
+        <summary>It knows 54 looks by name.</summary>
+        <p>Each named look records its logic, the people who defined it and the queries that find its best work, so a request like “Swiss” or “like a 90s rave flyer” starts from the source, not a costume.</p>
+        <ul class="names">
+        <li class="new">3D portfolio and WebGL</li><li class="new">Immersive scroll world</li><li class="new">Avant-garde type</li><li class="new">Illustrative editorial</li><li class="new">Soft 3D and clay</li><li class="new">Photomontage and collage</li><li class="new">Generative art</li><li>Swiss</li><li>Bauhaus</li><li>Constructivism</li><li>Art Nouveau</li><li>Art Deco</li><li>Mid-century modern</li><li>Psychedelic 60s</li><li>Punk zine</li><li>New Wave and grunge</li><li>Memphis</li><li>Risograph</li><li>Editorial magazine</li><li>Newspaper</li><li>Luxury fashion</li><li>Quiet luxury</li><li>The book</li><li>Dark academia</li><li>Japanese minimal</li><li>Scandinavian</li><li>Swiss-German technical</li><li>Web 1.0</li><li>Y2K and chrome</li><li>Frutiger Aero</li><li>Skeuomorphic</li><li>Vaporwave</li><li>Pixel and 8-bit</li><li>Terminal</li><li>Cyberpunk interface</li><li>Brutalist web</li><li>Neo-brutalism</li><li>Bento grid</li><li>Dark product UI</li><li>Kinetic type</li><li>Acid and rave</li><li>Maximalist collage</li><li>Organic and wellness</li><li>Handmade and craft</li><li>Retro-futurism</li><li>Americana and western</li><li>Blackletter and metal</li><li>Streetwear</li><li>Gaming and esports</li><li>Playful, for children</li><li>Data-dense finance</li><li>Architecture monograph</li><li>Scientific docs</li><li class="avoid">Corporate Memphis</li>
+        </ul>
+      </details>
     </div>
   </section>
 
-  <!-- Style atlas -->
-  <section class="sec wrap" id="atlas" aria-labelledby="atlas-h">
-    <p class="label"><b>Style atlas</b><span>Say “3D portfolio”, “avant-garde”, “Swiss” or “like a 90s rave flyer”</span></p>
-    <div class="count">
-      <span class="big" aria-hidden="true">54</span>
-      <h2 class="h2" id="atlas-h"><span class="sr">54 </span>genres, by name. <span class="m">It studies the people who defined each one and builds from its logic, not its costume.</span></h2>
+  <!-- Depth: pick one -->
+  <section class="sec depth-sec" id="depth" aria-labelledby="depth-h">
+    <div class="depth-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="depth-h">Pick how deep it looks. <span class="m">Say “quick”, “deep” or “audit”.</span></h2>
+        <p>It is slower and costs more than taste-rule plugins. Usage bills at your agent’s normal rate, and every run has a cap.</p>
+      </div>
+      <div class="depth" data-depth>
+        <div class="depth-l">
+          <div class="seg" role="radiogroup" aria-label="Depth">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="false" data-k="audit">Audit</button>
+            <button type="button" role="radio" aria-checked="true" data-k="quick" tabindex="0">Quick</button>
+            <button type="button" role="radio" aria-checked="false" data-k="standard">Standard</button>
+            <button type="button" role="radio" aria-checked="false" data-k="deep">Deep</button>
+          </div>
+          <dl class="read" aria-live="polite">
+            <div><dt>Time</dt><dd data-f="time">8–12 min<small>estimate</small></dd></div>
+            <div><dt>Cost</dt><dd data-f="cost">Unmeasured<small>measured for audit and deep only</small></dd></div>
+            <div><dt>References opened</dt><dd data-f="refs">12–20</dd></div>
+            <div><dt>Proposals</dt><dd data-f="props">2</dd></div>
+          </dl>
+          <p class="depth-note" data-f="note">The default. Two subagents search galleries and live sites, then it shows two directions.</p>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <div class="vrow">
+            <p class="vl">Time</p>
+            <div class="tbar"><i data-tbar></i></div>
+            <p class="ticks"><span>0</span><span>10</span><span>20</span><span>30 min</span></p>
+          </div>
+          <div class="vrow">
+            <p class="vl">References, one dot each</p>
+            <ol data-dots></ol>
+            <p class="key"><span><i></i>always opened</span><span><i class="o"></i>opened when found</span></p>
+          </div>
+          <div class="vrow">
+            <p class="vl">Proposals, each a rendered page</p>
+            <div class="pp" data-pp><img src="img/run/fold-a-720.webp" width="720" height="380" alt="" loading="lazy"><img src="img/run/fold-b-720.webp" width="720" height="380" alt="" loading="lazy"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <p class="depth-foot">It never logs in or gets past a bot check; blocked pages are logged as blocked.</p>
     </div>
-    <ul class="shots">
-      <li>
-        <a class="shot-link" href="samples/atlas/swiss/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/swiss</span><span>01</span></div>
-          <img src="assets/atlas/swiss-720.webp" srcset="assets/atlas/swiss-720.webp 720w, assets/atlas/swiss-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 56vw" width="1200" height="900" alt="Halle 9 exhibition page: Concrete Living set in huge black grotesk over a faint twelve-column grid, a 1968 photo of a slab block bleeding off the right edge, one red ticket button."></div>
-          <div class="shot-cap"><h3>Swiss <span>· Halle 9, Concrete Living</span></h3><span class="mono">Atlas 01</span></div>
-        </a>
-        <p class="why">The page grid continues the grid of the building. One red, used only on the ticket.</p>
-        <p class="credit mono">Inter Tight · photographs Anefo / Nationaal Archief, CC0</p>
-      </li>
-      <li>
-        <a class="shot-link" href="samples/atlas/acid/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/acid</span><span>34</span></div>
-          <img src="assets/atlas/acid-720.webp" srcset="assets/atlas/acid-720.webp 720w, assets/atlas/acid-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="900" alt="Signal 04 club night page: SIGNAL in acid-green stretched capitals overprinting a dot-screened negative of a tram depot, a route disc reading 04, a ticket tag and a mono line-up."></div>
-          <div class="shot-cap"><h3>Acid and rave <span>· Signal 04</span></h3><span class="mono">Atlas 34</span></div>
-        </a>
-        <p class="why">A night in a tram depot, run like a timetable: route disc, departure board, night-tram line.</p>
-        <p class="credit mono">Archivo, IBM Plex Mono · photograph Zygmunt Put, CC BY-SA 4.0</p>
-      </li>
-      <li>
-        <a class="shot-link" href="samples/atlas/deco/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/deco</span><span>05</span></div>
-          <img src="assets/atlas/deco-720.webp" srcset="assets/atlas/deco-720.webp 720w, assets/atlas/deco-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 40vw" width="1200" height="900" alt="The Meridian bar page: tracked Didone capitals on bottle green, a brass italic bar stepping off the centre axis, bronze lift doors in a stepped brass frame."></div>
-          <div class="shot-cap"><h3>Art Deco <span>· The Meridian bar</span></h3><span class="mono">Atlas 05</span></div>
-        </a>
-        <p class="why">Everything hangs on one brass axis. Only the word “bar” steps off it.</p>
-        <p class="credit mono">Bodoni Moda, Josefin Sans · photographs Andre Carrotflower, CC BY-SA 4.0</p>
-      </li>
-      <li>
-        <a class="shot-link" href="samples/atlas/editorial/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/editorial</span><span>12</span></div>
-          <img src="assets/atlas/editorial-720.webp" srcset="assets/atlas/editorial-720.webp 720w, assets/atlas/editorial-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 56vw" width="1200" height="900" alt="Tideline feature opener: an aerial of a flooded river town, the headline The River That Moved Its Town split across the photo's edge, an italic deck and a drop cap."></div>
-          <div class="shot-cap"><h3>Editorial magazine <span>· Tideline</span></h3><span class="mono">Atlas 12</span></div>
-        </a>
-        <p class="why">The headline crosses the photo’s edge the way the river crossed the floodwall.</p>
-        <p class="credit mono">Newsreader, IBM Plex Sans Condensed · photographs FEMA, public domain</p>
-      </li>
-      <li>
-        <a class="shot-link" href="samples/atlas/japanese/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/japanese</span><span>18</span></div>
-          <img src="assets/atlas/japanese-720.webp" srcset="assets/atlas/japanese-720.webp 720w, assets/atlas/japanese-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 48vw" width="1200" height="900" alt="Mori Kōbō pottery page: vertical Japanese title on warm paper, a serif line announcing the spring kiln opening, a facts table, and an iron-glazed tea bowl on a grey sweep."></div>
-          <div class="shot-cap"><h3>Japanese minimal <span>· Mori Kōbō</span></h3><span class="mono">Atlas 18</span></div>
-        </a>
-        <p class="why">One bowl, one label, one iron-brown link. The paper does the rest.</p>
-        <p class="credit mono">Shippori Mincho, Instrument Sans · photographs The Met, CC0</p>
-      </li>
-      <li>
-        <a class="shot-link" href="samples/atlas/luxury/">
-          <div class="win"><div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>atlas/luxury</span><span>14</span></div>
-          <img src="assets/atlas/luxury-720.webp" srcset="assets/atlas/luxury-720.webp 720w, assets/atlas/luxury-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 48vw" width="1200" height="900" alt="Maison Arlet exhibition page: The Evening Line in a huge Didone italic running from ivory onto a photograph of a black 1940s evening gown."></div>
-          <div class="shot-cap"><h3>Luxury fashion <span>· Maison Arlet</span></h3><span class="mono">Atlas 14</span></div>
-        </a>
-        <p class="why">Set like a magazine spread. The italic “Evening” runs off the page and onto the gown.</p>
-        <p class="credit mono">Bodoni Moda, Jost · photographs Museum Rotterdam, CC BY-SA 3.0</p>
-      </li>
-    </ul>
-    <p class="plates-note mono">Clients, copy and names are invented. Photographs are public-domain or Creative Commons stand-ins, credited on each page; none are the clients’ own.</p>
-
-    <div class="cells-head"><h3>The index</h3><span class="mono mute">54 genres · 7 new in beta.6</span></div>
-    <ol class="cells">
-        <li class="new"><span>01 · New</span>3D portfolio and WebGL</li>
-        <li class="new"><span>02 · New</span>Immersive scroll world</li>
-        <li class="new"><span>03 · New</span>Avant-garde type</li>
-        <li class="new"><span>04 · New</span>Illustrative editorial</li>
-        <li class="new"><span>05 · New</span>Soft 3D and clay</li>
-        <li class="new"><span>06 · New</span>Photomontage and collage</li>
-        <li class="new"><span>07 · New</span>Generative art</li>
-        <li><span>08 · Print</span>Swiss</li>
-        <li><span>09 · Print</span>Bauhaus</li>
-        <li><span>10 · Print</span>Constructivism</li>
-        <li><span>11 · Print</span>Art Nouveau</li>
-        <li><span>12 · Print</span>Art Deco</li>
-        <li><span>13 · Print</span>Mid-century modern</li>
-        <li><span>14 · Print</span>Psychedelic 60s</li>
-        <li><span>15 · Print</span>Punk zine</li>
-        <li><span>16 · Print</span>New Wave and grunge</li>
-        <li><span>17 · Print</span>Memphis</li>
-        <li><span>18 · Print</span>Risograph</li>
-        <li><span>19 · Editorial</span>Editorial magazine</li>
-        <li><span>20 · Editorial</span>Newspaper</li>
-        <li><span>21 · Editorial</span>Luxury fashion</li>
-        <li><span>22 · Editorial</span>Quiet luxury</li>
-        <li><span>23 · Editorial</span>The book</li>
-        <li><span>24 · Editorial</span>Dark academia</li>
-        <li><span>25 · Regional</span>Japanese minimal</li>
-        <li><span>26 · Regional</span>Scandinavian</li>
-        <li><span>27 · Regional</span>Swiss-German technical</li>
-        <li><span>28 · Digital</span>Web 1.0</li>
-        <li><span>29 · Digital</span>Y2K and chrome</li>
-        <li><span>30 · Digital</span>Frutiger Aero</li>
-        <li><span>31 · Digital</span>Skeuomorphic</li>
-        <li><span>32 · Digital</span>Vaporwave</li>
-        <li><span>33 · Digital</span>Pixel and 8-bit</li>
-        <li><span>34 · Digital</span>Terminal</li>
-        <li><span>35 · Digital</span>Cyberpunk interface</li>
-        <li><span>36 · Web</span>Brutalist web</li>
-        <li><span>37 · Web</span>Neo-brutalism</li>
-        <li><span>38 · Web</span>Bento grid</li>
-        <li><span>39 · Web</span>Dark product UI</li>
-        <li><span>40 · Web</span>Kinetic type</li>
-        <li><span>41 · Web</span>Acid and rave</li>
-        <li><span>42 · Web</span>Maximalist collage</li>
-        <li><span>43 · Web</span>Organic and wellness</li>
-        <li><span>44 · Web</span>Handmade and craft</li>
-        <li><span>45 · Web</span>Retro-futurism</li>
-        <li><span>46 · Subject</span>Americana and western</li>
-        <li><span>47 · Subject</span>Blackletter and metal</li>
-        <li><span>48 · Subject</span>Streetwear</li>
-        <li><span>49 · Subject</span>Gaming and esports</li>
-        <li><span>50 · Subject</span>Playful, for children</li>
-        <li><span>51 · Subject</span>Data-dense finance</li>
-        <li><span>52 · Subject</span>Architecture monograph</li>
-        <li><span>53 · Subject</span>Scientific docs</li>
-        <li class="avoid"><span>54 · Avoid</span>Corporate Memphis</li>
-    </ol>
-    <p class="fields">Each genre records ten lines: <b>words</b>, <b>reads as</b>, <b>type</b>, <b>grid</b>, <b>colour</b>, <b>image</b>, <b>motion</b>, <b>study</b>, <b>seeds</b>, and <b>costume</b>, the props that turn the style into a parody.</p>
-  </section>
-
-  <!-- Time and cost -->
-  <section class="sec wrap" id="time" aria-labelledby="time-h">
-    <p class="label"><b>Time and cost</b><span>Say “quick” or “deep”. Usage bills at your agent’s normal rate</span></p>
-    <div class="sec-head">
-      <h2 class="h2" id="time-h">Audit: 88 s, $0.29. <span class="m">Deep run: <span style="white-space:nowrap">15–30 min</span>, $4–8.</span></h2>
-      <p class="aside">It is slower and costs more than taste-rule plugins. Solid bars are measured; dashed bars are estimates.</p>
-    </div>
-    <table class="depths">
-      <caption class="sr">Time and cost per run, by depth, with the source of each figure</caption>
-      <thead><tr><th scope="col">Depth</th><th scope="col">Time</th><th scope="col">Cost</th><th scope="col">Figure</th><th scope="col" class="scale"><span class="axis mono"><span>0</span><span>10</span><span>20</span><span>30 min</span></span></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Audit</th><td>about 88 s</td><td>about $0.29</td><td class="src">measured</td><td class="scale"><span class="track" role="img" aria-label="88 seconds"><i style="left:0;width:4.9%"></i></span></td></tr>
-        <tr><th scope="row">Quick</th><td>8–12 min</td><td>–</td><td class="src">estimate</td><td class="scale"><span class="track" role="img" aria-label="8 to 12 minutes"><i class="est" style="left:26.67%;width:13.33%"></i></span></td></tr>
-        <tr><th scope="row">Standard</th><td>10–20 min</td><td>–</td><td class="src">estimate</td><td class="scale"><span class="track" role="img" aria-label="10 to 20 minutes"><i class="est" style="left:33.33%;width:33.33%"></i></span></td></tr>
-        <tr><th scope="row">Deep</th><td>15–30 min</td><td>$4–8</td><td class="src">measured</td><td class="scale"><span class="track" role="img" aria-label="15 to 30 minutes"><i style="left:50%;width:50%"></i></span></td></tr>
-      </tbody>
-    </table>
-    <div class="time-notes">
-      <p>It never logs in or gets past a bot check. Blocked pages are logged as blocked.</p>
-      <p>Every run has a usage cap, so one run cannot use up your limit.</p>
     </div>
   </section>
 
   <!-- Install -->
-  <section class="sec wrap" id="install" aria-labelledby="install-h">
-    <p class="label"><b>Install</b><span>Claude Code, Codex and Cursor</span></p>
-    <div class="install-grid" style="margin-top:48px">
-      <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v0.1.0-beta.6.</span></h2>
-      <p class="side">Run them in your terminal, then start your agent in your project. Any other agent: give it <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/adapters/standalone/operating-prompt.md">the standalone prompt</a>, or read <a href="https://github.com/lanadenisehuertas/design-research-check#install">the install section</a>.</p>
-      <div class="win" data-tabs>
+  <section class="install" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v0.1.0-beta.6.</span></h2>
+        <p>Run them in your terminal, then start your agent in your project. Any other agent: give it <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/adapters/standalone/operating-prompt.md">the standalone prompt</a>.</p>
+      </div>
+      <div class="code" data-tabs>
         <div class="tabs" role="tablist" aria-label="Agent" hidden>
           <button type="button" role="tab" id="tab-cc" aria-controls="p-cc" aria-selected="true">Claude Code</button>
           <button type="button" role="tab" id="tab-cx" aria-controls="p-cx" aria-selected="false" tabindex="-1">Codex</button>
           <button type="button" role="tab" id="tab-cu" aria-controls="p-cu" aria-selected="false" tabindex="-1">Cursor</button>
         </div>
         <div class="panel" id="p-cc" role="tabpanel" aria-labelledby="tab-cc">
-          <p class="panel-h mono">Claude Code</p>
+          <h3>Claude Code</h3>
           <pre id="cmd-cc" tabindex="0" aria-label="Install commands for Claude Code"><span>claude plugin marketplace add lanadenisehuertas/design-research-check</span><span>claude plugin install design-research-check@design-research-check-marketplace</span></pre>
           <button class="copy" type="button" data-copy="cmd-cc" hidden><span aria-live="polite">Copy</span></button>
-          <p class="panel-note">Then: /design-research-check:design-research-check &lt;request&gt;</p>
+          <p class="then">Then ask: <code>/design-research-check:design-research-check make this look less AI-made</code></p>
         </div>
         <div class="panel" id="p-cx" role="tabpanel" aria-labelledby="tab-cx">
-          <p class="panel-h mono">Codex</p>
+          <h3>Codex</h3>
           <pre id="cmd-cx" tabindex="0" aria-label="Install commands for Codex"><span>codex plugin marketplace add lanadenisehuertas/design-research-check</span><span>codex plugin add design-research-check@design-research-check-marketplace</span></pre>
           <button class="copy" type="button" data-copy="cmd-cx" hidden><span aria-live="polite">Copy</span></button>
-          <p class="panel-note">Then: $design-research-check</p>
+          <p class="then">Then ask: <code>$design-research-check</code></p>
         </div>
         <div class="panel" id="p-cu" role="tabpanel" aria-labelledby="tab-cu">
-          <p class="panel-h mono">Cursor</p>
+          <h3>Cursor</h3>
           <pre id="cmd-cu" tabindex="0" aria-label="Install commands for Cursor"><span class="c"># or: Customize, then "From GitHub Repository"</span><span>git clone https://github.com/lanadenisehuertas/design-research-check</span><span>cp -r design-research-check/skills/design-research-check .cursor/skills/</span></pre>
           <button class="copy" type="button" data-copy="cmd-cu" hidden><span aria-live="polite">Copy</span></button>
-          <p class="panel-note">Then: /design-research-check</p>
+          <p class="then">Then ask: <code>/design-research-check</code></p>
         </div>
+      </div>
+      <div class="rules">
+        <p>It never logs in, never gets past a paywall or a bot check, and never copies a logo, a photograph or a line of copy from a reference.</p>
+        <p>Every run writes its evidence to one folder: the brief, each reference with its link, the proposals, the audits and the decisions.</p>
       </div>
     </div>
   </section>
-</div>
 </main>
 
 <footer class="foot">
-  <div class="wrap g">
-    <div class="colophon">
+  <div class="wrap">
+    <div>
       <h2>Colophon</h2>
-      <p>Set in Inter and Fragment Mono on one dark field, with one flare accent. The direction came from two runs of the plugin on this page: Pinterest portfolio pins and live product sites, with the type scale, grid and motion measured on a shipped product site and matched at 98 out of 100. The renders came out of a real run on a made-up roaster, Halden; photographs are licensed stand-ins listed on the <a href="samples/halden/credits.html">credits page</a>.</p>
+      <p>Set in Instrument Sans on warm paper, with one orange for what is wrong or what to pick. The direction came from a run of the plugin on this page that measured eight live sites known for scroll storytelling. The renders came out of a real run on a made-up roaster, Halden; its photographs are licensed stand-ins listed on the <a href="samples/halden/credits.html">credits page</a>.</p>
     </div>
-    <ul class="foot-links">
+    <ul>
       <li><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></li>
       <li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/LICENSE">MIT licence</a></li>
       <li><a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/CHANGELOG.md">Changelog</a></li>
     </ul>
-    <p class="legal mono"><span>© 2026 design-research-check</span><span>Product names and logos are trademarks of their owners</span></p>
+    <p class="legal"><span>© 2026 design-research-check</span><span>Product names and logos are trademarks of their owners</span></p>
   </div>
 </footer>
-</div>
 
-<script>
-document.querySelectorAll("[data-copy]").forEach(function (b) {
-  var label = b.querySelector("span");
-  b.hidden = false;
-  b.addEventListener("click", function () {
-    var lines = document.getElementById(b.getAttribute("data-copy")).querySelectorAll("span:not(.c)");
-    var text = Array.prototype.map.call(lines, function (l) { return l.textContent; }).join("\n");
-    if (!navigator.clipboard) { label.textContent = "Select and copy"; return; }
-    navigator.clipboard.writeText(text).then(function () { label.textContent = "Copied"; setTimeout(function () { label.textContent = "Copy"; }, 2000); });
-  });
-});
-document.querySelectorAll("[data-compare]").forEach(function (f) {
-  var r = f.querySelector("input[type=range]"), s = f.querySelector(".stage");
-  var set = function () { s.style.setProperty("--p", r.value + "%"); };
-  r.addEventListener("input", set);
-  set();
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { f.classList.add("in"); o.disconnect(); } }); }, { threshold: 0.35 }).observe(f);
-  } else { f.classList.add("in"); }
-});
-document.querySelectorAll("[data-tabs]").forEach(function (w) {
-  var list = w.querySelector("[role=tablist]"), tabs = [].slice.call(w.querySelectorAll("[role=tab]"));
-  list.hidden = false;
-  function pick(t, focus) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) t.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { pick(t); });
-    t.addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
-    });
-  });
-  pick(tabs[0]);
-});
-</script>
+<script src="assets/site/site.js"></script>
 </body>
 </html>

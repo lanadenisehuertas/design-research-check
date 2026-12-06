@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="design-research-check:kind" content="app-screen">
+<title>Billing · Settings · Quire</title>
+<meta name="description" content="A product screen built by design-research-check: the billing settings of Quire, a production tool for small publishers, with its four states.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f4f4f1;
+    --surface: #ffffff;
+    --ink: #1c1c1a;
+    --ink-2: #5e5d58;
+    --line: #e4e3df;
+    --line-2: #d3d2cc;
+    --track: #ebeae6;
+    --brand: #1d5c43;
+    --danger: #b42318;
+    --danger-bg: #fcefed;
+    --ok: #1f6b45;
+    --r: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* states: one page, four situations */
+  html[data-state="default"] [data-when]:not([data-when~="default"]),
+  html[data-state="over"] [data-when]:not([data-when~="over"]),
+  html[data-state="failed"] [data-when]:not([data-when~="failed"]),
+  html[data-state="empty"] [data-when]:not([data-when~="empty"]),
+  html[data-state="over"] [data-unless~="over"],
+  html[data-state="failed"] [data-unless~="failed"],
+  html[data-state="empty"] [data-unless~="empty"] { display: none !important; }
+
+  /* shell */
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100dvh; }
+  .side { background: var(--canvas); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100dvh; }
+  .ws { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--r); }
+  .ws .mark { width: 28px; height: 28px; border-radius: 6px; background: var(--brand); color: #ffffff; font-weight: 600; display: grid; place-items: center; font-size: 14px; }
+  .ws b { display: block; font-weight: 600; }
+  .ws span { display: block; color: var(--ink-2); font-size: 13px; line-height: 18px; }
+  .side h2 { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-2); margin: 0 0 4px; padding: 0 8px; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li a, .side li span { display: block; padding: 6px 8px; border-radius: var(--r); text-decoration: none; }
+  .side li a:hover { background: #e9e8e4; }
+  .side li a[aria-current="page"] { background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
+  .side .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 6px 8px; }
+  .side .me i { width: 24px; height: 24px; border-radius: 50%; background: #d9e6df; color: var(--brand); font: 600 12px/24px "Geist", sans-serif; text-align: center; font-style: normal; }
+  .top { display: none; }
+
+  main { padding: 40px 64px 96px; }
+  .page { max-width: 880px; }
+  .crumbs { color: var(--ink-2); margin: 0 0 8px; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  h1 { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+  .lead { font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: -0.01em; margin: 12px 0 0; max-width: 640px; }
+  .lead .num { font-variant-numeric: tabular-nums; }
+  .lead small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-2); margin-top: 4px; letter-spacing: 0; }
+
+  .alert { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: start; border-radius: var(--r); padding: 12px 14px; background: var(--danger-bg); color: var(--danger); }
+  .alert svg { margin-top: 2px; }
+  .alert p { margin: 0; color: var(--ink); }
+  .alert p b { color: var(--danger); font-weight: 600; }
+  .alert--failed { margin-top: 20px; padding: 16px; grid-template-columns: 18px 1fr auto; align-items: center; }
+  .alert--failed p { font-size: 15px; line-height: 22px; }
+
+  section { margin-top: 48px; }
+  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+  .sh h2 { font-size: 15px; line-height: 20px; font-weight: 600; margin: 0; }
+  .sh p { margin: 0; color: var(--ink-2); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: 500 13px/1 "Geist", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { border-color: #b9b8b1; background: #fafaf8; }
+  .btn--primary { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .btn--primary:hover { background: #33332f; border-color: #33332f; }
+  .btn--danger { border: 0; padding: 0; height: auto; color: var(--danger); background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .btn--danger:hover { background: none; }
+
+  /* label, value, action rows */
+  .rows { margin: 0; }
+  .row { display: grid; grid-template-columns: 202px 1fr auto; column-gap: 24px; align-items: center; min-height: 56px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .row dt { color: var(--ink-2); }
+  .row dd { margin: 0; }
+  .row dd.act { justify-self: end; }
+  .row .sub { display: block; color: var(--ink-2); font-size: 13px; line-height: 18px; }
+  .row .bad { color: var(--danger); }
+  .tab { font-variant-numeric: tabular-nums; }
+
+  /* usage meters */
+  .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 20px; }
+  .meter .top-line { display: flex; justify-content: space-between; gap: 12px; }
+  .meter .count { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .meter .count b { color: var(--ink); font-weight: 500; }
+  .meter .bar { height: 6px; border-radius: 3px; background: var(--track); margin-top: 8px; overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: var(--v); background: var(--ink); border-radius: 3px; }
+  .meter .note { color: var(--ink-2); font-size: 13px; line-height: 18px; margin: 8px 0 0; }
+  .meter--over .bar i { background: var(--danger); }
+  .meter--over .count b { color: var(--danger); }
+  .meter .alert { margin-top: 10px; font-size: 13px; line-height: 18px; grid-template-columns: 14px 1fr; }
+  .meter .alert .btn { grid-column: 2; justify-self: start; margin-top: 8px; }
+  .meters.has-over { grid-template-columns: 1.4fr 1fr 1fr; }
+
+  /* invoices */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th + th, td + td { padding-left: 24px; }
+  th.r, td.r { text-align: right; }
+  .amount { font-variant-numeric: tabular-nums; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+  .status--paid { color: var(--ok); }
+  .status--due { color: var(--ink-2); }
+  .status--failed { color: var(--danger); }
+  .status span { color: var(--ink); font-weight: 500; }
+  .lnk { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+  .lnk:hover { text-decoration-color: currentColor; }
+  td a { text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+  td a:hover { text-decoration-color: currentColor; }
+  .empty { padding: 32px 0 8px; max-width: 520px; }
+  .empty b { display: block; font-weight: 600; font-size: 15px; line-height: 22px; }
+  .empty p { margin: 4px 0 0; color: var(--ink-2); }
+
+  .cancel-row { grid-template-columns: 202px 1fr auto; border-bottom: 0; }
+
+  .foot { margin-top: 64px; color: var(--ink-2); font-size: 13px; line-height: 18px; max-width: 62ch; }
+  .crumbs a, .sh p a, td a, .lnk, .btn--danger { display: inline-flex; align-items: center; min-height: 24px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  @media (max-width: 1100px) {
+    main { padding: 32px 40px 80px; }
+    .meters, .meters.has-over { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .app { display: block; }
+    .side { display: none; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--canvas); position: sticky; top: 0; z-index: 2; }
+    .top .ws { padding: 0; }
+    .top .btn { height: 36px; }
+    main { padding: 20px 20px 64px; }
+    h1 { font-size: 24px; line-height: 30px; }
+    .lead { font-size: 17px; line-height: 24px; }
+    section { margin-top: 36px; }
+    .row, .cancel-row { grid-template-columns: 1fr auto; row-gap: 2px; align-items: end; }
+    .row dt { grid-column: 1 / -1; font-size: 13px; line-height: 18px; }
+    .row dd { grid-column: 1; }
+    .row dd.act { grid-column: 2; grid-row: 2; }
+    .meters, .meters.has-over { grid-template-columns: 1fr; gap: 20px; }
+    .alert--failed { grid-template-columns: 18px 1fr; }
+    .alert--failed .btn { grid-column: 2; justify-self: start; }
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "s a" "t p" "d d"; padding: 12px 0; border-bottom: 1px solid var(--line); row-gap: 2px; column-gap: 16px; }
+    td { border: 0; padding: 0 !important; }
+    td:first-child { grid-area: s; }
+    td.tab { grid-area: t; color: var(--ink-2); font-size: 13px; line-height: 18px; }
+    td.d { grid-area: d; color: var(--ink-2); font-size: 13px; line-height: 18px; }
+    td.amount { grid-area: a; text-align: right; }
+    td.pdf { grid-area: p; text-align: right; font-size: 13px; line-height: 18px; }
+    .cancel-row > span:first-child, .cancel-row .sub { grid-column: 1 / -1; }
+    .cancel-row .btn--danger { grid-column: 1; justify-self: start; margin-top: 8px; }
+    .sh { flex-wrap: wrap; }
+  }
+</style>
+<script type="application/json" id="xray-spec">
+{
+  "name": "Quire, billing settings",
+  "bodySel": ".row dd",
+  "brief": "The billing screen of a production tool for small publishers. A studio owner checks what they pay, fixes a failed card or adds a seat.",
+  "grid": [
+    { "min": 0, "cols": 4, "left": 20, "right": 20, "gutter": 16, "label": "4 columns, 20px margin, 16px gutter" },
+    { "min": 901, "cols": 8, "left": 280, "width": 880, "gutter": 24, "label": "8 columns over the 880px content, 24px gutter" },
+    { "min": 1101, "cols": 8, "left": 304, "width": 880, "gutter": 24, "label": "8 columns over the 880px content, 24px gutter" }
+  ],
+  "states": [
+    { "id": "default", "label": "Normal month" },
+    { "id": "over", "label": "One member over the seats" },
+    { "id": "failed", "label": "Card declined" },
+    { "id": "empty", "label": "Trial, no invoices yet" }
+  ],
+  "decisions": [
+    { "id": "D1", "sel": ".lead", "say": "The next charge leads the page, as one sentence with the amount and the date, set larger than everything under it.", "check": { "font-size": "18px" }, "min": 901, "refs": ["Typeform"] },
+    { "id": "D2", "sel": ".row dt", "say": "Plan, seats and payment as ruled rows: label, value, and the one action at the right edge. The label column is two grid columns wide.", "check": { "width": "202px" }, "min": 901, "refs": ["Grain", "Mural"] },
+    { "id": "D3", "sel": ".meter .bar", "say": "Usage as used of included, with the reset date under the bar; no percentages.", "check": { "height": "6px" }, "refs": ["Attio", "Teachable"] },
+    { "id": "D4", "sel": ".meter--over .alert", "state": "over", "say": "Over the limit, the warning sits under the meter it explains, with the fix and its price in the same block.", "show": ["color", "font-size"], "refs": ["Teachable"] },
+    { "id": "D5", "sel": ".status", "say": "Invoice status is an icon and a word, never colour alone.", "show": ["color", "font-weight"], "refs": ["Zapier"] },
+    { "id": "D6", "sel": "td.amount", "say": "Amounts in tabular figures, right-aligned, so pounds and pence line up.", "check": { "font-variant-numeric": "tabular-nums", "text-align": "right" }, "refs": ["Zapier", "Grain"] },
+    { "id": "D7", "sel": ".alert--failed", "state": "failed", "say": "A declined card replaces the lead: what failed, when the retry is, and one button.", "show": ["background-color"], "refs": ["Teachable", "Typeform"] },
+    { "id": "D8", "sel": ".empty", "state": "empty", "say": "No invoices yet says when the first one comes and what it will be, instead of only saying there is nothing.", "show": ["width"], "refs": ["Krea (counter-example)"] },
+    { "id": "D9", "sel": ".cancel-row .btn--danger", "say": "Cancel is the last row of the page, a text link in red, not a red button at the top.", "show": ["color"], "refs": ["Mural"] }
+  ],
+  "refs": [
+    { "name": "Typeform, plan and billing", "url": "https://mobbin.com/screens/88d1422f-a971-4a38-ad1f-f5e2ab9353b1", "took": "the next invoice as the first sentence" },
+    { "name": "Grain, billing", "url": "https://mobbin.com/screens/b6112817-701f-4d2e-81dc-fa268978c834", "took": "label, value, action rows" },
+    { "name": "Mural, billing", "url": "https://mobbin.com/screens/01cb0390-d5d3-4cf3-86a6-03f91f2c51c3", "took": "cancel as the last row" },
+    { "name": "Attio, billing", "url": "https://mobbin.com/screens/6e18b2b4-c628-4f51-bf6c-c7833c7af2e9", "took": "used / included with the reset date" },
+    { "name": "Teachable, billing", "url": "https://mobbin.com/screens/060a8022-2832-44b9-9e2e-519aec885311", "took": "the limit warning under its own meter" },
+    { "name": "Zapier, billing and usage", "url": "https://mobbin.com/screens/ff2d2205-2893-45a2-8244-936a2c60f1bd", "took": "status as icon and word" },
+    { "name": "Krea, team billing", "url": "https://mobbin.com/screens/b04a518e-35b4-46a5-b23f-7214a1613655", "took": "counter-example: an empty state that says only what is missing" }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-due" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 1.8l6.6 11.7H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".9" fill="currentColor"/></symbol>
+</svg>
+<div class="app">
+  <nav class="side" aria-label="Workspace">
+    <div class="ws"><span class="mark" aria-hidden="true">H</span><span><b>Halcyon Press</b><span>Studio plan</span></span></div>
+    <div>
+      <h2>Work</h2>
+      <ul><li><span>Manuscripts</span></li><li><span>Schedule</span></li><li><span>Contributors</span></li><li><span>Proofs</span></li></ul>
+    </div>
+    <div>
+      <h2>Settings</h2>
+      <ul><li><span>General</span></li><li><span>Members</span></li><li><a href="./" aria-current="page">Billing</a></li><li><span>House style</span></li><li><span>Integrations</span></li></ul>
+    </div>
+    <div class="me"><i aria-hidden="true">IO</i><span>Ines Okafor</span></div>
+  </nav>
+
+  <header class="top">
+    <div class="ws"><span class="mark" aria-hidden="true">H</span><span><b>Halcyon Press</b><span>Settings</span></span></div>
+    <button type="button" class="btn">Menu</button>
+  </header>
+
+  <main id="main">
+    <div class="page">
+      <p class="crumbs"><span>Settings</span> / Billing</p>
+      <h1>Billing</h1>
+
+      <p class="lead" data-when="default over">Your next invoice is <span class="num">£96.00</span> on 1 January 2027.<small>Studio plan, 8 seats at £12 a month each. VAT is added at checkout.</small></p>
+      <p class="lead" data-when="empty">Your trial ends on 1 January 2027. The first invoice, <span class="num">£96.00</span>, is taken that day.<small>Studio plan, 8 seats at £12 a month each. You can change seats before then at no cost.</small></p>
+      <div class="alert alert--failed" role="alert" data-when="failed">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
+        <p><b>We could not take £96.00 on 1 December.</b> The Visa ending 4242 has expired. We will try again on 4 December; the workspace stays open until then.</p>
+        <a class="btn btn--primary" href="#payment">Update the card</a>
+      </div>
+
+      <section aria-labelledby="plan-h">
+        <div class="sh"><h2 id="plan-h">Plan</h2></div>
+        <dl class="rows">
+          <div class="row"><dt>Plan</dt><dd>Studio<span class="sub">£12 per seat a month, billed monthly</span></dd><dd class="act"><button type="button" class="btn">Change plan</button></dd></div>
+          <div class="row"><dt>Seats</dt><dd><span data-unless="over">8 of 8 in use</span><span class="bad" data-when="over">9 members, 8 seats</span><span class="sub">Readers and guests do not need a seat</span></dd><dd class="act"><button type="button" class="btn">Add seats</button></dd></div>
+          <div class="row"><dt>Renews</dt><dd class="tab">1 January 2027</dd><dd class="act"></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="use-h">
+        <div class="sh"><h2 id="use-h">Usage this month</h2><p>Resets on 1 January</p></div>
+        <div class="meters" data-unless="over">
+          <div class="meter"><div class="top-line"><span>Seats</span><span class="count"><b>8</b> of 8</span></div><div class="bar"><i style="--v:100%"></i></div><p class="note">All seats in use</p></div>
+          <div class="meter"><div class="top-line"><span>Proof exports</span><span class="count"><b>212</b> of 500</span></div><div class="bar"><i style="--v:42.4%"></i></div><p class="note">288 left this month</p></div>
+          <div class="meter"><div class="top-line"><span>Storage</span><span class="count"><b>41.2</b> of 100 GB</span></div><div class="bar"><i style="--v:41.2%"></i></div><p class="note">Manuscripts and proofs</p></div>
+        </div>
+        <div class="meters has-over" data-when="over">
+          <div class="meter meter--over"><div class="top-line"><span>Seats</span><span class="count"><b>9</b> of 8</span></div><div class="bar"><i style="--v:100%"></i></div>
+            <div class="alert" role="status"><svg width="14" height="14" aria-hidden="true"><use href="#i-warn"/></svg><p><b>One member has no seat.</b> Dami Ade can read but not edit until you add one.</p><button type="button" class="btn">Add a seat, £12 a month</button></div>
+          </div>
+          <div class="meter"><div class="top-line"><span>Proof exports</span><span class="count"><b>212</b> of 500</span></div><div class="bar"><i style="--v:42.4%"></i></div><p class="note">288 left this month</p></div>
+          <div class="meter"><div class="top-line"><span>Storage</span><span class="count"><b>41.2</b> of 100 GB</span></div><div class="bar"><i style="--v:41.2%"></i></div><p class="note">Manuscripts and proofs</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="pay-h" id="payment">
+        <div class="sh"><h2 id="pay-h">Payment</h2></div>
+        <dl class="rows">
+          <div class="row"><dt>Card</dt><dd>Visa ending 4242<span class="sub" data-unless="failed">Expires 08/28</span><span class="sub bad" data-when="failed">Expired 11/26, declined on 1 December</span></dd><dd class="act"><button type="button" class="btn">Update</button></dd></div>
+          <div class="row"><dt>Invoices go to</dt><dd>accounts@halcyon.example</dd><dd class="act"><button type="button" class="btn">Edit</button></dd></div>
+          <div class="row"><dt>VAT number</dt><dd class="tab">GB 284 1937 62</dd><dd class="act"><button type="button" class="btn">Edit</button></dd></div>
+          <div class="row"><dt>Billing address</dt><dd>14 Wharf Road, Leeds LS1 4AB</dd><dd class="act"><button type="button" class="btn">Edit</button></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="inv-h">
+        <div class="sh"><h2 id="inv-h">Invoices</h2><p data-unless="empty"><button type="button" class="lnk">Download all as PDF</button></p></div>
+        <table data-unless="empty">
+          <caption class="sr">Invoices, newest first</caption>
+          <thead><tr><th scope="col">Status</th><th scope="col">Date</th><th scope="col">For</th><th scope="col" class="r">Amount</th><th scope="col" class="r"><span class="sr">File</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="status status--due"><svg width="14" height="14" aria-hidden="true"><use href="#i-due"/></svg><span>Upcoming</span></span></td><td class="tab">1 Jan 2027</td><td class="d">Studio, 8 seats</td><td class="amount r">£96.00</td><td class="pdf r"></td></tr>
+            <tr data-unless="failed"><td><span class="status status--paid"><svg width="14" height="14" aria-hidden="true"><use href="#i-ok"/></svg><span>Paid</span></span></td><td class="tab">1 Dec 2026</td><td class="d">Studio, 8 seats</td><td class="amount r">£96.00</td><td class="pdf r"><button type="button" class="lnk">PDF</button></td></tr>
+            <tr data-when="failed"><td><span class="status status--failed"><svg width="14" height="14" aria-hidden="true"><use href="#i-x"/></svg><span>Declined</span></span></td><td class="tab">1 Dec 2026</td><td class="d">Studio, 8 seats. Retry on 4 December</td><td class="amount r">£96.00</td><td class="pdf r"><a href="#payment">Pay now</a></td></tr>
+            <tr><td><span class="status status--paid"><svg width="14" height="14" aria-hidden="true"><use href="#i-ok"/></svg><span>Paid</span></span></td><td class="tab">1 Nov 2026</td><td class="d">Studio, 7 seats</td><td class="amount r">£84.00</td><td class="pdf r"><button type="button" class="lnk">PDF</button></td></tr>
+            <tr><td><span class="status status--paid"><svg width="14" height="14" aria-hidden="true"><use href="#i-ok"/></svg><span>Paid</span></span></td><td class="tab">1 Oct 2026</td><td class="d">Studio, 7 seats</td><td class="amount r">£84.00</td><td class="pdf r"><button type="button" class="lnk">PDF</button></td></tr>
+            <tr><td><span class="status status--paid"><svg width="14" height="14" aria-hidden="true"><use href="#i-ok"/></svg><span>Paid</span></span></td><td class="tab">14 Sep 2026</td><td class="d">Studio, 6 seats, from 14 September</td><td class="amount r">£41.20</td><td class="pdf r"><button type="button" class="lnk">PDF</button></td></tr>
+          </tbody>
+        </table>
+        <div class="empty" data-when="empty">
+          <b>No invoices yet</b>
+          <p>The first one, for £96.00, is dated 1 January 2027, the day the trial ends. Each month’s invoice is sent to accounts@halcyon.example and kept here as a PDF.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="end-h">
+        <div class="sh"><h2 id="end-h">Cancel</h2></div>
+        <div class="row cancel-row"><span>Cancel the Studio plan</span><span class="sub">Manuscripts stay readable for 90 days, then they are deleted.</span><button type="button" class="btn btn--danger">Cancel plan</button></div>
+      </section>
+
+      <p class="foot">A design sample built by design-research-check. Quire, Halcyon Press and the people named are invented; the screen was built to seven billing screens of shipped products, listed in its X-ray.</p>
+    </div>
+  </main>
+</div>
+<script src="../../../assets/xray/xray.js" defer></script>
+</body>
+</html>

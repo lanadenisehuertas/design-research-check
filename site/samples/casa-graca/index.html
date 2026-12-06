@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Casa Graça · Fourteen rooms above a tile workshop, Lisbon</title>
+<meta name="description" content="A design sample: a fourteen-room hotel in Graça, Lisbon. Built by design-research-check to the measurements of a live hotel site.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --stone: #f1efea;
+    --ink: #1d1c1a;
+    --ink-2: #5b5852;
+    --line: #dedbd4;
+    --tile: #1b3a8c;
+    --tile-ink: #e9eefb;
+    --tram: #f4b41a;
+    --ease: ease;
+    --wide: "Archivo", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  button { color: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 300 16px/1.55 "Archivo", sans-serif; font-stretch: 100%; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--tile); outline-offset: 3px; }
+  .wrap { width: min(100% - 96px, 1344px); margin-inline: auto; }
+  .x { font-family: var(--wide); font-stretch: 125%; font-weight: 400; }
+  h1, h2, h3, p { margin: 0; }
+  p { font-size: 15px; line-height: 1.5; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 40px; height: 72px; }
+  .logo { font-size: 20px; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+  .top nav { display: flex; gap: 28px; margin-left: auto; font-size: 14px; font-weight: 400; line-height: 1; }
+  .top nav a { text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 450ms var(--ease); }
+  .top nav a:hover { background-size: 100% 1px; }
+  .lang { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 0; border-radius: 100px; background: var(--tram); color: var(--ink); font: 400 16px/1 var(--wide); font-stretch: 125%; text-decoration: none; cursor: pointer; transition: transform 450ms var(--ease), background-color 450ms var(--ease); }
+  .btn:hover { background: #ffc531; transform: translateY(-2px); }
+  .btn--line { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+  .btn--line:hover { background: var(--ink); color: var(--paper); }
+
+  /* Hero */
+  .hero { position: relative; padding: 20px 20px 0; }
+  .hero__pic { position: relative; height: min(760px, calc(100vh - 92px)); min-height: 560px; border-radius: 24px; overflow: hidden; }
+  .hero__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .hero__pic::after { z-index: 1; content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 14, 10, 0) 35%, rgba(17, 14, 10, .55) 100%), linear-gradient(90deg, rgba(17, 14, 10, .4) 0%, rgba(17, 14, 10, 0) 55%); }
+  .hero__text { position: absolute; left: 48px; right: 48px; bottom: 132px; z-index: 2; color: #ffffff; max-width: 980px; }
+  .hero h1 { font-size: 80px; line-height: 1.2; letter-spacing: -.02em; }
+  .hero__kicker { font-size: 16px; font-weight: 400; margin-bottom: 18px; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+  .js .hero__pic img { animation: settle 1600ms var(--ease) both; }
+  .js .hero__text > * { animation: rise 900ms var(--ease) both; }
+  .js .hero__text > *:nth-child(2) { animation-delay: 120ms; }
+  @keyframes settle { from { transform: scale(1.06); } }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+
+  /* Booking bar */
+  .book { position: relative; z-index: 3; margin: -96px auto 0; width: min(100% - 136px, 1220px); display: grid; grid-template-columns: 1fr 1fr .85fr 1.05fr auto; background: var(--paper); border-radius: 24px; box-shadow: 0 0 18px rgba(0, 0, 0, .2); overflow: hidden; }
+  .book label, .book .out { display: grid; gap: 6px; padding: 20px 26px; border-right: 1px solid var(--line); font-size: 14px; font-weight: 400; color: var(--ink-2); }
+  .book input, .book select { border: 0; padding: 0; background: none; font: 400 20px/1.3 var(--wide); font-stretch: 112%; color: var(--ink); min-height: 32px; }
+  .book .out { border-right: 0; }
+  .book .out b { font: 400 20px/1.3 var(--wide); font-stretch: 112%; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .book .btn { margin: 14px; min-height: 64px; padding: 0 36px; }
+
+  /* Intro */
+  .intro { margin: 152px 0 128px; }
+  .intro .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; }
+  .intro h2 { grid-column: 1 / span 8; font-size: 40px; line-height: 1.2; letter-spacing: -.01em; }
+  .intro p { grid-column: 9 / span 4; align-self: end; font-size: 16px; color: var(--ink-2); }
+
+  /* Rooms */
+  .rooms { margin: 0 0 152px; }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: 40px; line-height: 1.2; letter-spacing: -.01em; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button { width: 52px; height: 52px; border-radius: 100px; border: 1px solid var(--ink); background: none; cursor: pointer; transition: background-color 450ms var(--ease), color 450ms var(--ease); }
+  .arrows button:hover { background: var(--ink); color: var(--paper); }
+  .arrows button:disabled { opacity: .3; cursor: default; background: none; color: var(--ink); }
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 56px) / 2.4); gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .track::-webkit-scrollbar { display: none; }
+  .room { scroll-snap-align: start; }
+  .room__pic { aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--stone); }
+  .room__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms var(--ease); }
+  .room:hover .room__pic img { transform: scale(1.03); }
+  .room h3 { margin-top: 22px; font-size: 24px; line-height: 1.33; }
+  .room__meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; font-size: 15px; line-height: 1.43; color: var(--ink-2); }
+  .room__meta b { font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .room p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+
+  /* Tiles band */
+  .tiles { background: var(--tile); color: var(--tile-ink); padding: 128px 0; }
+  .tiles .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; align-items: start; }
+  .tiles h2 { grid-column: 1 / span 6; font-size: 56px; line-height: 1.14; letter-spacing: -.015em; color: #ffffff; }
+  .tiles .lede { grid-column: 8 / span 5; font-size: 18px; line-height: 1.55; }
+  .tile-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 72px; }
+  .tile-row figure { margin: 0; }
+  .tile-row svg { display: block; width: 100%; height: auto; border-radius: 1px; }
+  .tile-row figcaption { margin-top: 14px; font-size: 14px; line-height: 1.43; }
+  .tile-row figcaption b { display: block; font: 400 16px/1.4 var(--wide); font-stretch: 125%; color: #ffffff; }
+
+  /* Breakfast */
+  .split { margin: 152px 0; }
+  .split .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; align-items: center; }
+  .split__pic { grid-column: 1 / span 7; border-radius: 24px; overflow: hidden; aspect-ratio: 3 / 2; }
+  .split__pic img { width: 100%; height: 100%; object-fit: cover; }
+  .split__text { grid-column: 9 / span 4; }
+  .split__text h2 { font-size: 40px; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 22px; }
+  .split__text p { color: var(--ink-2); }
+  .hours { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 15px; }
+  .hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours span:last-child { font-variant-numeric: tabular-nums; }
+
+  /* Street */
+  .street { margin: 0 0 152px; }
+  .street .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; }
+  .street figure { margin: 0; }
+  .street figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+  .street .f1 { grid-column: 1 / span 5; aspect-ratio: 4 / 5; }
+  .street .f2 { grid-column: 6 / span 7; aspect-ratio: 7 / 5; align-self: end; }
+  .walks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 44px; border-top: 1px solid var(--ink); padding-top: 22px; list-style: none; padding-left: 0; }
+  .walks li { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .walks b { display: block; font: 400 24px/1.33 var(--wide); font-stretch: 125%; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .know { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 72px 0 0; padding: 0; list-style: none; }
+  .know li { border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-2); font-size: 15px; }
+  .know b { display: block; margin-bottom: 6px; font: 400 16px/1.4 var(--wide); font-stretch: 125%; color: var(--ink); }
+
+  /* Reveal: pictures wipe up as they enter. Text never waits for script. */
+  .js .wipe { clip-path: inset(100% 0 0 0 round 24px); transition: clip-path 900ms cubic-bezier(.2, 0, 0, 1); }
+  .js .wipe.in { clip-path: inset(0 0 0 0 round 24px); }
+
+  /* Footer */
+  .foot { background: var(--ink); color: #d9d5cc; padding: 96px 0 48px; font-size: 14px; line-height: 1.6; }
+  .foot .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; }
+  .foot .big { grid-column: 1 / span 6; font-size: 40px; line-height: 1.2; color: #ffffff; }
+  .foot .big a { text-decoration-thickness: 1px; text-underline-offset: 8px; }
+  .foot .col { grid-column: span 2; }
+  .foot .col h3 { font: 400 14px/1.4 "Archivo", sans-serif; color: #ffffff; margin-bottom: 10px; }
+  .foot .note { grid-column: 1 / -1; margin-top: 72px; padding-top: 22px; border-top: 1px solid #3a3833; color: #a8a398; max-width: none; }
+
+  @media (max-width: 1100px) {
+    .hero h1 { font-size: 64px; }
+    .book { grid-template-columns: 1fr 1fr; width: min(100% - 80px, 1220px); }
+    .book .out { border-top: 1px solid var(--line); }
+    .book .btn { grid-column: 2; margin: 10px 14px 14px; }
+    .tile-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .wrap { width: min(100% - 40px, 1344px); }
+    .top nav { display: none; }
+    .top .wrap { justify-content: space-between; }
+    .top .lang { display: none; }
+    .hero { padding: 12px 12px 0; }
+    .hero__pic { height: 78vh; min-height: 520px; border-radius: 18px; }
+    .hero__text { left: 24px; right: 24px; bottom: 140px; }
+    .hero h1 { font-size: 40px; }
+    .book { grid-template-columns: 1fr 1fr; width: calc(100% - 40px); margin-top: -108px; border-radius: 18px; }
+    .book label, .book .out { padding: 14px 16px; }
+    .book label:nth-child(2) { border-right: 0; }
+    .book label:nth-child(3) { border-top: 1px solid var(--line); }
+    .book input, .book select, .book .out b { font-size: 17px; }
+    .book .btn { grid-column: 1 / -1; margin: 0 12px 12px; min-height: 52px; }
+    .intro { margin: 96px 0 72px; }
+    .know { grid-template-columns: 1fr 1fr; }
+    .intro h2, .intro p, .tiles h2, .tiles .lede, .split__pic, .split__text, .street .f1, .street .f2, .foot .big { grid-column: 1 / -1; }
+    .intro h2, .sec-head h2, .split__text h2 { font-size: 28px; }
+    .tiles h2 { font-size: 36px; }
+    .tiles { padding: 96px 0; }
+    .split { margin: 96px 0; }
+    .rooms, .street { margin-bottom: 96px; }
+    .track { grid-auto-columns: 82%; gap: 16px; }
+    .arrows { display: none; }
+    .tile-row { gap: 16px; margin-top: 48px; }
+    .walks { grid-template-columns: 1fr 1fr; }
+    .foot .col { grid-column: span 6; }
+    .foot .big { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .wipe { clip-path: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo x" href="./">Casa Graça</a>
+    <nav aria-label="Main">
+      <a href="#rooms">Rooms</a>
+      <a href="#tiles">The workshop</a>
+      <a href="#breakfast">Breakfast</a>
+      <a href="#street">Graça</a>
+    </nav>
+    <span class="lang">EN · PT</span>
+    <a class="btn" href="#book">Book a room</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__pic">
+      <img src="img/street.webp" width="2400" height="1600" alt="Late sun and the shadow of a plane tree on a Lisbon facade, a man walking past" fetchpriority="high">
+      <div class="hero__text">
+        <p class="hero__kicker">Graça, Lisbon · 14 rooms · from €165 a night</p>
+        <h1 class="x" id="h1">Fourteen rooms above a tile workshop</h1>
+      </div>
+    </div>
+  </section>
+
+  <form class="book" id="book" aria-label="Check a stay" onsubmit="return false">
+    <label>Arrive<input type="date" name="in" required></label>
+    <label>Leave<input type="date" name="out" required></label>
+    <label>Guests
+      <select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option></select>
+    </label>
+    <div class="out" aria-live="polite"><span>Your stay</span><b data-total>3 nights from €495</b></div>
+    <button class="btn" type="submit" data-see>See the rooms</button>
+  </form>
+
+  <section class="intro" aria-labelledby="intro-h">
+    <div class="wrap">
+      <h2 class="x" id="intro-h">On the hill the 28 tram climbs last, in a 1908 building whose ground floor still cuts and glazes tiles for half the facades in Lisbon.</h2>
+      <p>The workshop has been downstairs since 1931. We opened the four floors above it in 2025: fourteen rooms, a breakfast room on the old drying floor, and a roof that faces the river.</p>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="x" id="rooms-h">Three kinds of room</h2>
+        <div class="arrows"><button type="button" data-prev aria-label="Previous room">←</button><button type="button" data-next aria-label="Next room">→</button></div>
+      </div>
+      <div class="track" data-track tabindex="0" aria-label="Rooms, scroll sideways">
+        <article class="room">
+          <div class="room__pic wipe"><img src="img/room-green.webp" width="1600" height="1067" alt="A room with dark green walls, a gilded mirror and tall shuttered windows" loading="lazy"></div>
+          <h3 class="x">Verde</h3>
+          <div class="room__meta"><span>Six rooms · 22 m² · street side</span><b>from €165</b></div>
+          <p>Painted the green of the workshop's oldest glaze. Floor-to-ceiling windows onto Rua da Graça and the tram.</p>
+        </article>
+        <article class="room">
+          <div class="room__pic wipe"><img src="img/room-deco.webp" width="1600" height="1067" alt="A room with a coffered ceiling, a rounded headboard and two red bedside tables" loading="lazy"></div>
+          <h3 class="x">Mestre</h3>
+          <div class="room__meta"><span>Six rooms · 28 m² · courtyard side</span><b>from €210</b></div>
+          <p>The quiet side. A desk under the window, the original 1908 ceilings, and the workshop's kiln chimney in the courtyard.</p>
+        </article>
+        <article class="room">
+          <div class="room__pic wipe"><img src="img/room-lamp.webp" width="1600" height="1067" alt="A brass reading lamp lit over a white pillow and a cork side table" loading="lazy"></div>
+          <h3 class="x">Telhado</h3>
+          <div class="room__meta"><span>Two rooms · 34 m² · top floor</span><b>from €290</b></div>
+          <p>Under the roof, with a terrace each. The river is on the left and the castle on the right.</p>
+        </article>
+        <article class="room">
+          <div class="room__pic wipe"><img src="img/view.webp" width="2400" height="1433" alt="The view from Graça over white houses and palm trees to the river at dusk" loading="lazy"></div>
+          <h3 class="x">The roof</h3>
+          <div class="room__meta"><span>For every guest · 16:00 to 23:00</span><b>free</b></div>
+          <p>Twenty chairs, a sink and a fridge of Portuguese wine at shop prices. Sunset is at 17:20 in December and 21:05 in June.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tiles" id="tiles" aria-labelledby="tiles-h">
+    <div class="wrap">
+      <h2 class="x" id="tiles-h">Each room is named for a tile the workshop still makes</h2>
+      <p class="lede">The patterns are cut by hand from the workshop's own stencils and fired downstairs. You will find yours on the bathroom wall, and the workshop sells the same tile at the counter, twelve euros each.</p>
+      <div class="tile-row">
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Pattern 14: a four-petal flower in a circle"><rect width="100" height="100" fill="#f4f1ea"/><g fill="none" stroke="#1b3a8c" stroke-width="5"><circle cx="50" cy="50" r="30"/><path d="M50 20q14 30 0 60q-14-30 0-60zM20 50q30-14 60 0q-30 14-60 0z"/></g><g fill="#1b3a8c"><path d="M0 0h18L0 18zM100 0v18L82 0zM0 100v-18L18 100zM100 100H82l18-18z"/><circle cx="50" cy="50" r="6"/></g></svg>
+          <figcaption><b>Nº 14 · Verde</b>1930s, from a church in Alfama</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Pattern 31: interlocking quarter circles"><rect width="100" height="100" fill="#f4f1ea"/><g fill="#1b3a8c"><path d="M0 0a50 50 0 0 1 50 50H0z"/><path d="M100 100a50 50 0 0 1-50-50h50z"/></g><g fill="none" stroke="#1b3a8c" stroke-width="5"><path d="M50 0a50 50 0 0 0 50 50M0 50a50 50 0 0 0 50 50"/></g></svg>
+          <figcaption><b>Nº 31 · Mestre</b>1950s, made for a café on the Rossio</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Pattern 52: a diamond lattice with dots"><rect width="100" height="100" fill="#f4f1ea"/><g fill="none" stroke="#1b3a8c" stroke-width="5"><path d="M50 0L100 50L50 100L0 50z"/><path d="M50 22L78 50L50 78L22 50z"/></g><g fill="#1b3a8c"><circle cx="50" cy="50" r="8"/><circle cx="0" cy="0" r="12"/><circle cx="100" cy="0" r="12"/><circle cx="0" cy="100" r="12"/><circle cx="100" cy="100" r="12"/></g></svg>
+          <figcaption><b>Nº 52 · Telhado</b>1960s, the pattern on our own stairs</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Pattern 7: stripes broken by a square"><rect width="100" height="100" fill="#f4f1ea"/><g fill="#1b3a8c"><path d="M0 8h100v8H0zM0 84h100v8H0z"/><rect x="30" y="30" width="40" height="40"/></g><rect x="40" y="40" width="20" height="20" fill="#f4f1ea"/><g fill="none" stroke="#1b3a8c" stroke-width="5"><path d="M8 30v40M92 30v40"/></g></svg>
+          <figcaption><b>Nº 7 · Breakfast room</b>1931, the workshop's first stencil</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="breakfast" aria-labelledby="bf-h">
+    <div class="wrap">
+      <div class="split__pic wipe"><img src="img/breakfast.webp" width="1600" height="1067" alt="A round white table set with bread, yoghurt, fruit and coffee cups" loading="lazy"></div>
+      <div class="split__text">
+        <h2 class="x" id="bf-h">Breakfast on the drying floor</h2>
+        <p>Where the tiles used to dry before the kiln. Bread from Padaria do Bairro two streets down, eggs any way, and coffee until noon on Sundays. Included in every room.</p>
+        <ul class="hours">
+          <li><span>Monday to Saturday</span><span>07:30–10:30</span></li>
+          <li><span>Sunday</span><span>08:00–12:00</span></li>
+          <li><span>To take away, from the desk</span><span>06:30</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="street" id="street" aria-labelledby="st-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="x" id="st-h">Graça on foot</h2><a class="btn btn--line" href="#book">Plan a stay</a></div>
+      <div class="grid">
+        <figure class="f1 wipe"><img src="img/stairs.webp" width="1400" height="1050" alt="Stone stairs climbing between tiled houses and a banana plant" loading="lazy"></figure>
+        <figure class="f2 wipe"><img src="img/vespa.webp" width="1400" height="1050" alt="A green Mini and a red scooter parked on a sloping street under a vine" loading="lazy"></figure>
+        <ul class="walks">
+          <li><b>2 min</b>Graça stop for the 28 tram</li>
+          <li><b>4 min</b>Miradouro da Graça, for the castle at sunset</li>
+          <li><b>7 min</b>Miradouro da Senhora do Monte, the highest view in the city</li>
+          <li><b>9 min</b>Feira da Ladra, Tuesday and Saturday mornings</li>
+        </ul>
+        <ul class="know" aria-label="Good to know">
+          <li><b>Stairs, no lift</b>The building is from 1908: four floors of tiled stairs. We carry every bag up and down, at any hour.</li>
+          <li><b>Arrive from 15:00</b>Leave by 11:00. Bags can stay at the desk all day, and the roof is yours until your flight.</li>
+          <li><b>Quiet after 22:00</b>The tram stops at midnight and starts at six. Street-side rooms have double glazing and earplugs by the bed.</li>
+          <li><b>Dogs are welcome</b>Up to two per room, no charge. The workshop cat, Azul, has seen them all.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="big x">Book direct and the first evening's wine is ours. <a href="#book">Check a stay</a></p>
+    <div class="col"><h3>Find us</h3>Rua da Graça, Lisbon<br>Ten minutes on foot from Martim Moniz</div>
+    <div class="col"><h3>Ask</h3>+351 21 000 0000<br>Desk open all night</div>
+    <div class="col"><h3>The workshop</h3>Open Tuesday to Saturday<br>10:00–18:00</div>
+    <p class="note">A design sample made by design-research-check, built to the measured type scale, spacing and motion of a live hotel site. Casa Graça, its workshop and its prices are invented; the places in Graça are real. Photographs from Unsplash by Alice Kotlyarenko (street), Emile Guillemot, Antonio Araujo and ubeyonroad (rooms), KWON JUNHO (view), Erick Palacio (breakfast) and Louise Vildmark (stairs, scooter). The tiles are drawn for the page.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const f = document.getElementById("book");
+  const inp = f.elements.in, out = f.elements.out, total = f.querySelector("[data-total]");
+  const day = 864e5, iso = (d) => d.toISOString().slice(0, 10);
+  const start = new Date(Date.now() + 14 * day);
+  inp.value = iso(start); out.value = iso(new Date(+start + 3 * day)); inp.min = iso(new Date());
+  const show = () => {
+    const n = Math.round((new Date(out.value) - new Date(inp.value)) / day);
+    if (!(n > 0)) { total.textContent = "Leave after you arrive"; return; }
+    const extra = f.elements.guests.value === "3" ? 30 : 0;
+    total.textContent = `${n} night${n > 1 ? "s" : ""} from €${(165 + extra) * n}`;
+  };
+  inp.addEventListener("change", () => { if (out.value <= inp.value) out.value = iso(new Date(+new Date(inp.value) + day)); show(); });
+  out.addEventListener("change", show); f.elements.guests.addEventListener("change", show); show();
+  f.addEventListener("submit", () => document.getElementById("rooms").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+  const track = document.querySelector("[data-track]"), prev = document.querySelector("[data-prev]"), next = document.querySelector("[data-next]");
+  const step = () => track.querySelector(".room").getBoundingClientRect().width + 28;
+  const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", sync, { passive: true }); sync();
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".wipe").forEach((el) => io.observe(el));
+})();
+</script>
+<script type="application/json" id="xray-spec">
+{
+  "name": "Casa Graça, hotel",
+  "bodySel": ".room p",
+  "brief": "A fourteen-room hotel in Lisbon above a tile workshop. A traveller checks the rooms, the price for their dates and the street, then books.",
+  "grid": [
+    {
+      "min": 0,
+      "cols": 4,
+      "margin": 20,
+      "gutter": 16,
+      "label": "4 columns, 20px margin, 16px gutter"
+    },
+    {
+      "min": 901,
+      "cols": 12,
+      "margin": 48,
+      "max": 1344,
+      "gutter": 28,
+      "label": "12 columns over 1344px, 28px gutter"
+    }
+  ],
+  "anchor": {
+    "name": "The Hoxton",
+    "url": "https://thehoxton.com",
+    "what": "a hotel group's home page",
+    "score": 88,
+    "passed": 83,
+    "total": 94,
+    "stand": "Archivo for GT America"
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "sel": "#h1",
+      "say": "The headline is a wide grotesk at 80px, five times the body, set on the photograph: the anchor's own scale.",
+      "check": {
+        "font-size": "80px",
+        "font-stretch": "125%"
+      },
+      "min": 1101,
+      "refs": [
+        "The Hoxton"
+      ]
+    },
+    {
+      "id": "D2",
+      "sel": ".book",
+      "say": "The booking bar overlaps the photograph's bottom edge, so dates and a price are in the first screen.",
+      "check": {
+        "border-radius": "24px"
+      },
+      "refs": [
+        "The Hoxton"
+      ]
+    },
+    {
+      "id": "D3",
+      "sel": ".book .btn",
+      "say": "One yellow, the 28 tram's, used only for the actions that book.",
+      "check": {
+        "background-color": "#f4b41a"
+      },
+      "refs": [
+        "Lisbon tram livery"
+      ]
+    },
+    {
+      "id": "D4",
+      "sel": ".top .btn",
+      "say": "Every button is a pill, the anchor's 100px radius.",
+      "check": {
+        "border-radius": "100px"
+      },
+      "refs": [
+        "The Hoxton"
+      ]
+    },
+    {
+      "id": "D5",
+      "sel": ".room__meta b",
+      "say": "Prices in tabular figures, at the end of the line they belong to.",
+      "check": {
+        "font-variant-numeric": "tabular-nums"
+      },
+      "refs": [
+        "The Hoxton"
+      ]
+    },
+    {
+      "id": "D6",
+      "sel": ".tile-row",
+      "say": "The device is the business: each room's name comes with its tile, drawn from the workshop's stencils.",
+      "show": [
+        "width"
+      ],
+      "refs": []
+    },
+    {
+      "id": "D7",
+      "sel": ".room__pic",
+      "say": "Pictures wipe up from the bottom as they enter, on the anchor's ease; text never waits for script.",
+      "show": [
+        "transition-duration"
+      ],
+      "refs": [
+        "The Hoxton"
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "name": "The Hoxton, home page (measured anchor)",
+      "url": "https://thehoxton.com",
+      "took": "type scale, 100px pills, 24px picture radius, booking bar over the hero, 450ms ease"
+    },
+    {
+      "name": "Kinfolk, home page (measured)",
+      "url": "https://www.kinfolk.com",
+      "took": "restraint in the photography: one subject per picture"
+    },
+    {
+      "name": "Aman, home page (measured)",
+      "url": "https://www.aman.com",
+      "took": "counter-example: a cookie wall over the first screen"
+    }
+  ],
+  "credits": "Photographs on Unsplash: Alice Kotlyarenko (street), Emile Guillemot, Antonio Araujo and ubeyonroad (rooms), KWON JUNHO (view), Erick Palacio (breakfast), Louise Vildmark (stairs, scooter). Tiles drawn for the page."
+}
+</script>
+<script src="../../assets/xray/xray.js" defer></script>
+</body>
+</html>

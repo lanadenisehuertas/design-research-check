@@ -305,6 +305,118 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script type="application/json" id="xray-spec">
+{
+ "name": "Maison Arlet, The Evening Line",
+ "brief": "An exhibition page for a couture house’s archive: dates, rooms and evening visits.",
+ "gridNote": "No column grid: the page is set on a 96px margin and a split at 688px, as the notes say.",
+ "decisions": [
+  {
+   "id": "D1",
+   "sel": ".title .eve",
+   "say": "‘Evening’ runs out of the ivory column into the photograph, which starts at 688px.",
+   "check": {
+    "font-style": "italic"
+   },
+   "show": [
+    "right"
+   ],
+   "min": 1000,
+   "refs": [
+    "Brodovitch at Harper’s Bazaar"
+   ]
+  },
+  {
+   "id": "D2",
+   "sel": ".title .line",
+   "say": "A Didone at more than 14 times the body; the photograph and the title share the first screen.",
+   "check": {
+    "ratio-to-body": 14
+   },
+   "min": 1000,
+   "refs": [
+    "IKEA Museum hero"
+   ]
+  },
+  {
+   "id": "D3",
+   "sel": ".hero__photo",
+   "say": "One garment on a flat grey ground, bleeding off the right edge.",
+   "check": {
+    "bleed-right": "yes"
+   },
+   "min": 1000,
+   "refs": [
+    "Palais Galliera"
+   ]
+  },
+  {
+   "id": "D4",
+   "sel": ".hero__act",
+   "say": "One accent, oxblood, on the action only.",
+   "check": {
+    "color": "#5e1b1d"
+   },
+   "refs": [
+    "The Row"
+   ]
+  },
+  {
+   "id": "D5",
+   "sel": "nav",
+   "say": "Wordmark and nav in small tracked capitals, so the photograph does the work.",
+   "check": {
+    "text-transform": "uppercase"
+   },
+   "show": [
+    "font-size",
+    "letter-spacing"
+   ],
+   "refs": [
+    "The Row"
+   ]
+  },
+  {
+   "id": "D6",
+   "sel": ".room__yrs",
+   "say": "Years in lining tabular figures, so the room list reads as a register.",
+   "check": {
+    "font-variant-numeric": "lining-nums tabular-nums"
+   },
+   "refs": [
+    "Palais Galliera"
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "name": "Palais Galliera",
+   "url": "https://www.palaisgalliera.paris.fr/en",
+   "took": "a single garment on a flat grey ground; dates as one plain line"
+  },
+  {
+   "name": "The Row",
+   "url": "https://www.therow.com",
+   "took": "tiny tracked wordmark and nav; the photograph does the work"
+  },
+  {
+   "name": "IKEA Museum hero, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/9106b15a-0086-4cfc-a085-66d514b20408",
+   "took": "the exhibition title as the hero, set here in a Didone across the photo edge"
+  },
+  {
+   "name": "FARFETCH luxury hero, on Mobbin",
+   "url": "https://mobbin.com/sites/sections/ba7d9306-7103-4f8d-bc9e-6b3048f5121e",
+   "took": "counter-example: a marketplace’s centred bold grotesk"
+  },
+  {
+   "name": "Alexey Brodovitch, Harper’s Bazaar",
+   "url": "https://en.wikipedia.org/wiki/Alexey_Brodovitch",
+   "took": "type and photograph interlock across the gutter"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -470,5 +582,6 @@
   <div>Photographs on this page are stand-ins: evening gowns from the collection of Museum Rotterdam, via Wikimedia Commons, CC BY-SA 3.0. They are not Arlet garments. Maison Arlet is a fictional house.</div>
 </footer>
 
+<script src="../../../assets/xray/xray.js" defer></script>
 </body>
 </html>

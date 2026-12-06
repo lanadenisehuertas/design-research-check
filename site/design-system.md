@@ -1,6 +1,6 @@
 # Design system: the landing page (site/)
 
-Source of truth for the look of `site/index.html`. Earlier versions were a Swiss-German specimen (rejected as too minimal) and loud cobalt and yellow colour fields (rejected as basic). This version comes from runs `20261203-1813-landing-loud` (direction) and `20261204-1115-landing-improve` (type, grid, radii and motion measured on reference L01 and matched at 98/100).
+Source of truth for the look of `site/index.html`. Earlier versions were a Swiss-German specimen (rejected as too minimal), loud colour fields (rejected as basic) and a dark product-cinema page (rejected as AI slop). This version comes from run `20261206-2019-landing-scroll-story`: eight live sites measured for scroll storytelling, built to the numbers of S08.
 
 When a section needs something this file does not cover, extend this file in the same change.
 
@@ -9,7 +9,7 @@ To check for drift, run:
 It lists any colour or font family in the code that is not declared below.
 
 ## Direction
-**Dark product cinema.** One near-black field for the whole page. The product is shown working inside framed windows: the first screen is the Halden run, before and after, with a drag line. Headlines are one sentence in two tones. Structure comes from hairline rules, not boxes or colour fields. One flare accent marks what is wrong or what to do.
+**The run, drawn.** Warm paper, large confident type, the plugin's real output shown big. The page tells one story: a run, in five steps, drawn as an isometric plane that builds as you scroll and that you can turn. Motion follows the story and the reader's input; it never decorates.
 
 ## Tokens
 Use only these, through the CSS custom properties in `assets/site/site.css`.
@@ -17,76 +17,82 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 ```json
 {
   "colors": {
-    "field": "#08090a",
-    "raised": "#131315",
-    "line": "#26262a",
-    "line-2": "#34343a",
-    "text": "#f2f1ed",
-    "mute": "#8d8f96",
-    "flare": "#ff5b1f"
+    "paper": "#f3f2ef",
+    "paper-2": "#e8e6e1",
+    "card": "#ffffff",
+    "ink": "#121212",
+    "ink-2": "#57544f",
+    "mute": "#8b8882",
+    "line": "#d9d6cf",
+    "flare": "#ff5b1f",
+    "flare-ink": "#b43a0e",
+    "band": "#1d1d1c",
+    "band-line": "#2e2d2b",
+    "band-text": "#c9c6bf",
+    "band-mute": "#8e8b84",
+    "band-head": "#9a978f",
+    "band-link": "#5a5852"
   },
   "fonts": {
-    "display": "Inter Variable",
-    "sans": "Inter",
+    "display": "Instrument Sans",
+    "sans": "Instrument Sans",
     "mono": "Fragment Mono"
   }
 }
 ```
 
 ### Roles
-- **field**: the page; text on flare.
-- **raised**: window bodies.
-- **line**: hairline rules, cell borders, table rows.
-- **line-2**: window borders, link underlines, code line numbers.
-- **text**: headlines, lead sentences, values.
-- **mute**: the second tone of every headline, body copy, labels, terms in spec lists, the grey "54".
-- **flare**: failure counts, the drag line and knob, stamp edges, the install button, the active tab, new genres in the index. Nothing else.
+- **paper**: the page. **paper-2**: segmented controls, empty dots. **card**: the plane, cards, tags.
+- **ink**: text, primary buttons, the install band. **ink-2**: second-tone text and body copy. **mute**: large inactive list items only (24px and up).
+- **line**: hairlines and card outlines.
+- **flare**: what is wrong (tells), what is picked (proposal A, the active step), the drag line. Never body text. **flare-ink**: flare as text on paper.
+- **band** colours: only inside the install band.
 
 ## Contrast pairs
 | Pair | Ratio |
 |---|---|
-| text on field | 17.9:1 |
-| mute on field | 6.1:1 |
-| flare on field | 6.3:1 |
-| field on flare | 6.3:1 |
-| text on raised | 16.8:1 |
-| mute on raised | 5.7:1 |
+| ink on paper | 16.7:1 |
+| ink-2 on paper | 6.7:1 |
+| mute on paper (24px and up only) | 3.2:1 |
+| flare-ink on paper | 5.3:1 |
+| ink on flare | 6.0:1 |
+| paper on ink | 16.7:1 |
+| band-text on ink | 11.0:1 |
 
 ## Type
-- **Inter** (declared as "Inter Variable", then "Inter") for display and body: h1 64px weight 510, h2 48px 510, h3 20px 590, body and lead 15px at 1.6. Tracking -0.022em on h1 and h2, -0.012em on h3, -0.011em on body. Ledger figures up to 64px; the atlas count up to 280px.
-- **Fragment Mono** for labels, paths, file names, spec lists and code, 11–14px.
-- Headlines are sentences in two tones: the lead in `text`, the continuation in `mute`, same size.
-- Each heading level is at least 1.25x the next: 64, 48, 20, 15.
+- **Instrument Sans** for everything but code: h1 72px weight 700, line height 1, tracking -0.04em; h2 48px 500; h3 26px 500; running text 18 to 20px at 1.45 to 1.5.
+- **Fragment Mono** only for the install commands. Monospace stays under 15% of the page's text (`check-type.mjs` flags more).
+- Headlines are one sentence in two tones: the lead in `ink`, the continuation in `mute`.
+- Each heading level is at least 1.25x the next.
 
 ## Spacing and layout
-- Container 1344px with 56px padding, so text starts 104px from the edge at 1440 (20px padding on phones). 12-column grid, 24px gutter.
-- 8px is the gap inside stacks and cells.
-- Sections are 160px apart (112px on phones). Each opens with a label row: a hairline, the section name left in `text`, a fact right in `mute`.
-- Columns of figures and steps are split by 1px vertical rules in `line`, never boxed.
+- Container 1200px (`width: min(100% - 80px, 1200px)`), 24px gutters on phones. Sections 160px apart, 112px on phones.
+- The story is a two-column pin: text on the left, stage on the right; on phones the stage sits above the text. The samples section is not pinned.
+- Seven sections, each one job: hero, story, before and after, samples, depth, install, footer.
 
 ## Components
-- **Window**: `raised` body, 1px `line-2` border, 10px radius, a soft drop shadow, 38px title bar with three outline dots and a mono path. Every render on the page sits in one.
-- **Compare**: one `input[type=range]` over two stacked renders in the hero window; a 2px flare line and a 44px flare knob. Five stamps (field ground, flare edge and square) land on the before page when it scrolls into view.
-- **Button**: flare fill, field text, pill (9999px), 36px high, 13px text. One per page (install). Other actions are text links.
-- **Ledger**: four columns, figures in Archivo 600, captions in `mute`.
-- **FIG drawing**: isometric line drawing, 1.25px strokes in `text`, `mute` for the ground, `flare` for the one thing the step decides. Mono "FIG 0.n" above.
-- **Spec list**: two-column mono `dl`, terms in `mute`, values in `text`.
-- **Cell grid**: genres in cells sharing 1px `line` borders, 6 columns (3 at tablet, 2 at phone), number and group in mono above the name.
-- **Code window**: window with a tablist (Claude Code, Codex, Cursor), line numbers in `line-2`, copy button top right. Without script all three panels show, each with a heading.
+- **Button**: pill, 48px high, 15px/500. Primary `ink` with `paper` text; secondary outline. One primary per screen.
+- **Tag**: small pill on the drawing: white, flare (tells, the pick) or ink (checks).
+- **Radii**: 12px images and small cards, 16px large media, 28px the plane and the install band, pills for buttons and tags, 50% for circles.
+- **Story drawing**: a 560px plane in CSS 3D (`rotateX(56deg) rotateZ(-40deg)`); each piece has `data-s` (its step), `data-d` (delay) and `data-o` (when it leaves); the script sets `--t` from scroll.
+- **Compare**: a scrolling frame holding the before page and three proposals at full length; scrolling inside it moves every page by the same fraction of its own length, a flare meter on the right shows where you are, and a "Scroll inside" chip and the tell stamps leave at the first scroll. One range input sets the line; a 2px flare line and a 48px flare knob; five stamps land once. Above it, a tab row (thumbnail, letter, name, fonts and score) picks the proposal; the new one wipes in from the right in 800ms. In view, the line sweeps from 88% to 50% once, then the tabs play A, B, C with a 5s flare bar, paused under the pointer and stopped for good by any click, key or drag.
+- **Samples X-ray**: a tab row of four samples (name, kind of work, typefaces, the way a foundry captions work in use), a live sample page in a scaled frame (Desktop 1440 or Phone 390), and three toggles: Grid, Type, Decisions. The frame's own script (`assets/xray/xray.js`) measures the page and posts the numbers back; the card on the right only draws them: each decision with its measured values and a check or a cross, the type styles found, colour pairs with contrast, and the references. A State menu appears for samples that declare states. The X-ray draws in `flare` and `ink` only. Nothing in the read-out is typed by hand except the decisions' wording and the reference list.
+- **Story hover**: with a fine pointer the plane leans up to 6 degrees toward the pointer, the piece under it lifts 28px and its tag turns ink. Drag still turns it further.
+- **Scroll stops**: one snap point per step in the story section (`scroll-snap-type: y proximity`), so a slow scroll settles on a step; never under reduced motion.
+- **Depth chooser**: on a `paper-2` band. A radiogroup with an ink thumb that slides to the pick; four ruled read-outs that roll in on change; a card with a time bar on a 0 to 30 minute scale, 50 reference dots that fill in a wave (solid: always opened; ring: when found), and the proposal pages it would render (dashed when it may be two or three).
 
-## States
-- Links: underline in `line-2`; on hover the underline takes the text colour. Colour transitions are 120ms on cubic-bezier(.25,.46,.45,.94). No smooth scrolling.
-- Focus: 2px flare outline offset 3px.
-- Motion: one 600ms rise on the H1 and lead; the stamps landing; the drag line. Transform and opacity only. Under `prefers-reduced-motion` there is no rise and the stamps are shown.
+## States and motion
+- Links: underline in `line`, `ink` on hover. State changes 150ms; movement 400 to 600ms; one curve `cubic-bezier(0, 0, .2, 1)`.
+- Focus: 2px flare outline, offset 3px.
+- Motion is scrubbed by scroll (reversible) or driven by input. No one-shot fade on every block, no endless loop.
+- Under `prefers-reduced-motion` and without script, the story steps stack open, the drawing shows its finished state and every plate is shown.
 
 ## Do
-- Show the plugin's real output large, in windows.
-- Keep every headline to one sentence with a figure or a file name in it.
-- Use rules for structure.
+- Show the plugin's real output, big.
+- Tie every moving part to a fact in the story.
+- Give every scroll moment a click, key or drag that does the same thing.
 
 ## Do not
-- No second field colour, no colour-block sections.
-- No glow, blur, gradients or glass.
-- No fade-in on every block on scroll.
+- No monospace labels outside code. No fake window chrome. No stat strips.
 - No new colours or fonts outside the tokens above.
-- No numbered eyebrows on sections.
+- No glow, gradients, glass or background grids.

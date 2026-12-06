@@ -5,3 +5,7 @@ folders) come from the design-taste-frontend kit that was used to build this pag
 as plain static files. They are not covered by this repository's MIT licence; their terms are the kit's own.
 
 `layout/window.css` adapts the kit's layout demo styles for the hero window on this page.
+
+`xray/` is not from the kit: it is this repository's own code (the X-ray for the sample pages), under the MIT licence.
+
+`samples/` holds screenshots of this repository's own sample pages, used as thumbnails on the landing page and in the README. The photographs in them are Unsplash images, used under the Unsplash License and credited on each sample page.
