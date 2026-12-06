@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FIXTURE scroll reveal</title>
+<style>body{margin:0;font:18px/1.5 Arial,sans-serif;color:#111;background:#fff}.tall{height:2400px;padding:40px}.block{height:400px;background:rgb(200,30,30);opacity:0}.block.in{opacity:1}</style></head>
+<body><div class="tall"><h1>Scroll reveal</h1><p>The red block below appears only when it scrolls into view.</p></div><div class="block" id="b"></div><div style="height:200px"></div>
+<script>new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in"))).observe(document.getElementById("b"));</script>
+</body></html>

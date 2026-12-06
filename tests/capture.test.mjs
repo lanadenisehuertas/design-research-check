@@ -28,6 +28,8 @@ before(async () => {
     if (req.url === "/noimg") return html("<html><head><title>No image here</title></head></html>");
     if (req.url === "/challenge") return html("<html><head><title>Just a moment...</title></head><body>cf-chl</body></html>");
     if (req.url === "/blocked") { res.writeHead(403); return res.end("no"); }
+    // AWS WAF (Dribbble): 202, empty body, the challenge named only in a header.
+    if (req.url === "/waf") { res.writeHead(202, { "content-type": "text/html; charset=UTF-8", "x-amzn-waf-action": "challenge" }); return res.end(); }
     res.writeHead(404);
     res.end();
   });
@@ -56,11 +58,11 @@ test("capture-refs saves images, records blocks honestly, and marks nothing insp
   const out = tmpDir();
   const { dir } = createRun({ out, slug: "cap", id: "t", ceiling: "A", mode: "research" });
   const list = join(out, "list.txt");
-  writeFileSync(list, [`# comment`, `D01 ${base}/img.png dribbble`, `W01 ${base}/work`, `W02 ${base}/noimg`, `B01 ${base}/blocked behance`, `C01 ${base}/challenge cosmos`, ""].join("\n"));
+  writeFileSync(list, [`# comment`, `D01 ${base}/img.png dribbble`, `W01 ${base}/work`, `W02 ${base}/noimg`, `B01 ${base}/blocked behance`, `C01 ${base}/challenge cosmos`, `A01 ${base}/waf dribbble`, ""].join("\n"));
   const { stdout } = await run(process.execPath, [join(SCRIPTS, "capture-refs.mjs"), dir, list]);
   const r = JSON.parse(stdout);
   assert.deepEqual(r.captured.map((c) => c.id).sort(), ["D01", "W01"]);
-  assert.deepEqual(r.blocked.sort(), ["B01", "C01"]);
+  assert.deepEqual(r.blocked.sort(), ["A01", "B01", "C01"]);
   assert.deepEqual(r.partial.map((p) => p.id), ["W02"]);
   const ledger = JSON.parse(readFileSync(join(dir, "references.json"), "utf8"));
   const byId = Object.fromEntries(ledger.references.map((x) => [x.id, x]));
@@ -68,6 +70,7 @@ test("capture-refs saves images, records blocks honestly, and marks nothing insp
   assert.equal(byId.W01.title, "Label system & type");
   assert.equal(byId.W01.creator, "Studio North");
   assert.equal(byId.B01.platform, "behance");
+  assert.match(byId.A01.limitations, /AWS WAF/, "a header-only bot check is blocked, not 'no og:image'");
   assert.ok(ledger.references.every((x) => !x.evidence_type.startsWith("visually_inspected")));
   // Honest, non-browser user agent: no spoofing.
   assert.ok(seenAgents.every((a) => /design-research-check/.test(a)));

@@ -73,6 +73,33 @@ function drcAudit(doc, win) {
     return bg;
   }
 
+  // What is actually painted under a text element that is placed over a sibling (absolute text over a photo, a scrim,
+  // a card laid on a band). The ancestor walk cannot see siblings, so it read the section's white as the background of
+  // white text on a photograph. Probes a few points inside the box with elementsFromPoint (scrolling the element into
+  // view, the caller restores the scroll) and returns { picture: true }, { color } for a solid layer, or null.
+  function underneath(el) {
+    try {
+      el.scrollIntoView({ block: "center", inline: "nearest" });
+      const r = el.getBoundingClientRect();
+      const pts = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5], [0.5, 0.25], [0.5, 0.75]].map(([fx, fy]) => [r.left + r.width * fx, r.top + r.height * fy]).filter(([x, y]) => x >= 0 && y >= 0 && x < win.innerWidth && y < win.innerHeight);
+      let color = null;
+      for (const [x, y] of pts) {
+        for (const e of doc.elementsFromPoint(x, y)) {
+          if (e === el || el.contains(e)) continue;
+          const s = cs(e);
+          const ancestor = e.contains(el);
+          if (!ancestor && (s.position === "fixed" || s.position === "sticky")) continue; // a bar or overlay drawn above the text
+          if (/^(IMG|VIDEO|CANVAS|PICTURE|svg|IFRAME)$/.test(e.tagName) || (s.backgroundImage && s.backgroundImage !== "none")) return { picture: true };
+          const c = parseColor(s.backgroundColor);
+          if (c && c.a >= 1) { if (!ancestor && !color) color = c; break; }
+        }
+      }
+      return color ? { color } : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   const vw = win.innerWidth;
   const root = doc.documentElement;
 
@@ -125,6 +152,7 @@ function drcAudit(doc, win) {
 
   // 2. Contrast (critical for body text)
   const seen = new Set();
+  const scrolled = [win.scrollX, win.scrollY]; // underneath() scrolls; put the page back for the checks below
   const walker = doc.createTreeWalker(doc.body || root, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
@@ -133,17 +161,29 @@ function drcAudit(doc, win) {
     if (!text || !el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || !visible(el)) continue;
     const s = cs(el);
     const fg = parseColor(s.color);
-    const bg = backgroundOf(el);
+    let bg = backgroundOf(el);
     if (!fg || !bg) {
       skipped.contrast++;
       continue;
     }
-    const eff = over(fg, bg);
-    const r = ratio(eff, bg);
+    let eff = over(fg, bg);
+    let r = ratio(eff, bg);
     const size = parseFloat(s.fontSize);
     const bold = parseInt(s.fontWeight, 10) >= 700;
     const large = size >= 24 || (size >= 18.66 && bold);
     const need = large ? 3 : 4.5;
+    if (r < need) {
+      // Before reporting, look at what is painted under the text: a sibling photo or a solid layer between it and
+      // the ancestor whose colour was read.
+      const under = underneath(el);
+      if (under && under.picture) {
+        const key = "pic" + sel(el);
+        if (!seen.has(key)) { seen.add(key); add("text-over-picture", "minor", "text sits over a picture: check its contrast by eye on the render, or add a scrim", el, { text: text.slice(0, 40), color: s.color }); }
+        skipped.contrast++;
+        continue;
+      }
+      if (under && under.color) { bg = under.color; eff = over(fg, bg); r = ratio(eff, bg); }
+    }
     if (r < need) {
       const key = sel(el) + s.color + JSON.stringify(bg);
       if (seen.has(key)) continue;
@@ -151,6 +191,8 @@ function drcAudit(doc, win) {
       add("contrast", "critical", "text contrast " + r.toFixed(2) + ":1, needs " + need + ":1", el, { text: text.slice(0, 40), color: s.color, background: "rgb(" + Math.round(bg.r) + "," + Math.round(bg.g) + "," + Math.round(bg.b) + ")" });
     }
   }
+
+  win.scrollTo(scrolled[0], scrolled[1]);
 
   // 3. Layout and responsive (critical when content escapes the viewport)
   const sw = root.scrollWidth;
@@ -269,7 +311,15 @@ function drcAudit(doc, win) {
   const biggest = Math.max(0, ...Array.from(doc.querySelectorAll("h1, h2, p, span, a, strong, b, div"))
     .filter((el) => visible(el) && inFold(el.getBoundingClientRect()) && Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
     .map((el) => parseFloat(cs(el).fontSize) || 0));
-  if (!pictured && biggest < bodySize * 3) {
+  // In-app screens (settings, tables, dashboards) are tools, not first impressions: a persistent side navigation, or
+  // <meta name="design-research-check:kind" content="app-screen">, marks one, and this rule does not apply to it.
+  const metaKind = doc.querySelector('meta[name="design-research-check:kind"]');
+  const appScreen = (metaKind && /app-screen/.test(metaKind.getAttribute("content") || "")) || Array.from(doc.querySelectorAll("nav, aside")).some((el) => {
+    if (!visible(el)) return false;
+    const r = el.getBoundingClientRect(), p = cs(el).position;
+    return (p === "sticky" || p === "fixed") && r.height >= vh * 0.7 && r.width <= fw * 0.3 && r.left <= 1;
+  });
+  if (!appScreen && !pictured && biggest < bodySize * 3) {
     add("flat-first-screen", "major", "the first screen has no picture and no large type (largest text " + Math.round(biggest) + "px, body " + Math.round(bodySize) + "px): it reads as a template; show the work, the product or the place, or set a fact large enough to be the picture", doc.querySelector("h1") || doc.body);
   }
 

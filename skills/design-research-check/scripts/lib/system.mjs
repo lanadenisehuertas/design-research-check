@@ -132,7 +132,8 @@ export function scanDrift({ tokens, paths, root = process.cwd() }) {
       files++;
       const rel = relative(root, file).replace(/\\/g, "/");
       for (const c of findColors(text)) {
-        if (!tokens.colors.has(c.hex)) drift.push({ file: rel, line: lineOf(text, c.index), kind: "color", value: c.raw, normalized: c.hex });
+        // A token at lower opacity (#121212 as #12121229 in a shadow) is the same colour, not drift.
+        if (!tokens.colors.has(c.hex) && !(c.hex.length === 9 && tokens.colors.has(c.hex.slice(0, 7)))) drift.push({ file: rel, line: lineOf(text, c.index), kind: "color", value: c.raw, normalized: c.hex });
       }
       for (const f of findFonts(text)) {
         if (!tokens.fonts.has(f.family)) drift.push({ file: rel, line: lineOf(text, f.index), kind: "font", value: f.family });

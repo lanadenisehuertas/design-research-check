@@ -142,5 +142,45 @@ function drcType(doc, win) {
   const fams = [...families.entries()].sort((a, b) => b[1] - a[1]);
   if (fams.length > 3) add("type-families", "minor", fams.length + " type families in running text (" + fams.map((f) => f[0]).join(", ") + "); a system usually needs two, three at most", doc.body);
 
-  return { findings, stats: { viewport: vw, body, h1, h2, h3, scale: h1 && body ? +(h1 / body).toFixed(2) : null, families: fams.map((f) => f[0]) } };
+  // Page texture: the tells of the dark developer-tool template, which pass every per-element check. Small monospace
+  // labels everywhere, most of the text under 13px, a section for every idea, a strip of big numbers with captions,
+  // and fake window chrome around every picture.
+  let chars = 0, mono = 0, small = 0;
+  for (const el of doc.querySelectorAll("body *")) {
+    if (el.closest("pre, code, footer, nav, [aria-hidden='true'], .sr-only, svg")) continue;
+    const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+    if (own.length < 2 || !visible(el)) continue;
+    const st = cs(el);
+    chars += own.length;
+    if (/mono|courier|consolas|menlo/i.test(st.fontFamily)) mono += own.length;
+    if (px(st.fontSize) < 13) small += own.length;
+  }
+  const monoShare = chars ? mono / chars : 0, smallShare = chars ? small / chars : 0;
+  if (vw >= 700 && chars > 600) {
+    if (monoShare > 0.25) add("page-mono-heavy", "major", Math.round(monoShare * 100) + "% of the text is set in monospace; mono reads as code, so keep it to code, file names and figures in tables (under about 15%)", doc.body, { share: +monoShare.toFixed(2) });
+    if (smallShare > 0.3) add("page-small-text", "major", Math.round(smallShare * 100) + "% of the text is under 13px; a page that is mostly small print reads as a dashboard, not a story. Cut labels and set what is left at 15px or more", doc.body, { share: +smallShare.toFixed(2) });
+  }
+  const main = doc.querySelector("main") || doc.body;
+  const secs = Array.from(main.querySelectorAll("section")).filter((x) => !x.parentElement.closest("section") && visible(x));
+  if (vw >= 700 && secs.length > 7) add("page-too-many-sections", "major", secs.length + " top-level sections; a landing page that feels designed usually tells one story in 4 to 7. Merge or cut, so each section does one job", main, { sections: secs.length });
+  // a row of 3 to 5 siblings that each lead with a big figure: the default proof strip
+  for (const row of doc.querySelectorAll("ul, ol, dl, div")) {
+    const kids = Array.from(row.children).filter(visible);
+    if (kids.length < 3 || kids.length > 5) continue;
+    const figs = kids.filter((k) => { const big = Array.from(k.querySelectorAll("*")).find((x) => px(cs(x).fontSize) >= Math.max(40, (med(sizes.body) || 16) * 2.5) && /^[\d.,%$×x→+\s/]+$/.test((x.textContent || "").trim())); return Boolean(big); });
+    if (figs.length === kids.length) { add("page-stat-strip", "minor", "a row of " + kids.length + " big numbers with captions, the default proof strip; put the figure in a sentence, a chart or the diagram it belongs to", row); break; }
+  }
+  // Text on the page edge: a section's own padding rule beat the container's padding (a bug three runs shipped).
+  if (vw >= 700) {
+    const flush = Array.from(doc.querySelectorAll("h1, h2, h3, p, li, a, button")).find((el) => {
+      if (!visible(el) || el.closest("nav, [aria-hidden='true'], .sr-only, .skip")) return false;
+      const r = el.getBoundingClientRect(); const own = (el.textContent || "").trim();
+      return own.length > 1 && r.width > 0 && (r.left < 8 || r.right > vw - 8) && r.top < doc.documentElement.scrollHeight;
+    });
+    if (flush) add("page-edge-flush", "major", "text touches the edge of the page; a section's padding rule probably overrode the container's side padding", flush);
+  }
+  const chrome = doc.querySelectorAll("[class*='dots'], [class*='traffic'], [class*='titlebar'], [class*='title-bar'], [class*='win-bar'], [class*='window-bar']").length;
+  if (chrome >= 4) add("page-window-chrome", "minor", chrome + " fake window title bars (three dots); frame one hero product shot at most and let the rest stand on the page", doc.body, { count: chrome });
+
+  return { findings, stats: { viewport: vw, body, h1, h2, h3, monoShare: +monoShare.toFixed(2), smallShare: +smallShare.toFixed(2), sections: secs.length, scale: h1 && body ? +(h1 / body).toFixed(2) : null, families: fams.map((f) => f[0]) } };
 }

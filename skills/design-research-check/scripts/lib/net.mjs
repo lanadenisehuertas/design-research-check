@@ -8,6 +8,17 @@ export const TRANSIENT_STATUS = new Set([500, 502, 503, 504]);
 export const CHALLENGE = /cf-chl|challenge-platform|just a moment\.\.\.|attention required|captcha|are you a robot|verify you are human|px-captcha|datadome/i;
 export const BLOCK_TITLE = /just a moment|attention required|access denied|verify you are human|are you a robot|captcha|sign in|log in/i;
 
+/**
+ * A bot check announced in the response headers rather than the body: AWS WAF answers 202 with an empty body and
+ * x-amzn-waf-action: challenge (Dribbble does this), Cloudflare sends cf-mitigated: challenge. Returns the reason or "".
+ */
+export function challengeOf(res) {
+  const h = (n) => String(res?.headers?.get?.(n) ?? "").toLowerCase();
+  if (/challenge|captcha|block/.test(h("x-amzn-waf-action"))) return "AWS WAF " + h("x-amzn-waf-action");
+  if (h("cf-mitigated") === "challenge") return "Cloudflare challenge";
+  return "";
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function once(url, { timeoutMs, accept }) {
@@ -54,6 +65,8 @@ export async function fetchWithRetry(url, { timeoutMs = 20000, backoffMs = 1200,
 export async function fetchText(url, { timeoutMs = 20000, maxBytes = 5_000_000, accept } = {}) {
   const res = await fetchWithRetry(url, { timeoutMs, accept });
   if (BLOCKED_STATUS.has(res.status)) return { blocked: `HTTP ${res.status}: the site refused an automated fetch; not retried, not bypassed`, status: res.status };
+  const challenge = challengeOf(res);
+  if (challenge) { try { await res.body?.cancel(); } catch {} return { blocked: `${challenge}: a bot check; not retried, not bypassed`, status: res.status }; }
   if (!res.ok) {
     const e = new Error(`HTTP ${res.status}${res.retried ? " after one retry" : ""}`);
     e.status = res.status;

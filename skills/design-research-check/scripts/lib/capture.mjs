@@ -4,7 +4,7 @@
 // request and one retry with backoff for a transient failure; a 401/403/429/451 or a bot-check page is recorded as
 // blocked, never retried and never worked around.
 import { dirname, extname, resolve } from "node:path";
-import { fetchWithRetry, USER_AGENT, BLOCKED_STATUS, CHALLENGE } from "./net.mjs";
+import { fetchWithRetry, USER_AGENT, BLOCKED_STATUS, CHALLENGE, challengeOf } from "./net.mjs";
 import { safeName, ensureDir, writeOut } from "./safety.mjs";
 import { NICHE_SOURCES } from "./ledger.mjs";
 
@@ -118,6 +118,10 @@ export async function captureRef({ id, url, runDir, platform, origin = "discover
     return fail("inaccessible", `fetch failed: ${e.message}`);
   }
   if (BLOCKED_STATUS.has(res.status)) return fail("blocked", `HTTP ${res.status}: the site refused an automated fetch. Not retried, not bypassed. Try the creator's own site or ask the user for a screenshot.`);
+  if (challengeOf(res)) {
+    try { await res.body?.cancel(); } catch {}
+    return fail("blocked", `${challengeOf(res)} (bot check). Not bypassed. Use the host's own fetch tool, the creator's site, or a user screenshot.`);
+  }
   if (!res.ok) return fail("inaccessible", `HTTP ${res.status}${res.retried ? " after one retry" : ""}`);
   const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
 

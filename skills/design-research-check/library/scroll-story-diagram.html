@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll story diagram</title>
+<!-- design-research-check library recipe: scroll-story-diagram (MIT).
+     "How it works" told as one drawing that builds step by step while the section is pinned: the step list on the
+     left, an isometric plane in CSS 3D on the right. Each piece of the drawing stands for a real output of that step
+     (a file, a page, a number), arrives on its step and may leave on a later one, so the drawing builds instead of
+     swapping slides. Scroll scrubs it (reversible); the step buttons, arrow keys and a drag on the stage do the same
+     thing without scrolling. Pattern measured on pinned product pages (stage holds, copy steps) and isometric
+     feature drawings (one stroke weight, white faces). No library, no canvas, no WebGL.
+     CONFIG: the steps live in the HTML (one <li> per step, one .piece per thing drawn). On each piece:
+       data-s = the step it arrives on (0-based), data-d = a delay inside that step (0 to 0.6),
+       data-o = the step it leaves on (optional), style --x / --y = position on the plane in px, --z = lift in px.
+     The CONFIG object in the script sets the view angle and how far a drag may turn it.
+     Still state: without script, or under prefers-reduced-motion, every step is open and the drawing shows its
+     finished state, so nothing waits on a script. -->
+<style>
+  :root { --paper: #f3f2ef; --card: #fff; --ink: #121212; --ink-2: #57544f; --line: #d9d6cf; --accent: #ff5b1f; --ease: cubic-bezier(0, 0, .2, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif; }
+  .intro, .outro { width: min(100% - 48px, 1200px); margin: 0 auto; padding: 120px 0 64px; }
+  .intro h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 500; margin: 0; max-width: 18em; }
+
+  .story { overflow-x: clip; }                          /* clip, not hidden: hidden would break position: sticky */
+  .track { height: calc(var(--n) * 80dvh + 100dvh); }
+  .pin { position: sticky; top: 0; height: 100dvh; width: min(100% - 48px, 1200px); margin: 0 auto;
+         display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: center; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .steps button { all: unset; cursor: pointer; display: grid; grid-template-columns: 32px 1fr; gap: 4px 12px; padding: 12px 0; width: 100%; color: var(--ink-2); }
+  .steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+  .steps .num { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+  .steps b { font-size: 22px; font-weight: 500; }
+  .steps p { grid-column: 2; margin: 0; font-size: 16px; display: none; }
+  .steps [aria-current="step"] { color: var(--ink); }
+  .steps [aria-current="step"] .num { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .steps [aria-current="step"] p { display: block; }
+  .bar { height: 2px; background: var(--line); margin-top: 16px; }
+  .bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--prog, 0)); }
+
+  .stage { position: relative; height: min(80dvh, 720px); perspective: 1800px; touch-action: pan-y; cursor: grab; outline: none; }
+  .stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
+  .stage.dragging { cursor: grabbing; }
+  .world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d;
+           transform: rotateX(var(--rx, 56deg)) rotateZ(var(--rz, -36deg)) scale(var(--ws, 1)); }
+  .plane { position: absolute; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 28px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .piece { --t: 1; position: absolute; left: calc(var(--x, 0px) - 70px); top: calc(var(--y, 0px) - 50px); width: 140px; height: 100px;
+           border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--ink), 0 calc(var(--t) * 18px) 24px -12px #12121233;
+           opacity: var(--t); transform: translateZ(calc(var(--z, 0px) + (1 - var(--t)) * 160px)); transform-style: preserve-3d; }
+  .piece.hot { box-shadow: 0 0 0 2px var(--accent), 0 calc(var(--t) * 18px) 24px -12px #12121233; }
+  .piece svg { width: 100%; height: 100%; display: block; }
+  .tag { position: absolute; left: 50%; bottom: 100%; white-space: nowrap; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper);
+         transform: translateX(-50%) rotateZ(calc(var(--rz, -36deg) * -1)) rotateX(-90deg); transform-origin: bottom center; }   /* billboard: faces the reader */
+  .hint { position: absolute; right: 0; bottom: 0; font-size: 14px; color: var(--ink-2); display: flex; gap: 12px; align-items: center; }
+  .hint button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; min-height: 36px; padding: 0 14px; cursor: pointer; }
+
+  @media (max-width: 900px) {
+    .pin { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 16px; }
+    .stage { height: 46dvh; order: -1; }
+    .world { --ws: .62; }
+    .steps b { font-size: 18px; }
+  }
+  /* Still state: no script, or motion turned off. */
+  html:not(.js) .track, .still .track { height: auto; }
+  html:not(.js) .pin, .still .pin { position: static; height: auto; padding: 48px 0; }
+  html:not(.js) .steps p, .still .steps p { display: block; }
+  html:not(.js) .piece, .still .piece { --t: 1 !important; }
+  html:not(.js) .piece[data-o], .still .piece[data-o] { display: none; }
+  html:not(.js) .hint, .still .hint { display: none; }
+  @media (prefers-reduced-motion: reduce) { .steps .num, .bar i { transition: none; } }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<div class="intro"><h1>Replace: one sentence that says what the process produces, in your reader's words.</h1></div>
+
+<section class="story" aria-label="How it works">
+  <div class="track" data-story style="--n:4">
+    <div class="pin">
+      <div>
+        <ol class="steps">
+          <li><button type="button"><span class="num">1</span><b>Replace: step one</b><p>What this step makes, with a real number.</p></button></li>
+          <li><button type="button"><span class="num">2</span><b>Replace: step two</b><p>What this step makes, with a real number.</p></button></li>
+          <li><button type="button"><span class="num">3</span><b>Replace: step three</b><p>What this step makes, with a real number.</p></button></li>
+          <li><button type="button"><span class="num">4</span><b>Replace: step four</b><p>The finished result.</p></button></li>
+        </ol>
+        <div class="bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="stage" tabindex="0" role="group" aria-label="Drawing of the process. Drag or use the arrow keys to turn it.">
+        <div class="world" aria-hidden="true">
+          <div class="plane"></div>
+          <!-- Step 1: the input. Leaves on step 4 when the result replaces it. -->
+          <div class="piece" data-s="0" data-o="3" style="--x:-120px;--y:-110px">
+            <svg viewBox="0 0 140 100"><rect x="14" y="16" width="70" height="8" rx="2" fill="#121212"/><rect x="14" y="34" width="112" height="5" rx="2" fill="#d9d6cf"/><rect x="14" y="46" width="96" height="5" rx="2" fill="#d9d6cf"/><rect x="14" y="64" width="40" height="18" rx="9" fill="#ff5b1f"/></svg>
+            <span class="tag">Replace: the input</span></div>
+          <!-- Step 2: three sources arrive one after another (data-d staggers them). -->
+          <div class="piece" data-s="1" style="--x:110px;--y:-130px;--z:20px"><svg viewBox="0 0 140 100"><circle cx="40" cy="50" r="20" fill="#d9d6cf"/><rect x="72" y="36" width="52" height="8" rx="2" fill="#121212"/></svg><span class="tag">Source A</span></div>
+          <div class="piece" data-s="1" data-d=".25" style="--x:150px;--y:0px;--z:20px"><svg viewBox="0 0 140 100"><rect x="16" y="20" width="108" height="60" rx="6" fill="#e8e6e1"/></svg></div>
+          <div class="piece" data-s="1" data-d=".5" style="--x:110px;--y:130px;--z:20px"><svg viewBox="0 0 140 100"><path d="M16 80 L56 36 L84 62 L124 24" stroke="#121212" stroke-width="3" fill="none"/></svg></div>
+          <!-- Step 3: the measurement, lifted above the plane. -->
+          <div class="piece hot" data-s="2" style="--x:-10px;--y:60px;--z:90px"><svg viewBox="0 0 140 100"><path d="M20 70 H120 M20 50 H96 M20 30 H70" stroke="#121212" stroke-width="3"/></svg><span class="tag">Replace: 72 / 48 / 18 px</span></div>
+          <!-- Step 4: the result. -->
+          <div class="piece" data-s="3" style="--x:-110px;--y:110px;--z:40px"><svg viewBox="0 0 140 100"><rect x="14" y="14" width="112" height="72" rx="6" fill="#121212"/><rect x="26" y="28" width="60" height="10" rx="2" fill="#f3f2ef"/></svg><span class="tag">Replace: the result</span></div>
+        </div>
+        <div class="hint"><span>Drag to turn</span><button type="button" data-reset>Reset view</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="outro"><p>The page continues here.</p></div>
+
+<script>
+(function () {
+  // CONFIG: the resting view and how far a drag or the arrow keys may turn it.
+  var CONFIG = { rx: 56, rz: -36, orbit: 12, rzMin: -70, rzMax: 50, rxMin: 30, rxMax: 74, dragX: 0.35, dragY: 0.2 };
+  var track = document.querySelector("[data-story]");
+  if (!track) return;
+  var root = track.closest(".story");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("still"); return; }
+  var buttons = track.querySelectorAll(".steps button"), pieces = track.querySelectorAll(".piece");
+  var world = track.querySelector(".world"), stage = track.querySelector(".stage"), N = buttons.length;
+  var turn = { rx: 0, rz: 0 }, current = -1, ticking = false;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var smooth = function (v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+
+  function progress() {
+    var r = track.getBoundingClientRect(), room = r.height - innerHeight;
+    return clamp(-r.top / room, 0, 1);
+  }
+  function paint(f) {                               // f: position in steps, 0 .. N-1
+    pieces.forEach(function (el) {
+      var s = +el.dataset.s, d = +(el.dataset.d || 0), o = el.dataset.o;
+      var t = smooth((f - s - d) * 2.5 + 1);
+      if (o !== undefined) t = Math.min(t, 1 - smooth((f - +o) * 2.5 + 1));
+      el.style.setProperty("--t", t.toFixed(3));
+    });
+  }
+  function orbit(p) {
+    world.style.setProperty("--rz", (CONFIG.rz - CONFIG.orbit / 2 + p * CONFIG.orbit + turn.rz) + "deg");
+    world.style.setProperty("--rx", clamp(CONFIG.rx + turn.rx, CONFIG.rxMin, CONFIG.rxMax) + "deg");
+  }
+  function setStep(i) {
+    if (i === current) return;
+    current = i;
+    buttons.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  }
+  function frame() {
+    ticking = false;
+    var p = progress(), f = p * N - 0.5;
+    paint(f + 0.2);
+    setStep(clamp(Math.round(f), 0, N - 1));
+    orbit(p);
+    track.style.setProperty("--prog", clamp(f / (N - 1), 0, 1).toFixed(3));
+  }
+  function go(i) {
+    var top = track.getBoundingClientRect().top + scrollY, room = track.offsetHeight - innerHeight;
+    scrollTo({ top: top + room * (i + 0.5) / N, behavior: "smooth" });
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener("resize", frame);
+  buttons.forEach(function (b, i) {
+    b.addEventListener("click", function () { go(i); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (k) { e.preventDefault(); var j = clamp(i + k, 0, N - 1); buttons[j].focus(); go(j); }
+    });
+  });
+
+  // Turning the drawing: drag, or the arrow keys while the stage has focus.
+  var drag = null;
+  stage.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; drag = { x: e.clientX, y: e.clientY, rz: turn.rz, rx: turn.rx }; stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    turn.rz = clamp(drag.rz + (e.clientX - drag.x) * CONFIG.dragX, CONFIG.rzMin - CONFIG.rz, CONFIG.rzMax - CONFIG.rz);
+    turn.rx = clamp(drag.rx - (e.clientY - drag.y) * CONFIG.dragY, CONFIG.rxMin - CONFIG.rx, CONFIG.rxMax - CONFIG.rx);
+    orbit(progress());
+  });
+  ["pointerup", "pointercancel"].forEach(function (n) { stage.addEventListener(n, function () { drag = null; stage.classList.remove("dragging"); }); });
+  stage.addEventListener("keydown", function (e) {
+    var map = { ArrowLeft: [0, -6], ArrowRight: [0, 6], ArrowUp: [4, 0], ArrowDown: [-4, 0] }, m = map[e.key];
+    if (!m) return;
+    e.preventDefault();
+    turn.rx = clamp(turn.rx + m[0], CONFIG.rxMin - CONFIG.rx, CONFIG.rxMax - CONFIG.rx);
+    turn.rz = clamp(turn.rz + m[1], CONFIG.rzMin - CONFIG.rz, CONFIG.rzMax - CONFIG.rz);
+    orbit(progress());
+  });
+  track.querySelector("[data-reset]").addEventListener("click", function () { turn = { rx: 0, rz: 0 }; orbit(progress()); });
+  frame();
+})();
+</script>
+</body>
+</html>

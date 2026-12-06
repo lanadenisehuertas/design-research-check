@@ -272,6 +272,39 @@
         "terminal",
         "data-dense finance"
       ]
+    },
+    {
+      "id": "scroll-story-diagram",
+      "file": "scroll-story-diagram.html",
+      "weight": "css",
+      "what": "Pinned how-it-works section: a step list beside an isometric CSS 3D plane that builds piece by piece as you scroll; step buttons, arrow keys and drag do the same without scrolling",
+      "tags": [
+        "process",
+        "explainer",
+        "how it works",
+        "steps",
+        "workflow",
+        "pipeline",
+        "saas",
+        "developer tool",
+        "software",
+        "ai",
+        "api",
+        "platform",
+        "scroll",
+        "3d",
+        "diagram",
+        "interactive",
+        "isometric"
+      ],
+      "avoid": [
+        "zine",
+        "brutalist",
+        "web 1.0",
+        "children",
+        "restaurant",
+        "fashion"
+      ]
     }
   ],
   "default": "css-scroll-reveal"

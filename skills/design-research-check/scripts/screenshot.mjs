@@ -10,13 +10,15 @@
 // by eye (low contrast, horizontal overflow, unlabeled fields) are caught at every render. --no-audit turns it off.
 // Remote pages (reference sites) are never audited. Only http, https and file URLs or local paths are accepted, and
 // --name may hold letters, digits, dot, dash and underscore only.
+// Before a full-page capture the page is scrolled through once (lazy pictures and scroll-revealed blocks load), then
+// back to the top; each shot records it as scroll_through { steps, ms, pendingImages }.
 // Exit 0 = captured, 2 = unavailable, refused or failed (JSON on stdout says why). Installs nothing.
 import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { readPngSize } from "./lib/png.mjs";
 import { auditPage, isLocalUrl } from "./lib/audit.mjs";
 import { engineLadder, findBrowser, launchPlaywright, reasonOf, cliScreenshot, describeLadder } from "./lib/engines.mjs";
-import { openSession } from "./lib/session.mjs";
+import { openSession, scrollThrough } from "./lib/session.mjs";
 import { installGuard } from "./lib/cleanup.mjs";
 import { toTarget, safeName, inside, ensureDir, writeOut } from "./lib/safety.mjs";
 
@@ -49,9 +51,10 @@ async function viaPlaywright() {
       const errors = [];
       page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+      const scrolled = await scrollThrough((e) => page.evaluate(e));
       const file = fileFor(w);
       writeOut(file, await page.screenshot({ fullPage: true }));
-      shots.push({ width: w, file, console_errors: errors });
+      shots.push({ width: w, file, console_errors: errors, note: "full page", ...(scrolled ? { scroll_through: scrolled } : {}) });
       await page.close();
     }
   } finally {
@@ -67,9 +70,11 @@ async function viaCdp() {
     try {
       await s.goto(url);
       await new Promise((r) => setTimeout(r, 500));
+      // Scroll through first so lazy pictures and scroll-revealed blocks below the fold are painted, not blank.
+      const scrolled = await scrollThrough((e) => s.evaluate(e));
       const file = fileFor(w);
       writeOut(file, await s.screenshot({ fullPage: true }));
-      shots.push({ width: w, file, size: readPngSize(readFileSync(file)), note: "full page" });
+      shots.push({ width: w, file, size: readPngSize(readFileSync(file)), note: "full page", ...(scrolled ? { scroll_through: scrolled } : {}) });
     } finally {
       await s.close();
     }

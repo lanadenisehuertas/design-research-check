@@ -58,8 +58,10 @@ under Deviations. Code: take a component's code only from a library whose licenc
    body scale, radii, shadows, sections and padding, gaps, container, content edge, grid, picture cover, transition
    durations and easings, entrance and scroll-triggered animation, and smooth scrolling (`--colors` adds the
    palette). `match/R01.compare.html` shows the two first screens side by side with every check. Fix the misses and
-   compare again; at most two cycles. A miss that is right (the user's colour, a font licence, an accessibility fix)
-   goes under `## Deviations` with its reason. For image-only references, put the build render beside the reference
+   compare again; at most two cycles. A licensed face the build cannot use: set a free stand-in and declare it with
+   `--font "<reference family>=<build family>"` (repeatable, e.g. `--font "futura-pt=Jost"`); that family check
+   passes as "stand-in declared" and the pair is listed under `substitutions` in the JSON. Name it under Deviations too.
+   Any other miss that is right (the user's colour, an accessibility fix) goes under `## Deviations` with its reason. For image-only references, put the build render beside the reference
    and fill `## Visual comparison` element by element.
 7. **Gate.** `check-run.mjs "$RUN" --mode match`. It needs the brief, a filled `match-spec.md` (at least five element
    rows, each marked; motion with numbers; related sources; deviations), the ledger, a compare for every measured

@@ -100,19 +100,21 @@ async function viaStatic(url, widths) {
   return widths.map((w) => ({ width: w, ...r }));
 }
 
-/** Collapse per-width findings into one row per finding id, most severe first. */
+/** Collapse per-width findings into one row per finding id and element, most severe first. */
 export function summarize(pages) {
   const counts = { critical: 0, major: 0, minor: 0 };
   const byId = {};
   for (const p of pages) {
     for (const f of p.findings) {
       counts[f.severity]++;
-      (byId[f.id] ||= { severity: f.severity, widths: new Set(), count: 0, example: f }).count++;
-      byId[f.id].widths.add(p.width);
+      // Keyed by element too: three different low-contrast texts are three fixes, not one row naming only the first.
+      const key = f.id + "\u0000" + (f.selector || "");
+      (byId[key] ||= { id: f.id, severity: f.severity, widths: new Set(), count: 0, example: f }).count++;
+      byId[key].widths.add(p.width);
     }
   }
-  const summary = Object.entries(byId)
-    .map(([id, v]) => ({ id, severity: v.severity, count: v.count, widths: [...v.widths], message: v.example.message, selector: v.example.selector, ...(v.example.offenders ? { offenders: v.example.offenders } : {}), ...(v.example.text ? { text: v.example.text, color: v.example.color, background: v.example.background } : {}) }))
+  const summary = Object.values(byId)
+    .map((v) => ({ id: v.id, severity: v.severity, count: v.count, widths: [...v.widths], message: v.example.message, selector: v.example.selector, ...(v.example.offenders ? { offenders: v.example.offenders } : {}), ...(v.example.text ? { text: v.example.text, color: v.example.color, background: v.example.background } : {}) }))
     .sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
   return { counts, summary };
 }

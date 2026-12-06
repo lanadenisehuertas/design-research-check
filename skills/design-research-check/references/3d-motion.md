@@ -16,6 +16,28 @@ every run considers one, and proposal A or B uses it as its signature unless the
 | `3d-extruded-type` | three.js | a short name or number as a lit solid: gaming, esports, events, launches |
 | `css-3d-card-wall` | CSS | a portfolio, studio or launch: real work pinned at depth, easing toward the pointer |
 | `svg-illustrated-scene` | SVG | an illustrated brand: a hand-drawn scene in depth layers, the line drawn on by scroll |
+| `scroll-story-diagram` | CSS 3D + JS | a process, product or service explained step by step: a pinned isometric diagram that assembles as you scroll, with step buttons, arrow keys and drag-to-turn |
+
+## Scroll story (when the user asks for scroll animation, 3D or an interactive page)
+The professional version of "animate everything" is one story told in steps, not motion sprinkled on every block.
+Pattern measured on Stripe, an Apple product page, Tailwind CSS, Cosmos and Inngest (run `20261206-2019-landing-scroll-story`):
+- **Pin, then step.** One section is taller than the screen (about 100vh per step) and its stage sticks. Scroll
+  progress picks the step; the stage changes in place. 4 to 6 steps; more and the reader loses the thread.
+- **Two columns that agree.** The step text on one side (number, a one-line heading, two sentences), the diagram on
+  the other. The active step is full colour, the others dim. A progress rail shows where you are.
+- **The diagram builds, it does not swap.** Each step adds to the same scene: step 3 still shows what steps 1 and 2
+  placed. Layers rise from an isometric plane (CSS `perspective` with `rotateX(55deg) rotateZ(-45deg)`, or three.js
+  for real models). The thing the step decides is the only accent-coloured part.
+- **Every moving part is a fact.** A card that flies in is a real reference; a tick is a real check; a number is the
+  real count. If a part means nothing, cut it.
+- **Interactive without scrolling.** Step buttons (`aria-pressed`), arrow keys, and drag to turn the scene. Clicking
+  a step scrolls to its position, so scroll and click never disagree.
+- **Illustration in the same line.** Line drawings with one stroke weight, drawn on with `stroke-dashoffset` as
+  their step arrives; never clip-art icons.
+- **Still state.** Under `prefers-reduced-motion`, no script or a phone, the steps stack, each with its finished
+  diagram frame. Nothing is hidden waiting for a scroll position.
+- **Scrub, do not trigger.** Tie transforms to scroll progress with easing (smoothstep), so scrolling back plays the
+  story backwards. One-shot fade-ins on enter are the template version.
 
 ## How to use one
 1. `cp "$SKILL_DIR/library/<recipe>.html" "$RUN/proposals/<x>.html"` (or into the app). Edit only CONFIG, the copy and

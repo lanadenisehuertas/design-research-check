@@ -1,13 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { checkRun } from "../skills/design-research-check/scripts/lib/runcheck.mjs";
 import { resolveMode } from "../skills/design-research-check/scripts/lib/modes.mjs";
-import { encodeRgba } from "../skills/design-research-check/scripts/lib/png.mjs";
+import { encodeRgba, decodePng } from "../skills/design-research-check/scripts/lib/png.mjs";
+import { summarize } from "../skills/design-research-check/scripts/lib/audit.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIT = join(ROOT, "skills/design-research-check/scripts/audit-ui.mjs");
@@ -43,6 +44,45 @@ test("audit-ui passes a clean page", { skip: NO_BROWSER && "no browser available
   // a segmented switch of toggle buttons is a control, not four button looks
   assert.ok(!probe.json.summary.some((s) => s.id === "button-styles"), "toggles (aria-pressed) are not counted as button looks");
   assert.ok(!probe.json.summary.some((s) => s.id === "flat-first-screen"), "a 60px headline over 18px text is large type, not a flat first screen");
+});
+
+test("audit-ui does not call an in-app screen with a side navigation a flat first screen", { skip: NO_BROWSER && "no browser available" }, () => {
+  const r = audit(join(FIX, "app-screen.html"), ["--widths", "1440"]);
+  assert.ok(!r.json.summary.some((s) => s.id === "flat-first-screen"), "a settings screen is judged as a tool, not a hero");
+});
+
+test("audit-ui sees a grid that overflows a 390px screen (the system browser once zoomed the page out to fit)", { skip: NO_BROWSER && "no browser available" }, () => {
+  const r = audit(join(FIX, "grid-overflow.html"));
+  const o = r.json.summary.find((s) => s.id === "overflow-x");
+  assert.ok(o, r.json.summary.map((s) => s.id).join(", "));
+  assert.match(o.message, /390px viewport/);
+});
+
+test("audit-ui reads text over a sibling photo as text over a picture, not white on white", { skip: NO_BROWSER && "no browser available" }, () => {
+  const r = audit(join(FIX, "over-photo.html"), ["--widths", "1440"]);
+  const contrast = r.json.summary.filter((s) => s.id === "contrast");
+  assert.deepEqual(contrast.map((c) => c.selector), ["p.ghost"], "only the real white-on-white line is critical");
+  assert.ok(r.json.summary.some((s) => s.id === "text-over-picture" && s.selector === "h1"));
+});
+
+test("summarize keeps one row per element, so every failing text is printed", () => {
+  const f = (selector) => ({ id: "contrast", severity: "critical", message: "m", selector });
+  const { summary, counts } = summarize([{ width: 1440, findings: [f("a.btn"), f("p.muted")] }, { width: 390, findings: [f("a.btn")] }]);
+  assert.equal(counts.critical, 3);
+  assert.deepEqual(summary.map((s) => [s.selector, s.count]), [["a.btn", 2], ["p.muted", 1]]);
+});
+
+test("screenshot scrolls through before a full-page capture, so scroll-revealed blocks are painted", { skip: NO_BROWSER && "no browser available" }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "drc-lazy-"));
+  try {
+    const out = JSON.parse(execFileSync(process.execPath, [join(ROOT, "skills/design-research-check/scripts/screenshot.mjs"), "--url", join(FIX, "lazy-reveal.html"), "--out", dir, "--name", "lazy", "--widths", "1440", "--no-audit"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 120000 }));
+    const shot = out.shots[0];
+    if (shot.note !== "full page") return; // the command-line rung captures the first screen only
+    assert.ok(shot.scroll_through && shot.scroll_through.steps > 0, JSON.stringify(shot));
+    const png = decodePng(readFileSync(shot.file));
+    const at = (x, y) => Array.from(png.data.slice((y * png.width + x) * 4, (y * png.width + x) * 4 + 3));
+    assert.deepEqual(at(700, 2480 + 200), [200, 30, 30], "the red block below the fold is painted");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("audit-ui refuses remote addresses without --allow-remote", () => {
