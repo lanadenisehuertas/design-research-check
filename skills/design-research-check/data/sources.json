@@ -1503,6 +1503,192 @@
         "3d"
       ],
       "note": "Prompt library with live motion landing demos; study the demos, write your own prompts"
+    },
+    {
+      "id": "shaders",
+      "name": "shaders.com",
+      "host": "shaders.com",
+      "kind": "motion",
+      "tags": [
+        "motion",
+        "shader",
+        "webgpu",
+        "3d",
+        "background",
+        "premium",
+        "tech",
+        "gradient"
+      ],
+      "note": "Component library of WebGPU shader effects and presets for the browser"
+    },
+    {
+      "id": "animos",
+      "name": "Animos",
+      "host": "animos.app",
+      "kind": "motion",
+      "tags": [
+        "motion",
+        "3d",
+        "slideshow",
+        "showcase",
+        "portfolio",
+        "kinetic",
+        "carousel"
+      ],
+      "note": "Motion templates for animated slideshows and 3D showcase walls (card globe, sphere wall, card tunnel)"
+    },
+    {
+      "id": "uilive",
+      "name": "UI Live",
+      "host": "ui.live",
+      "kind": "components",
+      "tags": [
+        "app",
+        "component",
+        "dashboard",
+        "mobile",
+        "figma",
+        "widget"
+      ],
+      "note": "Community UI shots and components with Figma exports (beta)"
+    },
+    {
+      "id": "shapesgallery",
+      "name": "Shapes Gallery",
+      "host": "shapes.gallery",
+      "kind": "assets",
+      "tags": [
+        "shape",
+        "svg",
+        "graphic",
+        "minimal",
+        "brutalist",
+        "icon",
+        "geometric"
+      ],
+      "note": "Minimal SVG shapes to copy; check the licence before shipping"
+    },
+    {
+      "id": "liquidglassdesign",
+      "name": "Liquid Glass Design",
+      "host": "liquidglassdesign.com",
+      "kind": "gallery",
+      "tags": [
+        "glass",
+        "liquid glass",
+        "ios",
+        "app",
+        "premium",
+        "translucent"
+      ],
+      "note": "Liquid glass only: UI, art and video references, plus prompts"
+    },
+    {
+      "id": "getlayers",
+      "name": "GetLayers",
+      "host": "getlayers.ai",
+      "kind": "motion",
+      "tags": [
+        "motion",
+        "3d",
+        "kinetic",
+        "cursor",
+        "particles",
+        "landing",
+        "premium",
+        "scroll"
+      ],
+      "note": "Effects from live case sites (cursor reveal, particle vortex, image sequence, 3D product flip) with prompts; paid tiers"
+    },
+    {
+      "id": "lsgraphics",
+      "name": "ls.graphics",
+      "host": "ls.graphics",
+      "kind": "assets",
+      "tags": [
+        "mockup",
+        "packaging",
+        "print",
+        "branding",
+        "device",
+        "stationery"
+      ],
+      "note": "High-end mockups for presenting identity and print work; paid licence"
+    },
+    {
+      "id": "contentcore",
+      "name": "ContentCore",
+      "host": "contentcore.xyz",
+      "kind": "assets",
+      "tags": [
+        "mockup",
+        "3d",
+        "device",
+        "motion",
+        "product"
+      ],
+      "note": "3D device mockups and 3D motion templates"
+    },
+    {
+      "id": "animejs",
+      "name": "Anime.js",
+      "host": "animejs.com",
+      "kind": "motion",
+      "tags": [
+        "motion",
+        "kinetic",
+        "svg",
+        "timeline",
+        "scroll",
+        "text"
+      ],
+      "note": "JavaScript animation library (timelines, SVG, transforms, scroll); MIT"
+    },
+    {
+      "id": "motiondev",
+      "name": "Motion",
+      "host": "motion.dev",
+      "kind": "motion",
+      "tags": [
+        "motion",
+        "spring",
+        "gesture",
+        "layout",
+        "react",
+        "scroll",
+        "exit"
+      ],
+      "note": "Motion (formerly Framer Motion): springs, gestures, layout and exit animation for React and JS; examples gallery"
+    },
+    {
+      "id": "getdesign",
+      "name": "getdesign.md",
+      "host": "getdesign.md",
+      "kind": "gallery",
+      "tags": [
+        "design system",
+        "tokens",
+        "saas",
+        "tech",
+        "developer",
+        "brand"
+      ],
+      "note": "DESIGN.md files extracted from popular sites (colour, type, buttons, cards); a starting read, not a measured reference"
+    },
+    {
+      "id": "bklit",
+      "name": "Bklit UI",
+      "host": "github.com/bklit/bklit-ui",
+      "kind": "components",
+      "tags": [
+        "chart",
+        "dashboard",
+        "data",
+        "analytics",
+        "saas",
+        "react"
+      ],
+      "note": "Animated React chart components as a shadcn registry (Visx, Motion); charts MIT, Studio proprietary"
     }
   ]
 }

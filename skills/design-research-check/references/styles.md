@@ -496,6 +496,66 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 - **Seeds:** `artisan bakery branding`, `hand drawn label packaging`, `letterpress poster`.
 - **Costume:** a script font and a kraft-paper texture.
 
+### Botanical macro (specimen plate)
+- **Words:** botanical macro, botanical study, specimen, herbarium, plant study, field guide, seed packet
+- **Reads as:** one plant cut out large on paper, labelled like a museum plate, with small catalogue type around it.
+- **Type:** condensed grotesk or didone for the name (Anton, Bodoni Moda), small mono or sans for the specimen data.
+- **Grid:** a specimen plate: one large subject, a data column, a plate number, generous margins.
+- **Colour:** paper cream or sage with the plant's own colour; one dark ink.
+- **Image:** macro photographs or scans of real plants, cut out cleanly; cross-sections.
+- **Motion:** slow scale or rotate on the specimen only.
+- **Study:** natural-history plates, seed catalogues, botanical-study poster series.
+- **Seeds:** `botanical study poster`, `specimen plate poster design`, `herbarium editorial design`.
+- **Costume:** a leaf clipart border and a script font.
+
+### Cross-stitch and folk pattern
+- **Words:** cross stitch, embroidery, folk art, folk pattern, textile, needlework, counted chart, pixel folk
+- **Reads as:** motifs built from square stitches on a visible grid, counted like a pattern chart.
+- **Type:** a pixel or stitch-grid display face for one word (Silkscreen, VT323 as stand-ins) with a calm serif for text.
+- **Grid:** the stitch grid itself: every motif snaps to squares; charts with row and column counts.
+- **Colour:** thread colours on linen: brick red, indigo, ochre, green on off-white.
+- **Image:** real embroidery photographed close, folk motifs redrawn on the grid.
+- **Motion:** motifs stitch in square by square, once.
+- **Study:** regional folk embroidery, counted cross-stitch charts, textile museum collections.
+- **Seeds:** `cross stitch poster design`, `folk pattern graphic design`, `embroidery inspired branding`.
+- **Costume:** a gingham background and a stock folk-flower vector.
+
+### Mosaic and noise type
+- **Words:** mosaic type, noise, halftone type, dithered, glitch type, bitmap poster, fragmented type, event poster
+- **Reads as:** letters broken into tiles, dots or dither, printed big on a club or conference poster.
+- **Type:** one heavy grotesk broken into a tile, dot or dither pattern; a plain sans for the details.
+- **Grid:** poster grid with the type cropped off the edges; details set small in a corner block.
+- **Colour:** black and paper with one loud colour (orange, acid green).
+- **Image:** dithered or halftoned photographs, bitmap illustrations.
+- **Motion:** tiles resolve into the letters, or dither density changes on scroll.
+- **Study:** club and conference posters, bitmap and dither poster series.
+- **Seeds:** `mosaic typography poster`, `dithered poster design`, `bitmap event poster`.
+- **Costume:** an RGB-split glitch filter on every heading.
+
+### Desert monoline
+- **Words:** desert, monoline, line illustration, western line art, southwest, cactus, monument valley, linocut line
+- **Reads as:** a landscape or emblem drawn in one even line weight, in one ink, like a park badge.
+- **Type:** a sturdy slab or rounded grotesk (Roboto Slab, Recoleta) set in caps for titles.
+- **Grid:** centred emblems and badges; one illustration per panel.
+- **Colour:** one ink (black, rust or turquoise) on sand or cream, one sun-colour accent.
+- **Image:** monoline drawings of the place, the product or the route.
+- **Motion:** the line draws itself once (SVG stroke).
+- **Study:** national-park posters and badges, southwestern travel graphics.
+- **Seeds:** `desert line illustration poster`, `monoline badge design`, `southwest travel poster`.
+- **Costume:** a cowboy hat icon and a distressed rope font.
+
+### Scrapbook and diary portfolio
+- **Words:** scrapbook portfolio, diary, journal, notebook, binder, anti-portfolio, personal site, collage portfolio, sticker
+- **Reads as:** a personal notebook on screen: binder rings, taped photos, film strips, stickers, handwritten notes.
+- **Type:** a hand or typewriter face for notes (Caveat sparingly, Special Elite) with a clear serif or sans for the work.
+- **Grid:** spreads of a notebook or binder; items placed with small rotations but aligned to a hidden column.
+- **Colour:** paper and the photographs' own colour; one marker colour for notes.
+- **Image:** the person's real work and life: photos, tickets, sketches, objects; nothing stock.
+- **Motion:** pages flip, items settle when dropped; one interaction, not ten.
+- **Study:** anti-portfolio.framer.website, taliahhh.com, matthewyu.dev, jackiezhang.co.za, sirio.online.
+- **Seeds:** `scrapbook portfolio website`, `diary portfolio website`, `binder portfolio web design`.
+- **Costume:** washi-tape PNGs on a generic grid of project cards.
+
 ### Retro-futurism and space age (60s to 70s)
 - **Words:** retro futurism, space age, 70s, nasa, atomic age, sci-fi retro, cosmic, orbit
 - **Reads as:** optimistic future from the past: rounded type, orbits, warm oranges and browns, mission graphics.

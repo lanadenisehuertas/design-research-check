@@ -34,6 +34,21 @@ Added 2026-12-08 from public listings (read each site's own licence page before 
 | [Animate UI](https://animate-ui.com/) | `animateui` | Open-source animated components (React, TypeScript, Tailwind, Motion) | Animated versions of standard primitives: tabs, accordions, dialogs, counters | Copy and paste; shadcn registry | Open source: check the repo licence |
 | [Astryx](https://astryx.atmeta.com/) | `astryx` | Meta's design system, open-sourced in June 2026 (public beta): React and StyleX, 150+ components, page templates, themes | Dashboards and internal tools when the project has no system yet | npm, Claude Code plugin marketplace (`meta/astryx`), MCP at `astryx.atmeta.com/mcp` | MIT |
 
+Added 2026-12-08 from the saved reels, read in the browser (names and claims as the videos showed them; open each
+site's own licence page before copying):
+
+| Source | Platform id | What it is | Best for | How code is offered | Licence and cost |
+|---|---|---|---|---|---|
+| [shaders.com](https://shaders.com/) | `shaders` | Component library of WebGPU shader effects and presets | One shader surface behind a hero or a product (gradients, liquid, noise) | Components and presets from the site | See its pricing page |
+| [GetLayers](https://getlayers.ai/) | `getlayers` | Effects recorded from live case sites, each labelled with how it is built, plus prompts and an MCP | Cursor reveal, cursor repel, particle vortex, image sequence on scroll, 3D product flip, spring and click physics | Prompts, Figma plugin, MCP on paid plans | Paid tiers; agencies may adapt eligible layers for client work |
+| [Animos](https://animos.app/) | `animos` | Editor of motion templates for animated slideshows and 3D showcase walls | Showing a portfolio or a set of screens as a card globe, sphere wall, card tunnel or spiral stream | Export from its editor (beta) | See the site |
+| [Anime.js](https://animejs.com/) | `animejs` | JavaScript animation library: timelines, SVG, transforms, scroll | Sequenced entrances, SVG line drawing, stagger grids without React | npm | MIT |
+| [Motion](https://motion.dev/) | `motiondev` | Animation library for React and JS (formerly Framer Motion): springs, gestures, layout, exit, scroll | Interruptible UI motion, shared-layout transitions, drag | npm; examples gallery | MIT core; some examples are paid |
+| [Bklit UI](https://github.com/bklit/bklit-ui) | `bklit` | Animated React chart components as a shadcn registry (Visx, Motion), token-themed | Dashboards that need line, area, bar, pie and radial charts that animate in | `npx shadcn@latest add @bklit/<chart>` | Charts MIT; the Studio editor is proprietary |
+| [UI Live](https://ui.live/) | `uilive` | Community UI shots and components with Figma exports | App widgets, dashboards and control screens to compare | Figma export | Per post: check each one |
+| [Liquid Glass Design](https://liquidglassdesign.com/) | `liquidglassdesign` | Gallery of liquid glass UI, art and video only | References for the Liquid glass genre in `styles.md` | Gallery and prompts | Gallery: reference only |
+| [getdesign.md](https://getdesign.md/) | `getdesign` | DESIGN.md files extracted from popular sites (from VoltAgent's awesome-design-md) | A first read of a known brand's colours, type and components | Markdown files | MIT collection; the brands' own assets are not licensed by it |
+
 ## Picking by product type
 - Shop, portfolio, studio, campaign: Aceternity or ObsidianUI for one section pattern; transitions.dev for page and card motion.
 - SaaS or developer tool: Aceternity blocks for structure, transitions.dev for UI state changes, Bencho for one micro-interaction.
@@ -43,6 +58,10 @@ Added 2026-12-08 from public listings (read each site's own licence page before 
   versions of the same pattern (21st.dev lists several) before picking one.
 - Mobile app marketing: Bencho for a device-like interaction (dynamic island, dock), transitions.dev for the screens.
 - Premium textures, shaders or mockups: HorizonX, only if the user has a subscription.
+- One shader or 3D signature moment: shaders.com for the surface, GetLayers to see how a recorded effect is built,
+  Motion or Anime.js to build it in the project's own code.
+- Dashboard charts that should animate in: Bklit UI, then check the chart reads without the animation.
+- A portfolio shown as a set of works: Animos for a showcase wall; keep a plain grid for phones and reduced motion.
 
 ## Rules
 - **Licence first.** Use free or MIT items freely, keeping any licence notice. Use a Pro, paid or subscription item
@@ -82,3 +101,44 @@ These help check a decision; they are not evidence and do not go in the ledger.
   template tell.
 - **Sound:** if a page has sound (a game UI, a toy), take effects from Openverse or another source with a clear
   licence, keep them off until the user turns them on, and give a mute control.
+- **Mockups for presenting work:** Shots.so (device and browser frames, free tier), ls.graphics (high-end print,
+  packaging and device mockups, paid) and ContentCore (3D device mockups and 3D motion templates). Use them for a
+  case-study or a presentation board, never as the product image on the page itself.
+- **Navigation only:** Navbar Gallery (`navbargallery`) when the brief is a header or a menu; footers and navbars
+  are studied as their own references, at their own size.
+- **Shapes:** Shapes Gallery (shapes.gallery) for minimal SVG marks. One shape family per page, coloured with tokens.
+
+## Named effects (say the name, then build it)
+Name an effect before you build or match it: the name finds references (search it on GetLayers, Codrops, Awwwards and
+the component sources above) and tells the reader what will move. Every effect needs a finished still state for phones,
+reduced motion and no script, and its numbers (duration, easing, stagger, distance) recorded in `design-spec.md` or
+`match-spec.md`. Pick one or two for the whole page; a page with six of these reads as a demo reel.
+
+| Effect | What the visitor sees | How it is usually built |
+|---|---|---|
+| Holographic card | A card's sheen shifts with the pointer | Pointer position into CSS variables drives a gradient overlay (blend mode) and a small tilt |
+| Image trail | Photos pile up behind the pointer | A pool of images placed at the pointer after each distance step, fading and scaling out |
+| Text roll on hover | A label rolls up to a copy of itself | Two stacked copies in an overflow-hidden line, translated on hover, letters staggered |
+| Stacking cards | Cards pile on top of each other as you scroll | Sticky cards with stepped `top`; earlier cards scale down with scroll progress |
+| Liquid metal | A chrome surface ripples | A WebGL shader (noise-displaced reflection), or SVG `feTurbulence` and `feDisplacementMap` for a small mark |
+| Scrollytelling | A graphic changes as you read | A sticky graphic whose state follows the step in view (IntersectionObserver or scroll progress) |
+| Magnetic button | A button leans toward the pointer | Translate toward the pointer inside a radius, spring back on leave; pointer devices only |
+| Image sequence on scroll | An object turns or assembles as you scroll | Preloaded frames drawn to a canvas by scroll progress (one example used 210 frames) |
+| Split-flap display | Letters flip like a departures board | Each character cycles through glyphs with top and bottom halves flipping (`rotateX`) |
+| Scroll text reveal | Words light up as you read | Each word's colour or opacity goes from muted to ink with scroll progress |
+| Cover Flow | Items turn in 3D around the centre one | Perspective carousel, side items rotated on Y and pushed back |
+| Dock magnification | Icons swell the nearer the pointer is | Scale from the pointer's distance with a smooth falloff |
+| Pinning | A section holds still while its content changes | `position: sticky` or a scroll-driven pin while inner content animates |
+| Hover image reveal | A photo follows the pointer over a list | An image clipped open (`clip-path`) at the pointer while a row is hovered |
+| FLIP | An item glides to its new place when the layout changes | Measure First and Last, Invert with a transform, Play to zero |
+| Reveal footer | The footer sits under the page and is uncovered at the end | Footer fixed beneath; main content above it with a bottom margin equal to the footer's height |
+| CRT effect | A screen with scanlines and flicker | Scanline overlay, slight curvature, colour fringing, a low-frequency flicker |
+| Horizontal scroll | Vertical scrolling moves a row sideways | A pinned section that translates a track by scroll progress |
+| Curved wipe transition | A curved panel sweeps over the page between views | An SVG path whose curve flattens as it crosses the screen |
+| Clip-path reveal | An image or section opens from a shape | Animated `clip-path` (inset, circle or polygon) |
+| Cursor reveal | A hidden layer shows through a circle at the pointer | A mask or `clip-path: circle()` positioned at the pointer |
+| Cursor repel | Particles or letters move away from the pointer | A force away from the pointer inside a radius, eased back to rest |
+| Particle vortex | Thousands of particles swirl into a shape | GPU particles (one example used 120,000) on a curl-noise or orbit field |
+| Spring and click physics | Things drop, bounce and settle | A physics or spring solver (Motion springs; a 2D physics engine for drops) |
+| 3D product flip | A product turns over as you scroll | A 3D model or an image sequence tied to scroll progress |
+| Cursor paint | The pointer leaves a fading painted trail | A canvas or WebGL buffer drawn at the pointer and faded each frame |
