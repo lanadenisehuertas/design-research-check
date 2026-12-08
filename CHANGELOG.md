@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.8 (2026-12-08)
+
+### Added from the saved reels, watched in the browser (2026-12-08)
+- Sources (12 more, 112 in all): shaders.com, GetLayers, Animos, Anime.js, Motion, Bklit UI, UI Live, Liquid Glass Design, getdesign.md, Shapes Gallery, ls.graphics and ContentCore, with platform ids.
+- component-sources.md: a table for the new libraries, picking rules for a shader moment, animated charts and showcase walls, mockup and navigation utilities, and a table of 26 named web effects (image trail, split-flap, dock magnification, reveal footer, curved wipe, cursor repel, image sequence and more), each with what the visitor sees and how it is usually built.
+- styles.md (60 genres): Botanical macro, Cross-stitch and folk pattern, Mosaic and noise type, Desert monoline, and Scrapbook and diary portfolio.
+
 ## 0.1.0-beta.7 (2026-12-08)
 
 ### Added from the saved-links review (2026-12-08)
