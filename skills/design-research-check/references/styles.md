@@ -454,8 +454,23 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 - **Image:** cut-outs, scans, stickers, photography.
 - **Motion:** objects with personality: drag, wobble, stack.
 - **Study:** art-school and fashion editorial sites, scrapbook-style studio portfolios.
-- **Seeds:** `maximalist website design`, `collage web design`, `anti design website`.
+- **Seeds:** `maximalist website design`, `collage web design`, `anti design website`, `scrapbook portfolio website`.
 - **Costume:** chaos without a reading order.
+
+### Liquid glass (2025 system material)
+- **Words:** liquid glass, apple glass, ios 26, glass ui, refraction, lensing, translucent controls, visionos
+- **Reads as:** controls made of a clear, refracting material that floats over content and bends what is behind it.
+  Glass is for the control layer only (tab bars, toolbars, sheets, buttons); the content underneath stays opaque.
+- **Type:** the platform face (SF Pro) or a close neo-grotesk (Inter, Geist) at weights that stay legible over images.
+- **Grid:** content edge to edge, controls floating in rounded capsules inset from the edges, radii concentric with
+  the device corners.
+- **Colour:** content provides the colour; glass is tinted only to show state (a selected tab, a primary action).
+- **Image:** full-bleed photography or video under the controls, so the refraction has something to bend.
+- **Motion:** controls morph between shapes (a button growing into a menu), shrink on scroll; springs, interruptible.
+- **Study:** Apple's 2025 platform design videos and HIG material pages; Mobbin captures of iOS 26 apps.
+- **Seeds:** `liquid glass ui`, `ios 26 tab bar`, `glass morphing controls`, `refractive glass button`.
+- **Costume:** frosted blur cards over a purple gradient (that is 2020s glassmorphism, `detect-slop.mjs` counts it),
+  glass on text blocks, and any glass panel whose text falls under 4.5:1 against the busiest part of the image.
 
 ### Organic, earthy and wellness
 - **Words:** organic, earthy, natural, wellness, botanical, holistic, eco, sustainable, calm natural, spa

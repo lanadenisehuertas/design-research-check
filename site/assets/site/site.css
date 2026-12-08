@@ -76,11 +76,45 @@ p { margin: 0; text-wrap: pretty; }
   opacity: calc(1 - var(--sp, 0) * 1.4);
 }
 @keyframes rise-in { from { opacity: 0; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
-.drift figure { animation: rise-in 900ms var(--ease) both; animation-delay: calc(var(--k, 0) * 70ms + 150ms); }
+.drift figure { animation: rise-in 900ms var(--ease) both; animation-delay: calc(var(--k, 0) * 120ms + 150ms); }
 .hero-in > * { animation: rise-in 700ms var(--ease) both; }
 .hero-in > :nth-child(2) { animation-delay: 80ms; } .hero-in > :nth-child(3) { animation-delay: 160ms; } .hero-in > :nth-child(4) { animation-delay: 240ms; }
 .drift img { filter: saturate(.92); border-radius: var(--r-small); box-shadow: 0 1px 2px rgba(18, 18, 18, .08), 0 12px 32px -12px rgba(18, 18, 18, .28); background: var(--card); }
-.drift figcaption { margin-top: 8px; font-size: 13px; color: var(--ink-2); text-align: left; }
+.drift .cap { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; max-width: 26ch; color: var(--ink-2); text-align: left; }
+.drift .cap b { font-weight: 600; color: var(--ink); }
+/* Depth in three tiers: near cards carry the claim, far ones are texture. */
+.drift .near img { box-shadow: 0 1px 2px rgba(18, 18, 18, .1), 0 28px 56px -20px rgba(18, 18, 18, .42); }
+.drift .far img { opacity: .5; filter: saturate(.5); }
+/* The measured grid of the page the card shows: 12 columns over 1344 of 1440px, 28px gutter. */
+.drift .redline { position: absolute; left: 3.33%; width: 93.33%; top: 0; aspect-ratio: 1344 / 1080;
+  background: repeating-linear-gradient(90deg, rgba(255, 91, 31, .18) 0 6.42%, transparent 6.42% 8.507%);
+  animation: redline-in 700ms var(--ease) 1100ms both; }
+.drift .tag { position: absolute; left: 0; top: -28px; font-size: 12px; font-weight: 600; color: var(--flare-ink); background: var(--paper); padding: 2px 6px; border-radius: 4px; animation: redline-in 500ms var(--ease) 1300ms both; }
+/* Hero motion, layered: words rise, cards land near to far, then idle float and depth parallax. Loops pause
+   off-screen, on the Pause button and under reduced motion. Transform, opacity and filter only. */
+.drift figure { pointer-events: auto; }
+.drift .f { display: block; --ba: 5px; --pm: 10px; animation: bob var(--bd, 7s) ease-in-out var(--bdl, 0s) infinite alternate;
+  translate: calc(var(--mx, 0) * var(--pm)) calc(var(--my, 0) * var(--pm)); transition: translate 700ms var(--ease), scale 300ms var(--ease), rotate 300ms var(--ease); }
+.drift .near .f { --ba: 9px; --pm: 26px; }
+.drift .mid .f { --ba: 7px; --pm: 14px; }
+.drift .far .f { --ba: 4px; --pm: 6px; }
+@keyframes bob { from { transform: translate3d(0, calc(var(--ba) * -1), 0) rotate(-0.8deg); } to { transform: translate3d(0, var(--ba), 0) rotate(0.8deg); } }
+.drift figure:hover .f { scale: 1.06; rotate: calc(var(--r, 0deg) * -1); }
+.drift figure:hover { z-index: 3; }
+.drift .n { font-variant-numeric: tabular-nums; }
+html.still .drift .f, .hero.off .drift .f, html.still .drift .redline, .hero.off .drift .redline { animation-play-state: paused; }
+html.still .drift .f { translate: 0 0; }
+.hero h1 .w { display: inline-block; }
+html.js .hero-in > h1 { animation: none; }
+html.js .hero h1 .w { animation: word-in 700ms var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms + 40ms); }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.4em) rotate(3deg); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+html.js .hero-in > :nth-child(2) { animation-delay: 240ms; } html.js .hero-in > :nth-child(3) { animation-delay: 320ms; }
+html.js .hero-in > :nth-child(4) { animation-delay: 400ms; } html.js .hero-in > :nth-child(5) { animation-delay: 460ms; }
+.motion-toggle { margin-top: 14px; padding: 6px 10px; border: 0; background: none; font: 500 13px/1.4 var(--sans); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: 6px; }
+.motion-toggle:hover { color: var(--ink); }
+.motion-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html:not(.js) .motion-toggle { display: none; }
+@keyframes redline-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 
 /* Section heads */
 .sec { padding: 160px 0; }
@@ -316,7 +350,9 @@ h3 { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03
   .drift figure:nth-child(2) { --x: 40% !important; --y: 34% !important; --w: 200px !important; }
   .drift figure:nth-child(3) { --x: 66% !important; --y: 2% !important; --w: 120px !important; }
   .drift figure:nth-child(4) { --x: 6% !important; --y: 60% !important; --w: 150px !important; }
-  .drift figcaption { display: none; }
+  .drift .cap { display: none; }
+  .drift .tag { display: none; }
+  .drift .far img { opacity: 1; filter: saturate(.92); }
   .world { --ws: .5; }
   .seg { grid-template-columns: repeat(4, auto); }
   .seg button { padding: 0 12px; font-size: 15px; }
@@ -339,6 +375,7 @@ html:not(.js) .step .body { grid-template-rows: 1fr; }
 html:not(.js) .step button { color: var(--ink); }
 html:not(.js) .stamp { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
   .drift figure { transform: translate3d(0, 0, var(--z, 0px)) rotate(var(--r, 0deg)) !important; opacity: 1 !important; }
   .track { height: auto; }

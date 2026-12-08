@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.7 (2026-12-08)
+
+### Added from the saved-links review (2026-12-08)
+- Component sources: React Bits, 21st.dev, Skiper UI, Vengeance UI, Animate UI, Astryx (Meta) and Motionsites, as niche sources with platform ids; a rule for reusing GitHub repos (licence, maintenance, stack fit, smallest piece on a throwaway branch); attribution kept as a licence term; utilities (Realtime Colors, SVG shape dividers, licensed sound).
+- Critique: blind scoring by a fresh subagent, an awards-jury balance lens, and a table of usability lenses (Krug, Norman, Hick, Fitts, Jakob, proximity, Von Restorff, serial position, Zeigarnik, Tesler, progressive disclosure, Pragnanz, aesthetic-usability, microinteractions) plus short rules from Refactoring UI, Butterick, Apple HIG and Lean UX.
+- Match mode: `compare-ref` scores entrance duration and the entrance stagger step; match.md asks for the stagger step and a frame-by-frame compare of the build's filmstrip.
+- Styles: a Liquid glass genre; scrapbook portfolio seed.
+- Copy: a machine-cadence rule (frames, adjective triples, inflated verbs, restating closers).
+- ui-skills.md: interface details (concentric radius, optical alignment, hit areas, URL state, forms, keyboard) and a companion-skills table.
 
 - **Four new samples, each built to a measured live site** (run `20261207-0132-samples-regen`). The X-ray samples
   are now Casa Graça (a hotel, built to The Hoxton, 88/100), Brine (a magazine issue page, built to Apartamento,

@@ -1,4 +1,4 @@
-# Status (v0.1.0-beta.6)
+# Status (v0.1.0-beta.7)
 
 Date: 2026-11-24. This is a beta. Each host is tracked by three separate claims: **files exist**, **format validated**, **tested in the host**. A file existing does not mean it was tested.
 

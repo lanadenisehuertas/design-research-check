@@ -41,6 +41,15 @@ export function parseFontMap(values = []) {
 }
 
 const smooth = (m) => Boolean(m?.libraries && (m.libraries.lenis || m.libraries.locomotive || m.libraries.smoothScrollCss));
+// Entrance choreography: the step between staggered starts. Needs three or more one-shot animations with distinct
+// delays; returns null otherwise (a page that starts everything at once has no stagger to match).
+export function staggerStep(running = []) {
+  const delays = [...new Set(running.map((a) => a?.delay).filter((d) => typeof d === "number" && d >= 0 && d < 10000))].sort((a, b) => a - b);
+  if (delays.length < 3) return null;
+  const steps = delays.slice(1).map((d, i) => d - delays[i]).filter((d) => d > 0);
+  return steps.length ? median(steps) : null;
+}
+const durationsOf = (running = []) => running.map((a) => a?.duration).filter((d) => typeof d === "number" && d > 0 && d < 20000);
 
 /**
  * Compare one width. `ref` and `build` are the per-width objects of two .inspect.json files:
@@ -121,6 +130,10 @@ export function compareWidth(ref, build, { colors = false, fonts = [] } = {}) {
   }
   const loadR = (R.motion?.running || []).length, loadB = (B.motion?.running || []).length;
   add("motion", "entrance or running animation", loadR ? "yes" : "no", loadB ? "yes" : "no", Boolean(loadR) === Boolean(loadB), "same", { absentR: !loadR, absentB: !loadB });
+  const dR = durationsOf(R.motion?.running), dB = durationsOf(B.motion?.running);
+  if (dR.length && dB.length) add("motion", "entrance duration (median)", `${median(dR)}ms`, `${median(dB)}ms`, rel(median(dR), median(dB)) <= 0.3, "within 30%");
+  const sR = staggerStep(R.motion?.running);
+  if (sR !== null && loadB) { const sB = staggerStep(B.motion?.running); add("motion", "entrance stagger step", `${sR}ms`, sB === null ? "none" : `${sB}ms`, sB !== null && Math.abs(sR - sB) <= Math.max(30, sR * 0.4), "within 40% or 30ms"); }
   const scrR = (ref.scrollAnimations || []).length, scrB = (build.scrollAnimations || []).length;
   add("motion", "scroll-triggered animation", scrR ? `${scrR}` : "none", scrB ? `${scrB}` : "none", Boolean(scrR) === Boolean(scrB), "both or neither", { render: true });
   add("motion", "smooth (inertia) scrolling", smooth(R.motion) ? "yes" : "no", smooth(B.motion) ? "yes" : "no", smooth(R.motion) === smooth(B.motion), "same", { absentR: !smooth(R.motion), absentB: !smooth(B.motion) });

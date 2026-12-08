@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compareWidth, compareInspections, sameEase, parseTransition, parseFontMap, MATCH_THRESHOLD } from "../skills/design-research-check/scripts/lib/fidelity.mjs";
+import { compareWidth, compareInspections, sameEase, parseTransition, parseFontMap, staggerStep, MATCH_THRESHOLD } from "../skills/design-research-check/scripts/lib/fidelity.mjs";
 import { checkMatchSpec, checkRun } from "../skills/design-research-check/scripts/lib/runcheck.mjs";
 import { resolveMode } from "../skills/design-research-check/scripts/lib/modes.mjs";
 import { createRun } from "../skills/design-research-check/scripts/lib/run.mjs";
@@ -41,6 +41,19 @@ test("a smaller headline, a square corner and no motion are each named as misses
   const missed = r.checks.filter((c) => !c.ok).map((c) => c.what);
   for (const m of ["h1 size", "radius 12px", "hover and state transitions", "entrance or running animation"]) assert.ok(missed.includes(m), m);
   assert.ok(r.score < 100);
+});
+
+test("entrance stagger and duration are measured from the running animations", () => {
+  const rise = (delays, duration = 600) => delays.map((delay) => ({ name: "rise", delay, duration }));
+  assert.equal(staggerStep(rise([0, 80, 160, 240])), 80);
+  assert.equal(staggerStep(rise([0, 0, 0])), null);
+  const ref = spec({ motion: { transitions: [], running: rise([0, 80, 160, 240]), libraries: {} } });
+  assert.equal(compareWidth(ref, ref).score, 100);
+  const flat = compareWidth(ref, spec({ motion: { transitions: [], running: rise([0, 0, 0, 0], 300), libraries: {} } }));
+  const missed = flat.checks.filter((c) => !c.ok).map((c) => c.what);
+  for (const m of ["entrance stagger step", "entrance duration (median)"]) assert.ok(missed.includes(m), m);
+  const close = compareWidth(ref, spec({ motion: { transitions: [], running: rise([0, 100, 200, 300], 650), libraries: {} } }));
+  assert.ok(close.checks.find((c) => c.what === "entrance stagger step").ok);
 });
 
 test("colours count only when asked", () => {

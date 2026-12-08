@@ -41,6 +41,54 @@ Write the scores in `verification.md` (final) or under the card's **Critique** (
 change to make before showing the user, not a note. Do not average the scores into one number: the lowest line is
 the one that tells you what to fix.
 
+### Score blind when you can
+
+Whoever built the page scores it generously. If subagents are available, give a fresh one only the 1440 and 390
+renders, the brief's fact sheet and this rubric (not the art-direction card or the build history) and use its scores
+next to yours. Where the two differ by 2 or more on a line, the blind score wins until the render changes. Say in
+`verification.md` which scores were blind.
+
+### Second lens: an awards jury
+
+Award juries (Awwwards publishes its weights) score design 40%, usability 30%, creativity 20% and content 10%. Use it
+as a check on balance, not a target: a page that scores high on the rubric's concept and tension but would lose most
+of the usability 30% (hidden navigation, scroll-jacking, text over moving images) is not finished.
+
+## 2b. Usability lenses (from the standard texts, in our own words)
+
+Run these on the render after the rubric. Each is a question with something to look at, not a theory to cite. Write a
+finding only when the answer is no, and name the place.
+
+| Lens | Question to ask of the render |
+|---|---|
+| Self-evident (Krug) | Can a first-time visitor tell what each link and button does without reading help text? Clever labels lose to plain ones. |
+| Trunk test (Krug) | Dropped on any inner page: is the site name, the page name, the main sections, where you are, and how to search (if there is search) all visible? |
+| Signifiers and feedback (Norman) | Does everything clickable look clickable, and does every action show a result within 100ms (pressed state, spinner, message)? |
+| Mapping and constraints (Norman) | Are controls next to what they change, and are impossible inputs prevented rather than reported after submit? |
+| Hick | Is the number of choices on each screen as small as the task allows, with one recommended path? |
+| Fitts | Are the main action's targets large and close to where the eye and pointer already are? 44px on touch. |
+| Jakob | Do common parts (logo top-left links home, cart top-right, search icon) work the way users already know? Break a convention only on purpose. |
+| Proximity and common region | Do related items sit closer to each other than to unrelated ones, before any box or line is added? |
+| Von Restorff | Is exactly one thing visually different on each screen, and is it the main action? If three things are highlighted, none is. |
+| Serial position | Are the most important items first and last in navigation and lists, not buried in the middle? |
+| Zeigarnik and goal gradient | Does a multi-step task show progress and how much is left? |
+| Tesler | Is complexity the system can absorb (defaults, autofill, sensible units) taken off the user? |
+| Progressive disclosure | Are advanced options one step away instead of on the first screen? |
+| Pragnanz | Do the shapes read as simple figures at a glance, or does the eye have to work out what belongs together? |
+| Aesthetic-usability | Is the polish hiding a usability fault? Visitors forgive small faults on a beautiful page, not large ones. |
+| Microinteractions (Saffer) | For each small interaction: is the trigger clear, are the rules predictable, is the feedback visible, and does it behave the same the second time? |
+
+Book-level rules the rubric does not cover, kept short:
+- **Refactoring UI:** design the feature before the layout; build hierarchy by making secondary things quieter, not
+  the primary louder; a label is a last resort when the value explains itself; pick from a fixed spacing and type
+  scale, never by eye; shadows express elevation, one light source.
+- **Butterick, web typography:** body text is the priority; on screens body is usually 15 to 25px, line length 45 to
+  90 characters, line spacing 120 to 145% of the size; use real quotes, apostrophes and dashes.
+- **Apple HIG:** content first and chrome quiet; 44pt minimum hit target; motion explains where things come from and
+  go; support Dynamic Type, dark mode and reduced motion when building for Apple platforms.
+- **Lean UX:** write each design change as a hypothesis with the signal that would prove it wrong. The brief's three
+  aesthetic hypotheses follow this; the critique says which held.
+
 ## 3. Writing critique like a creative director
 
 - Specific and located: "the price sits in the same grey as the caption, so it disappears at a squint", not "the

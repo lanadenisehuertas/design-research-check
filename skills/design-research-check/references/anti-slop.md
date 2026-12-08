@@ -34,6 +34,10 @@ Motion, type and craft numbers (easing, durations, line height, removal test): `
   titles, no lines a rival could sign ("Scale without limits", "Your all-in-one platform"). **[scan]**
 - Proof is real (name, role, source) or the section goes. No round-number stats, no "Sarah K." quotes. **[scan]**
 - Data views have empty, loading and error states, errors in plain language, empty states that say what to do next.
+- Machine-written cadence gives copy away even when every fact is real. Rewrite: "not just X, it's Y" and "it's not
+  X, it's Y" frames; lists of three adjectives; a dash in every sentence; rhetorical questions as headlines; filler
+  openers ("In today's world", "Whether you're"); inflated verbs (elevate, unlock, empower, supercharge, seamless,
+  delve); and a closing line that restates the paragraph. Read the copy aloud: if no person would say it, cut it.
 
 ## Layout and shape
 - Hierarchy from size, weight and position: the primary element is bigger, heavier, closer. Not every card has the

@@ -51,12 +51,18 @@ under Deviations. Code: take a component's code only from a library whose licenc
    motion with the same durations and curves; reach for the library the reference uses only when it is free to use,
    otherwise CSS, the Web Animations API or a small scroll script with the same feel. Keep a reduced-motion still
    state and keep content visible without the script.
+   For each movement write four numbers in `## Motion`: duration, delay, easing and the **stagger step** (the gap
+   between one item's start and the next, read from the delays `inspect-ref.mjs` lists or from the filmstrip). Then
+   film the build the same way (`inspect-ref.mjs --url <build>`) and put its frames beside the reference's, frame
+   index by frame index: the copy is not done while an item arrives a frame early or late. A login-walled or
+   video-only motion (YouTube, a social post): ask the user for a screen recording or a GIF, read it frame by frame,
+   and mark the numbers `inferred`.
 6. **Compare.** Render the build (`screenshot.mjs --widths 1440,768,390 --out "$RUN/final"`), then for each measured
    reference:
    `node "$SKILL_DIR/scripts/compare-ref.mjs" --ref "$RUN/refs/R01.inspect.json" --build <page> --out "$RUN/match" --name R01`
    It measures the build the same way and scores the match (0 to 100; threshold 80) on the type roles, headline to
    body scale, radii, shadows, sections and padding, gaps, container, content edge, grid, picture cover, transition
-   durations and easings, entrance and scroll-triggered animation, and smooth scrolling (`--colors` adds the
+   durations and easings, entrance and scroll-triggered animation, entrance duration and stagger step, and smooth scrolling (`--colors` adds the
    palette). `match/R01.compare.html` shows the two first screens side by side with every check. Fix the misses and
    compare again; at most two cycles. A licensed face the build cannot use: set a free stand-in and declare it with
    `--font "<reference family>=<build family>"` (repeatable, e.g. `--font "futura-pt=Jost"`); that family check
