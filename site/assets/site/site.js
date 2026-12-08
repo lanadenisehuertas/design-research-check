@@ -8,7 +8,8 @@
   var vh = function () { return window.innerHeight; };
   var jobs = [];
   var queued = false;
-  function frame() { queued = false; jobs.forEach(function (j) { j(); }); }
+  /* Each job measures and returns its writes; every read runs before any write, so a frame lays out once. */
+  function frame() { queued = false; jobs.map(function (j) { return j(); }).forEach(function (w) { if (w) w(); }); }
   function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
@@ -27,7 +28,7 @@
 
   /* Header rule once the page moves */
   var top = document.querySelector(".top");
-  jobs.push(function () { top.classList.toggle("scrolled", window.scrollY > 8); });
+  jobs.push(function () { var on = window.scrollY > 8; return function () { top.classList.toggle("scrolled", on); }; });
 
   /* Hero: cards rise in once, lean with the pointer and lift away as the page scrolls */
   var hero = document.querySelector(".hero"), drift = document.querySelector(".drift");
@@ -35,9 +36,12 @@
     /* Near cards land first, then mid, then far: depth read in the order the eye should take it. */
     var tier = function (f) { return f.classList.contains("near") ? 0 : f.classList.contains("mid") ? 1 : 2; };
     [].slice.call(drift.querySelectorAll("figure")).map(function (f, i) { return [tier(f), i, f]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (t, k) { t[2].style.setProperty("--k", k); });
+    var lastSp = "";
     jobs.push(function () {
       var r = hero.getBoundingClientRect();
-      drift.style.setProperty("--sp", clamp(-r.top / (r.height * 0.9), 0, 1).toFixed(3));
+      var sp = clamp(-r.top / (r.height * 0.9), 0, 1).toFixed(3);
+      if (sp === lastSp) return;
+      return function () { lastSp = sp; drift.style.setProperty("--sp", sp); };
     });
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -85,7 +89,7 @@
     var list = track.querySelector(".steps");
     var world = track.querySelector(".world"), stage = track.querySelector(".stage");
     var pieces = [].slice.call(track.querySelectorAll(".pc")).map(function (el) {
-      return { el: el, s: parseFloat(el.getAttribute("data-s")), d: parseFloat(el.getAttribute("data-d") || 0), o: el.hasAttribute("data-o") ? parseFloat(el.getAttribute("data-o")) : null };
+      return { el: el, s: parseFloat(el.getAttribute("data-s")), d: parseFloat(el.getAttribute("data-d") || 0), o: el.hasAttribute("data-o") ? parseFloat(el.getAttribute("data-o")) : null, t: "", pe: null };
     });
     var N = steps.length, current = -1;
     var turn = { rz: 0, rx: 0 }, lean = { rz: 0, rx: 0 }, lastP = 0.5;
@@ -96,9 +100,10 @@
       pieces.forEach(function (p) {
         var tin = p.s < 0 ? 1 : smooth((f - p.s - p.d) / 0.55);
         var tout = p.o === null ? 0 : smooth((f - p.o) / 0.45);
-        var v = tin * (1 - tout);
-        p.el.style.setProperty("--t", v.toFixed(3));
-        p.el.style.pointerEvents = v < 0.4 ? "none" : "";
+        var v = tin * (1 - tout), t = v.toFixed(3), pe = v < 0.4 ? "none" : "";
+        /* Write only what changed: most pieces sit at 0 or 1, and each write restyles the piece */
+        if (t !== p.t) { p.t = t; p.el.style.setProperty("--t", t); }
+        if (pe !== p.pe) { p.pe = pe; p.el.style.pointerEvents = pe; }
       });
     }
     function setStep(i) {
@@ -117,15 +122,22 @@
     }
     if (reduce) { paint(N + 1); setStep(N - 1); steps.forEach(function (s) { s.classList.add("on"); }); orbit(0.5); }
     else {
+      var lastKey = "";
       jobs.push(function () {
         var r = track.getBoundingClientRect();
         var span = r.height - vh();
         var p = clamp(-r.top / span, 0, 1);
-        var f = p * N;
-        list.style.setProperty("--prog", clamp(f / (N - 1), 0, 1).toFixed(3));
-        paint(f + 0.2);
-        setStep(clamp(Math.floor(f), 0, N - 1));
-        orbit(p);
+        /* Off-screen, p is pinned at 0 or 1: nothing to repaint unless the drawing was turned */
+        var key = p + "," + turn.rz + "," + turn.rx + "," + lean.rz + "," + lean.rx;
+        if (key === lastKey) return;
+        return function () {
+          lastKey = key;
+          var f = p * N;
+          list.style.setProperty("--prog", clamp(f / (N - 1), 0, 1).toFixed(3));
+          paint(f + 0.2);
+          setStep(clamp(Math.floor(f), 0, N - 1));
+          orbit(p);
+        };
       });
     }
     function go(i) {
@@ -444,11 +456,13 @@
     }
     function place() {
       var V = s.clientHeight, room = tall.offsetHeight, f = room ? clamp(s.scrollTop / room, 0, 1) : 0;
-      afts.concat(before).forEach(function (l) { l.style.transform = "translate3d(0," + (-f * Math.max(0, l.offsetHeight - V)).toFixed(1) + "px,0)"; });
+      var layers = afts.concat(before), hs = layers.map(function (l) { return l.offsetHeight; });
+      layers.forEach(function (l, i) { l.style.transform = "translate3d(0," + (-f * Math.max(0, hs[i] - V)).toFixed(1) + "px,0)"; });
       s.style.setProperty("--f", f.toFixed(3));
       if (f > 0.02) { s.classList.add("moved"); stop(); }
     }
-    s.addEventListener("scroll", function () { requestAnimationFrame(place); }, { passive: true });
+    var placing = false;
+    s.addEventListener("scroll", function () { if (placing) return; placing = true; requestAnimationFrame(function () { placing = false; place(); }); }, { passive: true });
     window.addEventListener("resize", fit);
     [].forEach.call(s.querySelectorAll(".lay img"), function (im) { if (!im.complete) im.addEventListener("load", fit); });
     fit();
