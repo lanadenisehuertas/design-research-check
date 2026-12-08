@@ -10,7 +10,7 @@ designs"; Coding Nexus, "10 skills that kill AI slop" (Medium). The last two ref
 their points that showed in search snippets are folded in (precise prompts over "fix it", rebuild a full site from a
 system rather than patch it, design system first).
 
-Motion, type and craft numbers (easing, durations, line height, removal test): the full edition.
+Motion, type and craft numbers (easing, durations, line height): `references/craft.md`.
 
 ## Colour
 - No purple-to-blue gradients on backgrounds, buttons, headlines or accents. No gradient text. **[scan]**
@@ -27,7 +27,7 @@ Motion, type and craft numbers (easing, durations, line height, removal test): t
 - No all-caps eyebrow label over every section. Keep one only where it carries information (issue number, date). **[scan]**
 - Monospace only for code, table figures and copyable strings; never buttons, tags or labels. **[scan]**
 - Digits, not words, for numbers in headings, buttons and steps ("3 steps", not "Three simple steps"). **[scan]**
-- Font sizes come from the type-scale tokens, never hard-coded in a component. **[scan via check-system]**
+- Font sizes come from the type-scale tokens, never hard-coded in a component. **[scan]**
 
 ## Copy
 - Headlines start from a fact on the fact sheet and name a result for a specific person. No noun-stack category

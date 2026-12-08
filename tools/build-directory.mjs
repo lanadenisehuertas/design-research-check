@@ -14,12 +14,15 @@ const read = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 // [find, replace] per file. A find that no longer matches stops the build.
 const EDITS = {
   "anti-slop.md": [
+    ["**[scan via check-system]**", "**[scan]**"],
+    ["(easing, durations, line height, removal test): `references/ui-skills.md`", "(easing, durations, line height): `references/craft.md`"],
     [/`detect-slop\.mjs` checks the rules[\s\S]*?once, before anyone sees it\./,
       "Check them by eye, in the source and on\nthe render, before anyone sees it. The marks **[scan]** (visible in source) and **[render]** (visible on the page) say where to look."],
     ["3D and premium motion from `library/` count as the signature, never as decoration (`references/3d-motion.md`).",
       "3D and premium motion count as the signature, never as decoration."],
   ],
   "art-direction.md": [
+    [/,? and the gate already warns when every proposal shares a primary font/, ""],
     [/real product\. Measure it \(`inspect-ref[\s\S]*?The gate needs 70 or more\./,
       "real product. Measure its type\n  scale, spacing, grid, image placement and motion, use them as the proposal's numbers, then compare the render with it\n  side by side."],
   ],

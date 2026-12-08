@@ -50,7 +50,7 @@ field is filled, and that the card cites inspected references from the ledger.
 The proposals differ in concept first: one built on the product (the label, the bag, the object), one on a fact
 (the schedule, the place, the number), one on how people choose (taste, use, mood of the buyer). Then they differ in
 type, colour and composition because the concept demands it. Three recolours of one layout fail the point of the
-step, and the gate already warns when every proposal shares a primary font.
+step.
 
 ## The craft layer comes from the anchor
 
