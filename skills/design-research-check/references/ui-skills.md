@@ -77,3 +77,37 @@ copied. The catalogue has no public submit form: a skill appears when its GitHub
   viewport)`), never wheel delta or time. 4 to 8 chapters in a data ledger. Sticky stage, copy in a separate real-HTML
   layer. A frame sequence: poster first, nearby frames next, never block first paint on all of them.
 - Do not disguise a video as WebGL. Say which you used.
+
+## Interface details (Krehel's make-interfaces-feel-better, Vercel's Web Interface Guidelines)
+- Concentric radius: an outer rounded surface's radius = the inner radius + the padding between them.
+- Optical alignment: play triangles, arrows and stars sit off geometric centre; nudge until they look centred.
+- Hit areas larger than the visible control (a pseudo-element or padding), never smaller; no dead gaps between
+  adjacent targets.
+- State belongs in the URL: filters, tabs, pagination and open panels survive a reload and can be shared.
+- Links are links (`<a href>`), so open-in-new-tab and middle-click work; buttons are for actions.
+- Keyboard: every action reachable, focus visible with `:focus-visible`, focus moved into and back out of dialogs.
+- Forms: Enter submits, labels click through to their input, errors beside the field, the submit button stays
+  enabled until a request is in flight, and pasting is never blocked.
+- Numbers that change use `tabular-nums`; loading states show after a short delay (about 150 to 300ms) and stay long
+  enough not to flash.
+- Interruptible motion: a transition reverses from where it is when the user changes their mind (CSS transitions or
+  springs, not fixed keyframes).
+
+## Companion skills (what each adds, and what this skill took)
+Read 2026-12-08 from their public pages and listings. Each is its own GitHub project with its own licence; install one
+only if the user asks. This skill borrows ideas, rewritten; it does not ship their text.
+
+| Skill | What it is for | Idea taken here |
+|---|---|---|
+| Impeccable (Paul Bakaus) | Design, critique, audit, polish | Critique before polish; already in the rules above |
+| Taste skill (leonxlnx) | Anti-slop frontend building | Already in the gate above |
+| Hallmark (Nutlope) | Anti-slop design with about 20 named themes in four genres | Reads its own log of recent builds so the next one does not repeat a theme: carry prior runs' directions forward (SKILL.md step 2) and do not repeat a rejected one |
+| UIZZE anti-UI-slop | Builds from a catalogue of real screens | A written design contract before any code: our `design-spec.md` |
+| make-interfaces-feel-better (Jakub Krehel) | Polish details | The interface details list above |
+| Emil Kowalski's skills (apple-design, review-animations) | Motion and design engineering | Springs, interruptible transitions, strict motion review |
+| Vercel web-design-guidelines | UI review against Vercel's guidelines, reported as `file:line` | The interface details list above; findings cite file and line |
+| reanimate (NiazMorshed2007) | Rebuilds an animation from a site, video, GIF or Lottie and compares frame by frame | Stagger step and frame-by-frame compare in match mode (`match.md`) |
+| jury (juliobsz) | Scores a live URL like an awards jury, and warns that a self-score is not blind | Blind scoring and the jury lens in `critique.md` |
+| awesome-design-md (VoltAgent) | DESIGN.md files describing real sites' systems | Same idea as our `design-system.md`; one of its files is a text relative, never a substitute for inspecting the live site |
+| Astryx (Meta) | Design system with a Claude Code plugin and MCP | Listed in `component-sources.md` |
+| Prompt Master, humanizer skills | Prompt and copy rewriting | Copy cadence rule in `anti-slop.md` |

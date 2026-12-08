@@ -1393,6 +1393,116 @@
         "landing"
       ],
       "note": "Catalogue of 871 agent skills and a Playbook of UI rules; licence per skill repo. Read for craft rules, not for look"
+    },
+    {
+      "id": "reactbits",
+      "name": "React Bits",
+      "host": "reactbits.dev",
+      "kind": "components",
+      "tags": [
+        "component",
+        "motion",
+        "text",
+        "background",
+        "kinetic",
+        "react",
+        "landing",
+        "portfolio"
+      ],
+      "note": "Free open-source animated React components (JS or TS, CSS or Tailwind); Pro tier is paid"
+    },
+    {
+      "id": "21stdev",
+      "name": "21st.dev",
+      "host": "21st.dev",
+      "kind": "components",
+      "tags": [
+        "component",
+        "saas",
+        "landing",
+        "react",
+        "shadcn",
+        "tailwind"
+      ],
+      "note": "Community shadcn/ui registry; each component keeps its author's licence; Magic MCP needs an API key"
+    },
+    {
+      "id": "skiperui",
+      "name": "Skiper UI",
+      "host": "skiper-ui.com",
+      "kind": "components",
+      "tags": [
+        "component",
+        "motion",
+        "react",
+        "shadcn",
+        "landing",
+        "kinetic"
+      ],
+      "note": "Animated shadcn/ui components; free ones need attribution, Pro is paid"
+    },
+    {
+      "id": "vengeanceui",
+      "name": "Vengeance UI",
+      "host": "vengenceui.com",
+      "kind": "components",
+      "tags": [
+        "component",
+        "motion",
+        "landing",
+        "react",
+        "tailwind",
+        "marketing"
+      ],
+      "note": "Animated React registry for marketing sites (Radix, Tailwind); licence not stated, check before use"
+    },
+    {
+      "id": "animateui",
+      "name": "Animate UI",
+      "host": "animate-ui.com",
+      "kind": "components",
+      "tags": [
+        "component",
+        "motion",
+        "react",
+        "tailwind",
+        "shadcn"
+      ],
+      "note": "Open-source animated components (React, Tailwind, Motion)"
+    },
+    {
+      "id": "astryx",
+      "name": "Astryx (Meta)",
+      "host": "astryx.atmeta.com",
+      "kind": "components",
+      "tags": [
+        "component",
+        "dashboard",
+        "saas",
+        "table",
+        "form",
+        "react",
+        "tool",
+        "admin"
+      ],
+      "note": "MIT React design system (StyleX), public beta 2026; MCP at /mcp"
+    },
+    {
+      "id": "motionsites",
+      "name": "Motionsites",
+      "host": "motionsites.ai",
+      "kind": "motion",
+      "tags": [
+        "landing",
+        "motion",
+        "kinetic",
+        "premium",
+        "ai",
+        "saas",
+        "glass",
+        "3d"
+      ],
+      "note": "Prompt library with live motion landing demos; study the demos, write your own prompts"
     }
   ]
 }
