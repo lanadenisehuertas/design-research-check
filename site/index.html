@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f2ef">
 <link rel="canonical" href="https://lanadenisehuertas.github.io/design-research-check/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"design-research-check","url":"https://lanadenisehuertas.github.io/design-research-check/","description":"Free, open-source plugin for Claude Code, Codex and Cursor. Your coding agent researches real design references on Pinterest, Behance, Dribbble and Cosmos, renders directions, builds the one you pick and audits every render in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0-beta.6","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://lanadenisehuertas.github.io/design-research-check/share.jpg","author":{"@type":"Person","name":"Lana","url":"https://github.com/lanadenisehuertas"}},{"@type":"SoftwareSourceCode","name":"design-research-check","codeRepository":"https://github.com/lanadenisehuertas/design-research-check","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"design-research-check","url":"https://lanadenisehuertas.github.io/design-research-check/","description":"Free, open-source plugin for Claude Code, Codex and Cursor. Your coding agent researches real design references on Pinterest, Behance, Dribbble and Cosmos, renders directions, builds the one you pick and audits every render in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0-beta.7","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://lanadenisehuertas.github.io/design-research-check/share.jpg","author":{"@type":"Person","name":"Lana","url":"https://github.com/lanadenisehuertas"}},{"@type":"SoftwareSourceCode","name":"design-research-check","codeRepository":"https://github.com/lanadenisehuertas/design-research-check","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT"}]}</script>
 <script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,24 +38,25 @@
 
 <main id="main">
 
-  <!-- Hero: the line, among the pages a run produces -->
+  <!-- Hero: the line, among pages built to measured live sites. Near, mid and far cards; the nearest carries its measured grid. -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="drift" aria-hidden="true">
-      <figure style="--x:5%;--y:10%;--w:200px;--z:30px;--r:-4deg;--lift:300px"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><figcaption>Casa Graça, 88/100</figcaption></figure>
-      <figure style="--x:7%;--y:62%;--w:210px;--z:0px;--r:3deg;--lift:420px"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""><figcaption>Proposal A, 82/100</figcaption></figure>
-      <figure style="--x:79%;--y:9%;--w:170px;--z:-40px;--r:5deg;--lift:220px"><img src="assets/samples/brine-720.webp" width="720" height="540" alt=""></figure>
-      <figure style="--x:72%;--y:63%;--w:200px;--z:30px;--r:-3deg;--lift:380px"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""><figcaption>Proposal B, 82/100</figcaption></figure>
-      <figure style="--x:83%;--y:39%;--w:150px;--z:60px;--r:-6deg;--lift:460px"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt=""></figure>
-      <figure style="--x:14%;--y:37%;--w:150px;--z:-80px;--r:3deg;--lift:200px"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt=""></figure>
-      <figure style="--x:22%;--y:4%;--w:130px;--z:-140px;--r:2deg;--lift:160px"><img src="assets/samples/casa-graca-tiles-720.webp" width="720" height="540" alt=""></figure>
-      <figure style="--x:67%;--y:4%;--w:130px;--z:-110px;--r:-2deg;--lift:180px"><img src="assets/samples/hinge-720.webp" width="720" height="540" alt=""></figure>
-      <figure style="--x:44%;--y:82%;--w:190px;--z:-40px;--r:2deg;--lift:260px"><img src="img/run/fold-c-720.webp" width="720" height="380" alt=""></figure>
+      <figure class="near" style="--x:6.5%;--y:12%;--w:290px;--z:70px;--r:-4deg;--lift:300px"><span class="f"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><span class="redline"></span><span class="tag">12 columns, 28px gutter, measured</span><span class="cap"><b>Casa Graça</b> built to The Hoxton, <span class="n" data-to="88">88</span>/100</span></span></figure>
+      <figure class="far" style="--x:7%;--y:66%;--w:190px;--z:-30px;--r:3deg;--lift:420px"><span class="f"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""></span></figure>
+      <figure class="mid" style="--x:75%;--y:6%;--w:210px;--z:0px;--r:5deg;--lift:220px"><span class="f"><img src="assets/samples/brine-720.webp" width="720" height="540" alt=""><span class="cap"><b>Brine</b> built to Apartamento, <span class="n" data-to="82">82</span>/100</span></span></figure>
+      <figure class="far" style="--x:73%;--y:68%;--w:190px;--z:-30px;--r:-3deg;--lift:380px"><span class="f"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""></span></figure>
+      <figure class="near" style="--x:85.5%;--y:33%;--w:260px;--z:60px;--r:-6deg;--lift:460px"><span class="f"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt=""><span class="cap"><b>Hinge</b> built to Ember, <span class="n" data-to="82">82</span>/100</span></span></figure>
+      <figure class="far" style="--x:16%;--y:42%;--w:130px;--z:-120px;--r:3deg;--lift:200px"><span class="f"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt=""></span></figure>
+      <figure class="far" style="--x:25%;--y:3%;--w:120px;--z:-160px;--r:2deg;--lift:160px"><span class="f"><img src="assets/samples/casa-graca-tiles-720.webp" width="720" height="540" alt=""></span></figure>
+      <figure class="far" style="--x:62%;--y:2%;--w:120px;--z:-140px;--r:-2deg;--lift:180px"><span class="f"><img src="assets/samples/hinge-720.webp" width="720" height="540" alt=""></span></figure>
+      <figure class="far" style="--x:44%;--y:89%;--w:210px;--z:-60px;--r:2deg;--lift:260px"><span class="f"><img src="img/run/fold-c-720.webp" width="720" height="380" alt=""></span></figure>
     </div>
     <div class="hero-in">
-      <h1 id="hero-h">Design research for coding agents, done before the code.</h1>
+      <h1 id="hero-h"><span class="w" style="--i:0">Design</span> <span class="w" style="--i:1">research</span> <span class="w" style="--i:2">for</span> <span class="w" style="--i:3">coding</span> <span class="w" style="--i:4">agents,</span> <span class="w" style="--i:5">done</span> <span class="w" style="--i:6">before</span> <span class="w" style="--i:7">the</span> <span class="w" style="--i:8">code.</span></h1>
       <p class="lead">Before your agent designs a page, it opens real references, measures them, shows you directions and checks every render.</p>
       <p class="actions"><a class="btn" href="#install">Install the plugin</a><a class="btn ghost" href="#story">See a run, step by step</a></p>
       <p class="for">Free and MIT. For Claude Code, Codex and Cursor.</p>
+      <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
     </div>
   </section>
 
@@ -296,7 +297,7 @@
   <section class="install" id="install" aria-labelledby="install-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v0.1.0-beta.6.</span></h2>
+        <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v0.1.0-beta.7.</span></h2>
         <p>Run them in your terminal, then start your agent in your project. Any other agent: give it <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/adapters/standalone/operating-prompt.md">the standalone prompt</a>.</p>
       </div>
       <div class="code" data-tabs>
