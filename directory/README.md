@@ -25,7 +25,14 @@ match scoring.
 
 ## Privacy
 
-The plugin collects nothing and sends nothing by itself. Research uses your session's own tools. The skill tells
-Claude to keep client names and private material out of searches.
+The plugin has no server, no account, no telemetry and no analytics. Its author receives and keeps no data.
+
+During research the skill asks Claude to use your session's own search and browser tools, so search words and page
+visits reach those services: your search provider, Pinterest, Behance, Dribbble, Cosmos, the sources listed in
+`data/sources.json` and the live sites it studies. Their own privacy policies apply. The skill tells Claude to keep
+client names, private files and unreleased copy out of searches unless you allow it.
+
+Research notes, which can include the public credit names of designers whose work was studied, are saved in your own
+project folder and nowhere else.
 
 MIT licence.

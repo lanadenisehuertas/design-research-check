@@ -10,8 +10,18 @@
   "homepage": "https://github.com/lanadenisehuertas/design-research-check#readme",
   "repository": "https://github.com/lanadenisehuertas/design-research-check",
   "license": "MIT",
-  "keywords": ["design", "research", "redesign", "references", "ui", "ux", "landing-page", "art-direction"],
+  "keywords": [
+    "design",
+    "research",
+    "redesign",
+    "references",
+    "ui",
+    "ux",
+    "landing-page",
+    "art-direction"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/lanadenisehuertas/design-research-check#readme",
-  "supportUrl": "https://github.com/lanadenisehuertas/design-research-check/issues"
+  "supportUrl": "https://github.com/lanadenisehuertas/design-research-check/issues",
+  "privacyPolicyUrl": "https://github.com/lanadenisehuertas/design-research-check/blob/main/directory/README.md#privacy"
 }
