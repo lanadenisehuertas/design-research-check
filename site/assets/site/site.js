@@ -8,7 +8,8 @@
   var vh = function () { return window.innerHeight; };
   var jobs = [];
   var queued = false;
-  function frame() { queued = false; jobs.forEach(function (j) { j(); }); }
+  /* Each job measures and returns its writes; every read runs before any write, so a frame lays out once. */
+  function frame() { queued = false; jobs.map(function (j) { return j(); }).forEach(function (w) { if (w) w(); }); }
   function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
@@ -27,7 +28,7 @@
 
   /* Header rule once the page moves */
   var top = document.querySelector(".top");
-  jobs.push(function () { top.classList.toggle("scrolled", window.scrollY > 8); });
+  jobs.push(function () { var on = window.scrollY > 8; return function () { top.classList.toggle("scrolled", on); }; });
 
   /* Hero: cards rise in once, lean with the pointer and lift away as the page scrolls */
   var hero = document.querySelector(".hero"), drift = document.querySelector(".drift");
@@ -35,9 +36,12 @@
     /* Near cards land first, then mid, then far: depth read in the order the eye should take it. */
     var tier = function (f) { return f.classList.contains("near") ? 0 : f.classList.contains("mid") ? 1 : 2; };
     [].slice.call(drift.querySelectorAll("figure")).map(function (f, i) { return [tier(f), i, f]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (t, k) { t[2].style.setProperty("--k", k); });
+    var lastSp = "";
     jobs.push(function () {
       var r = hero.getBoundingClientRect();
-      drift.style.setProperty("--sp", clamp(-r.top / (r.height * 0.9), 0, 1).toFixed(3));
+      var sp = clamp(-r.top / (r.height * 0.9), 0, 1).toFixed(3);
+      if (sp === lastSp) return;
+      return function () { lastSp = sp; drift.style.setProperty("--sp", sp); };
     });
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -78,6 +82,17 @@
     });
   }
 
+  /* The measuring box on the headline prints the headline's own size, line height, weight and family, read here */
+  document.querySelectorAll("[data-measure]").forEach(function (s) {
+    var h = s.closest("h1");
+    function put() {
+      var c = getComputedStyle(h), size = Math.round(parseFloat(c.fontSize)), lh = Math.round(parseFloat(c.lineHeight)) || size;
+      s.setAttribute("data-m", size + " / " + lh + " px · " + c.fontWeight + (window.innerWidth > 600 ? " · " + c.fontFamily.split(",")[0].replace(/["']/g, "") : ""));
+    }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(put);
+    window.addEventListener("resize", put);
+  });
+
   /* Story: the pinned drawing builds one step per scroll stop */
   document.querySelectorAll("[data-story]").forEach(function (track) {
     var steps = [].slice.call(track.querySelectorAll(".step"));
@@ -85,26 +100,28 @@
     var list = track.querySelector(".steps");
     var world = track.querySelector(".world"), stage = track.querySelector(".stage");
     var pieces = [].slice.call(track.querySelectorAll(".pc")).map(function (el) {
-      return { el: el, s: parseFloat(el.getAttribute("data-s")), d: parseFloat(el.getAttribute("data-d") || 0), o: el.hasAttribute("data-o") ? parseFloat(el.getAttribute("data-o")) : null };
+      return { el: el, s: parseFloat(el.getAttribute("data-s")), d: parseFloat(el.getAttribute("data-d") || 0), o: el.hasAttribute("data-o") ? parseFloat(el.getAttribute("data-o")) : null, t: "", pe: null };
     });
     var N = steps.length, current = -1;
     var turn = { rz: 0, rx: 0 }, lean = { rz: 0, rx: 0 }, lastP = 0.5;
-    var scount = track.querySelector("[data-scount]");
+    var scount = track.querySelector("[data-scount]"), bign = track.querySelector("[data-bign]");
     var reset = track.querySelector("[data-reset]");
 
     function paint(f) {
       pieces.forEach(function (p) {
         var tin = p.s < 0 ? 1 : smooth((f - p.s - p.d) / 0.55);
         var tout = p.o === null ? 0 : smooth((f - p.o) / 0.45);
-        var v = tin * (1 - tout);
-        p.el.style.setProperty("--t", v.toFixed(3));
-        p.el.style.pointerEvents = v < 0.4 ? "none" : "";
+        var v = tin * (1 - tout), t = v.toFixed(3), pe = v < 0.4 ? "none" : "";
+        /* Write only what changed: most pieces sit at 0 or 1, and each write restyles the piece */
+        if (t !== p.t) { p.t = t; p.el.style.setProperty("--t", t); }
+        if (pe !== p.pe) { p.pe = pe; p.el.style.pointerEvents = pe; }
       });
     }
     function setStep(i) {
       if (i === current) return;
       current = i;
       if (scount) scount.textContent = "Step " + (i + 1) + " of " + N;
+      if (bign) { bign.textContent = ("0" + (i + 1)).slice(-2); if (!reduce) { bign.classList.remove("roll"); void bign.offsetWidth; bign.classList.add("roll"); } }
       steps.forEach(function (s, k) {
         s.classList.toggle("on", k === i); s.classList.toggle("done", k < i);
         buttons[k].setAttribute("aria-pressed", k === i ? "true" : "false");
@@ -117,15 +134,22 @@
     }
     if (reduce) { paint(N + 1); setStep(N - 1); steps.forEach(function (s) { s.classList.add("on"); }); orbit(0.5); }
     else {
+      var lastKey = "";
       jobs.push(function () {
         var r = track.getBoundingClientRect();
         var span = r.height - vh();
         var p = clamp(-r.top / span, 0, 1);
-        var f = p * N;
-        list.style.setProperty("--prog", clamp(f / (N - 1), 0, 1).toFixed(3));
-        paint(f + 0.2);
-        setStep(clamp(Math.floor(f), 0, N - 1));
-        orbit(p);
+        /* Off-screen, p is pinned at 0 or 1: nothing to repaint unless the drawing was turned */
+        var key = p + "," + turn.rz + "," + turn.rx + "," + lean.rz + "," + lean.rx;
+        if (key === lastKey) return;
+        return function () {
+          lastKey = key;
+          var f = p * N;
+          list.style.setProperty("--prog", clamp(f / (N - 1), 0, 1).toFixed(3));
+          paint(f + 0.2);
+          setStep(clamp(Math.floor(f), 0, N - 1));
+          orbit(p);
+        };
       });
     }
     function go(i) {
@@ -378,10 +402,10 @@
 
   /* Depth: one choice updates the figures and the reference dots */
   var depthData = {
-    audit: { tr: [0, 1.5], pp: 0, time: ["about 88 s", "measured"], cost: ["about $0.29", "measured"], refs: "0", props: "0", lo: 0, hi: 0, note: "A two-minute check of one page: contrast, overflow, labels, focus, touch targets and AI tells. No web research, no edits." },
-    quick: { tr: [8, 12], pp: 2, time: ["8–12 min", "estimate"], cost: ["Unmeasured", "measured for audit and deep only"], refs: "12–20", props: "2", lo: 12, hi: 20, note: "The default. Two subagents search galleries and live sites, then it shows two directions." },
-    standard: { tr: [10, 20], pp: 2.5, time: ["10–20 min", "estimate"], cost: ["Unmeasured", "measured for audit and deep only"], refs: "20–30", props: "2 or 3", lo: 20, hi: 30, note: "One subagent per source. Needed for “match this”, where every reference is measured in a browser." },
-    deep: { tr: [15, 30], pp: 3, time: ["15–30 min", "measured"], cost: ["$4–8", "measured"], refs: "30–50", props: "3", lo: 30, hi: 50, note: "Every source, three directions, each built to a different measured site." }
+    audit: { tr: [0, 1.5], pp: 0, time: ["about 88 s", "measured"], cost: ["about $0.29", "measured"], refs: ["0", "no web research"], props: "0", lo: 0, hi: 0, note: "A two-minute check of one page: contrast, overflow, labels, focus, touch targets and AI tells. No web research, no edits." },
+    quick: { tr: [8, 12], pp: 2, time: ["8–12 min", "estimate"], cost: ["Small", "a small share of your usage; not yet measured in dollars"], refs: ["12–20", "5–8 opened and looked at"], props: "2", lo: 5, hi: 20, note: "The default. No helper agents: it searches the galleries and live sites itself, then shows two directions." },
+    standard: { tr: [10, 20], pp: 2.5, time: ["10–20 min", "estimate"], cost: ["Medium", "between quick and deep; not yet measured in dollars"], refs: ["20–30", "10–12 opened and looked at"], props: "2 or 3", lo: 10, hi: 30, note: "Up to two helper agents on the cheapest model. Used for “match this”, where each reference is measured in a browser." },
+    deep: { tr: [15, 30], pp: 3, time: ["15–30 min", "measured"], cost: ["$4–8", "measured"], refs: ["30–50", "15–20 opened and looked at"], props: "3", lo: 15, hi: 50, note: "One helper agent per source on the cheapest model, then three directions, each built to a different measured site." }
   };
   document.querySelectorAll("[data-depth]").forEach(function (box) {
     var radios = [].slice.call(box.querySelectorAll("[role=radio]"));
@@ -405,7 +429,7 @@
       radios.forEach(function (x) { var on = x === r; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; });
       set("time", d.time[0] + "<small>" + d.time[1] + "</small>");
       set("cost", d.cost[0] + "<small>" + d.cost[1] + "</small>");
-      set("refs", d.refs); set("props", d.props); field("note").textContent = d.note;
+      set("refs", d.refs[0] + "<small>" + d.refs[1] + "</small>"); set("props", d.props); field("note").textContent = d.note;
       dots.forEach(function (li, k) { li.className = k < d.lo ? "on" : k < d.hi ? "maybe" : ""; });
       tbar.style.setProperty("--a", (d.tr[0] / 30 * 100) + "%"); tbar.style.setProperty("--w", ((d.tr[1] - d.tr[0]) / 30 * 100) + "%");
       pps.forEach(function (im, k) { im.className = k < Math.floor(d.pp) ? "on" : k < d.pp ? "maybe" : ""; });
@@ -444,11 +468,13 @@
     }
     function place() {
       var V = s.clientHeight, room = tall.offsetHeight, f = room ? clamp(s.scrollTop / room, 0, 1) : 0;
-      afts.concat(before).forEach(function (l) { l.style.transform = "translate3d(0," + (-f * Math.max(0, l.offsetHeight - V)).toFixed(1) + "px,0)"; });
+      var layers = afts.concat(before), hs = layers.map(function (l) { return l.offsetHeight; });
+      layers.forEach(function (l, i) { l.style.transform = "translate3d(0," + (-f * Math.max(0, hs[i] - V)).toFixed(1) + "px,0)"; });
       s.style.setProperty("--f", f.toFixed(3));
       if (f > 0.02) { s.classList.add("moved"); stop(); }
     }
-    s.addEventListener("scroll", function () { requestAnimationFrame(place); }, { passive: true });
+    var placing = false;
+    s.addEventListener("scroll", function () { if (placing) return; placing = true; requestAnimationFrame(function () { placing = false; place(); }); }, { passive: true });
     window.addEventListener("resize", fit);
     [].forEach.call(s.querySelectorAll(".lay img"), function (im) { if (!im.complete) im.addEventListener("load", fit); });
     fit();

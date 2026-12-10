@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-design-research-check is in public beta. Only the latest release on `main` (currently 0.1.0-beta.8) is supported. Please update to the latest version before reporting a problem.
+Only the latest release on `main` (currently 1.0.0) is supported. Please update to the latest version before reporting a problem.
 
 ## Reporting a vulnerability
 

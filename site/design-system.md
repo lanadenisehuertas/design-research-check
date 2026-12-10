@@ -1,6 +1,6 @@
 # Design system: the landing page (site/)
 
-Source of truth for the look of `site/index.html`. Earlier versions were a Swiss-German specimen (rejected as too minimal), loud colour fields (rejected as basic) and a dark product-cinema page (rejected as AI slop). This version comes from run `20261206-2019-landing-scroll-story`: eight live sites measured for scroll storytelling, built to the numbers of S08.
+Source of truth for the look of `site/index.html`. Earlier versions were a Swiss-German specimen (rejected as too minimal), loud colour fields (rejected as basic) and a dark product-cinema page (rejected as AI slop). This version comes from run `20261206-2019-landing-scroll-story`: eight live sites measured for scroll storytelling, built to the numbers of S08. Run `20261210-1415-landing-3d-inspo` measured eight more live sites with 3D and motion work and added the measuring box, the step numeral, the framed stage, the standing sample cards and a lighter two-tone headline (built to R08).
 
 When a section needs something this file does not cover, extend this file in the same change.
 
@@ -9,7 +9,7 @@ To check for drift, run:
 It lists any colour or font family in the code that is not declared below.
 
 ## Direction
-**The run, drawn.** Warm paper, large confident type, the plugin's real output shown big. The page tells one story: a run, in five steps, drawn as an isometric plane that builds as you scroll and that you can turn. Motion follows the story and the reader's input; it never decorates.
+**The run, drawn and measured.** Warm paper, large confident type, the plugin's real output shown big. The first screen measures its own headline and prints the numbers, because measuring is what the plugin does. The page tells one story: a run, in five steps, drawn as an isometric plane that builds as you scroll and that you can turn. Motion follows the story and the reader's input; it never decorates.
 
 ## Tokens
 Use only these, through the CSS custom properties in `assets/site/site.css`.
@@ -60,9 +60,9 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 | band-text on ink | 11.0:1 |
 
 ## Type
-- **Instrument Sans** for everything but code: h1 72px weight 700, line height 1, tracking -0.04em; h2 48px 500; h3 26px 500; running text 18 to 20px at 1.45 to 1.5.
+- **Instrument Sans** for everything but code: h1 72px weight 500, line height 1.08, tracking -0.055em; h2 48px 500; h3 26px 500; running text 18 to 20px at 1.45 to 1.5; the story's step numeral 168px 500 in `mute` (96px under 1000px wide, 72px on phones).
 - **Fragment Mono** only for the install commands. Monospace stays under 15% of the page's text (`check-type.mjs` flags more).
-- Headlines are one sentence in two tones: the lead in `ink`, the continuation in `mute`.
+- Headlines are one sentence in two tones: the lead in `ink`, the continuation in `mute` (the hero too: "done before the code." in `mute`).
 - Each heading level is at least 1.25x the next.
 
 ## Spacing and layout
@@ -73,7 +73,10 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 ## Components
 - **Button**: pill, 48px high, 15px/500. Primary `ink` with `paper` text; secondary outline. One primary per screen.
 - **Tag**: small pill on the drawing: white, flare (tells, the pick) or ink (checks).
-- **Radii**: 12px images and small cards, 16px large media, 28px the plane and the install band, pills for buttons and tags, 50% for circles.
+- **Radii**: 4px labels, tags, stamps and the measuring label; 12px images, small cards and sample tabs; 16px large media; 28px the plane, the story stage, the depth band and the install band; pills only for buttons and segmented controls; 50% for circles.
+- **Measuring box**: a 1.5px `flare` outline, four 9px `card` square handles with a 1.5px `flare` edge, and a label in `ink` on `flare` (4px radius, 13px 600, 11px on phones). On the headline it wraps one word and the script writes the headline's computed size, line height, weight and family into the label; on the nearest hero card it marks the card's measured grid. Draws once: outline 600ms, then handles and label 300ms. Under reduced motion it is drawn from the start.
+- **Story stage**: a 1px `line` frame with a 28px radius (none on phones) and the step numeral at top left, which changes with the step (400ms roll).
+- **Sample tabs**: standing cards in `card` with a `line` outline, tilted back 16 degrees at rest; the picked one stands up with a 2px `ink` outline; flat on phones and under reduced motion.
 - **Story drawing**: a 560px plane in CSS 3D (`rotateX(56deg) rotateZ(-40deg)`); each piece has `data-s` (its step), `data-d` (delay) and `data-o` (when it leaves); the script sets `--t` from scroll.
 - **Compare**: a scrolling frame holding the before page and three proposals at full length; scrolling inside it moves every page by the same fraction of its own length, a flare meter on the right shows where you are, and a "Scroll inside" chip and the tell stamps leave at the first scroll. One range input sets the line; a 2px flare line and a 48px flare knob; five stamps land once. Above it, a tab row (thumbnail, letter, name, fonts and score) picks the proposal; the new one wipes in from the right in 800ms. In view, the line sweeps from 88% to 50% once, then the tabs play A, B, C with a 5s flare bar, paused under the pointer and stopped for good by any click, key or drag.
 - **Samples X-ray**: a tab row of four samples (name, kind of work, typefaces, the way a foundry captions work in use), a live sample page in a scaled frame (Desktop 1440 or Phone 390), and three toggles: Grid, Type, Decisions. The frame's own script (`assets/xray/xray.js`) measures the page and posts the numbers back; the card on the right only draws them: each decision with its measured values and a check or a cross, the type styles found, colour pairs with contrast, and the references. A State menu appears for samples that declare states. The X-ray draws in `flare` and `ink` only. Nothing in the read-out is typed by hand except the decisions' wording and the reference list.
@@ -83,6 +86,7 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 
 ## States and motion
 - Links: underline in `line`, `ink` on hover. State changes 150ms; movement 400 to 600ms; one curve `cubic-bezier(0, 0, .2, 1)`.
+- Hero entrance: headline words rise and unblur in 500ms, 60ms apart; lead and buttons follow from 240ms; the measuring box draws at 800ms. Targets are at least 44px high for buttons and caption links, 24px for links inside the X-ray read-out.
 - Focus: 2px flare outline, offset 3px.
 - Motion is scrubbed by scroll (reversible) or driven by input. No one-shot fade on every block, no endless loop.
 - Under `prefers-reduced-motion` and without script, the story steps stack open, the drawing shows its finished state and every plate is shown.

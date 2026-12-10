@@ -2,7 +2,7 @@
 
 **A skill for coding agents (Claude Code, Codex, Cursor) that makes them research real design work before they redesign your site, and then checks the result in a browser.**
 
-Free and MIT-licensed. Public beta. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
+Free and MIT-licensed. Version 1.0.0. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
 
 | Before: what the agent made on its own | After: one of three art-directed proposals |
 |---|---|
@@ -180,8 +180,6 @@ node skills/design-research-check/scripts/audit-ui.mjs --url index.html
 `audit-ui` only audits local pages unless you pass `--allow-remote`.
 
 ## Limits
-
-This is a beta.
 
 - Gallery sites often refuse automated access. How many gallery works get studied varies from run to run. The skill records refusals and never works around logins or bot checks.
 - Tested live in Claude Code. Codex: install tested only. Cursor: not tested.
