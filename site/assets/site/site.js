@@ -78,6 +78,17 @@
     });
   }
 
+  /* The measuring box on the headline prints the headline's own size, line height, weight and family, read here */
+  document.querySelectorAll("[data-measure]").forEach(function (s) {
+    var h = s.closest("h1");
+    function put() {
+      var c = getComputedStyle(h), size = Math.round(parseFloat(c.fontSize)), lh = Math.round(parseFloat(c.lineHeight)) || size;
+      s.setAttribute("data-m", size + " / " + lh + " px · " + c.fontWeight + (window.innerWidth > 600 ? " · " + c.fontFamily.split(",")[0].replace(/["']/g, "") : ""));
+    }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(put);
+    window.addEventListener("resize", put);
+  });
+
   /* Story: the pinned drawing builds one step per scroll stop */
   document.querySelectorAll("[data-story]").forEach(function (track) {
     var steps = [].slice.call(track.querySelectorAll(".step"));
@@ -89,7 +100,7 @@
     });
     var N = steps.length, current = -1;
     var turn = { rz: 0, rx: 0 }, lean = { rz: 0, rx: 0 }, lastP = 0.5;
-    var scount = track.querySelector("[data-scount]");
+    var scount = track.querySelector("[data-scount]"), bign = track.querySelector("[data-bign]");
     var reset = track.querySelector("[data-reset]");
 
     function paint(f) {
@@ -105,6 +116,7 @@
       if (i === current) return;
       current = i;
       if (scount) scount.textContent = "Step " + (i + 1) + " of " + N;
+      if (bign) { bign.textContent = ("0" + (i + 1)).slice(-2); if (!reduce) { bign.classList.remove("roll"); void bign.offsetWidth; bign.classList.add("roll"); } }
       steps.forEach(function (s, k) {
         s.classList.toggle("on", k === i); s.classList.toggle("done", k < i);
         buttons[k].setAttribute("aria-pressed", k === i ? "true" : "false");
@@ -378,10 +390,10 @@
 
   /* Depth: one choice updates the figures and the reference dots */
   var depthData = {
-    audit: { tr: [0, 1.5], pp: 0, time: ["about 88 s", "measured"], cost: ["about $0.29", "measured"], refs: "0", props: "0", lo: 0, hi: 0, note: "A two-minute check of one page: contrast, overflow, labels, focus, touch targets and AI tells. No web research, no edits." },
-    quick: { tr: [8, 12], pp: 2, time: ["8–12 min", "estimate"], cost: ["Unmeasured", "measured for audit and deep only"], refs: "12–20", props: "2", lo: 12, hi: 20, note: "The default. Two subagents search galleries and live sites, then it shows two directions." },
-    standard: { tr: [10, 20], pp: 2.5, time: ["10–20 min", "estimate"], cost: ["Unmeasured", "measured for audit and deep only"], refs: "20–30", props: "2 or 3", lo: 20, hi: 30, note: "One subagent per source. Needed for “match this”, where every reference is measured in a browser." },
-    deep: { tr: [15, 30], pp: 3, time: ["15–30 min", "measured"], cost: ["$4–8", "measured"], refs: "30–50", props: "3", lo: 30, hi: 50, note: "Every source, three directions, each built to a different measured site." }
+    audit: { tr: [0, 1.5], pp: 0, time: ["about 88 s", "measured"], cost: ["about $0.29", "measured"], refs: ["0", "no web research"], props: "0", lo: 0, hi: 0, note: "A two-minute check of one page: contrast, overflow, labels, focus, touch targets and AI tells. No web research, no edits." },
+    quick: { tr: [8, 12], pp: 2, time: ["8–12 min", "estimate"], cost: ["Small", "a small share of your usage; not yet measured in dollars"], refs: ["12–20", "5–8 opened and looked at"], props: "2", lo: 5, hi: 20, note: "The default. No helper agents: it searches the galleries and live sites itself, then shows two directions." },
+    standard: { tr: [10, 20], pp: 2.5, time: ["10–20 min", "estimate"], cost: ["Medium", "between quick and deep; not yet measured in dollars"], refs: ["20–30", "10–12 opened and looked at"], props: "2 or 3", lo: 10, hi: 30, note: "Up to two helper agents on the cheapest model. Used for “match this”, where each reference is measured in a browser." },
+    deep: { tr: [15, 30], pp: 3, time: ["15–30 min", "measured"], cost: ["$4–8", "measured"], refs: ["30–50", "15–20 opened and looked at"], props: "3", lo: 15, hi: 50, note: "One helper agent per source on the cheapest model, then three directions, each built to a different measured site." }
   };
   document.querySelectorAll("[data-depth]").forEach(function (box) {
     var radios = [].slice.call(box.querySelectorAll("[role=radio]"));
@@ -405,7 +417,7 @@
       radios.forEach(function (x) { var on = x === r; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; });
       set("time", d.time[0] + "<small>" + d.time[1] + "</small>");
       set("cost", d.cost[0] + "<small>" + d.cost[1] + "</small>");
-      set("refs", d.refs); set("props", d.props); field("note").textContent = d.note;
+      set("refs", d.refs[0] + "<small>" + d.refs[1] + "</small>"); set("props", d.props); field("note").textContent = d.note;
       dots.forEach(function (li, k) { li.className = k < d.lo ? "on" : k < d.hi ? "maybe" : ""; });
       tbar.style.setProperty("--a", (d.tr[0] / 30 * 100) + "%"); tbar.style.setProperty("--w", ((d.tr[1] - d.tr[0]) / 30 * 100) + "%");
       pps.forEach(function (im, k) { im.className = k < Math.floor(d.pp) ? "on" : k < d.pp ? "maybe" : ""; });

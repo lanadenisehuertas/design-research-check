@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f2ef">
 <link rel="canonical" href="https://lanadenisehuertas.github.io/design-research-check/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"design-research-check","url":"https://lanadenisehuertas.github.io/design-research-check/","description":"Free, open-source plugin for Claude Code, Codex and Cursor. Your coding agent researches real design references on Pinterest, Behance, Dribbble and Cosmos, renders directions, builds the one you pick and audits every render in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.0-beta.8","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://lanadenisehuertas.github.io/design-research-check/share.jpg","author":{"@type":"Person","name":"Lana","url":"https://github.com/lanadenisehuertas"}},{"@type":"SoftwareSourceCode","name":"design-research-check","codeRepository":"https://github.com/lanadenisehuertas/design-research-check","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"design-research-check","url":"https://lanadenisehuertas.github.io/design-research-check/","description":"Free, open-source plugin for Claude Code, Codex and Cursor. Your coding agent researches real design references on Pinterest, Behance, Dribbble and Cosmos, renders directions, builds the one you pick and audits every render in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://lanadenisehuertas.github.io/design-research-check/share.jpg","author":{"@type":"Person","name":"Lana","url":"https://github.com/lanadenisehuertas"}},{"@type":"SoftwareSourceCode","name":"design-research-check","codeRepository":"https://github.com/lanadenisehuertas/design-research-check","programmingLanguage":"JavaScript","license":"https://opensource.org/licenses/MIT"}]}</script>
 <script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#main"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="9" width="12" height="12" rx="3" fill="#121212"/><rect x="9" y="1" width="12" height="12" rx="3" fill="none" stroke="#121212" stroke-width="2"/><circle cx="15" cy="7" r="2.5" fill="#ff5b1f"/></svg>design-research-check</a>
-    <nav aria-label="Main"><ul><li><a href="#story">How it works</a></li><li><a href="#run">Before and after</a></li><li><a href="#atlas">Samples</a></li><li><a href="#depth">Cost</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></li></ul></nav>
+    <nav aria-label="Main"><ul><li><a href="#story">How it works</a></li><li><a href="#run">Before and after</a></li><li><a href="#atlas">Samples</a></li><li><a href="#depth">Depth and cost</a></li><li><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></li></ul></nav>
     <a class="btn" href="#install">Install</a>
   </div>
 </header>
@@ -41,19 +41,17 @@
   <!-- Hero: the line, among pages built to measured live sites. Near, mid and far cards; the nearest carries its measured grid. -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="drift" aria-hidden="true">
-      <figure class="near" style="--x:6.5%;--y:12%;--w:290px;--z:70px;--r:-4deg;--lift:300px"><span class="f"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><span class="redline"></span><span class="tag">12 columns, 28px gutter, measured</span><span class="cap"><b>Casa Graça</b> built to The Hoxton, <span class="n" data-to="88">88</span>/100</span></span></figure>
+      <figure class="near" style="--x:6.5%;--y:12%;--w:290px;--z:70px;--r:-4deg;--lift:300px"><span class="f"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><span class="redline"></span><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="tag">12 columns, 28px gutter, measured</span><span class="cap"><b>Casa Graça</b> built to The Hoxton, <span class="n" data-to="88">88</span>/100</span></span></figure>
       <figure class="far" style="--x:7%;--y:66%;--w:190px;--z:-30px;--r:3deg;--lift:420px"><span class="f"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""></span></figure>
       <figure class="mid" style="--x:75%;--y:6%;--w:210px;--z:0px;--r:5deg;--lift:220px"><span class="f"><img src="assets/samples/brine-720.webp" width="720" height="540" alt=""><span class="cap"><b>Brine</b> built to Apartamento, <span class="n" data-to="82">82</span>/100</span></span></figure>
       <figure class="far" style="--x:73%;--y:68%;--w:190px;--z:-30px;--r:-3deg;--lift:380px"><span class="f"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""></span></figure>
       <figure class="near" style="--x:85.5%;--y:33%;--w:260px;--z:60px;--r:-6deg;--lift:460px"><span class="f"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt=""><span class="cap"><b>Hinge</b> built to Ember, <span class="n" data-to="82">82</span>/100</span></span></figure>
       <figure class="far" style="--x:16%;--y:42%;--w:130px;--z:-120px;--r:3deg;--lift:200px"><span class="f"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt=""></span></figure>
-      <figure class="far" style="--x:25%;--y:3%;--w:120px;--z:-160px;--r:2deg;--lift:160px"><span class="f"><img src="assets/samples/casa-graca-tiles-720.webp" width="720" height="540" alt=""></span></figure>
-      <figure class="far" style="--x:62%;--y:2%;--w:120px;--z:-140px;--r:-2deg;--lift:180px"><span class="f"><img src="assets/samples/hinge-720.webp" width="720" height="540" alt=""></span></figure>
       <figure class="far" style="--x:44%;--y:89%;--w:210px;--z:-60px;--r:2deg;--lift:260px"><span class="f"><img src="img/run/fold-c-720.webp" width="720" height="380" alt=""></span></figure>
     </div>
     <div class="hero-in">
-      <h1 id="hero-h"><span class="w" style="--i:0">Design</span> <span class="w" style="--i:1">research</span> <span class="w" style="--i:2">for</span> <span class="w" style="--i:3">coding</span> <span class="w" style="--i:4">agents,</span> <span class="w" style="--i:5">done</span> <span class="w" style="--i:6">before</span> <span class="w" style="--i:7">the</span> <span class="w" style="--i:8">code.</span></h1>
-      <p class="lead">Before your agent designs a page, it opens real references, measures them, shows you directions and checks every render.</p>
+      <h1 id="hero-h"><span class="w" style="--i:0">Design</span> <span class="w" style="--i:1"><span class="sel" data-measure data-m="72 / 78 px · 500 · Instrument Sans">research<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></span></span> <span class="w" style="--i:2">for</span> <span class="w" style="--i:3">coding</span> <span class="w" style="--i:4">agents,</span> <span class="tail"><span class="w" style="--i:5">done</span> <span class="w" style="--i:6">before</span> <span class="w" style="--i:7">the&nbsp;code.</span></span></h1>
+      <p class="lead">Before your agent designs a page, it opens real references, measures them in a browser, shows you directions and checks every render. The box on the headline is that measurement, read from this page.</p>
       <p class="actions"><a class="btn" href="#install">Install the plugin</a><a class="btn ghost" href="#story">See a run, step by step</a></p>
       <p class="for">Free and MIT. For Claude Code, Codex and Cursor.</p>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
@@ -82,6 +80,7 @@
         </ol>
 
         <div class="stage" tabindex="0" role="group" aria-roledescription="drawing" aria-label="Drawing of the run. Arrow keys turn it.">
+          <span class="big-n" aria-hidden="true" data-bign>01</span>
           <div class="cam" aria-hidden="true">
             <div class="world">
               <div class="plane"></div>
@@ -179,14 +178,14 @@
     <div class="wrap">
       <div class="sec-head xr-head">
         <h2 class="h2" id="atlas-h">Don’t take the samples on trust. <span class="m">X-ray them.</span></h2>
-        <p>Four pages the plugin built, each to the measurements of a real site it opened in a browser. They run live in the frame, not as screenshots. Turn on the grid, the type or the decisions and the page measures itself: every number on the right is read from the page in your browser now, beside its score against the site it was built to.</p>
+        <p>Four pages the plugin built, each to the measurements of a real site it opened in a browser. They run live in the frame. Turn on Grid, Type or Decisions and the page measures itself: every number on the right is read from the page in your browser, beside its score against the site it was built to.</p>
       </div>
 
       <div class="xr-tabs" role="tablist" aria-label="Samples" data-xr-tabs>
-        <button type="button" role="tab" aria-selected="true" aria-controls="xr-panel" id="xr-t0" data-src="samples/casa-graca/"><b>Casa Graça</b><span>Hotel, Lisbon</span><small>Archivo</small></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t1" data-src="samples/brine/" tabindex="-1"><b>Brine</b><span>Magazine issue page</span><small>Jost, Instrument Serif</small></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t2" data-src="samples/hinge/" tabindex="-1"><b>Hinge</b><span>Product page</span><small>Fraunces, Figtree</small></button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t3" data-src="samples/brightside/" tabindex="-1"><b>Brightside</b><span>Dashboard, three states</span><small>System UI</small></button>
+        <button type="button" role="tab" aria-selected="true" aria-controls="xr-panel" id="xr-t0" data-src="samples/casa-graca/index.html"><b>Casa Graça</b><span>Hotel, Lisbon</span><small>Archivo</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t1" data-src="samples/brine/index.html" tabindex="-1"><b>Brine</b><span>Magazine issue page</span><small>Jost, Instrument Serif</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t2" data-src="samples/hinge/index.html" tabindex="-1"><b>Hinge</b><span>Product page</span><small>Fraunces, Figtree</small></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="xr-panel" id="xr-t3" data-src="samples/brightside/index.html" tabindex="-1"><b>Brightside</b><span>Dashboard, three states</span><small>System UI</small></button>
       </div>
 
       <div class="xr" id="xr-panel" role="tabpanel" aria-labelledby="xr-t0" data-xr>
@@ -204,21 +203,21 @@
             <label class="xr-state" hidden><span>State</span><select data-state></select></label>
           </div>
           <div class="xr-view" data-view>
-            <iframe title="Sample page: Casa Graça hotel" src="samples/casa-graca/" loading="lazy" data-frame></iframe>
+            <iframe title="Sample page: Casa Graça hotel" src="samples/casa-graca/index.html" loading="lazy" data-frame></iframe>
           </div>
-          <p class="xr-foot"><span data-hint>Scroll inside the frame to read the whole page. With an x-ray on, point at any text to read its font, size and contrast.</span> <a href="samples/casa-graca/" data-open>Open it on its own</a></p>
+          <p class="xr-foot"><span data-hint>Scroll inside the frame to read the whole page. With an x-ray on, point at any text to read its font, size and contrast.</span> <a href="samples/casa-graca/index.html" data-open>Open it on its own</a></p>
         </div>
 
         <div class="xr-read" aria-live="polite" data-read>
           <p class="xr-brief" data-brief>A fourteen-room hotel in Lisbon above a tile workshop.</p>
           <div class="xr-block xr-anchor" data-anchor hidden>
             <h3>Built to a live site <span class="m" data-anchor-score></span></h3>
-            <p><a data-anchor-link rel="noopener" target="_blank" href="#"></a><span data-anchor-what></span>, opened in a browser and measured: type scale, spacing, radii, layout and motion. The sample is scored against those numbers.</p>
+            <p><a data-anchor-link rel="noopener" target="_blank"></a><span data-anchor-what></span>, opened in a browser and measured: type scale, spacing, radii, layout and motion. The sample is scored against those numbers.</p>
             <p class="xr-anchor-note" data-anchor-note></p>
           </div>
           <div class="xr-block">
             <h3>Decisions, checked against the page <span class="m" data-dscore></span></h3>
-            <ol class="xr-dec" data-dec><li class="xr-wait">Open the frame to check them.</li></ol>
+            <ol class="xr-dec" data-dec><li class="xr-wait">Measuring the page…</li></ol>
           </div>
           <div class="xr-block">
             <h3>Type, measured <span class="m" data-tsum></span></h3>
@@ -237,10 +236,10 @@
       </div>
 
       <details class="xr-more">
-        <summary>It knows 54 looks by name.</summary>
-        <p>Each named look records its logic, the people who defined it and the queries that find its best work, so a request like “Swiss” or “like a 90s rave flyer” starts from the source, not a costume.</p>
+        <summary>It knows 60 looks by name.</summary>
+        <p>Each named look records its logic, the people who defined it and the queries that find its best work, so a request like “Swiss” or “like a 90s rave flyer” starts from the source, not a costume. It also searches 112 sources, from the big galleries to type foundries and 3D libraries, and knows 26 web effects and 12 tested 3D and motion recipes by name. An orange dot marks the five newest looks.</p>
         <ul class="names">
-        <li class="new">3D portfolio and WebGL</li><li class="new">Immersive scroll world</li><li class="new">Avant-garde type</li><li class="new">Illustrative editorial</li><li class="new">Soft 3D and clay</li><li class="new">Photomontage and collage</li><li class="new">Generative art</li><li>Swiss</li><li>Bauhaus</li><li>Constructivism</li><li>Art Nouveau</li><li>Art Deco</li><li>Mid-century modern</li><li>Psychedelic 60s</li><li>Punk zine</li><li>New Wave and grunge</li><li>Memphis</li><li>Risograph</li><li>Editorial magazine</li><li>Newspaper</li><li>Luxury fashion</li><li>Quiet luxury</li><li>The book</li><li>Dark academia</li><li>Japanese minimal</li><li>Scandinavian</li><li>Swiss-German technical</li><li>Web 1.0</li><li>Y2K and chrome</li><li>Frutiger Aero</li><li>Skeuomorphic</li><li>Vaporwave</li><li>Pixel and 8-bit</li><li>Terminal</li><li>Cyberpunk interface</li><li>Brutalist web</li><li>Neo-brutalism</li><li>Bento grid</li><li>Dark product UI</li><li>Kinetic type</li><li>Acid and rave</li><li>Maximalist collage</li><li>Organic and wellness</li><li>Handmade and craft</li><li>Retro-futurism</li><li>Americana and western</li><li>Blackletter and metal</li><li>Streetwear</li><li>Gaming and esports</li><li>Playful, for children</li><li>Data-dense finance</li><li>Architecture monograph</li><li>Scientific docs</li><li class="avoid">Corporate Memphis</li>
+        <li>Swiss</li><li>Bauhaus</li><li>Constructivism</li><li>Art Nouveau</li><li>Art Deco</li><li>Mid-century modern</li><li>Psychedelic 60s</li><li>Punk zine</li><li>New Wave and grunge</li><li>Memphis</li><li>Risograph</li><li>Editorial magazine</li><li>Newspaper</li><li>Luxury fashion</li><li>Quiet luxury</li><li>The book</li><li>Dark academia</li><li>Japanese minimal</li><li>Scandinavian</li><li>Swiss-German technical</li><li>Web 1.0</li><li>Y2K and chrome</li><li>Frutiger Aero</li><li>Skeuomorphic</li><li>Vaporwave</li><li>Pixel and 8-bit</li><li>Terminal</li><li>Cyberpunk interface</li><li>Brutalist web</li><li>Neo-brutalism</li><li>Bento grid</li><li>Dark product UI</li><li>Kinetic type</li><li>Acid and rave</li><li>Maximalist collage</li><li>Liquid glass</li><li>Organic and wellness</li><li>Handmade and craft</li><li class="new">Botanical macro</li><li class="new">Cross-stitch and folk pattern</li><li class="new">Mosaic and noise type</li><li class="new">Desert monoline</li><li class="new">Scrapbook and diary portfolio</li><li>Retro-futurism</li><li>Americana and western</li><li>Blackletter and metal</li><li>Streetwear</li><li>Gaming and esports</li><li>Playful, for children</li><li>Data-dense finance</li><li>Architecture monograph</li><li>Scientific docs</li><li>3D portfolio and WebGL</li><li>Immersive scroll world</li><li>Avant-garde type</li><li>Illustrative editorial</li><li>Soft 3D and clay</li><li>Photomontage and collage</li><li>Generative art</li><li class="avoid">Corporate Memphis</li>
         </ul>
       </details>
     </div>
@@ -251,8 +250,8 @@
     <div class="depth-band">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2" id="depth-h">Pick how deep it looks. <span class="m">Say “quick”, “deep” or “audit”.</span></h2>
-        <p>It is slower and costs more than taste-rule plugins. Usage bills at your agent’s normal rate, and every run has a cap.</p>
+        <h2 class="h2" id="depth-h">Pick how deep it looks. <span class="m">Say “audit”, “quick”, “standard” or “deep”.</span></h2>
+        <p>It is slower and costs more than taste-rule plugins. Usage bills at your agent’s normal rate, and every run stops at a token cap. Quick is the default.</p>
       </div>
       <div class="depth" data-depth>
         <div class="depth-l">
@@ -265,11 +264,11 @@
           </div>
           <dl class="read" aria-live="polite">
             <div><dt>Time</dt><dd data-f="time">8–12 min<small>estimate</small></dd></div>
-            <div><dt>Cost</dt><dd data-f="cost">Unmeasured<small>measured for audit and deep only</small></dd></div>
-            <div><dt>References opened</dt><dd data-f="refs">12–20</dd></div>
+            <div><dt>Cost</dt><dd data-f="cost">Small<small>a small share of your usage; not yet measured in dollars</small></dd></div>
+            <div><dt>References found</dt><dd data-f="refs">12–20<small>5–8 opened and looked at</small></dd></div>
             <div><dt>Proposals</dt><dd data-f="props">2</dd></div>
           </dl>
-          <p class="depth-note" data-f="note">The default. Two subagents search galleries and live sites, then it shows two directions.</p>
+          <p class="depth-note" data-f="note">The default. No helper agents: it searches the galleries and live sites itself, then shows two directions.</p>
         </div>
         <div class="viz" aria-hidden="true">
           <div class="vrow">
@@ -280,7 +279,7 @@
           <div class="vrow">
             <p class="vl">References, one dot each</p>
             <ol data-dots></ol>
-            <p class="key"><span><i></i>always opened</span><span><i class="o"></i>opened when found</span></p>
+            <p class="key"><span><i></i>opened and looked at</span><span><i class="o"></i>found and logged</span></p>
           </div>
           <div class="vrow">
             <p class="vl">Proposals, each a rendered page</p>
@@ -288,7 +287,6 @@
           </div>
         </div>
       </div>
-      <p class="depth-foot">It never logs in or gets past a bot check; blocked pages are logged as blocked.</p>
     </div>
     </div>
   </section>
@@ -297,7 +295,7 @@
   <section class="install" id="install" aria-labelledby="install-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v0.1.0-beta.8.</span></h2>
+        <h2 class="h2" id="install-h">Two commands. <span class="m">Free, MIT, v1.0.0.</span></h2>
         <p>Run them in your terminal, then start your agent in your project. Any other agent: give it <a href="https://github.com/lanadenisehuertas/design-research-check/blob/main/adapters/standalone/operating-prompt.md">the standalone prompt</a>.</p>
       </div>
       <div class="code" data-tabs>
@@ -337,7 +335,7 @@
   <div class="wrap">
     <div>
       <h2>Colophon</h2>
-      <p>Set in Instrument Sans on warm paper, with one orange for what is wrong or what to pick. The direction came from a run of the plugin on this page that measured eight live sites known for scroll storytelling. The renders came out of a real run on a made-up roaster, Halden; its photographs are licensed stand-ins listed on the <a href="samples/halden/credits.html">credits page</a>.</p>
+      <p>Set in Instrument Sans on warm paper, with one orange for what is wrong or what to pick. The direction came from runs of the plugin on this page: the first measured eight live sites known for scroll storytelling; the latest measured eight more with 3D and motion work and added the measuring box and the step numerals. The renders came out of a real run on a made-up roaster, Halden; its photographs are licensed stand-ins listed on the <a href="samples/halden/credits.html">credits page</a>.</p>
     </div>
     <ul>
       <li><a href="https://github.com/lanadenisehuertas/design-research-check">GitHub</a></li>
