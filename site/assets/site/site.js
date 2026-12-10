@@ -30,57 +30,48 @@
   var top = document.querySelector(".top");
   jobs.push(function () { var on = window.scrollY > 8; return function () { top.classList.toggle("scrolled", on); }; });
 
-  /* Hero: cards rise in once, lean with the pointer and lift away as the page scrolls */
-  var hero = document.querySelector(".hero"), drift = document.querySelector(".drift");
-  if (hero && drift && !reduce) {
-    /* Near cards land first, then mid, then far: depth read in the order the eye should take it. */
-    var tier = function (f) { return f.classList.contains("near") ? 0 : f.classList.contains("mid") ? 1 : 2; };
-    [].slice.call(drift.querySelectorAll("figure")).map(function (f, i) { return [tier(f), i, f]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (t, k) { t[2].style.setProperty("--k", k); });
-    var lastSp = "";
-    jobs.push(function () {
-      var r = hero.getBoundingClientRect();
-      var sp = clamp(-r.top / (r.height * 0.9), 0, 1).toFixed(3);
-      if (sp === lastSp) return;
-      return function () { lastSp = sp; drift.style.setProperty("--sp", sp); };
-    });
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      drift.style.setProperty("--py", x * 6 + "deg");
-      drift.style.setProperty("--px", y * -6 + "deg");
-      /* Depth parallax: near cards follow the pointer most, far ones barely */
-      drift.style.setProperty("--mx", (x * 2).toFixed(3));
-      drift.style.setProperty("--my", (y * 2).toFixed(3));
-    });
-    hero.addEventListener("pointerleave", function () { drift.style.setProperty("--mx", 0); drift.style.setProperty("--my", 0); });
-
-    /* Idle float: each card on its own period and phase, so the field never moves in step */
-    [].slice.call(drift.querySelectorAll(".f")).forEach(function (f, i) {
-      f.style.setProperty("--bd", (6 + (i * 1.37) % 3).toFixed(2) + "s");
-      f.style.setProperty("--bdl", (-(i * 2.3) % 6).toFixed(2) + "s");
-    });
-
-    /* Scores count up as each card lands */
-    drift.addEventListener("animationend", function (e) {
-      if (e.animationName !== "rise-in" || e.target.tagName !== "FIGURE") return;
-      [].slice.call(e.target.querySelectorAll(".n[data-to]")).forEach(function (n) {
-        var to = +n.getAttribute("data-to"), t0 = performance.now();
-        (function tick(now) {
-          var t = clamp((now - t0) / 900, 0, 1), v = Math.round(to * (1 - Math.pow(1 - t, 3)));
-          n.textContent = v;
-          if (t < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-    });
-
-    /* Loops stop when the hero is off-screen; the button stops them for good */
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { hero.classList.toggle("off", !es[0].isIntersecting); }).observe(hero);
-    var toggle = hero.querySelector(".motion-toggle");
-    if (toggle) toggle.addEventListener("click", function () {
-      var still = document.documentElement.classList.toggle("still");
-      toggle.setAttribute("aria-pressed", still ? "true" : "false");
-      toggle.textContent = still ? "Play motion" : "Pause motion";
+  /* Hero: the four sample pages land as a pile, then fan into a scored row as the page scrolls (wabi.ai's stack, R01).
+     Phones keep the pile; reduced motion, no script and the Pause button show the finished row. */
+  var hero = document.querySelector(".hero"), stack = document.querySelector(".stack");
+  var phone = window.matchMedia("(max-width: 600px)");
+  var counted = false;
+  function countUp() {
+    if (counted || !stack) return;
+    counted = true;
+    [].slice.call(stack.querySelectorAll(".n[data-to]")).forEach(function (n) {
+      var to = +n.getAttribute("data-to"), t0 = performance.now();
+      (function tick(now) {
+        var t = clamp((now - t0) / 900, 0, 1);
+        n.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      })(t0);
     });
   }
+  if (hero && stack && !reduce) {
+    var lastFan = "";
+    jobs.push(function () {
+      if (phone.matches || document.documentElement.classList.contains("still")) return;
+      var r = stack.getBoundingClientRect();
+      var fan = clamp((vh() * 0.85 - r.top) / (vh() * 0.5), 0, 1), fs = fan.toFixed(3);
+      if (fs === lastFan) return;
+      return function () { lastFan = fs; stack.style.setProperty("--fan", fs); if (fan > 0.85) countUp(); };
+    });
+  }
+  var toggle = hero && hero.querySelector(".motion-toggle");
+  if (toggle) toggle.addEventListener("click", function () {
+    var still = document.documentElement.classList.toggle("still");
+    toggle.setAttribute("aria-pressed", still ? "true" : "false");
+    toggle.textContent = still ? "Play motion" : "Pause motion";
+    lastFan = ""; request();
+  });
+
+  /* The five line drawings under the stack (proposal C) jump to their step of the story */
+  document.querySelectorAll("[data-go]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var b = document.querySelector('[data-step="' + a.getAttribute("data-go") + '"]');
+      if (b) { e.preventDefault(); b.click(); }
+    });
+  });
 
   /* The measuring box on the headline prints the headline's own size, line height, weight and family, read here */
   document.querySelectorAll("[data-measure]").forEach(function (s) {

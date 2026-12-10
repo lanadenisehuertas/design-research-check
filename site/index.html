@@ -37,23 +37,30 @@
 
 <main id="main">
 
-  <!-- Hero: the line, among pages built to measured live sites. Near, mid and far cards; the nearest carries its measured grid. -->
+  <!-- Hero (mix of the run's three proposals): B's stack of four sample pages that fans out on scroll, A's measuring box
+       on the headline and on the top page, C's line drawings of the five steps, each a link into the story. -->
   <section class="hero" aria-labelledby="hero-h">
-    <div class="drift" aria-hidden="true">
-      <figure class="near" style="--x:6.5%;--y:12%;--w:290px;--z:70px;--r:-4deg;--lift:300px"><span class="f"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><span class="redline"></span><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="tag">12 columns, 28px gutter, measured</span><span class="cap"><b>Casa Graça</b> built to The Hoxton, <span class="n" data-to="88">88</span>/100</span></span></figure>
-      <figure class="far" style="--x:7%;--y:66%;--w:190px;--z:-30px;--r:3deg;--lift:420px"><span class="f"><img src="img/run/fold-a-720.webp" width="720" height="380" alt=""></span></figure>
-      <figure class="mid" style="--x:75%;--y:6%;--w:210px;--z:0px;--r:5deg;--lift:220px"><span class="f"><img src="assets/samples/brine-720.webp" width="720" height="540" alt=""><span class="cap"><b>Brine</b> built to Apartamento, <span class="n" data-to="82">82</span>/100</span></span></figure>
-      <figure class="far" style="--x:73%;--y:68%;--w:190px;--z:-30px;--r:-3deg;--lift:380px"><span class="f"><img src="img/run/fold-b-720.webp" width="720" height="380" alt=""></span></figure>
-      <figure class="near" style="--x:85.5%;--y:33%;--w:260px;--z:60px;--r:-6deg;--lift:460px"><span class="f"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async"><span class="cap"><b>Hinge</b> built to Ember, <span class="n" data-to="82">82</span>/100</span></span></figure>
-      <figure class="far" style="--x:16%;--y:42%;--w:130px;--z:-120px;--r:3deg;--lift:200px"><span class="f"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async"></span></figure>
-      <figure class="far" style="--x:44%;--y:89%;--w:210px;--z:-60px;--r:2deg;--lift:260px"><span class="f"><img src="img/run/fold-c-720.webp" width="720" height="380" alt="" loading="lazy" decoding="async"></span></figure>
-    </div>
     <div class="hero-in">
       <h1 id="hero-h"><span class="w" style="--i:0">Design</span> <span class="w" style="--i:1"><span class="sel" data-measure data-m="72 / 78 px · 500 · Instrument Sans">research<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></span></span> <span class="w" style="--i:2">for</span> <span class="w" style="--i:3">coding</span> <span class="w" style="--i:4">agents,</span> <span class="tail"><span class="w" style="--i:5">done</span> <span class="w" style="--i:6">before</span> <span class="w" style="--i:7">the&nbsp;code.</span></span></h1>
       <p class="lead">Before your agent designs a page, it opens real references, measures them in a browser, shows you directions and checks every render. The box on the headline is that measurement, read from this page.</p>
       <p class="actions"><a class="btn" href="#install">Install the plugin</a><a class="btn ghost" href="#story">See a run, step by step</a></p>
       <p class="for">Free and MIT. For Claude Code, Codex and Cursor.</p>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <figure style="--k:0"><span class="pg"><img src="assets/samples/brightside-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async"></span><figcaption><b>Brightside</b> built to Plausible, <span class="n" data-to="70">70</span>/100</figcaption></figure>
+      <figure style="--k:1"><span class="pg"><img src="assets/samples/hinge-set-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async"></span><figcaption><b>Hinge</b> built to Ember, <span class="n" data-to="82">82</span>/100</figcaption></figure>
+      <figure style="--k:2"><span class="pg"><img src="assets/samples/brine-720.webp" width="720" height="540" alt="" loading="lazy" decoding="async"></span><figcaption><b>Brine</b> built to Apartamento, <span class="n" data-to="82">82</span>/100</figcaption></figure>
+      <figure style="--k:3" class="top"><span class="pg"><img src="assets/samples/casa-graca-720.webp" width="720" height="540" alt=""><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="redline"></span><span class="tag">12 columns, 28px gutter, measured</span></span><figcaption><b>Casa Graça</b> built to The Hoxton, <span class="n" data-to="88">88</span>/100</figcaption></figure>
+    </div>
+    <div class="wrap">
+      <ol class="figs" aria-label="The five steps of a run. Each one jumps to its step in the drawing below.">
+        <li><a href="#story" data-go="0"><svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"><path d="M60 52 L104 70 L60 88 L16 70 Z"/><path d="M60 30 L92 43 L60 56 L28 43 Z"/><circle cx="44" cy="40" r="3" fill="#ff5b1f" stroke="none"/><circle cx="70" cy="46" r="3" fill="#ff5b1f" stroke="none"/></g></svg><span class="fn">1</span><span class="ft">Read the page</span></a></li>
+        <li><a href="#story" data-go="1"><svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"><path d="M60 52 L104 70 L60 88 L16 70 Z"/><path d="M30 36 L48 43 L30 50 L12 43 Z"/><path d="M60 22 L78 29 L60 36 L42 29 Z"/><path d="M90 36 L108 43 L90 50 L72 43 Z"/><path d="M60 50 L78 57 L60 64 L42 57 Z" stroke-dasharray="3 3"/></g></svg><span class="fn">2</span><span class="ft">Open real references</span></a></li>
+        <li><a href="#story" data-go="2"><svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"><path d="M60 52 L104 70 L60 88 L16 70 Z"/><path d="M60 18 L96 33 L60 48 L24 33 Z"/><path d="M36 28 L36 62 M48 23 L48 57 M60 18 L60 52 M72 23 L72 57 M84 28 L84 62" stroke="#ff5b1f"/></g></svg><span class="fn">3</span><span class="ft">Measure what works</span></a></li>
+        <li><a href="#story" data-go="3"><svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"><path d="M60 52 L104 70 L60 88 L16 70 Z"/><path d="M60 40 L92 53 L60 66 L28 53 Z"/><path d="M60 28 L92 41 L60 54 L28 41 Z"/><path d="M60 16 L92 29 L60 42 L28 29 Z" stroke="#ff5b1f"/></g></svg><span class="fn">4</span><span class="ft">Show you directions</span></a></li>
+        <li><a href="#story" data-go="4"><svg viewBox="0 0 120 96" aria-hidden="true"><g fill="none" stroke="#121212" stroke-width="1.2" stroke-linejoin="round"><path d="M60 52 L104 70 L60 88 L16 70 Z"/><path d="M60 40 L92 53 L60 66 L28 53 Z"/><circle cx="30" cy="24" r="3" fill="#121212" stroke="none"/><circle cx="60" cy="16" r="3" fill="#121212" stroke="none"/><circle cx="90" cy="24" r="3" fill="#121212" stroke="none"/><path d="M30 24 L30 52 M60 16 L60 40 M90 24 L90 52"/></g></svg><span class="fn">5</span><span class="ft">Build it and check it</span></a></li>
+      </ol>
     </div>
   </section>
 
