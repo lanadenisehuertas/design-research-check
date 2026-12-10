@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0 (2026-12-10)
+
+The first stable release. The skill, its scripts and its references are the same as in 0.1.0-beta.8; this release adds the editions and the site below.
+
+### Editions
+- `directory/`: a Markdown-only edition for the Claude plugin directory, with no hooks or scripts, built from the full skill by `tools/build-directory.mjs`. It states which outside services research reaches.
+- `SECURITY.md`: supported versions, private vulnerability reporting, and what the plugin ships.
+
+### Landing page
+- Redesigned from run `20261210-1415-landing-3d-inspo`, which measured live sites with 3D and motion work (wabi.ai, a portfolio from Wall of Portfolios, Spline, Vizcom, Raycast, Modal, Resend and others).
+- The hero headline carries a measuring box whose label is read from the page in your browser. The story drawing sits in a ruled frame with a large step numeral. The sample tabs stand as cards.
+- Figures now match the skill: 60 named looks, 112 sources, 26 web effects, 12 tested 3D and motion recipes, and the depth table (quick runs without helper agents).
+- Self-hosted fonts with their OFL licences, lazy hero images and cheaper scroll work on phones.
+- Audit: 0 critical, 0 major at 1440, 768 and 390.
+
 ## 0.1.0-beta.8 (2026-12-08)
 
 ### Added from the saved reels, watched in the browser (2026-12-08)
