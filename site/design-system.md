@@ -74,7 +74,9 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 - **Button**: pill, 48px high, 15px/500. Primary `ink` with `paper` text; secondary outline. One primary per screen.
 - **Tag**: small pill on the drawing: white, flare (tells, the pick) or ink (checks).
 - **Radii**: 4px labels, tags, stamps and the measuring label; 12px images, small cards and sample tabs; 16px large media; 28px the plane, the story stage, the depth band and the install band; pills only for buttons and segmented controls; 50% for circles.
-- **Measuring box**: a 1.5px `flare` outline, four 9px `card` square handles with a 1.5px `flare` edge, and a label in `ink` on `flare` (4px radius, 13px 600, 11px on phones). On the headline it wraps one word and the script writes the headline's computed size, line height, weight and family into the label; on the nearest hero card it marks the card's measured grid. Draws once: outline 600ms, then handles and label 300ms. Under reduced motion it is drawn from the start.
+- **Measuring box**: a 1.5px `flare` outline, four 9px `card` square handles with a 1.5px `flare` edge, and a label in `ink` on `flare` (4px radius, 13px 600, 11px on phones). On the headline it wraps one word and the script writes the headline's computed size, line height, weight and family into the label; on the top page of the hero stack it marks that page's measured grid. Draws once: outline 600ms, then handles and label 300ms. Under reduced motion it is drawn from the start.
+- **Hero stack** (mix of the run's proposals, from wabi.ai, R01): the four sample pages, 300px wide at most (a quarter of the viewport less 140px), land as a pile tilted back 24 degrees at 1.3x, then fan into a row 24px apart as the stack scrolls from 85% to 35% of the viewport; captions (sample, site it was built to, score) appear over the last fifth of the fan and the scores count up once. Phones keep the pile; reduced motion, no script and Pause motion show the finished row.
+- **Step strip** (from proposal C): five line drawings of the steps in `ink` with `flare` accents, in a ruled row under the stack (a list on phones); each one jumps to its step of the story.
 - **Story stage**: a 1px `line` frame with a 28px radius (none on phones) and the step numeral at top left, which changes with the step (400ms roll).
 - **Sample tabs**: standing cards in `card` with a `line` outline, tilted back 16 degrees at rest; the picked one stands up with a 2px `ink` outline; flat on phones and under reduced motion.
 - **Story drawing**: a 560px plane in CSS 3D (`rotateX(56deg) rotateZ(-40deg)`); each piece has `data-s` (its step), `data-d` (delay) and `data-o` (when it leaves); the script sets `--t` from scroll.
@@ -86,7 +88,7 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 
 ## States and motion
 - Links: underline in `line`, `ink` on hover. State changes 150ms; movement 400 to 600ms; one curve `cubic-bezier(0, 0, .2, 1)`.
-- Hero entrance: headline words rise and unblur in 500ms, 60ms apart; lead and buttons follow from 240ms; the measuring box draws at 800ms. Targets are at least 44px high for buttons and caption links, 24px for links inside the X-ray read-out.
+- Hero entrance: headline words rise and unblur in 500ms, 60ms apart; lead and buttons follow from 240ms; the stack's pages rise 900ms from 360ms, 120ms apart; the measuring box draws at 800ms. Targets are at least 44px high for buttons and caption links, 24px for links inside the X-ray read-out.
 - Focus: 2px flare outline, offset 3px.
 - Motion is scrubbed by scroll (reversible) or driven by input. No one-shot fade on every block, no endless loop.
 - Under `prefers-reduced-motion` and without script, the story steps stack open, the drawing shows its finished state and every plate is shown.

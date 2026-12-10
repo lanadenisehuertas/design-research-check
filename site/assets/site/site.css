@@ -63,48 +63,49 @@ p { margin: 0; text-wrap: pretty; }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 
 /* Hero: the headline among the references a run opens */
-.hero { position: relative; min-height: calc(100dvh - 64px); display: grid; place-items: center; overflow: hidden; perspective: 1400px; }
-.hero-in { position: relative; z-index: 2; text-align: center; max-width: 820px; padding: 80px 24px 120px; }
+.hero { position: relative; overflow: clip; padding-bottom: 40px; }
+.hero-in { position: relative; z-index: 2; text-align: center; max-width: 820px; margin: 0 auto; padding: 88px 24px 16px; }
 .hero h1 { font-size: clamp(44px, 5vw, 72px); font-weight: 500; line-height: 1.08; letter-spacing: -0.055em; }
 .hero h1 .tail { color: var(--mute); }
 .hero .lead { margin: 28px auto 0; max-width: 40ch; font-size: 20px; line-height: 1.45; color: var(--ink-2); font-weight: 500; }
 .hero .actions { margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .hero .for { margin-top: 28px; font-size: 15px; color: var(--ink-2); }
-.drift { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; transform: rotateX(var(--px, 0deg)) rotateY(var(--py, 0deg)); transition: transform 400ms var(--ease); }
-.drift figure {
-  position: absolute; margin: 0; left: var(--x); top: var(--y); width: var(--w, 168px);
-  transform: translate3d(0, calc(var(--fy, 0px) - var(--sp, 0) * var(--lift, 260px)), var(--z, 0px)) rotate(var(--r, 0deg));
-  opacity: calc(1 - var(--sp, 0) * 1.4);
-}
 @keyframes rise-in { from { opacity: 0; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
-.drift figure { animation: rise-in 900ms var(--ease) both; animation-delay: calc(var(--k, 0) * 120ms + 150ms); }
 .hero-in > * { animation: rise-in 700ms var(--ease) both; }
-.hero-in > :nth-child(2) { animation-delay: 80ms; } .hero-in > :nth-child(3) { animation-delay: 160ms; } .hero-in > :nth-child(4) { animation-delay: 240ms; }
-.drift img { filter: saturate(.92); border-radius: var(--r-small); box-shadow: 0 1px 2px rgba(18, 18, 18, .08), 0 12px 32px -12px rgba(18, 18, 18, .28); background: var(--card); }
-.drift .cap { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; max-width: 26ch; color: var(--ink-2); text-align: left; }
-.drift .cap b { font-weight: 600; color: var(--ink); }
-/* Depth in three tiers: near cards carry the claim, far ones are texture. */
-.drift .near img { box-shadow: 0 1px 2px rgba(18, 18, 18, .1), 0 28px 56px -20px rgba(18, 18, 18, .42); }
-.drift .far img { opacity: .5; filter: saturate(.5); }
-/* The measured grid of the page the card shows: 12 columns over 1344 of 1440px, 28px gutter. */
-.drift .redline { position: absolute; left: 3.33%; width: 93.33%; top: 0; aspect-ratio: 1344 / 1080;
+/* The stack (proposal B, after R01): four sample pages land as a pile tilted back, then fan into a row with their
+   scores as the page scrolls. --fan runs 0 to 1 from the script; transform and opacity only. */
+.stack { --fan: 0; --cw: min(300px, calc((100vw - 140px) / 4)); --gap: 24px; position: relative; height: calc(var(--cw) * .75 + 132px); margin-top: 8px; perspective: 1600px; perspective-origin: 50% 0%; }
+.stack figure { position: absolute; left: 50%; top: 40px; width: var(--cw); margin: 0 0 0 calc(var(--cw) / -2); z-index: var(--k); transform-origin: 50% 0;
+  transform: translateX(calc((var(--k) - 1.5) * var(--fan) * (var(--cw) + var(--gap)))) translateY(calc((3 - var(--k)) * -18px * (1 - var(--fan))))
+    rotateX(calc(24deg * (1 - var(--fan)))) rotateY(calc((var(--k) - 1.5) * var(--fan) * -6deg)) scale(calc(1.3 - .3 * var(--fan) - (3 - var(--k)) * .05 * (1 - var(--fan))));
+  animation: rise-in 900ms var(--ease) both; animation-delay: calc(360ms + var(--k) * 120ms); }
+.stack .pg { display: block; position: relative; transition: translate 300ms var(--ease); }
+.stack img { display: block; width: 100%; height: auto; border-radius: var(--r-small); background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 50px -28px rgba(18, 18, 18, .45); }
+.stack figure:hover .pg { translate: 0 -10px; }
+.stack figcaption { margin-top: 12px; font-size: 14px; line-height: 1.35; color: var(--ink-2); text-align: left; opacity: calc(var(--fan) * 5 - 4); }
+.stack figcaption b { font-weight: 600; color: var(--ink); }
+.stack .n { font-variant-numeric: tabular-nums; }
+/* The top page carries the measuring box: its measured grid, 12 columns over 1344 of 1440px with a 28px gutter. */
+.stack .top img { outline: 1.5px solid var(--flare); outline-offset: 0; }
+.stack .top .tl { left: -5px; top: -5px; } .stack .top .tr { right: -5px; top: -5px; }
+.stack .top .bl { left: -5px; bottom: -5px; } .stack .top .br { right: -5px; bottom: -5px; }
+.stack .top .hd { animation: hd-in 300ms var(--ease) 1300ms both; }
+.stack .redline { position: absolute; left: 3.33%; width: 93.33%; top: 0; aspect-ratio: 1344 / 1080; pointer-events: none;
   background: repeating-linear-gradient(90deg, rgba(255, 91, 31, .18) 0 6.42%, transparent 6.42% 8.507%);
   animation: redline-in 700ms var(--ease) 1100ms both; }
-.drift .tag { position: absolute; left: -6px; top: -32px; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--flare); padding: 4px 7px; border-radius: 4px; animation: redline-in 500ms var(--ease) 1300ms both; }
-/* Hero motion, layered: words rise, cards land near to far, then idle float and depth parallax. Loops pause
-   off-screen, on the Pause button and under reduced motion. Transform, opacity and filter only. */
-.drift figure { pointer-events: auto; }
-.drift .f { display: block; --ba: 5px; --pm: 10px; animation: bob var(--bd, 7s) ease-in-out var(--bdl, 0s) infinite alternate;
-  translate: calc(var(--mx, 0) * var(--pm)) calc(var(--my, 0) * var(--pm)); transition: translate 700ms var(--ease), scale 300ms var(--ease), rotate 300ms var(--ease); }
-.drift .near .f { --ba: 9px; --pm: 26px; }
-.drift .mid .f { --ba: 7px; --pm: 14px; }
-.drift .far .f { --ba: 4px; --pm: 6px; }
-@keyframes bob { from { transform: translate3d(0, calc(var(--ba) * -1), 0) rotate(-0.8deg); } to { transform: translate3d(0, var(--ba), 0) rotate(0.8deg); } }
-.drift figure:hover .f { scale: 1.06; rotate: calc(var(--r, 0deg) * -1); }
-.drift figure:hover { z-index: 3; }
-.drift .n { font-variant-numeric: tabular-nums; }
-html.still .drift .f, .hero.off .drift .f, html.still .drift .redline, .hero.off .drift .redline { animation-play-state: paused; }
-html.still .drift .f { translate: 0 0; }
+.stack .tag { position: absolute; left: -6px; top: -30px; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--flare); padding: 4px 7px; border-radius: 4px; white-space: nowrap; animation: redline-in 500ms var(--ease) 1300ms both; }
+html.still .stack, html:not(.js) .stack { --fan: 1 !important; }
+/* The five steps as line drawings (proposal C, after R11 and G03); each one jumps to its step of the story. */
+.figs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.figs li + li { border-left: 1px solid var(--line); }
+.figs a { display: grid; gap: 4px; padding: 14px 12px 16px; min-height: 44px; color: var(--ink); text-decoration: none; transition: background-color 150ms var(--ease); }
+.figs a:hover { background: var(--card); }
+.figs a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.figs svg { width: 100%; max-width: 150px; height: auto; }
+.figs .fn { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.figs .ft { font-size: 15px; font-weight: 500; line-height: 1.25; }
+.figs path, .figs circle { transition: transform 400ms var(--ease); transform-box: fill-box; }
+.figs a:hover path:nth-of-type(n+2), .figs a:hover circle { transform: translateY(-4px); }
 .hero h1 .w { display: inline-block; }
 html.js .hero-in > h1 { animation: none; }
 html.js .hero h1 .w { animation: word-in 500ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 40ms); }
@@ -344,17 +345,16 @@ h3 { font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03
   .hero h1 { font-size: 48px; }
   .h2 { font-size: 30px; }
   .hero .lead { font-size: 18px; }
-  .hero { display: flex; flex-direction: column; min-height: 0; }
-  .hero-in { order: -1; padding: 56px 20px 8px; }
-  .drift { position: relative; inset: auto; flex: none; width: 100%; height: 280px; }
-  .drift figure:nth-child(n+5) { display: none; }
-  .drift figure:nth-child(1) { --x: 4% !important; --y: 6% !important; --w: 150px !important; }
-  .drift figure:nth-child(2) { --x: 40% !important; --y: 34% !important; --w: 200px !important; }
-  .drift figure:nth-child(3) { --x: 66% !important; --y: 2% !important; --w: 120px !important; }
-  .drift figure:nth-child(4) { --x: 6% !important; --y: 60% !important; --w: 150px !important; }
-  .drift .cap { display: none; }
-  .drift .tag { display: none; }
-  .drift .far img { opacity: 1; filter: saturate(.92); }
+  .hero-in { padding: 56px 20px 8px; }
+  /* Phones keep the pile: no room for a row of four */
+  .stack { --cw: 210px; height: 330px; }
+  .stack figure { transform: translateX(calc((var(--k) - 1.5) * 22px)) translateY(calc(var(--k) * 16px)) rotate(calc((var(--k) - 1.5) * 3deg)); }
+  .stack figcaption { display: none; }
+  .stack .tag { font-size: 11px; }
+  .figs { grid-template-columns: 1fr; }
+  .figs li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .figs a { grid-template-columns: 72px auto 1fr; align-items: center; gap: 12px; padding: 8px 4px; }
+  .figs svg { width: 72px; }
   .world { --ws: .5; }
   .seg { grid-template-columns: repeat(4, auto); }
   .seg button { padding: 0 12px; font-size: 15px; }
@@ -379,7 +379,7 @@ html:not(.js) .stamp { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .motion-toggle { display: none; }
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
-  .drift figure { transform: translate3d(0, 0, var(--z, 0px)) rotate(var(--r, 0deg)) !important; opacity: 1 !important; }
+  .stack { --fan: 1 !important; }
   .track { height: auto; }
   .pin { position: static; height: auto; padding: 48px 0; }
   .step .body { grid-template-rows: 1fr; }
@@ -539,10 +539,6 @@ html.snaps { scroll-snap-type: y proximity; }
   font: 600 13px/1 var(--sans); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; animation: hd-in 300ms var(--ease) 1300ms both; }
 @keyframes sel-in { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(-4px); } }
 @keyframes hd-in { from { opacity: 0; transform: scale(.4); } }
-.drift figure:has(.redline) img { outline: 1.5px solid var(--flare); outline-offset: 0; }
-.drift .hd { animation: hd-in 300ms var(--ease) 1300ms both; }
-.drift .tl { left: -5px; top: -5px; } .drift .tr { right: -5px; top: -5px; }
-.drift .bl { left: -5px; top: calc(var(--w) * .75 - 5px); } .drift .br { right: -5px; top: calc(var(--w) * .75 - 5px); }
 .stage { border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); }
 .big-n { position: absolute; left: 24px; top: 20px; z-index: 1; font: 500 clamp(96px, 11vw, 168px)/0.8 var(--display); letter-spacing: -0.06em; color: var(--mute); font-variant-numeric: tabular-nums; pointer-events: none; }
 .big-n.roll { animation: roll 400ms var(--ease); }
@@ -559,22 +555,15 @@ html.snaps { scroll-snap-type: y proximity; }
 }
 @media (max-width: 720px) { .xr-tabs button { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .sel::before, .sel .hd, .sel::after, .drift .hd { animation: none !important; }
+  .sel::before, .sel .hd, .sel::after { animation: none !important; }
   .xr-tabs button { transform: none; }
 }
 .xr-anchor p, .xr-credits, .xr-brief, .xr-dec li { max-width: 65ch; }
 .xr-foot [data-hint] { max-width: 62ch; }
 .sec-head p { max-width: 60ch; }
-/* Tablet: the cards sit under the text as on phones, so none crosses the headline */
+/* Tablet: a smaller headline block; the stack sizes itself from the viewport */
 @media (min-width: 601px) and (max-width: 1000px) {
-  .hero { display: flex; flex-direction: column; min-height: 0; }
-  .hero-in { order: -1; padding: 72px 24px 8px; }
-  .drift { position: relative; inset: auto; flex: none; width: 100%; height: 360px; }
-  .drift figure:nth-child(n+5) { display: none; }
-  .drift figure:nth-child(1) { --x: 8% !important; --y: 12% !important; --w: 220px !important; }
-  .drift figure:nth-child(2) { --x: 40% !important; --y: 36% !important; --w: 240px !important; }
-  .drift figure:nth-child(3) { --x: 68% !important; --y: 6% !important; --w: 190px !important; }
-  .drift figure:nth-child(4) { --x: 12% !important; --y: 66% !important; --w: 180px !important; }
-  .drift .cap { display: none; }
-  .drift .far img { opacity: 1; filter: saturate(.92); }
+  .hero-in { padding: 64px 24px 8px; }
+  .hero h1 { font-size: 62px; }
+  .figs .ft { font-size: 14px; }
 }
