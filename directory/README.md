@@ -18,7 +18,7 @@ match scoring.
 
 ## What is inside
 
-- A style atlas of 60 genres: what each one is really about, its type, grid, colour and the costume to avoid.
+- A style atlas of 65 genres: what each one is really about, its type, grid, colour and the costume to avoid.
 - More than 100 reference sources by theme.
 - Component and motion libraries with their licences, and named web effects.
 - Anti-slop rules, a critique rubric, art-direction cards and finishing checks.

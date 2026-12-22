@@ -36,7 +36,7 @@ field is filled, and that the card cites inspected references from the ledger.
   stand-ins to replace), or drawn graphics made for the proposal. Show the work, the product or the place, never a
   mood picture. A first screen with no picture and no large type is a template; the audit flags it
   (`flat-first-screen`).
-- **Composition:** the grid, and the one place it is broken on purpose: an overlap, a bleed off the edge, a rotation,
+- **Composition:** the grid (or a named layout from `references/component-sources.md`), and the one place it is broken on purpose: an overlap, a bleed off the edge, a rotation,
   a word set larger than the column. One deliberate break reads as intent; several read as accidents.
 - **Signature:** the single thing someone would screenshot and send to a friend. If there is none, the proposal is
   not finished.

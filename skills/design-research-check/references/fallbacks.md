@@ -34,6 +34,11 @@ for the lower rungs, `limits` into its JSON.
 - `inspect-ref.mjs` exits 2 only when even the static read fails (3 = blocked, 1 = bad usage or a write error).
 - `DRC_ENGINE=playwright|cdp|cli|static` forces one rung; `DRC_BROWSER=<path>` picks the browser, `DRC_BROWSER=none`
   hides it. `DRC_DEBUG=1` adds stack traces to errors, which are otherwise one plain line.
+- **Obscura** (Apache-2.0, a headless browser in Rust) is not a rung: the scripts do not start it. If the user already
+  runs its standard build and there is no Chrome, its `--screenshot` can show a first look at their own local page
+  (`--allow-private-network`). It is its own engine: fonts, media and long-tail CSS may differ from Chromium, and
+  standard builds have no WebGL, so write "first look in Obscura" and leave the visual checks `not tested`. Never use
+  its stealth build, `--stealth` or a proxy: a site that blocks automation is logged `blocked`.
 - Network: every request and navigation has a timeout; a dropped connection, a timeout or a 5xx is retried once after
   a short backoff. 401, 403, 429 and bot checks are recorded `blocked`, never retried and never worked around.
 - Every browser started is killed, and every temporary profile removed, on exit, Ctrl+C, SIGTERM and uncaught errors.

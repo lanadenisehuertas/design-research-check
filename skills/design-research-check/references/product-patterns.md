@@ -64,5 +64,11 @@ How to use an entry:
 - **Generic failure:** floating phone mockups with gradient glow, five identical feature icons.
 - **Seeds:** `app landing page screens`, `mobile app website onboarding preview`. Adjacent: app store screenshots, onboarding flows.
 
+## First run and onboarding
+- **Job:** get a new user to their first real result; teach by doing, not by touring.
+- **Works:** one question on first run that changes what comes next, a home checklist of about three tasks with the one already done ticked, an empty state with one button, at most one coach mark beside the control it explains, Skip in the same corner every time, progress remembered between visits.
+- **Generic failure:** a five-slide tour with abstract illustrations, tooltips stacked over the interface, a profile form before any value, a checklist that forgets.
+- **Seeds:** `onboarding checklist ui`, `empty state first run app`, `mobile app onboarding question`. Adjacent: board-game quick-start sheets, appliance setup cards.
+
 ## Checks that apply to every type
 Contrast of 4.5:1 for text (3:1 for large text), no horizontal scroll at 390px, labels on every field, a visible focus style, touch targets of 44px on mobile, respect for reduced motion. `scripts/audit-ui.mjs` checks these on the rendered page, so run it on proposals and on the result.

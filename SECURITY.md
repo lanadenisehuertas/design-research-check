@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release on `main` (currently 1.0.0) is supported. Please update to the latest version before reporting a problem.
+Only the latest release on `main` (currently 1.1.0) is supported. Please update to the latest version before reporting a problem.
 
 ## Reporting a vulnerability
 

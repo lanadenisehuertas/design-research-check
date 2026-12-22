@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 (2026-12-22)
+
+From a second review of the saved links. Sites and repositories were opened for their licence and cost; the reels
+themselves were read from the saved notes, not watched.
+
+- **Sources** (17 more, 129 in all): Liquid Glass UI, Scrolltide, Supahero, beUI, EvilCharts, Arc UI, Kobra, Libraries.dev, ShaderGradient, smooothy, Annnimate, Osmo, Details, CTA Gallery, Refero Styles, 3dicons and Pixelarticons, with platform ids.
+- **component-sources.md:** licences for the new libraries, gradient, pattern and icon utilities, 10 more named effects (36 in all) and a table of 9 named layouts with what to watch for.
+- **styles.md** (65 genres): Dither, ASCII and dot texture; Supergraphics; Naive design; Airbrush and soft focus; Hard tech and new industrial.
+- **craft.md:** an interface-finish section (buttons, dangerous actions, baselines, number columns, shadows, text on colour), thirds, and limits on accent use with a blur check.
+- **critique.md:** lenses for similarity, recognition over recall, cognitive load, Pareto, default effect, Parkinson, the active user and peak-end.
+- **product-patterns.md:** first run and onboarding.
+- **ui-skills.md:** what to read before installing any skill, plugin or MCP server, and three more companion skills.
+- **Licences re-read:** React Bits is MIT with the Commons Clause (no resale of components); 21st.dev and MotionSites forbid automated collection; GetLayers licenses free and premium layers for client work.
+- **Tinted greys:** which tint fits which accent, how strong, and blue-grey as the default when there is no brand hue.
+- **Obscura:** when its standard build may give a first look, and why its stealth mode is never used.
+- **Fix:** a source on a subdomain (`styles.refero.design`) was recorded as its parent site; the most specific host now wins.
+
 ## 1.0.0 (2026-12-10)
 
 The first stable release. The skill, its scripts and its references are the same as in 0.1.0-beta.8; this release adds the editions and the site below.

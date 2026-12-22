@@ -113,7 +113,7 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 - **Costume:** tie-dye backgrounds behind body text.
 
 ### Punk and DIY zine (1976 to 90s)
-- **Words:** punk, zine, diy, xerox, photocopy, cut and paste, ransom note, collage, riot grrrl, flyer
+- **Words:** punk, zine, skate zine, diy, xerox, photocopy, cut and paste, ransom note, collage, riot grrrl, flyer
 - **Reads as:** photocopied, cut, taped and stamped; urgency over polish.
 - **Type:** typewriter and stencil (Special Elite, Courier Prime), hand-written marker (Permanent Marker), mixed cut-out letters for one headline only.
 - **Grid:** rotated blocks, tape, overlaps; still one clear reading order.
@@ -163,7 +163,7 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 ## Editorial, luxury and the book
 
 ### Editorial magazine
-- **Words:** editorial, magazine, journal, publication, long read, story, feature, print-inspired
+- **Words:** editorial, magazine, magazine cover, journal, publication, long read, story, feature, print-inspired
 - **Reads as:** a designed spread: large serif headline, deck, byline, drop cap, pull quote, captions, folios.
 - **Type:** expressive display serif (Instrument Serif, Playfair Display, Newsreader, Fraunces) with a readable text serif or grotesk. Small caps for kickers, old-style figures in text.
 - **Grid:** 12 columns with a text measure of 60 to 72 characters; images break the column; captions hang in the margin.
@@ -531,6 +531,30 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 - **Seeds:** `mosaic typography poster`, `dithered poster design`, `bitmap event poster`.
 - **Costume:** an RGB-split glitch filter on every heading.
 
+### Dither, ASCII and dot texture
+- **Words:** dither, dithering, 1-bit, one bit, ascii, ascii art, dot matrix, led screen, stipple, starlight, sand grain, duotone dither, greyscale dither, particle glow
+- **Reads as:** a picture rebuilt from one small mark; the limit of the machine is the style.
+- **Type:** a mono or bitmap face for data (JetBrains Mono, VT323, Silkscreen) with one plain grotesk for reading; the texture stays off body text.
+- **Grid:** the texture's own cell sets the grid: images, gaps and type sizes are multiples of the dot or character.
+- **Colour:** one ink on one ground, or a duotone; LED and glow versions on near-black with a single lamp colour.
+- **Image:** choose the mark by subject: ASCII for developer and AI tools, 1-bit for indie games, duotone dither for zines and posters, LED for sport, dot matrix for hardware, sand grain for scent and skincare, stipple for space and night. Real photographs with strong light and shade, processed at final size so the dots stay sharp.
+- **Motion:** the threshold or density changes once, on load or with scroll; no constant flicker.
+- **Study:** Susan Kare's early Macintosh graphics, Bill Atkinson's dithering, newspaper halftones, stadium scoreboards, Lucas Pope's Return of the Obra Dinn.
+- **Seeds:** `1-bit dither poster`, `ascii art website`, `dot matrix graphic design`, `stipple illustration poster`
+- **Costume:** a dither filter over every stock photo, scaled by the browser until it turns to moire.
+
+### Supergraphics
+- **Words:** supergraphics, supergraphic, wayfinding, wall graphics, environmental graphics, giant stripes, super graphic
+- **Reads as:** graphics at the size of a building, running across walls, doors and corners as if they were not there.
+- **Type:** one heavy grotesk (Archivo Black, Anton) enlarged until letters become shapes; small plain text for facts.
+- **Grid:** stripes, arcs and letters cross section boundaries; the page is a wall and content sits in the openings.
+- **Colour:** three or four flat, saturated colours with white; edges meet with no outline or shadow.
+- **Image:** few; architecture and people for scale.
+- **Motion:** a band slides or turns a corner with the scroll; flat, no easing tricks.
+- **Study:** Barbara Stauffacher Solomon at Sea Ranch, Deborah Sussman and the Los Angeles 1984 Olympics, Lance Wyman's Mexico 68, Paula Scher's environmental work.
+- **Seeds:** `supergraphics interior`, `environmental graphics stripes`, `barbara stauffacher solomon`, `wayfinding typography wall`
+- **Costume:** one diagonal stripe behind an ordinary hero.
+
 ### Desert monoline
 - **Words:** desert, monoline, line illustration, western line art, southwest, cactus, monument valley, linocut line
 - **Reads as:** a landscape or emblem drawn in one even line weight, in one ink, like a park badge.
@@ -626,6 +650,42 @@ Fonts named here are free stand-ins (Google Fonts unless marked) chosen for char
 - **Study:** children's book publishers, toy packaging, educational apps.
 - **Seeds:** `children brand illustration website`, `kids app ui design`, `toy packaging design`.
 - **Costume:** Comic Sans and rainbow gradients.
+
+### Naive design
+- **Words:** naive, naive design, childlike, wonky, imperfect drawing, doodle, outsider art, hand painted, faux naive
+- **Reads as:** drawn by someone who did not learn the rules, with confidence; warm, funny, human.
+- **Type:** hand lettering made for the brand, or one wonky display face used once (Gochi Hand, Chango as stand-ins), with a calm sans for everything people must read.
+- **Grid:** simple and roomy; the drawing breaks it, the text does not.
+- **Colour:** poster paint: four or five flat colours chosen by feel, on white or cream.
+- **Image:** original drawings with wrong perspective and uneven line, all by one hand; objects from the client's real world.
+- **Motion:** two or three hand-drawn frames on an interaction; never a loop.
+- **Study:** Henri Rousseau, Jean Jullien, David Shrigley, Maira Kalman, hand-painted shop signs.
+- **Seeds:** `naive illustration branding`, `naive design packaging`, `hand painted sign lettering`, `wonky illustration poster`
+- **Costume:** a stock doodle pack and a brush font on a SaaS layout.
+
+### Airbrush and soft focus
+- **Words:** airbrush, airbrushed, soft focus, hazy, dreamy, blurred photo, diffusion, glow photography, 80s illustration
+- **Reads as:** edges melt; light seems to come from inside the object.
+- **Type:** a sharp face against the softness: a high-contrast serif (Bodoni Moda) or a tight grotesk; never blurred text.
+- **Grid:** one large image field and a small, precise text block.
+- **Colour:** long smooth ramps of two related hues (peach to rose, teal to ink), a little grain to stop banding.
+- **Image:** airbrushed objects with hard masked edges in places, or photographs shot with diffusion; one subject.
+- **Motion:** focus pulls slowly from soft to sharp, once.
+- **Study:** Hajime Sorayama, Syd Brak, Pater Sato, Sarah Moon's photographs, 1970s and 80s record sleeves.
+- **Seeds:** `airbrush illustration poster`, `soft focus campaign photography`, `80s airbrush art`, `airbrush type design`
+- **Costume:** blurred colour blobs behind text, the generated-gradient look under another name.
+
+### Hard tech and new industrial
+- **Words:** hard tech, hardtech, american dynamism, defense tech, aerospace, robotics, industrial startup, deep tech, manufacturing, reindustrialize
+- **Reads as:** a company that makes heavy, real things and can prove it; engineering drawings and test footage, not software gloss.
+- **Type:** a plain or condensed grotesk (Barlow Condensed, Archivo) with a mono for part numbers, tolerances and dates.
+- **Grid:** technical-sheet order: numbered figures, callouts, spec tables, wide photographs edge to edge.
+- **Colour:** steel, concrete, black and white with one safety colour (orange, yellow or red) used for status or action.
+- **Image:** the machine, the floor, the test, the people who build it; daylight and dust; real figures with units.
+- **Motion:** test footage, an exploded view driven by scroll, a drawing that dimensions itself; steady and mechanical.
+- **Study:** NASA's 1975 Graphics Standards Manual, Dieter Rams at Braun, mid-century aerospace advertising, manufacturers' data sheets.
+- **Seeds:** `hard tech website`, `aerospace company branding`, `robotics startup website`, `technical data sheet design`
+- **Costume:** flags, eagles and HUD brackets over a render of something that does not exist yet.
 
 ### Data-dense terminal and finance
 - **Words:** bloomberg, trading, finance terminal, dense data, analytics, data heavy, dashboard dense
@@ -735,7 +795,7 @@ passes the checks: a loud page is readable, labelled and has a still state.
 - **Costume:** glossy glass blobs, the same bean-shaped person, a floating cube cluster with no subject, plastic with no contact shadow.
 
 ### Photomontage and cut-paper collage
-- **Words:** photomontage, collage, cut-out, cutout, cut paper, dada, surreal, mixed media, torn paper, cut and paste, fine art collage, art collage
+- **Words:** photomontage, collage, cut-out, cutout, cut paper, dada, surreal, mixed media, torn paper, cut and paste, fine art collage, art collage, old master remix
 - **Reads as:** pictures that were physically cut and re-assembled; the seams are the point.
 - **Type:** letters cut from print or set to look cut: mixed serifs and a clean grotesk for the facts; a typewriter face for captions (IBM Plex Mono, Playfair Display, Anton).
 - **Grid:** no grid, but a strong centre of gravity; overlaps ordered by depth; one calm text block that anchors the chaos.

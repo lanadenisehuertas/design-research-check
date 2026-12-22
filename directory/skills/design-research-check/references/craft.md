@@ -42,14 +42,38 @@ display with a humanist text face). Never two faces that are almost the same. Na
 - Break the grid once per page on purpose (a bleed, an overlap, an oversized word). Name it in the art-direction card.
 - Optical alignment: round letters (O, C) and pointed ones (A, V) overhang the edge slightly; icons sit on the cap
   height of the label, not its line box; a play triangle sits right of centre.
+- Split layouts 1/3 and 2/3 before 50/50; an even split needs two things of equal weight. In a picture, a horizon or
+  table edge sits near a third, not across the middle. Thirds are a convention: one symmetrical object may be centred.
+- More space above a heading than below it, so it belongs to the text it introduces.
+
+## Interface finish
+
+- **Buttons:** side padding about twice the top and bottom padding. The label says what happens ("Save changes", "Book a table"), never
+  "Submit" or "OK". The landing page's main action is larger than an in-app button.
+- **Dangerous actions:** Delete sits away from Save, in a different place and weight, and can be undone or is confirmed.
+- **Baselines:** text of different sizes on one row (price and unit, name and date) aligns on the baseline, not the centre.
+- **Numbers** in a column align right, with tabular figures; text aligns left; headers align with their column.
+- **Small gaps:** the space between an icon and its label, or a title and its caption, is about the small text's height.
+- **Shadows:** two or three soft layers from one light source (a tight contact shadow and a wide faint one), tinted
+  with the surface's hue, not one heavy black blur.
+- **Text on a coloured surface** takes a light or dark tint of that colour, not grey and not white at reduced opacity. Check 4.5:1.
 
 ## Colour
 
 - Build colour by role: field, surface, ink, muted ink, line, one accent, semantic colours. Name roles, not hues.
 - Proportion: roughly 60 field, 30 secondary, 10 accent. Look at the render: if the accent covers a fifth of the
   screen it is not an accent any more.
+- Count accent uses: three elements per screen at most, the main action first. A third colour used as large as the
+  second makes both look cheap: shrink it to a detail or drop it.
+- Blur the render: field, secondary and accent should read as three calm zones. Speckle means colour is scattered.
 - Make the palette in OKLCH so steps are even: keep hue, step lightness. `oklch(62% 0.17 40)`.
-- Neutrals take a little of the brand hue (a warm or cool grey), never pure grey next to a coloured photograph.
+- Neutrals take a little of the brand hue (a warm or cool grey), never pure grey next to a coloured photograph. A few percent is enough.
+- Which tint: match the grey to the accent's nearest hue (Radix's natural pairing): purple-grey with red to violet, blue-grey
+  with indigo to cyan, green-grey with teal to green, yellow-grey with yellow to brown. No brand hue yet, or a cool
+  one: a blue-grey is the safe default (Refactoring UI: blue for cool, yellow or orange for warm). Warm brands take warm greys.
+- How much, in OKLCH chroma for a mid grey: 0.013 to 0.016 is barely there (Tailwind stone, zinc), 0.027 clear (gray),
+  0.046 plainly blue (slate). Use one tint for the whole page. Behind many coloured badges or charts, and in dark mode, go
+  nearer to pure grey so the colours do not clash.
 - Dark themes are not inverted light themes: surfaces step up in lightness, saturation drops, text is off-white.
 - Contrast is not optional in any genre: 4.5:1 for text, 3:1 for large text and UI edges.
 
