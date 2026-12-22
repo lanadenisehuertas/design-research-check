@@ -50,6 +50,12 @@ test("platformOf maps gallery hosts and their CDNs", () => {
   assert.equal(platformOf("https://i.pinimg.com/x.jpg"), "pinterest");
   assert.equal(platformOf("https://ui.aceternity.com/components/3d-card-effect"), "aceternity");
   assert.equal(platformOf("https://www.boardui.com/components/data-table"), "boardui");
+  assert.equal(platformOf("https://styles.refero.design/style/x"), "referostyles");
+  assert.equal(platformOf("https://refero.design/x"), "refero");
+  assert.equal(platformOf("https://www.scrolltide.co/shaders"), "scrolltide");
+  assert.equal(platformOf("https://liquidglass.onemorethink.dev/"), "liquidglassui");
+  assert.equal(platformOf("https://www.details.so/inspo"), "details");
+  assert.equal(platformOf("https://github.com/ruucm/shadergradient"), "shadergradient");
   assert.equal(platformOf("https://transitions.dev/detail.html?t=card-resize"), "transitions");
   assert.equal(platformOf("https://example.com/"), "other");
 });

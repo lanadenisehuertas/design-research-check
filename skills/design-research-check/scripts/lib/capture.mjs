@@ -28,11 +28,12 @@ export function platformOf(url) {
   if (/(^|\.)horizonx\.so$/.test(h)) return "horizonx";
   if (/(^|\.)bencho\.dev$/.test(h)) return "bencho";
   // Niche sources by theme (data/sources.json). A host with a path ("webflow.com/made-in-webflow") matches that path only.
+  // The most specific host wins, so styles.refero.design is not read as refero.design.
   const path = `${h.replace(/^www\./, "")}${new URL(url).pathname.toLowerCase()}`;
-  const niche = NICHE_SOURCES.find((s) => {
+  const [niche] = NICHE_SOURCES.filter((s) => {
     const [host] = s.host.split("/");
     return (h === host || h.endsWith(`.${host}`)) && (`${path}/`.startsWith(`${s.host}/`) || !s.host.includes("/"));
-  });
+  }).sort((a, b) => b.host.length - a.host.length);
   return niche ? niche.id : "other";
 }
 

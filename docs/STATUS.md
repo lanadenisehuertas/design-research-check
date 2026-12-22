@@ -1,6 +1,6 @@
-# Status (v1.0.0)
+# Status (v1.1.0)
 
-Host results dated 2026-11-24, unchanged for 1.0.0. Each host is tracked by three separate claims: **files exist**, **format validated**, **tested in the host**. A file existing does not mean it was tested.
+Host results dated 2026-11-24, unchanged for 1.1.0. Each host is tracked by three separate claims: **files exist**, **format validated**, **tested in the host**. A file existing does not mean it was tested.
 
 ## Hosts
 

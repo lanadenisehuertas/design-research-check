@@ -27,6 +27,14 @@ test("styles.md: every genre entry has the full set of fields", () => {
   }
 });
 
+test("style-match routes the genres added in 1.1.0", async () => {
+  const { matchStyles } = await import("../skills/design-research-check/scripts/lib/styles.mjs");
+  for (const [words, title] of [
+    ["1-bit dither poster for an indie game", /^Dither/], ["hard tech robotics startup", /^Hard tech/],
+    ["naive hand painted cafe", /^Naive/], ["airbrush perfume campaign", /^Airbrush/], ["supergraphics for a gym", /^Supergraphics/],
+  ]) assert.match(matchStyles(words)[0]?.title ?? "", title, words);
+});
+
 test("style-match finds the genre from loose words, best match first", () => {
   const r = run("style-match.mjs", ["90s rave flyer", "--json"]);
   assert.equal(r.status, 0);

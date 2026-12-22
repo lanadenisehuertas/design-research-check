@@ -1424,7 +1424,7 @@
         "shadcn",
         "tailwind"
       ],
-      "note": "Community shadcn/ui registry; each component keeps its author's licence; Magic MCP needs an API key"
+      "note": "Community shadcn/ui registry; each component keeps its author's licence; Magic MCP needs an API key; terms forbid automated collection: open pages by hand"
     },
     {
       "id": "skiperui",
@@ -1502,7 +1502,7 @@
         "glass",
         "3d"
       ],
-      "note": "Prompt library with live motion landing demos; study the demos, write your own prompts"
+      "note": "Prompt library with live motion landing demos; study the demos, write your own prompts; terms forbid scraping: open pages by hand"
     },
     {
       "id": "shaders",
@@ -1689,6 +1689,260 @@
         "react"
       ],
       "note": "Animated React chart components as a shadcn registry (Visx, Motion); charts MIT, Studio proprietary"
+    },
+    {
+      "id": "beui",
+      "name": "beUI",
+      "host": "beui.dev",
+      "kind": "components",
+      "tags": [
+        "react",
+        "react native",
+        "mobile",
+        "app",
+        "saas",
+        "motion",
+        "button"
+      ],
+      "note": "Animated components for React, Next.js and React Native; public library MIT"
+    },
+    {
+      "id": "evilcharts",
+      "name": "EvilCharts",
+      "host": "evilcharts.com",
+      "kind": "components",
+      "tags": [
+        "chart",
+        "dashboard",
+        "data",
+        "analytics",
+        "saas",
+        "react"
+      ],
+      "note": "Animated React charts for shadcn/ui on Recharts and ECharts; MIT"
+    },
+    {
+      "id": "arcui",
+      "name": "Arc UI",
+      "host": "uiarc.dev",
+      "kind": "components",
+      "tags": [
+        "react",
+        "saas",
+        "command palette",
+        "dialog",
+        "motion",
+        "dashboard"
+      ],
+      "note": "Animated React components and blocks; core MIT, Pro paid"
+    },
+    {
+      "id": "kobra",
+      "name": "Kobra",
+      "host": "kobra.systems",
+      "kind": "components",
+      "tags": [
+        "react",
+        "sound",
+        "form",
+        "input",
+        "saas",
+        "motion"
+      ],
+      "note": "React components with motion, sound and right-to-left support; 11 free, the rest paid"
+    },
+    {
+      "id": "librariesdev",
+      "name": "Libraries.dev",
+      "host": "libraries.dev",
+      "kind": "components",
+      "tags": [
+        "ai",
+        "voice",
+        "assistant",
+        "chat",
+        "react",
+        "swiftui",
+        "liquid metal"
+      ],
+      "note": "Effect libraries for AI product states (thinking, voice); libraries MIT, check the model terms"
+    },
+    {
+      "id": "shadergradient",
+      "name": "ShaderGradient",
+      "host": "github.com/ruucm/shadergradient",
+      "kind": "components",
+      "tags": [
+        "gradient",
+        "shader",
+        "webgl",
+        "react",
+        "abstract"
+      ],
+      "note": "Moving 3D gradients for React, Framer and Figma; npm package MIT"
+    },
+    {
+      "id": "smooothy",
+      "name": "smooothy",
+      "host": "smooothy.federic.ooo",
+      "kind": "motion",
+      "tags": [
+        "slider",
+        "carousel",
+        "drag",
+        "gallery",
+        "portfolio"
+      ],
+      "note": "Small extendable slider made to be animated; MIT"
+    },
+    {
+      "id": "annnimate",
+      "name": "Annnimate",
+      "host": "annnimate.com",
+      "kind": "motion",
+      "tags": [
+        "gsap",
+        "menu",
+        "page transition",
+        "scroll",
+        "agency",
+        "studio"
+      ],
+      "note": "GSAP components for React, Vue and HTML; 22 free, the rest by subscription"
+    },
+    {
+      "id": "osmo",
+      "name": "Osmo",
+      "host": "osmo.supply",
+      "kind": "motion",
+      "tags": [
+        "gsap",
+        "webflow",
+        "page transition",
+        "menu",
+        "agency",
+        "studio",
+        "award"
+      ],
+      "note": "Vault of elements behind award-winning sites; paid membership: study the showcase"
+    },
+    {
+      "id": "details",
+      "name": "Details",
+      "host": "details.so",
+      "kind": "gallery",
+      "tags": [
+        "hero",
+        "footer",
+        "preloader",
+        "page transition",
+        "landing",
+        "agency"
+      ],
+      "note": "Parts of real sites by section: heroes, footers, preloaders, transitions"
+    },
+    {
+      "id": "ctagallery",
+      "name": "CTA Gallery",
+      "host": "cta.gallery",
+      "kind": "gallery",
+      "tags": [
+        "cta",
+        "call to action",
+        "newsletter",
+        "pricing",
+        "landing",
+        "conversion"
+      ],
+      "note": "Calls to action from live sites, by type"
+    },
+    {
+      "id": "referostyles",
+      "name": "Refero Styles",
+      "host": "styles.refero.design",
+      "kind": "gallery",
+      "tags": [
+        "design system",
+        "tokens",
+        "brand",
+        "saas",
+        "color",
+        "typography"
+      ],
+      "note": "Real sites' colours, type and spacing beside screenshots; a starting read, not a measured reference"
+    },
+    {
+      "id": "3dicons",
+      "name": "3dicons",
+      "host": "3dicons.co",
+      "kind": "assets",
+      "tags": [
+        "3d",
+        "icons",
+        "clay",
+        "soft 3d",
+        "playful"
+      ],
+      "note": "Open-source 3D icons, CC0"
+    },
+    {
+      "id": "pixelarticons",
+      "name": "Pixelarticons",
+      "host": "pixelarticons.com",
+      "kind": "assets",
+      "tags": [
+        "pixel",
+        "8-bit",
+        "icons",
+        "retro",
+        "game"
+      ],
+      "note": "Pixel icons on a 24px grid; 1,036 free under MIT, the rest paid"
+    },
+    {
+      "id": "liquidglassui",
+      "name": "Liquid Glass UI",
+      "host": "liquidglass.onemorethink.dev",
+      "kind": "components",
+      "tags": [
+        "liquid glass",
+        "glass",
+        "apple",
+        "ios",
+        "react",
+        "webgl",
+        "refraction"
+      ],
+      "note": "React components drawn as refracting glass in WebGL2, CSS fallback; MIT, beta"
+    },
+    {
+      "id": "scrolltide",
+      "name": "Scrolltide",
+      "host": "scrolltide.co",
+      "kind": "motion",
+      "tags": [
+        "scroll",
+        "parallax",
+        "cinematic",
+        "3d",
+        "landing",
+        "shader"
+      ],
+      "note": "Scroll-driven templates and prompts; paid library for personal and client sites: study the demos"
+    },
+    {
+      "id": "supahero",
+      "name": "Supahero",
+      "host": "supahero.io",
+      "kind": "gallery",
+      "tags": [
+        "hero",
+        "landing",
+        "saas",
+        "portfolio",
+        "agency"
+      ],
+      "note": "Hero sections from live sites"
     }
   ]
 }

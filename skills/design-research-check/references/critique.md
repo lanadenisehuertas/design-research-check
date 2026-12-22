@@ -76,6 +76,14 @@ finding only when the answer is no, and name the place.
 | Progressive disclosure | Are advanced options one step away instead of on the first screen? |
 | Pragnanz | Do the shapes read as simple figures at a glance, or does the eye have to work out what belongs together? |
 | Aesthetic-usability | Is the polish hiding a usability fault? Visitors forgive small faults on a beautiful page, not large ones. |
+| Similarity and uniform connectedness | Do things that look alike act alike, and are steps that belong together joined by a line, a ground or a shared edge? |
+| Recognition over recall | Are options, recent items and earlier choices shown, so nobody has to remember them from the last screen? |
+| Cognitive load and Occam | Can an element, field or word go without losing meaning? Then it goes. |
+| Pareto | Do the few tasks most people come for get most of the space and the shortest path? |
+| Default effect | Is the preselected choice the one that serves the user? A default that only serves the seller is a dark pattern and a finding. |
+| Parkinson | Is the task as short as it can be: autofill, saved progress, a stated length ("2 minutes")? Never a false countdown. |
+| Paradox of the active user | Does the screen work for someone who starts without reading the instructions? |
+| Peak-end | Is the last step (confirmation, receipt, empty cart, goodbye) designed as carefully as the first screen? |
 | Microinteractions (Saffer) | For each small interaction: is the trigger clear, are the rules predictable, is the feedback visible, and does it behave the same the second time? |
 
 Book-level rules the rubric does not cover, kept short:
