@@ -10,7 +10,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { openSession, gotoWithRetry, looksBlocked, sleep } from "./session.mjs";
+import { openBrowser, openSession, gotoWithRetry, looksBlocked, sleep } from "./session.mjs";
 import { engineLadder, findBrowser, reasonOf, cliScreenshot, cliDumpDom } from "./engines.mjs";
 import { loadPage, measureStatic, STATIC_LIMITS, CLI_LIMITS } from "./static.mjs";
 import { toTarget, safeName, inside, ensureDir, writeOut } from "./safety.mjs";
@@ -104,9 +104,9 @@ export const toUrl = (u) => toTarget(u);
 
 const notEngineProblem = (e) => e?.drcWrite || e?.code === "DRC_REFUSED";
 
-async function measureLive(engine, { href, out, name, width, height, scrollSteps, step = () => {} }) {
-  step(`${width}px: starting the browser (${engine})`);
-  const s = await openSession({ width, height, engine });
+async function measureLive(engine, { href, out, name, width, height, scrollSteps, browser, step = () => {} }) {
+  step(`${width}px: opening the page (${engine})`);
+  const s = await openSession({ width, height, engine, browser });
   try {
     step(`${width}px: loading the page`);
     const nav = await gotoWithRetry(s, href);
@@ -173,43 +173,53 @@ export async function inspectPage({ url, out, name, widths = [1440, 390], scroll
   const staticPage = async () => (page ??= await loadPage(href));
   const blocked = (engine, why) => Object.assign(result, { engine, blocked: why });
   let rung = 0;
-  for (const width of widths) {
-    const height = width < 640 ? 844 : 900;
-    for (; rung < ladder.length; rung++) {
-      const engine = ladder[rung];
-      try {
-        if (engine === "playwright" || engine === "cdp") {
-          const r = await measureLive(engine, { href, out, name, width, height, scrollSteps, step: onStep });
-          if (r.blocked) return blocked(engine, r.blocked);
-          result.widths[width] = r.data;
-        } else if (engine === "cli") {
-          onStep(`${width}px: headless command line`);
-          const bin = findBrowser();
-          if (!bin) throw new Error("no Chrome, Edge or Chromium found");
-          if (!href.startsWith("file:")) { const p = await staticPage(); if (p.blocked) return blocked(engine, p.blocked); }
-          if (dom === null) dom = await loadPage(href, { html: await cliDumpDom(bin, href, { width: 1440, height: 900 }) });
-          if (dom.blocked) return blocked(engine, dom.blocked);
-          const shot = await cliScreenshot(bin, href, inside(out, `${name}-${width}.png`), { width, height });
-          result.widths[width] = { engine, spec: measureStatic(dom, { width, height, engine }), scrollAnimations: [], frames: [], overlaysDismissed: 0, note: shot.note };
-          result.limits = CLI_LIMITS;
-        } else {
-          onStep(`${width}px: static read`);
-          const p = await staticPage();
-          if (p.blocked) return blocked(engine, p.blocked);
-          result.widths[width] = { engine, spec: measureStatic(p, { width, height, engine }), scrollAnimations: [], frames: [], overlaysDismissed: 0 };
-          result.limits = p.missing.length ? [...STATIC_LIMITS, `stylesheets not read: ${p.missing.slice(0, 4).join("; ")}`] : STATIC_LIMITS;
+  let browser = null; // the cdp rung's browser, shared by the widths
+  try {
+    for (const width of widths) {
+      const height = width < 640 ? 844 : 900;
+      for (; rung < ladder.length; rung++) {
+        const engine = ladder[rung];
+        try {
+          if (engine === "playwright" || engine === "cdp") {
+            if (engine === "cdp" && (!browser || browser.isClosed())) {
+              onStep("starting the browser (cdp)");
+              await browser?.close();
+              browser = await openBrowser();
+            }
+            const r = await measureLive(engine, { href, out, name, width, height, scrollSteps, browser, step: onStep });
+            if (r.blocked) return blocked(engine, r.blocked);
+            result.widths[width] = r.data;
+          } else if (engine === "cli") {
+            onStep(`${width}px: headless command line`);
+            const bin = findBrowser();
+            if (!bin) throw new Error("no Chrome, Edge or Chromium found");
+            if (!href.startsWith("file:")) { const p = await staticPage(); if (p.blocked) return blocked(engine, p.blocked); }
+            if (dom === null) dom = await loadPage(href, { html: await cliDumpDom(bin, href, { width: 1440, height: 900 }) });
+            if (dom.blocked) return blocked(engine, dom.blocked);
+            const shot = await cliScreenshot(bin, href, inside(out, `${name}-${width}.png`), { width, height });
+            result.widths[width] = { engine, spec: measureStatic(dom, { width, height, engine }), scrollAnimations: [], frames: [], overlaysDismissed: 0, note: shot.note };
+            result.limits = CLI_LIMITS;
+          } else {
+            onStep(`${width}px: static read`);
+            const p = await staticPage();
+            if (p.blocked) return blocked(engine, p.blocked);
+            result.widths[width] = { engine, spec: measureStatic(p, { width, height, engine }), scrollAnimations: [], frames: [], overlaysDismissed: 0 };
+            result.limits = p.missing.length ? [...STATIC_LIMITS, `stylesheets not read: ${p.missing.slice(0, 4).join("; ")}`] : STATIC_LIMITS;
+          }
+          if (!result.engine || ladder.indexOf(engine) > ladder.indexOf(result.engine)) result.engine = engine;
+          break;
+        } catch (e) {
+          if (notEngineProblem(e)) throw e; // a full disk or a refused path is not a reason to try another engine
+          result.fallbacks.push({ engine, width, reason: reasonOf(e) });
         }
-        if (!result.engine || ladder.indexOf(engine) > ladder.indexOf(result.engine)) result.engine = engine;
-        break;
-      } catch (e) {
-        if (notEngineProblem(e)) throw e; // a full disk or a refused path is not a reason to try another engine
-        result.fallbacks.push({ engine, width, reason: reasonOf(e) });
+      }
+      if (rung >= ladder.length) {
+        const why = result.fallbacks.map((f) => `${f.engine}: ${f.reason}`).join("; ");
+        throw Object.assign(new Error(`could not measure ${url}: every engine failed (${why || "no engine allowed"})`), { code: "DRC_NO_ENGINE", fallbacks: result.fallbacks });
       }
     }
-    if (rung >= ladder.length) {
-      const why = result.fallbacks.map((f) => `${f.engine}: ${f.reason}`).join("; ");
-      throw Object.assign(new Error(`could not measure ${url}: every engine failed (${why || "no engine allowed"})`), { code: "DRC_NO_ENGINE", fallbacks: result.fallbacks });
-    }
+  } finally {
+    await browser?.close();
   }
   return result;
 }

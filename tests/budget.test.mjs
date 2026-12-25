@@ -1,13 +1,13 @@
 // The usage meter: budget.json per run, the hook that fills it, and the stop at the cap.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpDir } from "./helpers.mjs";
 import { createRun } from "../skills/design-research-check/scripts/lib/run.mjs";
-import { CAPS, costOf, sizeOf } from "../skills/design-research-check/scripts/lib/budget.mjs";
+import { CAPS, costOf, setDone, sizeOf, spend } from "../skills/design-research-check/scripts/lib/budget.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPTS = join(ROOT, "skills", "design-research-check", "scripts");
@@ -16,13 +16,10 @@ const out = (r) => (r.stdout.trim() ? JSON.parse(r.stdout).hookSpecificOutput : 
 const run = (depth = "quick") => { const root = tmpDir(); return { root, ...createRun({ out: root, slug: "t", depth }) }; };
 const bud = (dir) => JSON.parse(readFileSync(join(dir, "budget.json"), "utf8"));
 
-test("a new run gets a budget by depth, and the hooks file points at the meter", () => {
+test("a new run gets a budget by depth", () => {
   const r = run("standard");
   assert.equal(bud(r.dir).cap, CAPS.standard);
   assert.ok(CAPS.quick < CAPS.standard && CAPS.standard < CAPS.deep);
-  const h = JSON.parse(readFileSync(join(ROOT, "hooks", "hooks.json"), "utf8")).hooks;
-  assert.match(h.PostToolUse[0].hooks[0].command, /meter-hook\.mjs" post$/);
-  assert.match(h.PreToolUse[0].hooks[0].command, /meter-hook\.mjs" pre$/);
 });
 
 test("costs: text by length, images flat, base64 ignored, writes weighted, subagents flat", () => {
@@ -86,4 +83,40 @@ test("budget.mjs reports status with exit codes 0, 3 and 4, and spend, cap, done
   assert.equal(b("spend", "read", "100").status, 4);
   assert.equal(b("spend", "nope", "1").status, 2);
   assert.match(b("done").stdout, /\[done\]/);
+});
+
+// The hook used to start a shell and node before and after every tool call, and a slow start passed its time limit.
+test("hooks.json starts node without a shell, runs before costly tools only, and meters in the background", () => {
+  const h = JSON.parse(readFileSync(join(ROOT, "hooks", "hooks.json"), "utf8")).hooks;
+  const all = (ev) => h[ev].flatMap((g) => g.hooks.map((k) => ({ ...k, matcher: g.matcher })));
+  for (const [ev, mode] of [["PreToolUse", "pre"], ["PostToolUse", "post"]]) for (const k of all(ev)) {
+    assert.equal(k.command, "node");
+    assert.match(k.args[0], /^\$\{CLAUDE_PLUGIN_ROOT\}\/skills\/design-research-check\/scripts\/meter-hook\.mjs$/);
+    assert.equal(k.args[1], mode);
+  }
+  assert.ok(all("PostToolUse").every((k) => k.async === true));
+  assert.ok(all("PreToolUse").every((k) => !k.async && k.timeout >= 20), "the gate must answer, so it waits for a slow start");
+  // Claude Code reads a matcher as a list of exact names unless it holds a character outside this set.
+  const hits = (tool) => all("PreToolUse").filter((k) => (/^[\w\-, |]+$/.test(k.matcher) ? k.matcher.split("|").includes(tool) : new RegExp(k.matcher).test(tool)));
+  for (const t of ["Agent", "Task", "WebFetch", "WebSearch", "mcp__claude-in-chrome__navigate", "mcp__browser-use__browser_exec", "mcp__plugin_x_Playwright__click"]) assert.equal(hits(t).length, 1, t);
+  for (const t of ["Bash", "Edit", "Write", "Grep", "Glob", "TaskStop", "mcp__claude_ai_Notion__notion-search"]) assert.equal(hits(t).length, 0, t);
+  assert.ok(hits("Read").length > 0 && hits("Read").every((k) => /^Read\(.*\*\.\w+\)$/.test(k.if)), "Read is gated for image files only");
+});
+
+test("tool calls that finish together are all metered, and a run marked done stays done", async () => {
+  const r = run();
+  const post = () => new Promise((res) => {
+    const p = spawn(process.execPath, [join(SCRIPTS, "meter-hook.mjs"), "post"], { stdio: ["pipe", "ignore", "ignore"] });
+    p.on("close", res);
+    p.stdin.end(JSON.stringify({ cwd: r.root, tool_name: "Bash", tool_input: {}, tool_response: "abcd".repeat(100) }));
+  });
+  await Promise.all(Array.from({ length: 10 }, post));
+  assert.equal(bud(r.dir).calls, 10);
+  assert.equal(bud(r.dir).spent.read, 1000);
+  setDone(r.dir);
+  await post();
+  assert.equal(bud(r.dir).done, true);
+  assert.equal(bud(r.dir).calls, 10);
+  spend(r.dir, { read: 5 });
+  assert.equal(bud(r.dir).done, true);
 });

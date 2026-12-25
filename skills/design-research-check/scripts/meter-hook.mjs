@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Claude Code hook (hooks/hooks.json): meters the live run's usage and stops it at the cap.
+// PreToolUse makes the tool call wait, so hooks.json runs it only before the tools it can stop. PostToolUse runs in
+// the background. Both start node directly: on Windows a shell first took seconds and passed the time limit.
 //   meter-hook.mjs post   after every tool call: add its estimated cost to RUN/budget.json; at 70, 90 and 100 % tell
 //                         the model to narrow, wrap up and stop (one message per level).
 //   meter-hook.mjs pre    before a tool call: past 100 % deny subagents, web and image looks; at quick depth ask

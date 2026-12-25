@@ -56,7 +56,7 @@ export function runTracked(bin, args, { timeoutMs = 60000, maxBytes = 64 * 1024 
     proc.once("error", (e) => { if (!done) { done = true; clearTimeout(timer); reject(e); } });
     proc.once("close", (code) => finish(code));
     // Helpers that inherit stdout can keep the pipe open after the main process exits: do not wait for them forever.
-    proc.once("exit", (code) => setTimeout(() => finish(code), 2000));
+    proc.once("exit", (code) => setTimeout(() => finish(code), 2000).unref());
   });
 }
 
@@ -70,7 +70,7 @@ export function makeTempDir(prefix = "drc-") {
 /** Removes a temporary folder, retrying while Windows still holds a lock from a browser that just exited. */
 export async function removeDir(d) {
   if (!d) return true;
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 40; i++) {
     try { rmSync(d, { recursive: true, force: true }); dirs.delete(d); return true; } catch { await sleep(200); }
   }
   return false; // the exit sweep tries again

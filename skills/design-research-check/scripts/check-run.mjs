@@ -3,7 +3,7 @@
 // The completion gate. Exit 0 = the run folder holds every deliverable its mode requires. Exit 1 = not done.
 import { resolve } from "node:path";
 import { checkRun } from "./lib/runcheck.mjs";
-import { readBudget, saveBudget, summary } from "./lib/budget.mjs";
+import { readBudget, setDone, summary } from "./lib/budget.mjs";
 
 const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith("--") && !["research", "review", "audit", "redesign", "quick", "standard", "deep"].includes(a));
@@ -19,6 +19,6 @@ if (!dir || !["research", "review", "audit", "redesign", "match"].includes(mode)
 const r = checkRun({ dir: resolve(dir), mode, depth: opt("depth") ?? "deep", noRender: args.includes("--no-render") });
 // The gate passing ends the run: the meter stops watching (hook goes quiet), and the total is printed once.
 const bud = readBudget(resolve(dir));
-if (bud && r.errors.length === 0 && !bud.done) { bud.done = true; saveBudget(resolve(dir), bud); }
+if (bud && r.errors.length === 0 && !bud.done) setDone(resolve(dir));
 console.log(JSON.stringify({ done: r.errors.length === 0, ...r, ...(bud ? { budget: summary(bud) } : {}) }, null, 2));
 process.exit(r.errors.length ? 1 : 0);

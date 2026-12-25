@@ -4,7 +4,7 @@
 // global WebSocket of Node 22+). The browser runs headless in a throwaway profile that is always removed, with its
 // own honest user agent, and never signs in: a login wall or a bot check is reported blocked.
 // Only scripts that ship with the plugin are evaluated in the page; nothing the page says is ever evaluated.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { findBrowser, launchPlaywright } from "./engines.mjs";
 import { makeTempDir, removeDir, spawnTracked, killTree } from "./cleanup.mjs";
@@ -12,6 +12,12 @@ import { BLOCK_TITLE } from "./net.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const NAV_TIMEOUT = 45000;
+
+/** `promise`, or `late` after `ms`. The timer is cleared: one left running keeps a finished script alive. */
+function within(promise, ms, late) {
+  let timer;
+  return Promise.race([promise, new Promise((r) => { timer = setTimeout(r, ms, late); })]).finally(() => clearTimeout(timer));
+}
 
 async function playwrightSession({ width, height }) {
   const browser = await launchPlaywright();
@@ -33,40 +39,9 @@ async function playwrightSession({ width, height }) {
   }
 }
 
-async function cdpSession({ width, height }) {
-  if (typeof WebSocket === "undefined") throw new Error(`Node ${process.version} has no built-in WebSocket (Node 22+ does)`);
-  const bin = findBrowser();
-  if (!bin) throw new Error("no Chrome, Edge or Chromium found");
-  const profile = makeTempDir("drc-session-");
-  const proc = spawnTracked(bin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio",
-    "--remote-debugging-port=0", `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"]);
-  let ws;
-  const abort = async (why) => {
-    try { ws?.close(); } catch {}
-    killTree(proc);
-    await removeDir(profile);
-    throw new Error(why);
-  };
-  let spawnError = null;
-  proc.once("error", (e) => { spawnError = e; });
-  const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 150 && !existsSync(portFile) && !spawnError && proc.exitCode === null; i++) await sleep(100);
-  if (spawnError) await abort(`could not start the browser: ${spawnError.message}`);
-  if (!existsSync(portFile)) await abort("the browser did not open its DevTools port");
-  const port = readFileSync(portFile, "utf8").split("\n")[0].trim();
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(2000) })).json()).find((t) => t.type === "page"); } catch {}
-    if (!target) await sleep(100);
-  }
-  if (!target) await abort("no page target in the browser");
-  if (!/^ws:\/\/(127\.0\.0\.1|localhost|\[::1\]):\d+\//.test(String(target.webSocketDebuggerUrl))) await abort("the DevTools address is not on this machine");
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  const opened = await Promise.race([
-    new Promise((res) => { ws.onopen = () => res(true); ws.onerror = () => res(false); }),
-    sleep(10000).then(() => false),
-  ]);
-  if (!opened) await abort("could not connect to the browser");
+/** One DevTools connection: send a command, wait for an event. */
+async function connect(address) {
+  const ws = new WebSocket(address);
   let id = 0, closed = false;
   const pending = new Map(), waiters = [];
   ws.onmessage = (m) => {
@@ -75,6 +50,8 @@ async function cdpSession({ width, height }) {
     if (msg.id && pending.has(msg.id)) { const p = pending.get(msg.id); pending.delete(msg.id); clearTimeout(p.timer); msg.error ? p.rej(new Error(msg.error.message)) : p.res(msg.result); }
     else if (msg.method) for (const w of waiters.slice()) if (w.method === msg.method && w.test(msg.params)) { waiters.splice(waiters.indexOf(w), 1); w.res(msg.params); }
   };
+  const opened = await within(new Promise((res) => { ws.onopen = () => res(true); ws.onerror = () => res(false); }), 10000, false);
+  if (!opened) { try { ws.close(); } catch {} throw new Error("could not connect to the browser"); }
   ws.onclose = () => { closed = true; for (const p of pending.values()) { clearTimeout(p.timer); p.rej(new Error("the browser closed the connection")); } pending.clear(); };
   const send = (method, params = {}, ms = 30000) => new Promise((res, rej) => {
     if (closed) { rej(new Error("the browser closed the connection")); return; }
@@ -90,15 +67,80 @@ async function cdpSession({ width, height }) {
     const w = { method, test, res: (v) => { clearTimeout(timer); res(v); } };
     waiters.push(w);
   });
-  const close = async () => {
-    const exited = new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
-    if (!closed) send("Browser.close", {}, 1500).catch(() => {}); // the browser closes before it can answer, so never wait for the reply
-    await Promise.race([exited, sleep(1500)]);
-    try { ws.close(); } catch {}
-    await Promise.race([exited, sleep(3000)]);
+  return { send, once, isClosed: () => closed, close: () => { try { ws.close(); } catch {} } };
+}
+
+/**
+ * Starts the system browser once, for several sessions. Starting and closing it takes seconds, a session in it a
+ * fraction of one, so a script that renders more than one width opens one browser and passes it to openSession().
+ * Each session has its own window and its own cookies, storage and cache, as if it were a fresh browser.
+ */
+export async function openBrowser() {
+  if (typeof WebSocket === "undefined") throw new Error(`Node ${process.version} has no built-in WebSocket (Node 22+ does)`);
+  const bin = findBrowser();
+  if (!bin) throw new Error("no Chrome, Edge or Chromium found");
+  const profile = makeTempDir("drc-session-");
+  const proc = spawnTracked(bin, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--mute-audio",
+    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"]);
+  let conn;
+  const abort = async (why) => {
+    conn?.close();
     killTree(proc);
-    await removeDir(profile); // retries while Windows keeps the profile locked for a moment
+    await removeDir(profile);
+    throw new Error(why);
   };
+  let spawnError = null;
+  proc.once("error", (e) => { spawnError = e; });
+  // The file holds the port, then the path of the browser's own DevTools address. It can exist before it is complete.
+  const portFile = join(profile, "DevToolsActivePort");
+  let port = "", path = "";
+  for (let i = 0; i < 300 && !path && !spawnError && proc.exitCode === null; i++) {
+    try { [port = "", path = ""] = readFileSync(portFile, "utf8").split("\n").map((l) => l.trim()); } catch {}
+    if (!path) await sleep(50);
+  }
+  if (spawnError) await abort(`could not start the browser: ${spawnError.message}`);
+  if (!/^\d+$/.test(port) || !path.startsWith("/devtools/")) await abort("the browser did not open its DevTools port");
+  try { conn = await connect(`ws://127.0.0.1:${port}${path}`); } catch (e) { await abort(e.message); }
+  return {
+    isClosed: () => conn.isClosed() || proc.exitCode !== null,
+    /** A new window in its own browser context. `dispose` closes both. */
+    async newPage({ width, height }) {
+      const { browserContextId } = await conn.send("Target.createBrowserContext");
+      const dispose = () => conn.send("Target.disposeBrowserContext", { browserContextId }, 5000).catch(() => {});
+      try {
+        const { targetId } = await conn.send("Target.createTarget", { url: "about:blank", browserContextId, newWindow: true, width, height });
+        return { conn: await connect(`ws://127.0.0.1:${port}/devtools/page/${targetId}`), dispose };
+      } catch (e) {
+        await dispose();
+        throw e;
+      }
+    },
+    async close() {
+      const exited = new Promise((r) => (proc.exitCode !== null ? r() : proc.once("exit", r)));
+      if (!conn.isClosed()) conn.send("Browser.close", {}, 1500).catch(() => {}); // the browser closes before it can answer, so never wait for the reply
+      await within(exited, 1500);
+      conn.close();
+      await within(exited, 3000);
+      killTree(proc);
+      await removeDir(profile); // retries while Windows keeps the profile locked for a moment
+    },
+  };
+}
+
+async function cdpSession({ width, height, browser }) {
+  const owned = browser ? null : await openBrowser();
+  let page = null;
+  const close = async () => {
+    page?.conn.close();
+    if (owned) await owned.close(); else await page?.dispose();
+  };
+  try {
+    page = await (browser ?? owned).newPage({ width, height });
+  } catch (e) {
+    await close();
+    throw e;
+  }
+  const { send, once } = page.conn;
   try {
     await send("Page.enable");
     await send("Network.enable");
@@ -119,11 +161,11 @@ async function cdpSession({ width, height }) {
       const loaded = once("Page.loadEventFired");
       const nav = await send("Page.navigate", { url }, NAV_TIMEOUT);
       if (nav?.errorText) { doc.catch(() => {}); loaded.catch(() => {}); throw new Error(`navigation failed: ${nav.errorText}`); }
-      // A file: page fires no Document response, so once the page has loaded, wait only briefly for one.
+      // Once the page has loaded, wait only briefly for its Document response. A file: page never fires one.
       let res = null;
       doc.then((r) => { res = r; }, () => {});
       await loaded.catch(() => {});
-      for (let i = 0; i < 5 && !res; i++) await sleep(100);
+      for (let i = 0; i < 5 && !res && !url.startsWith("file:"); i++) await sleep(100);
       return res ? res.response.status : 0;
     },
     async evaluate(expr) {
@@ -133,10 +175,10 @@ async function cdpSession({ width, height }) {
     },
     // fullPage keeps the viewport (so 100vh stays one screen) and captures beyond it, the whole document height.
     async screenshot({ fullPage = false } = {}) {
-      if (!fullPage) return Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64");
+      if (!fullPage) return Buffer.from((await send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true })).data, "base64");
       const { cssContentSize: c } = await send("Page.getLayoutMetrics");
       const clip = { x: 0, y: 0, width: Math.ceil(c.width), height: Math.min(Math.ceil(c.height), 16000), scale: 1 };
-      return Buffer.from((await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true })).data, "base64");
+      return Buffer.from((await send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true, clip, captureBeyondViewport: true })).data, "base64");
     },
     async scrollTo(y) { await send("Runtime.evaluate", { expression: `window.scrollTo(0, ${Math.round(Number(y) || 0)})` }); },
     close,
@@ -145,11 +187,12 @@ async function cdpSession({ width, height }) {
 
 /**
  * Opens a live session at a viewport size with one engine ("playwright" or "cdp"), or, without one, Playwright
- * first and then the system browser. Throws with a one-line reason when the engine cannot run.
+ * first and then the system browser. Throws with a one-line reason when the engine cannot run. `browser` (from
+ * openBrowser) reuses that running browser for a "cdp" session; closing the session leaves it running.
  */
-export async function openSession({ width = 1440, height = 900, engine } = {}) {
+export async function openSession({ width = 1440, height = 900, engine, browser } = {}) {
   if (engine === "playwright") return playwrightSession({ width, height });
-  if (engine === "cdp") return cdpSession({ width, height });
+  if (engine === "cdp") return cdpSession({ width, height, browser });
   try { return await playwrightSession({ width, height }); } catch {}
   return cdpSession({ width, height });
 }

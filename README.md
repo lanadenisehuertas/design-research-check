@@ -2,7 +2,7 @@
 
 **A skill for coding agents (Claude Code, Codex, Cursor) that makes them research real design work before they redesign your site, and then checks the result in a browser.**
 
-Free and MIT-licensed. Version 1.1.0. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
+Free and MIT-licensed. Version 1.1.1. [See the landing page](https://lanadenisehuertas.github.io/design-research-check/) for a real run and its output.
 
 | Before: what the agent made on its own | After: one of three art-directed proposals |
 |---|---|
