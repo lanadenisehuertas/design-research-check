@@ -71,6 +71,7 @@ Use only these, through the CSS custom properties in `assets/site/site.css`.
 - Seven sections, each one job: hero, story, before and after, samples, depth, install, footer.
 
 ## Components
+- **Mark**: a solid `ink` square behind an outlined `ink` square with a `flare` dot in it. Beside the name in the header; on a `paper` tile for `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` and the plugin's `assets/icon.png` (drawn in `assets/icon.svg`).
 - **Button**: pill, 48px high, 15px/500. Primary `ink` with `paper` text; secondary outline. One primary per screen.
 - **Tag**: small pill on the drawing: white, flare (tells, the pick) or ink (checks).
 - **Radii**: 4px labels, tags, stamps and the measuring label; 12px images, small cards and sample tabs; 16px large media; 28px the plane, the story stage, the depth band and the install band; pills only for buttons and segmented controls; 50% for circles.
