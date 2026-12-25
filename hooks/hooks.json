@@ -2,15 +2,27 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "^(Agent|Task|WebFetch|WebSearch)$|^mcp__.*([Cc]hrome|[Bb]rowser|[Pp]laywright|[Pp]uppeteer|[Ff]etch|[Ff]irecrawl)",
         "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs\" pre", "timeout": 5 }
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          { "type": "command", "if": "Read(*.png)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 },
+          { "type": "command", "if": "Read(*.jpg)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 },
+          { "type": "command", "if": "Read(*.jpeg)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 },
+          { "type": "command", "if": "Read(*.webp)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 },
+          { "type": "command", "if": "Read(*.gif)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 },
+          { "type": "command", "if": "Read(*.avif)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "pre"], "timeout": 20 }
         ]
       }
     ],
     "PostToolUse": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs\" post", "timeout": 5 }
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/design-research-check/scripts/meter-hook.mjs", "post"], "async": true }
         ]
       }
     ]

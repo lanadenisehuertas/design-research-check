@@ -1,7 +1,7 @@
 {
   "name": "design-research-check",
   "displayName": "Design Research Check",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Fixes the AI-made look. Researches real design references, shows directions built from them, builds the one you pick and checks the result.",
   "author": {
     "name": "lanadenisehuertas",

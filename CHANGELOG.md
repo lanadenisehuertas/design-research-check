@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-25)
+
+- **Fix:** "A hook of the design-research-check plugin didn't answer in time". The usage meter started a shell and then node before and after every tool call, and on Windows a slow start passed its 5 second limit. It now starts node directly, runs before a tool call only for the tools it can stop (subagents, web, browser tools and image files), and meters finished calls in the background. A budget notice can arrive one tool call later than before.
+- **Fix:** tool calls that finished at the same moment could overwrite each other's cost in `budget.json`; updates now take turns.
+
 ## 1.1.0 (2026-12-22)
 
 From a second review of the saved links. Sites and repositories were opened for their licence and cost; the reels

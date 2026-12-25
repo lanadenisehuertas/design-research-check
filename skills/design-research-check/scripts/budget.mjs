@@ -5,7 +5,7 @@
 // `status` at each phase change. Exit 0 = under 90 %, 3 = 90 % or more (wrap up), 4 = spent (stop).
 import { resolve } from "node:path";
 import { existsSync } from "node:fs";
-import { initBudget, percent, readBudget, saveBudget, spend, summary } from "./lib/budget.mjs";
+import { initBudget, percent, readBudget, setCap, setDone, spend, summary } from "./lib/budget.mjs";
 
 const [runArg, cmd = "status", a, b] = process.argv.slice(2);
 if (!runArg) {
@@ -22,9 +22,9 @@ if (cmd === "spend") {
   bud = spend(dir, { [a]: Number(b) }).budget;
 } else if (cmd === "cap") {
   if (!(Number(a) > 0)) { console.error("cap <tokens>"); process.exit(2); }
-  bud.cap = Number(a); bud.warned = []; saveBudget(dir, bud);
+  bud = setCap(dir, Number(a));
 } else if (cmd === "done" || cmd === "reopen") {
-  bud.done = cmd === "done"; saveBudget(dir, bud);
+  bud = setDone(dir, cmd === "done");
 } else if (cmd !== "status") {
   console.error(`unknown command: ${cmd}`);
   process.exit(2);

@@ -2,7 +2,7 @@
 // (scripts/meter-hook.mjs) adds the cost of every tool call; at 70 / 90 / 100 % it tells the model to narrow,
 // wrap up and stop, and at 100 % it denies the expensive tools (subagents, web, images). Estimates, not billing:
 // bytes / 4 for text, a flat cost per image, output weighted 5x, a flat cost per subagent.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** Cap per depth, in estimated tokens. Override with DRC_BUDGET_TOKENS or `budget.mjs <RUN> cap <n>`. */
@@ -30,10 +30,51 @@ export function readBudget(dir) {
   try { return JSON.parse(readFileSync(file(dir), "utf8")); } catch { return null; }
 }
 
-export function saveBudget(dir, b) {
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+/** Write beside budget.json, then rename over it, so a reader never sees half a file. */
+function saveBudget(dir, b) {
   b.updatedAt = new Date().toISOString();
-  writeFileSync(file(dir), JSON.stringify(b, null, 2) + "\n");
+  const text = JSON.stringify(b, null, 2) + "\n";
+  const tmp = `${file(dir)}.${process.pid}.tmp`;
+  writeFileSync(tmp, text);
+  for (let i = 0; ; i++) {
+    try { return renameSync(tmp, file(dir)); } catch (e) {
+      // Windows refuses the rename while another process has the file open.
+      if (i < 40) { sleep(10); continue; }
+      try { unlinkSync(tmp); } catch { /* already gone */ }
+      throw e;
+    }
+  }
 }
+
+/**
+ * Change budget.json under a lock. The meter runs in the background, so several can finish at once; without the
+ * lock one overwrites another's cost, or a run's done mark. A lock older than 5 s was left by a killed process.
+ */
+export function updateBudget(dir, change) {
+  const lock = file(dir) + ".lock";
+  const until = Date.now() + 10_000;
+  for (;;) {
+    try { closeSync(openSync(lock, "wx")); break; } catch (e) {
+      if (!["EEXIST", "EPERM", "EACCES", "EBUSY"].includes(e.code) || Date.now() > until) throw e;
+      try { if (Date.now() - statSync(lock).mtimeMs > 5000) unlinkSync(lock); } catch { /* released meanwhile */ }
+      sleep(10);
+    }
+  }
+  try {
+    const b = readBudget(dir);
+    if (!b) return null;
+    change(b);
+    saveBudget(dir, b);
+    return b;
+  } finally {
+    try { unlinkSync(lock); } catch { /* already gone */ }
+  }
+}
+
+export const setDone = (dir, done = true) => updateBudget(dir, (b) => { b.done = done; });
+export const setCap = (dir, cap) => updateBudget(dir, (b) => { b.cap = cap; b.warned = []; });
 
 export const percent = (b) => (b.cap > 0 ? b.total / b.cap : 0);
 
@@ -86,16 +127,16 @@ export function costOf({ tool_name: tool = "", tool_input: input = {}, tool_resp
 
 /** Add a cost to the run and return the warning levels newly crossed. */
 export function spend(dir, cost) {
-  const b = readBudget(dir);
-  if (!b) return null;
-  for (const k of ["read", "write", "look", "agent"]) b.spent[k] += Math.round(cost[k] ?? 0);
-  b.total = b.spent.read + b.spent.write + b.spent.look + b.spent.agent;
-  b.calls += 1;
-  const p = percent(b);
-  const crossed = LEVELS.filter((l) => p >= l.at && !b.warned.includes(l.id));
-  for (const l of crossed) b.warned.push(l.id);
-  saveBudget(dir, b);
-  return { budget: b, crossed };
+  let crossed = [];
+  const budget = updateBudget(dir, (b) => {
+    for (const k of ["read", "write", "look", "agent"]) b.spent[k] += Math.round(cost[k] ?? 0);
+    b.total = b.spent.read + b.spent.write + b.spent.look + b.spent.agent;
+    b.calls += 1;
+    const p = percent(b);
+    crossed = LEVELS.filter((l) => p >= l.at && !b.warned.includes(l.id));
+    for (const l of crossed) b.warned.push(l.id);
+  });
+  return budget && { budget, crossed };
 }
 
 export const summary = (b) => `budget ${Math.round(percent(b) * 100)}% (${Math.round(b.total / 1000)}k of ${Math.round(b.cap / 1000)}k est. tokens: reads ${Math.round(b.spent.read / 1000)}k, writes ${Math.round(b.spent.write / 1000)}k, looks ${Math.round(b.spent.look / 1000)}k, subagents ${Math.round(b.spent.agent / 1000)}k)`;
