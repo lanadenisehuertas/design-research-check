@@ -14,9 +14,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIT = join(ROOT, "skills/design-research-check/scripts/audit-ui.mjs");
 const FIX = join(ROOT, "tests/fixtures/audit");
 
-function audit(file, extra = []) {
+function audit(file, extra = [], env = {}) {
   try {
-    const out = execFileSync(process.execPath, [AUDIT, "--url", file, "--widths", "390", ...extra], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 120000 });
+    const out = execFileSync(process.execPath, [AUDIT, "--url", file, "--widths", "390", ...extra], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 120000, env: { ...process.env, ...env } });
     return { code: 0, json: JSON.parse(out) };
   } catch (e) {
     return { code: e.status, json: JSON.parse(String(e.stdout || "{}").trim() || "{}") };
@@ -142,8 +142,10 @@ test("audit-ui waits for the entrance to finish, so text that is fading in is no
   const page = (css) => `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>Entrance</title><style>p{font-size:18px;${css}}@keyframes in{from{opacity:0}}@keyframes spin{to{rotate:1turn}}i{display:block;width:9px;height:9px;animation:spin 1s infinite}</style></head><body><h1>Entrance</h1><i></i><p>${text}</p><p>${text}</p></body></html>`;
   writeFileSync(join(dir, "fades.html"), page("animation:in .4s 1.4s both"));
   writeFileSync(join(dir, "stuck.html"), page("opacity:0"));
-  const ids = (f) => audit(join(dir, f)).json.summary.map((s) => s.id);
-  assert.ok(!ids("fades.html").includes("hidden-content"));
-  assert.ok(ids("stuck.html").includes("hidden-content"), "text that never appears is still reported");
+  const ids = (f, env) => audit(join(dir, f), [], env).json.summary.map((s) => s.id);
+  for (const env of [{}, { DRC_ENGINE: "cli" }]) {
+    assert.ok(!ids("fades.html", env).includes("hidden-content"), `fading in is not hidden (${env.DRC_ENGINE ?? "default"})`);
+    assert.ok(ids("stuck.html", env).includes("hidden-content"), `text that never appears is still reported (${env.DRC_ENGINE ?? "default"})`);
+  }
   rmSync(dir, { recursive: true, force: true });
 });

@@ -30,13 +30,16 @@ export function isLocalUrl(url) {
 /**
  * In-page wait before a check: 800 ms, then up to 3 s more while an entrance animation or transition still runs. Read
  * mid-entrance, text that is fading in counts as hidden or low in contrast. Endless and scroll-driven ones are ignored.
+ * `finish` jumps what still runs to its end: the headless command line uses virtual time, which does not advance them.
  */
-const SETTLE = `(async () => {
+const SETTLE_FN = `async function drcSettle(doc, win, finish) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const busy = () => document.getAnimations().some((a) => a.playState === "running" && a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime));
+  const running = () => doc.getAnimations().filter((a) => a.playState === "running" && a.timeline === doc.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime));
   await wait(800);
-  for (const until = performance.now() + 3000; performance.now() < until && busy();) await wait(100);
-})()`;
+  if (finish) { for (const a of running()) a.finish(); await wait(100); return; }
+  for (const until = win.performance.now() + 3000; win.performance.now() < until && running().length;) await wait(100);
+}`;
+const SETTLE = `(() => { ${SETTLE_FN}; return drcSettle(document, window); })()`;
 
 const script = (src, fn = "drcAudit") => `(() => { ${src}; return ${fn}(document, window); })()`;
 
@@ -90,12 +93,13 @@ async function viaCli(url, widths, height, browserSource, fn = "drcAudit") {
       // frame. The URL came through toTarget() and is escaped for the attribute all the same.
       writeOut(wrapper, `<!doctype html><html><body style="margin:0"><iframe id="f" src="${escapeHtml(url)}" style="display:block;width:${w}px;height:${height}px;border:0"></iframe><pre id="drc-result"></pre>
 <script>${browserSource}
+${SETTLE_FN}
 const f = document.getElementById("f");
-f.addEventListener("load", () => setTimeout(() => {
+f.addEventListener("load", async () => {
   let r;
-  try { r = ${fn}(f.contentDocument, f.contentWindow); } catch (e) { r = { error: String(e && e.message || e) }; }
+  try { await drcSettle(f.contentDocument, f.contentWindow, true); r = ${fn}(f.contentDocument, f.contentWindow); } catch (e) { r = { error: String(e && e.message || e) }; }
   document.getElementById("drc-result").textContent = JSON.stringify(r);
-}, 300));
+});
 </script></body></html>`);
       const dom = await cliDumpDom(bin, pathToFileURL(wrapper).href, { width: Math.max(w, 600), height, timeoutMs: 90000, extra: ["--disable-web-security", "--allow-file-access-from-files"] });
       const m = dom.match(/<pre id="drc-result">([\s\S]*?)<\/pre>/);
