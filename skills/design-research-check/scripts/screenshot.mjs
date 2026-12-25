@@ -18,7 +18,7 @@ import { readFileSync } from "node:fs";
 import { readPngSize } from "./lib/png.mjs";
 import { auditPage, isLocalUrl } from "./lib/audit.mjs";
 import { engineLadder, findBrowser, launchPlaywright, reasonOf, cliScreenshot, describeLadder } from "./lib/engines.mjs";
-import { openSession, scrollThrough } from "./lib/session.mjs";
+import { openBrowser, openSession, scrollThrough } from "./lib/session.mjs";
 import { installGuard } from "./lib/cleanup.mjs";
 import { toTarget, safeName, inside, ensureDir, writeOut } from "./lib/safety.mjs";
 
@@ -63,10 +63,12 @@ async function viaPlaywright() {
   return shots;
 }
 
+let browser = null; // the cdp rung's browser, kept open for the audit below
 async function viaCdp() {
   const shots = [];
+  browser = await openBrowser();
   for (const w of widths) {
-    const s = await openSession({ width: w, height, engine: "cdp" });
+    const s = await openSession({ width: w, height, engine: "cdp", browser });
     try {
       await s.goto(url);
       await new Promise((r) => setTimeout(r, 500));
@@ -100,7 +102,7 @@ async function autoAudit() {
   if (args.includes("--no-audit") || !isLocalUrl(url)) return null;
   const file = inside(out, `${name}.audit.json`);
   try {
-    const full = await auditPage({ url });
+    const full = await auditPage({ url, browser });
     writeOut(file, JSON.stringify(full, null, 2));
     const critical = full.summary
       .filter((f) => f.severity === "critical")
@@ -125,6 +127,7 @@ for (const engine of ladder) {
   }
 }
 const audit = await autoAudit();
+await browser?.close();
 console.error(describeLadder(result?.engine, fallbacks));
 if (!result) {
   fail({ status: "unavailable", reason: `no engine could capture the page (${fallbacks.map((f) => `${f.engine}: ${f.reason}`).join("; ") || "no engine allowed"})`, engine: null, fallbacks, ...(audit ? { audit } : {}), next: "use the host's browser/screenshot tool, install Playwright, or ask the user for screenshots" });

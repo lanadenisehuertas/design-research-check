@@ -295,3 +295,27 @@ test("disk: write errors are plain sentences, and a script reports one without a
   assert.match(r.err, /could not write .*R01\.inspect\.json/);
   assert.doesNotMatch(r.err, STACK);
 });
+
+test("one browser serves several widths, each isolated, and leaves nothing that keeps the script running", { skip: !CDP && "no system browser or no WebSocket" }, () => {
+  const lib = new URL("../skills/design-research-check/scripts/lib/session.mjs", import.meta.url).href;
+  const code = `
+    import { createServer } from "node:http";
+    import { openBrowser, openSession } from ${JSON.stringify(lib)};
+    const server = createServer((q, r) => r.setHeader("content-type", "text/html").end("<!doctype html><title>t</title><p>x</p>"));
+    await new Promise((r) => server.listen(0, "127.0.0.1", r));
+    const url = "http://127.0.0.1:" + server.address().port + "/", browser = await openBrowser(), seen = [];
+    for (const width of [1440, 390]) {
+      const s = await openSession({ width, height: 900, engine: "cdp", browser });
+      const status = await s.goto(url);
+      seen.push([status, await s.evaluate("innerWidth"), await s.evaluate("localStorage.getItem('k')"), await s.evaluate("document.visibilityState")]);
+      await s.evaluate("localStorage.setItem('k', '1')");
+      await s.close();
+    }
+    const open = !browser.isClosed();
+    await browser.close();
+    server.closeAllConnections(); server.close();
+    console.log(JSON.stringify({ seen, open, closed: browser.isClosed(), timers: process.getActiveResourcesInfo().filter((x) => x === "Timeout").length }));`;
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", code], { encoding: "utf8", timeout: 90000 });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), { seen: [[200, 1440, null, "visible"], [200, 390, null, "visible"]], open: true, closed: true, timers: 0 });
+});

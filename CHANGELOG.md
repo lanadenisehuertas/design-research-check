@@ -4,6 +4,8 @@
 
 - **Fix:** "A hook of the design-research-check plugin didn't answer in time". The usage meter started a shell and then node before and after every tool call, and on Windows a slow start passed its 5 second limit. It now starts node directly, runs before a tool call only for the tools it can stop (subagents, web, browser tools and image files), and meters finished calls in the background. A budget notice can arrive one tool call later than before.
 - **Fix:** tool calls that finished at the same moment could overwrite each other's cost in `budget.json`; updates now take turns.
+- **Faster renders:** `screenshot.mjs`, `audit-ui.mjs`, `check-type.mjs`, `inspect-ref.mjs` and `compare-ref.mjs` start the system browser once and give each width its own isolated window, instead of starting and closing a browser per width. A leftover timer that kept a script open for up to 10 seconds after its work was done is gone. One sample page took 34 to 50 s to screenshot and audit before, 22 to 25 s now, with pixel-identical pictures.
+- **Fix:** the audit waits for entrance animations to finish, so text that is still fading in is not reported as hidden.
 
 ## 1.1.0 (2026-12-22)
 

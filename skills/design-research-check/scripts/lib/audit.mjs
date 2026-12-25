@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { engineLadder, findBrowser, launchPlaywright, reasonOf, cliDumpDom, isMissingModule } from "./engines.mjs";
-import { openSession } from "./session.mjs";
+import { openBrowser, openSession } from "./session.mjs";
 import { loadPage, auditStatic } from "./static.mjs";
 import { makeTempDir, removeDir } from "./cleanup.mjs";
 import { escapeHtml, writeOut } from "./safety.mjs";
@@ -27,6 +27,17 @@ export function isLocalUrl(url) {
   return ["localhost", "127.0.0.1", "[::1]", "::1"].includes(host) || /^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(host) || host.endsWith(".localhost");
 }
 
+/**
+ * In-page wait before a check: 800 ms, then up to 3 s more while an entrance animation or transition still runs. Read
+ * mid-entrance, text that is fading in counts as hidden or low in contrast. Endless and scroll-driven ones are ignored.
+ */
+const SETTLE = `(async () => {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const busy = () => document.getAnimations().some((a) => a.playState === "running" && a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime));
+  await wait(800);
+  for (const until = performance.now() + 3000; performance.now() < until && busy();) await wait(100);
+})()`;
+
 const script = (src, fn = "drcAudit") => `(() => { ${src}; return ${fn}(document, window); })()`;
 
 async function viaPlaywright(url, widths, height, browserSource, fn) {
@@ -36,6 +47,7 @@ async function viaPlaywright(url, widths, height, browserSource, fn) {
     for (const w of widths) {
       const page = await browser.newPage({ viewport: { width: w, height } });
       await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+      await page.evaluate(SETTLE);
       pages.push({ width: w, ...(await page.evaluate(script(browserSource, fn))) });
       await page.close();
     }
@@ -45,17 +57,23 @@ async function viaPlaywright(url, widths, height, browserSource, fn) {
   return pages;
 }
 
-async function viaCdp(url, widths, height, browserSource, fn) {
+async function viaCdp(url, widths, height, browserSource, fn, shared) {
   const pages = [];
-  for (const w of widths) {
-    const s = await openSession({ width: w, height, engine: "cdp" });
-    try {
-      await s.goto(url);
-      await new Promise((r) => setTimeout(r, 300));
-      pages.push({ width: w, ...(await s.evaluate(script(browserSource, fn))) });
-    } finally {
-      await s.close();
+  const reuse = shared && !shared.isClosed();
+  const browser = reuse ? shared : await openBrowser();
+  try {
+    for (const w of widths) {
+      const s = await openSession({ width: w, height, engine: "cdp", browser });
+      try {
+        await s.goto(url);
+        await s.evaluate(SETTLE);
+        pages.push({ width: w, ...(await s.evaluate(script(browserSource, fn))) });
+      } finally {
+        await s.close();
+      }
     }
+  } finally {
+    if (!reuse) await browser.close();
   }
   return pages;
 }
@@ -125,15 +143,16 @@ const RUNNERS = { playwright: viaPlaywright, cdp: viaCdp, cli: viaCli, static: v
  * Render `url` at each width and run the in-page checks, down the engine ladder. Throws (code DRC_NO_ENGINE) when
  * every engine failed. A static result has `complete: false` and its `limits`. `browserFile` and `fn` run another
  * in-page checker on the same ladder (check-type.mjs uses type-browser.js); `allowStatic: false` skips the static read.
+ * `browser` (lib/session.mjs, openBrowser) is reused by the cdp rung and left open.
  * @returns {Promise<{status: "ok", url, engine, fallbacks, complete, limits, widths, counts, passed, summary, pages}>}
  */
-export async function auditPage({ url, widths = DEFAULT_AUDIT_WIDTHS, height = 900, browserFile = "audit-browser.js", fn = "drcAudit", allowStatic = true }) {
+export async function auditPage({ url, widths = DEFAULT_AUDIT_WIDTHS, height = 900, browserFile = "audit-browser.js", fn = "drcAudit", allowStatic = true, browser }) {
   const browserSource = readFileSync(join(here, browserFile), "utf8");
   const fallbacks = [];
   for (const engine of engineLadder()) {
     if (engine === "static" && !allowStatic) continue;
     try {
-      const pages = await RUNNERS[engine](url, widths, height, browserSource, fn);
+      const pages = await RUNNERS[engine](url, widths, height, browserSource, fn, browser);
       const { counts, summary } = summarize(pages);
       const complete = engine !== "static";
       return { status: "ok", url, engine, fallbacks, complete, limits: complete ? [] : STATIC_AUDIT_LIMITS, widths, counts, passed: counts.critical === 0, summary, pages };

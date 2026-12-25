@@ -135,3 +135,15 @@ test("audit-ui flags templated-page tells: hidden reveal content, many button lo
   for (const id of ["hidden-content", "button-styles", "heading-scale", "fold-action", "flat-first-screen"]) assert.ok(ids.includes(id), `expected ${id}, got ${ids.join(", ")}`);
   assert.ok(!ids.includes("contrast"), "the fixture itself has readable contrast");
 });
+
+test("audit-ui waits for the entrance to finish, so text that is fading in is not reported hidden", { skip: NO_BROWSER && "no browser available" }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "drc-entrance-"));
+  const text = "This paragraph fades in after the page has loaded, and it is long enough to count as a block of text.";
+  const page = (css) => `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>Entrance</title><style>p{font-size:18px;${css}}@keyframes in{from{opacity:0}}@keyframes spin{to{rotate:1turn}}i{display:block;width:9px;height:9px;animation:spin 1s infinite}</style></head><body><h1>Entrance</h1><i></i><p>${text}</p><p>${text}</p></body></html>`;
+  writeFileSync(join(dir, "fades.html"), page("animation:in .4s 1.4s both"));
+  writeFileSync(join(dir, "stuck.html"), page("opacity:0"));
+  const ids = (f) => audit(join(dir, f)).json.summary.map((s) => s.id);
+  assert.ok(!ids("fades.html").includes("hidden-content"));
+  assert.ok(ids("stuck.html").includes("hidden-content"), "text that never appears is still reported");
+  rmSync(dir, { recursive: true, force: true });
+});

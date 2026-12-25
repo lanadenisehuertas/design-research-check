@@ -56,7 +56,7 @@ export function runTracked(bin, args, { timeoutMs = 60000, maxBytes = 64 * 1024 
     proc.once("error", (e) => { if (!done) { done = true; clearTimeout(timer); reject(e); } });
     proc.once("close", (code) => finish(code));
     // Helpers that inherit stdout can keep the pipe open after the main process exits: do not wait for them forever.
-    proc.once("exit", (code) => setTimeout(() => finish(code), 2000));
+    proc.once("exit", (code) => setTimeout(() => finish(code), 2000).unref());
   });
 }
 
